@@ -1,110 +1,113 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAF1606A32E
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 05:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2E0606A31D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 06:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DLt7LzN3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTo5/Oqv
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeQqJ-0005En-Hw; Fri, 18 Dec 2026 00:49:23 -0500
+	id 1xeR7S-0007Bw-Th; Fri, 18 Dec 2026 01:07:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xeQqI-0005EM-5P
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 00:49:22 -0500
-Received: from mail-westusazon11012047.outbound.protection.outlook.com
- ([52.101.43.47] helo=SJ2PR03CU001.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xeQqF-0004oi-Rg
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 00:49:21 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GhF1rgGa9QH/2adjVnoXMNLDxD58oyIhFq0nRYdMWVVwpgUcUzPEee2HCuDK7eUlrVjb/pQzd1Gc8DSpx2BwozWCRSRseFTnV279qnzBrXfL7tWxL/2SeBdnUMgJMKV5u25EoPm7RmfTltbb2obXb0n1coJSco5VDYHMuARTWzAi5PXxCMYg8gAS9iwN63T/XsE1nLGo1CU0aGdG1sYnAQNUcAzbLaBfWvowKLkycFsnSlxUrymF++Vcw6IrlcHGK4D3La4Fm8k5K6Y63oufAW87+mX7hSy6w84uVZjFg2rQpICCh7UBxCX/hf1CI1+sHFPv5moNqQVVKzLywdsCUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3CVVod+6JXx74M+5uL50+egr/4O418DtlX2YcXFlLHw=;
- b=Tg6Za5iWIk8DWEJEPTbU8+qXB6nWIKggw4u8+tRT7G3iR5+grdZPPGYPIa66nXkCn9DGuPrYkQmvcyabRDbGSJLp+QmXxlHxuG/3Vgzl5J4YuckfvtJ0jEooucG5rvHSzLG5B7n/snXXuH9XCjEl38zLgThuZRy4et8DMsDTd8Msd0gh95pX87ft13Mlgpp0+uFwJ/gcdfpS5/fSDpM9HEJFHWOS7jpSGnTfiF7RObrMg/7FdoEGsahc2HO3S3qFgqKHPzMUf5moUPhvkZds6gPCI9m9NcK54evtNLprb79kn6kfPFtX63ofEpvvl7G6yxZ7m+g/MA539x5oPucTgA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=nongnu.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3CVVod+6JXx74M+5uL50+egr/4O418DtlX2YcXFlLHw=;
- b=DLt7LzN3WmW3Xp1+lee1Gc0UfKMAk8MYJC6WIfOIe8MCakCCV7sOYl+B6TM3sU6tXiytfyp56WszsqtOuoKZiauxp1sQimiHtvhGEVE3LRdiL3xTtnpdwPvwD+w5YpnYo6ofoPnW++5qmU7tKEBiCdyXBeuHy4NojO549N6H/dE=
-Received: from CH0PR04CA0044.namprd04.prod.outlook.com (2603:10b6:610:77::19)
- by IA0PPFA19DE7612.namprd12.prod.outlook.com
- (2603:10b6:20f:fc04::bdd) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 05:44:12 +0000
-Received: from CH2PEPF000166BD.namprd04.prod.outlook.com
- (2603:10b6:610:77:cafe::15) by CH0PR04CA0044.outlook.office365.com
- (2603:10b6:610:77::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 05:44:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CH2PEPF000166BD.mail.protection.outlook.com (10.167.252.7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 05:44:12 +0000
-Received: from localhost (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 23:43:59 -0600
-Date: Thu, 17 Dec 2026 23:14:01 -0600
-From: Michael Roth <michael.roth@amd.com>
-To: <qemu-devel@nongnu.org>
-CC: <richard.henderson@linaro.org>
-Subject: [ANNOUNCE] QEMU 11.2.0 is now available
-Message-ID: <ntpnzp4nj7hhaoqtf7vk545usaf76pjdfubcafoqqdro3phmoo@nq5pid4zgkuw>
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeR7M-0007BR-Bd
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 01:07:01 -0500
+Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
+ id 1xeR7D-0007Ej-R1
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 01:06:53 -0500
+Received: by mail-ej1-x62a.google.com with SMTP id
+ a640c23a62f3a-c559930c761so223954266b.2
+ for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 22:06:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797574009; cv=none;
+ d=google.com; s=arc-20260327;
+ b=QTReBqsjj5ekr+nyb9/rx518PM/q1YLYroV64C7VdzxMQYZn+R9QxJLgenpVYtEvMJ
+ /LsDse4nDg0p2vUnCkGEH28VoL/ESc9cwFJ0YpGcdgMODxivw1Mt17R2p8fiyAcOWLbb
+ Xsw3Ca+KkS7jxegXTAzudvmSeGMDXzMQEc3R5VRQXU08PJjpoGxpkQH+xd5xAmIg7U+n
+ LUNZGLRHLDfJkJSeZbiTdLUlS8LAX75jw4skHbcpATkNKjoiVKGwkyOJXlKOzjXruYL9
+ 4BikJ48v1hU/GSe8cd1p3D3bwazoKiO39q/h1uiiZVsUyUUq+SS6JtqILybqDh7xjYiQ
+ kV2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=upfJAlsMSai1ESXdBy6FKcWhPiP3wUgoGg4Lq1H2J1U=;
+ fh=D7Hlhh1d0u3xf6pSHuOk9Q+FzSjIoQFFGTrWGJOVVc0=;
+ b=ZYzVF6UBwGOMhFsJnzulE9JS3VsO2XX3c7urfTH1Idodbnt4MQTE2NTjaJvn1Gu6LS
+ YzQivrdpbV8xNukRqIbd9S1dVhdnXkjgQ3SiWTiF0h8IRcMCWbdwNPQ79dfZE5YoR5ho
+ h1LjH8HjAF0l2dC490C6XX7IonEqRfw3QLaFfPbrpwWlnykoJw6W5wxfdEZlR6316md2
+ F+VN17bPwXLitmXuEK6S9RKnT7b9+Lph+skBnwk4U9bAcDl/DNEjqcQgHeCChVmCQ5KV
+ 7xfYNuBQ8oMZ5bln6efncagfmKCodCmivd0quh5X96LJvTQ8foX5X0iPfBV2p3wJ8dWM
+ lm3g==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797574009; x=1798178809; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=upfJAlsMSai1ESXdBy6FKcWhPiP3wUgoGg4Lq1H2J1U=;
+ b=VTo5/OqvWbLyv4iaaFbddg+ub/GBH8DO3q9pot8PtvmyAO5ajnuJxywkCimBO3kKO/
+ UPe2j8LcFsJxFhpNtGtCCb2IpMGhLbOqWIKkEicOEPwejn6XNcJSDKjdSOy5yrTmPVzk
+ ra6Ipf8cRNUXFtpu8pT78TdgbYGCjmFSHe/8550G7QFhf045UKmgqcFN6rHlVkszYd90
+ IkT4D6EnEp7rKH43Fsq0Z6zpjrMES6g7onZaeY2HxVYE69OP/7x+tbs4ERUYOXhJzl7m
+ tON3Q2YzP9DzQrkJ19+3tFPq0wLezs+mgdA52wVxuKqMmuGhJY0LMYmpK4xc7qfAl6W0
+ UYBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797574009; x=1798178809;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=upfJAlsMSai1ESXdBy6FKcWhPiP3wUgoGg4Lq1H2J1U=;
+ b=t6TYH2bDIRnbaDyo568toT7Q38ieXuwmQwDxB3jc1PHFtxscpFfoL26NOuXopqDvwN
+ BSGQBL79dNJyR87rA45l8/9N3F8aN7ymOjYZy4W2FfYY4W7dtEDk3SEmF7dEuPGnPvsP
+ edZf88vfXRwdDwg+PnUiT1JsylmKS5Bt6Fx50kEiXxf+lC5D/HnM//Lh+HpWX5vTFVne
+ 3LV8QdenX9Y9ygo03mEHg9hsU4J2390uak0HvqZIlwIla1WayI286ziyZHP2CZWZMXwq
+ styxliEWwcsuEioTDg7laHTaRhQd5ImufYvzoMOFBg70VouTO9sfpcm+rIm2/aoC9jiy
+ SBlQ==
+X-Gm-Message-State: AB4q+uFtdt3BkG1/+ykU5Ps+gj712HtLVjXqdg0KMJTXlZ/s2+gtRNUe
+ eUayndR1dEtYm3TRRddKtkVCPGVHu7RSZx8RyrZ6DVPZOjxR49/ChyGPfmfYiwusXQODeWass5O
+ zgKdntcJwZHsNpOL/q1qnAHrwILj/HXE=
+X-Gm-Gg: AZFdTZcXORkvMHW8BdNhIMqn5OhmhoWICDc9e6v2GA7FAq5I2797URG/rc+qmsWvc/O
+ xi2a5k7FP4V9kClVgpX21nMuZguMM9WNlVeDbTz3DNH5MxN82GyaM77TpgbVN810eAVhlA9X6TD
+ 2Z2LnmlOySO1xobo8yVJ6iV/ooJkqjmwfHws812CAhpbEh/O9A6qMPQWvofou9Qig/GesQf1qCf
+ FyqFnwOQ8U1wx7EVSIxjDchqsNEVrYDfOQVJ6IDk5N/ZQ60GxMY5PNSxlHSM5JKEJiXMszpbebZ
+ EjNCva4ChOwtKp7AlUQzX0+QThNRmdhGJewaJu5Sp91rLcrarLtKGM30FI72FN/0IslTpVZhR9h
+ 2wUhWWPtqqyhQC6iNQ9Qm1nuNyCSAeRxwuS2XlB6gVUE0ggGAoEOMMYDD1dFNDKTCOhuLVIFuLm
+ e5guZJY4Ogp3OtJWPW93DlVK0cDzTSR1o=
+X-Received: by 2002:a17:907:7291:b0:c56:91bb:ddfd with SMTP id
+ a640c23a62f3a-c56a3581d28mr248183066b.11.1797574008675; Thu, 17 Dec 2026
+ 22:06:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BD:EE_|IA0PPFA19DE7612:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8132ec49-cc44-44a4-d963-08df5cc9f19e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|261102123227099003|261102124527099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|10067099003|3023799007|261022105027099003|261022075727099003|261028144727099003|11063799006|56012099006|13003099007|18002099003;
-X-Microsoft-Antispam-Message-Info: tH5/FomSutEmOYwOlS7EkmIDl4B2TeNiJQ4orHOjKbjQv7xXiNI6FidpVWRgkazaNpPlxcgVj6lBnaTqE2/Vc6GwN8JCFCzfPZBLtWdrOIV6Zu/07WezLRS7z9NDsegcRE49+XXj4A+St86SlLpenaSu6xrQr8VgCM2II/4Jj6bO/AvLt56yENaJHCuMX3uYKCkraiLWvB5WmU/NMl+lqASxGXGck3d8e/Nar6GWco1PiFDEB65/Ta0IDCXVtLnIiDpCii2VVP1/lg0BlC4aevHg5BFqqkACHdM+zI21zDmO4zuHrvDC0HKGflhJ+nijXF8g6tNjdVsj3LJv+oEjBGKJqIXijSZGDH9yQ/+4mDcpy+SHjENWUeSKCo0RPLH2IO47D1aw+/yPwopxR4Zk1zeTl/FzH6JZyu6Q2fkLKkX4k5XzA391GJGumXAkG7ADv+QDm/glcoeaNeCUb9JlJUKz8FYvL7EDx91a9iM59Ri2Axjhw+eV3l+KBSvawySeK+XLi7ibpyT0+dG72EuSbPOI/HCZNE4TJKxqoaANTWhRsN/Iofu6wmuN3FmgUDBxazHB++YuAiD0CAUoPat9euAmdGZ3Wzmh9mIjELtz/WAgW4uioEZ5oYpCTZp4qfUM4rZYNcNt6akOy/+xRIcg4g==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(261102123227099003)(261102124527099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(10067099003)(3023799007)(261022105027099003)(261022075727099003)(261028144727099003)(11063799006)(56012099006)(13003099007)(18002099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 1hEP6jDQFoQGOv4/sgzsS/uXvCoiXGmimt1PlhylMN3uYE3PBNr8OQNQFISLZG1CJrwXI9PZGx8M4rlVYE6icu130Z211ucta16zro5n5T9VxhqF2wCtECWRKU2sQN6lrHKR1VaFhCvlixvpQhuQJTo5Y/LCrNIlC4gWGdYme56fjKJqa1drl1dBgbMepQpzSZoaBbl/d0/dNzhjwkDTjNY6Bmkqg9kn5hmXyqCqR1H0BcQJYaoEENDIlasf6wp9tWnhx2BqUSSnsMTmgT8x3pbJunHs9fNHnwNoGlrAMJdagxWjK1JSTKh5wyYW2LdDMrGuLpbdI1cLqxCmjpK40v0oVZjTUiISGxltCAroSKDxM3YUme3a5z+zYwZq9cv6rJwxG6MP9r5djTuGbgoKiQQw4YAgxl9ZSrn1oUaF6sqXt9C4SAniKS+MZqN2pMV7
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 05:44:12.1257 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8132ec49-cc44-44a4-d963-08df5cc9f19e
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF000166BD.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPFA19DE7612
-Received-SPF: pass client-ip=52.101.43.47; envelope-from=Michael.Roth@amd.com;
- helo=SJ2PR03CU001.outbound.protection.outlook.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.98,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_PASS=-0.001,
+References: <20261218022707.3571607-1-brian.cain@oss.qualcomm.com>
+ <20261218022707.3571607-2-brian.cain@oss.qualcomm.com>
+In-Reply-To: <20261218022707.3571607-2-brian.cain@oss.qualcomm.com>
+From: Alejandro Lucero <aleszlucero@gmail.com>
+Date: Fri, 18 Dec 2026 00:06:33 -0600
+X-Gm-Features: Aa3M54puHdSJH-wIUzMIUAzE5Sdtz7g5ARlTPRPuYfRUcV5oERT8ZZ0GY9rytP4
+Message-ID: <CAHDi9tobR0avf8413gnffHxTr5YDmy2vi+k61Ve4oswBEhB7kw@mail.gmail.com>
+Subject: Re: [PATCH 01/12] hw/misc: add the QUP wrapper device
+To: Brian Cain <brian.cain@oss.qualcomm.com>
+Cc: qemu-devel@nongnu.org, 
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ philmd@oss.qualcomm.com, Laurent Vivier <lvivier@redhat.com>, 
+ =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
+ Fabiano Rosas <farosas@suse.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2a00:1450:4864:20::62a;
+ envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -117,69 +120,251 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Hi Brian,
 
-On behalf of the QEMU Team, I'd like to announce the availability of
-the QEMU 11.2.0 release. This release contains 3900+ commits from 314
-authors.
+qup_wrapper_ops sets .valid =3D { .min_access_size =3D 1, .max_access_size =
+=3D 4 }
+with .impl =3D { .min_access_size =3D 4, .max_access_size =3D 4 }, while
+qup_wrapper_read() switches directly on offset and only matches
+REG_QUPV3_HW_VER (0x4).
+Sub word reads inside 0x4..0x7 still reach qup_wrapper_read() with the
+unaligned offset, so they fall through to default and return 0 instead
+of the corresponding slice of hw_version:
+$ printf 'readl 0x1000a004\nreadb 0x1000a007\nreadw 0x1000a006\n' |
+./qemu-system-hexagon -machine virt -display none -d unimp -qtest stdio
+[I 0.000000] OPENED
+[R +0.068100] readl 0x1000a004
+[S +0.068182] OK 0x0000000030100000
+OK 0x0000000030100000
+[R +0.068225] readb 0x1000a007
+qup-wrapper: read from unknown offset 0x7
+[S +0.068290] OK 0x0000000000000000
+OK 0x0000000000000000
+[R +0.068326] readw 0x1000a006
+qup-wrapper: read from unknown offset 0x6
+[S +0.068371] OK 0x0000000000000000
+OK 0x0000000000000000
+[I +0.068483] CLOSED
+If the wrapper only supports 32-bit accesses (like qup_ops in patch 2),
+setting .valid.min_access_size =3D 4 would match that. Otherwise, decoding
+the aligned offset and shifting by the byte lane fixes sub-word reads:
+switch (offset & ~3ULL) {
+case REG_QUPV3_HW_VER:
+value =3D s->hw_version >> ((offset & 3ULL) * 8);
+break;
+With that change locally:
+$ printf 'readl 0x1000a004\nreadw 0x1000a006\nreadb 0x1000a007\n' |
+./build/qemu-system-hexagon -machine virt -display none -d unimp -qtest std=
+io
+[I 0.000000] OPENED
+[R +0.045337] readl 0x1000a004
+[S +0.045396] OK 0x0000000030100000
+OK 0x0000000030100000
+[R +0.045421] readw 0x1000a006
+[S +0.045437] OK 0x0000000000003010
+OK 0x0000000000003010
+[R +0.045462] readb 0x1000a007
+[S +0.045483] OK 0x0000000000000030
+OK 0x0000000000000030
+[I +0.045542] CLOSED
 
-You can grab the tarball from our download page here:
+Thanks,
+Alejandro
 
-  https://www.qemu.org/download/#source
-
-The full list of changes are available at:
-
-  https://wiki.qemu.org/ChangeLog/11.2
-
-Highlights include:
-
- * ARM: support for new architectural CPU features including FEAT_SME_TMOP,
-   FEAT_FGWTE3, FEAT_SVE2p2, FEAT_SME2p2, FEAT_SVE_BFSCALE, FEAT_SSVE_BitPerm,
-   FEAT_SVE_AES2, FEAT_UINJ, and FEAT_IDTE3
- * ARM: support for new cortex-m85 CPU type
- * ARM: support for new axiado-scm300" and mps3-an555 board models
- * ARM: GPIO support for the Allwinner A10 SoC
- * Hexagon: support for v75, v79, v81, v83, and v85 CPU models
- * Hexagon: support for qcs6490, sa8775p-cdsp, sc8480xp-nsp0, sa8797p-nsp0,
-   and sm8975-nsp board models, as well as a virt machine type.
- * Hexagon: multi-threaded TCG support
- * HPPA: mmulation support for National Semiconductor 87560 SuperIO chip,
-   which improves emulation of HP C3700 workstation
- * HPPA: New SeaBIOS-hppa version 27 with many fixes and enhancements, e.g.
-   fix potential deadlock of serial output, SuperIO chip support, many PDC
-   call fixes in narrow mode, initial SCSI tape support, support for monarch
-   CPU at given address, enhanced 715/64 support
- * HPPA: improvements to emulation of 715/64 and many other areas
- * PowerPC: initial support for PHB5 for PowerNV machine
- * PowerPC: boot support for OpenBSD on POWER9 and mac99
- * PowerPC: fixes for XIVE, security, and nested guests, as well as
-   improvements for TCG emulation
- * RISC-V: ISA/extension support for Ziccism, sdext, and additional int8
-   matrix-multiply extensions
- * RISC-V: support for Milk-V Duo and Server Platform Reference boards
- * RISC-V: support for Tenstorrent Atlantis PRCM (power/reset/clock
-   management) board, and K230 DDR controller and PHY models
- * x86: TCG support for APX ISA extensions
- * x86: SEV virtual machines now support debug-swap and SecureTSC
-
- * virtio-blk: support for FUA (Force Unit Access) write requests to allow
-   optimizing certain workloads (e.g. databases)
- * UFS: Added Task Management Request support for QUERY_TASK and ABORT_TASK in
-   both legacy and MCQ modes
- * block: mirror block jobs no longer require a root node, but can now be run
-   on any block node
- * GUI: new UIInfo interface to return and set console UI properties
- * Support for running non-confidential guests using guest_memfd (not just
-   confidential guests)
-
- * and lots more...
-
-Thank you to everyone involved!
+El jue, 17 dic 2026 a la(s) 8:30=E2=80=AFp.m., Brian Cain
+(brian.cain@oss.qualcomm.com) escribi=C3=B3:
+>
+> The Linux qcom_geni_serial driver expects a GENI UART to be a child of
+> a QUP wrapper.
+>
+> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
+> ---
+>  MAINTAINERS                   |  2 +
+>  include/hw/misc/qup-wrapper.h | 27 ++++++++++++
+>  hw/misc/qup-wrapper.c         | 81 +++++++++++++++++++++++++++++++++++
+>  hw/misc/Kconfig               |  3 ++
+>  hw/misc/meson.build           |  3 ++
+>  5 files changed, 116 insertions(+)
+>  create mode 100644 include/hw/misc/qup-wrapper.h
+>  create mode 100644 hw/misc/qup-wrapper.c
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e35c8d865a0..cd711bc6abf 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1388,8 +1388,10 @@ R: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm=
+.com>
+>  S: Supported
+>  F: hw/hexagon/
+>  F: hw/misc/qcom-qdsp6ss-clk.c
+> +F: hw/misc/qup-wrapper.c
+>  F: include/hw/hexagon/
+>  F: include/hw/misc/qcom-qdsp6ss-clk.h
+> +F: include/hw/misc/qup-wrapper.h
+>  F: configs/devices/hexagon-softmmu/default.mak
+>  F: docs/system/hexagon/
+>  F: tests/functional/hexagon/
+> diff --git a/include/hw/misc/qup-wrapper.h b/include/hw/misc/qup-wrapper.=
+h
+> new file mode 100644
+> index 00000000000..6180092b799
+> --- /dev/null
+> +++ b/include/hw/misc/qup-wrapper.h
+> @@ -0,0 +1,27 @@
+> +/*
+> + * QUP wrapper (GENI SE QUP) device
+> + *
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#ifndef HW_MISC_QUP_WRAPPER_H
+> +#define HW_MISC_QUP_WRAPPER_H
+> +
+> +#include "hw/core/sysbus.h"
+> +#include "qom/object.h"
+> +
+> +#define TYPE_QUP_WRAPPER "qup-wrapper"
+> +OBJECT_DECLARE_SIMPLE_TYPE(QupWrapperState, QUP_WRAPPER)
+> +
+> +#define QUP_WRAPPER_MMIO_SIZE 0x6000
+> +
+> +struct QupWrapperState {
+> +    SysBusDevice parent_obj;
+> +
+> +    MemoryRegion iomem;
+> +
+> +    uint32_t hw_version;
+> +};
+> +
+> +#endif /* HW_MISC_QUP_WRAPPER_H */
+> diff --git a/hw/misc/qup-wrapper.c b/hw/misc/qup-wrapper.c
+> new file mode 100644
+> index 00000000000..c53e9a9ec1a
+> --- /dev/null
+> +++ b/hw/misc/qup-wrapper.c
+> @@ -0,0 +1,81 @@
+> +/*
+> + * QUP wrapper device
+> + *
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + * SPDX-License-Identifier: GPL-2.0-or-later
+> + */
+> +
+> +#include "qemu/osdep.h"
+> +#include "hw/core/qdev-properties.h"
+> +#include "hw/misc/qup-wrapper.h"
+> +#include "qemu/log.h"
+> +
+> +#define REG_QUPV3_HW_VER 0x4
+> +
+> +OBJECT_DEFINE_SIMPLE_TYPE(QupWrapperState, qup_wrapper, QUP_WRAPPER,
+> +                          SYS_BUS_DEVICE)
+> +
+> +static uint64_t qup_wrapper_read(void *opaque, hwaddr offset, unsigned s=
+ize)
+> +{
+> +    QupWrapperState *s =3D QUP_WRAPPER(opaque);
+> +    uint64_t value =3D 0;
+> +
+> +    switch (offset) {
+> +    case REG_QUPV3_HW_VER:
+> +        value =3D s->hw_version;
+> +        break;
+> +    default:
+> +        qemu_log_mask(LOG_UNIMP, "qup-wrapper: read from unknown offset =
+0x%"
+> +                      HWADDR_PRIx "\n", offset);
+> +        break;
+> +    }
+> +
+> +    return value;
+> +}
+> +
+> +static void qup_wrapper_write(void *opaque, hwaddr offset, uint64_t valu=
+e,
+> +                              unsigned size)
+> +{
+> +    qemu_log_mask(LOG_UNIMP, "qup-wrapper: write to offset 0x%"
+> +                  HWADDR_PRIx " value 0x%" PRIx64 "\n", offset, value);
+> +}
+> +
+> +static const MemoryRegionOps qup_wrapper_ops =3D {
+> +    .read =3D qup_wrapper_read,
+> +    .write =3D qup_wrapper_write,
+> +    .endianness =3D DEVICE_LITTLE_ENDIAN,
+> +    .valid =3D {
+> +        .min_access_size =3D 1,
+> +        .max_access_size =3D 4,
+> +    },
+> +    .impl =3D {
+> +        .min_access_size =3D 4,
+> +        .max_access_size =3D 4,
+> +    },
+> +};
+> +
+> +static void qup_wrapper_init(Object *obj)
+> +{
+> +    QupWrapperState *s =3D QUP_WRAPPER(obj);
+> +
+> +    memory_region_init_io(&s->iomem, obj, &qup_wrapper_ops, s,
+> +                          TYPE_QUP_WRAPPER, QUP_WRAPPER_MMIO_SIZE);
+> +    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);
+> +}
+> +
+> +static const Property qup_wrapper_properties[] =3D {
+> +    DEFINE_PROP_UINT32("hw-version", QupWrapperState, hw_version,
+> +                       0x30100000),
+> +};
+> +
+> +static void qup_wrapper_finalize(Object *obj)
+> +{
+> +}
+> +
+> +static void qup_wrapper_class_init(ObjectClass *klass, const void *data)
+> +{
+> +    DeviceClass *dc =3D DEVICE_CLASS(klass);
+> +
+> +    device_class_set_props(dc, qup_wrapper_properties);
+> +    dc->desc =3D "Qualcomm QUP wrapper";
+> +}
+> diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
+> index 685b7ff1e7a..5f596b91808 100644
+> --- a/hw/misc/Kconfig
+> +++ b/hw/misc/Kconfig
+> @@ -299,6 +299,9 @@ config K230_DECOMP_GZIP
+>  config SOPHGO_CV1800B_CLK
+>      bool
+>
+> +config QUP_WRAPPER
+> +    bool
+> +
+>  source macio/Kconfig
+>
+>  config QCOM_QDSP6SS_CLK
+> diff --git a/hw/misc/meson.build b/hw/misc/meson.build
+> index 7a071af82b0..940dee704bd 100644
+> --- a/hw/misc/meson.build
+> +++ b/hw/misc/meson.build
+> @@ -182,3 +182,6 @@ system_ss.add(when: 'CONFIG_AXIADO_CLK', if_true: fil=
+es('axiado_clk.c'))
+>
+>  # Qualcomm Hexagon DSP subsystems
+>  system_ss.add(when: 'CONFIG_QCOM_QDSP6SS_CLK', if_true: files('qcom-qdsp=
+6ss-clk.c'))
+> +
+> +# Qualcomm QUP devices
+> +system_ss.add(when: 'CONFIG_QUP_WRAPPER', if_true: files('qup-wrapper.c'=
+))
+> --
+> 2.34.1
+>
 
