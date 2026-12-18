@@ -1,121 +1,111 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CAC8606A6A7
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC74606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 12:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ffDPbkW9
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b3/cPguW
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeXT3-0001bq-Oa; Fri, 18 Dec 2026 07:53:49 -0500
+	id 1xeXTJ-00023d-LQ; Fri, 18 Dec 2026 07:54:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asahu1x@linux.ibm.com>)
- id 1xeXSz-0001WA-Px; Fri, 18 Dec 2026 07:53:45 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <asahu1x@linux.ibm.com>)
- id 1xeXSy-0002Pp-04; Fri, 18 Dec 2026 07:53:45 -0500
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIC0Ra61373112; Fri, 18 Dec 2026 12:53:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=QI+JdR
- jR4EgUa3P41TsfcEwf+vnXvxgTbwtGy0muPAQ=; b=ffDPbkW9QbIu+nh/QFFF10
- /ec3ukrA3yEZUxLFFNyi2aNteCjQh26Rtc8OJRoThtAlH52EvxdpF80vbYfx7Zuo
- S5orak7/NYaZWkiMP8SMbqlBkEtyqyggGfl+2tJafm8wB34QHyM/QyTfWqaIeNUZ
- SYsnKqL19fEDEGE51xgdqiKVfoS6IiSOjweVssB82+l/hJVd0e6mnewFiwLsXEDT
- pZhIEm9XgyT94WKcATjll7MX10fRsvPuPv7b0n8VqeCU6cghRkp4QFwwpL6cHvXJ
- F22hnUXrTsK0TApUFyNhfZd6bToHX27R3MFW1KDvx7FdxJthmiLs6Yw7bM+mdVPg
- ==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6u9dxh-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Fri, 18 Dec 2026 12:53:41 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BIBnUsa2275313; Fri, 18 Dec 2026 12:53:40 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvfj5jw-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 18 Dec 2026 12:53:40 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com
- [10.39.53.229])
- by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BICrdcf6882200
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 18 Dec 2026 12:53:39 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 88C5D58058;
- Fri, 18 Dec 2026 12:53:39 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B1FE75805B;
- Fri, 18 Dec 2026 12:53:33 +0000 (GMT)
-Received: from [9.39.17.103] (unknown [9.39.17.103])
- by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Fri, 18 Dec 2026 12:53:33 +0000 (GMT)
-Message-ID: <4cc49250-d66a-4e8b-9597-873f090e300c@linux.ibm.com>
-Date: Fri, 18 Dec 2026 18:23:31 +0530
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeXTI-00022d-FI
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 07:54:04 -0500
+Received: from mail-yw1-x112c.google.com ([2607:f8b0:4864:20::112c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
+ id 1xeXTG-0002Qq-TK
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 07:54:04 -0500
+Received: by mail-yw1-x112c.google.com with SMTP id
+ 00721157ae682-8b6fc6923f7so15790267b3.3
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 04:54:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797598441; cv=none;
+ d=google.com; s=arc-20260327;
+ b=c/CgA1nkB6YxTZnJ0vTrVft/KCfb8vvDH2w3JR/7HD2eOlLWd5nid+qt5A3k0+iM4k
+ jSbOYlyQxKA72DPtPnrs3csJKgp3LTqRoJAm7VlM90tSUlDMckbHUcuI2vQilN8rKGVF
+ lhQ1hYu0BvrZHE10JbwqNE/i9xY9t5kqIG9Z/gLRwu1x6RI2mKVASCO1F8zB+EyR+oti
+ wmJIaKvOHAWiXMDGP5TMWP10sNLhRfFMnkm2vo2WhnCYStKDHe+97IFZedSY2mBPARTa
+ HO/pdiSi1NsVtrPzG11XYVl7ddpjFal4om5DrczllaBYtLPCXEMhmiNVuuTef5DfOhqx
+ raPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=IjjBBwscu1+yrar+Du/VioeQS0uFceg2QqQpWfGjeVI=;
+ fh=pW3w+0O79snuYzG6fGEjEJaWl6HLUqKxiLVxOQgwfn8=;
+ b=ipBVx3o/nCuzWl//5TJBwkg9efemnYqeQod62cNbE5kfCUv4dS2Uxv6+ULvlCJ4iQn
+ Faq/p3hU7UFbfMT2HFi3LX/k9GpvDeJPQ+bHTOV9CtUhboFLpqJSaRTrjSVD+WBe0dOI
+ RippctCr9OCA35nt4oGEqdwZBGJGxjEBaFaxz4OSQM0BSJNZAVLqLNLajn8Yg7HdqPjM
+ p7tKlkdJEob2JzvLZ+Xo4ESoOWaGg2mGqYJCY3SNKKuybuymJrw7b7fzJMFlQJOPe7ij
+ js33gKuf9b2zG7sspmDdeiqw3j0R9iNh+zoo/USRGQz9n1UVDvkMj3hA5rRCvkxQhQUm
+ HORQ==; darn=nongnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797598441; x=1798203241; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=IjjBBwscu1+yrar+Du/VioeQS0uFceg2QqQpWfGjeVI=;
+ b=b3/cPguWGiGa3RtShZv7ThN1Nn0NGYPAnctLrHPqRgqxMNgHjMRaye8YfQWkdlWDDF
+ oON6AUg8OlP++6dR1zFTii+lm09nffjdNZ/8Z7MNR1OvPu5msL63Q03EJfftoM2osljS
+ 8tFhbr/n3szl5+CfekSRQZprG7UtL0O17wjj+rFTlHKNwTLW3vXx2oSj6kI756Wknr9g
+ 6zMQMQFgbgRKG8P5f9caOH3xVMGY1HZNmhX4QmvKt88a3ge0Ccethy3BoDufDJxp8ZMJ
+ Al+Qoc9r+s5Vz/9J7AmDEVIwqwshVyxw8MYXdcredCC1rwZRJeRvDhYjx9TryzghCfYf
+ mirw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797598441; x=1798203241;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=IjjBBwscu1+yrar+Du/VioeQS0uFceg2QqQpWfGjeVI=;
+ b=1UA3OZsHCKPdxtGQfLhLbBayXY6UPiBMZZHn1vM6RX+qlZsUepgsvMRyDuDDmxDjVe
+ awmd+FbMwzOR8PKMcliKgHJTHh13oHUCkC+at2FaM9i0Vw+kBL/xsK5NlcbeAofPFuMJ
+ xyWn60H5SuarfFaSx0NyX49cwH4oaEDkWYTDxgE63ccvAkd/gAQhTtgUiPOkFfnNz/lB
+ 9cxikmxbj0l5q0feVr138a7o6xxOWEUwqQQTERCDWdoFn0+X+x1rqCgK5UNsd7/MJAAs
+ tZcGC/14bk7XxZIARLN8POs8M70RsYmCVkZFcVyidwMVIad+jPRWQsuBbfLBobiT054y
+ tR6g==
+X-Gm-Message-State: AB4q+uH7Ge4wcwKLlYh6f+CjmFZgZOUyYFjmoVf456jjxGElYOai0HoF
+ ju/BKvmmCqxH8KmO+Vb8Z/aJ0cRTNtq3zj5a2OJLj+l0v5v1IV+cimuGd8OPxQEt3mOZulzj5Xs
+ 5SuYdb/aarobHtLlDcY20fAHttgZtrYWIfQRwHkXyUw==
+X-Gm-Gg: AZFdTZeLo089mCzOCR3LYV1dnyxoUR6+qlTAyglGDIEKiUzfxU50AeiGASU2oTKy7sl
+ DZJmzsTzT8py9+gw8JJZjpr9DKi6IBk5l2rFXCyvC/MiMcOObhNTtFC3m8U1OIiDIcax0ZGc1Bz
+ saGV3gOQlO1zwwlxczzetV1gZAIA7QG61Rj/IDv67UMDLfolmvtRzT/pWnHg9OLRJtcQEtvheeg
+ piGdGwDsKmQRti7X1QbhX6lwdT31RATEfPFQ7g8lHKU7i12FQ3FaYg9OPhiZtrLc/F3UYO5PedT
+ 0cTqhRuC9txQ/gkHOYjgFVDp1OKm0hTEca/VToDgLMOhCjsTTRUxrfckw7n9dW6/m4jC0D0/lMp
+ nWAQ6aI4kH6ORFw3PjJfYHWmQEcVGziehDqTjAFDRKzwove2qgrMn4Oq6StUv/5NxBYjkN3HGyz
+ yy0VcTfhlDykhVeR4/Yj72ka14eyZywdGkwmJi4FxhJw==
+X-Received: by 2002:a05:690e:4808:b0:67c:1fc:2a49 with SMTP id
+ 956f58d0204a3-680bd5ab944mr1486989d50.54.1797598441379; Fri, 18 Dec 2026
+ 04:54:01 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] MAINTAINERS: add pseries hotplug and caps
- functional tests
-To: Anushree Mathur <anushree.mathur@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>,
- Nicholas Piggin <npiggin@gmail.com>, qemu-devel@nongnu.org,
- qemu-ppc@nongnu.org
-Cc: Thomas Huth <thuth@redhat.com>, Amit Machhiwal <amachhiw@linux.ibm.com>,
- Miles Glenn <milesg@linux.ibm.com>,
- Aditya Gupta <adityag@linux.ibm.com>, misanjum@linux.ibm.com,
- Chinmay Rath <rathc@linux.ibm.com>, Utkarsh Verma <uverma@linux.ibm.com>
-References: <20261124110030.30097-1-anushree.mathur@linux.ibm.com>
- <20261124110030.30097-5-anushree.mathur@linux.ibm.com>
-Content-Language: en-US
-From: Aniket Sahu <asahu1x@linux.ibm.com>
-In-Reply-To: <20261124110030.30097-5-anushree.mathur@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfXx1r5brlC1x8k
- MmEukzOJjc9cluwywKejYTvf/lRQg2q5PGL8fRQUVow7VliO8ShkOF3VDNJX3vX9Xr3cOHgKmZN
- PM41EHcfURj9iFEmemYtl4JERpf5y/atUipf6ieBemIHgR/P6C6++0OuTORYnqoMTC5F/05R9nQ
- gKxv9i16sAZJ2Vzg3kAd19E4dxZQoTZGCxEViikRkpNOogZaS+dpXjaF8KKNyJKBhPttOLdTfqh
- ggEPtRCG452MfWyIIH0jKIfj8otYSV5/HyR73xJs9s/p6bYAfxExwdTIg6Y0NWJlQk98NcpKFqZ
- zCn5OBiu4MZ1Dh/UlsSXfCJJM13CRo7tyd4K49eL7KjShxXMRt5gEgP8Y2hs7hySzPFtD2WFnen
- uspG5x9b3sLNtCmwgj52uT6YNpeWU9kVPG2Xnk5+upYfvW5JZfsqXQJA04SaZnMbGZxzCnz8LBe
- NvnbzV6bHo4FXPmjGCw==
-X-Proofpoint-ORIG-GUID: bSrLaWZP1WtdKg91gmIH-OYi5Wb7BE0O
-X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b252cd6 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=pGLkceISAAAA:8 a=3DRMBFGmiF_B3TERf8UA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: pukxaD_jLXUz0L37vdOaWCbUR4LtfTLR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX77KCAqmGR6ek
- 5ISfmEdGEvop5HjL98UPYkEeu58iVEi2MbeQ/vVLcEUycW8usDb9BsnZSbaCDEGc0cbSLQU+s19
- 3IdN8LQszFME+z+Z+C8HRSE4cs+MeFQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
- bulkscore=0 impostorscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180049
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=asahu1x@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+References: <20261218111704.1516266-1-berrange@redhat.com>
+ <20261218111704.1516266-8-berrange@redhat.com>
+ <CAFEAcA_uU3vc6q8m=pdKXLLbG5xVdd6gMW2kf7kNXR9p=miSoA@mail.gmail.com>
+ <ayUnuK70tc8eLZGi@redhat.com>
+In-Reply-To: <ayUnuK70tc8eLZGi@redhat.com>
+From: Peter Maydell <peter.maydell@linaro.org>
+Date: Fri, 18 Dec 2026 12:53:49 +0000
+X-Gm-Features: Aa3M54opM1UEAjiNHn3400VwGiKz7zAGT5u_LOSCIO5CYEs7F7GUidemD-qbMiw
+Message-ID: <CAFEAcA-kHgscgy6QsSrvT+-mZPQEcJcarV-75Dvk6iEmQbx8dg@mail.gmail.com>
+Subject: Re: [PATCH 07/27] rust: declare hpet and pl011 devices as secure
+To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>, 
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112c;
+ envelope-from=peter.maydell@linaro.org; helo=mail-yw1-x112c.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -128,43 +118,52 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, 18 Dec 2026 at 12:32, Daniel P. Berrang=C3=A9 <berrange@redhat.com>=
+ wrote:
+>
+> On Fri, Dec 18, 2026 at 12:03:42PM +0000, Peter Maydell wrote:
+> > On Fri, 18 Dec 2026 at 11:18, Daniel P. Berrang=C3=A9 <berrange@redhat.=
+com> wrote:
+> > >
+> > > If enabling rust, the C impls of hpet and pl011 are replaced
+> > > by the rust impls. For secure machines, qom-test passes
+> > > "-compat insecure-input=3Dcrash".
+> > >
+> > > Since the arm secure 'virt' machine uses pl011 and the pc/q35
+> > > machines use hpet, qom-test will crash if rust is enabled and
+> > > the hpet/pl011 are not declared secure.
+> > >
+> > > Signed-off-by: Daniel P. Berrang=C3=A9 <berrange@redhat.com>
+> >
+> > Are we doing this only to prevent qom-test from spuriously
+> > failing, or are we doing it because we want to provide the
+> > CVE/security-policy guarantees also for these Rust devices and
+> > by extension the still-nominally-experimental Rust QEMU support?
+> >
+> > I'm in favour of the latter, but I think the commit message here
+> > could be clearer about what the intent is.
+>
+> The immediate need was simply that the qom-test fails in
+> CI because Rust is enabled, and these devices are used
+> by machine types that are required to be secure. I guess
+> I could turn off the security checking in qom-test when
+> Rust is enabled, until we flip the switch to make Rust
+> the default
 
-On 24/11/26 4:30 PM, Anushree Mathur wrote:
-> Add entries for the three new pseries functional tests introduced in
-> the preceding commits:
->    - tests/functional/ppc64/test_hotplug_blk.py
->    - tests/functional/ppc64/test_hotplug_cpu.py
->    - tests/functional/ppc64/test_pseries_caps.py
->
-> All of them belong under the sPAPR (pseries) section.
->
-> Signed-off-by: Anushree Mathur <anushree.mathur@linux.ibm.com>
-> ---
-> v3: no changes.
->
->   MAINTAINERS | 3 +++
->   1 file changed, 3 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 15942aaba3..8456c5fbec 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1705,6 +1705,9 @@ F: tests/qtest/libqos/rtas*
->   F: tests/functional/ppc64/test_pseries.py
->   F: tests/functional/ppc64/test_hv.py
->   F: tests/functional/ppc64/test_tuxrun.py
-> +F: tests/functional/ppc64/test_hotplug_blk.py
-> +F: tests/functional/ppc64/test_hotplug_cpu.py
-> +F: tests/functional/ppc64/test_pseries_caps.py
->   
->   PowerNV (Non-Virtualized)
->   M: Nicholas Piggin <npiggin@gmail.com>
-Reviewed-by: Aniket Sahu <asahu1x@linux.ibm.com>
+I think that having the Rust impls pass insecure=3Dinput=3Dreject
+and so on is a good idea even before we make Rust the default.
+In the unlikely event that we get a pile of security bug
+reports about the Rust implementations as a result then we
+can (a) fix them before we make Rust default rather than
+afterwards and (b) have better information about the
+maturity status of the Rust code to make our decision.
+
+-- PMM
 
