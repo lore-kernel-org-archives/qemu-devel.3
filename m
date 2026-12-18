@@ -1,87 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2B9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62606606A32E
 	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pMdXpB/S
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mmkbalkN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeaVh-0001r0-LS; Fri, 18 Dec 2026 11:08:47 -0500
+	id 1xeaWE-0003W9-TH; Fri, 18 Dec 2026 11:09:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaVK-00012s-SS
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:24 -0500
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+ id 1xeaV7-00010V-7e
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:17 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <peter.maydell@linaro.org>)
- id 1xeaVH-0002VI-78
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:22 -0500
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4bc39f8eb98so15487755e9.3
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:08:17 -0800 (PST)
+ id 1xeaV5-0001NR-51
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:08:08 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4bc2f602ac1so15275635e9.2
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 08:08:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797610096; x=1798214896; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797610081; x=1798214881; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=lD6NOKWB6N0K6v9Tch+CI3O5vS7UMwa6G6/FTb3i/d0=;
- b=pMdXpB/SVO9+e++su3tpD5mfhHGKsV5lYX8cXurpwzDNKkzDxEPxx43zKgMXA/wOfq
- 5MWrWaE0/VePEI2OwbwUD9bPh7OEXobpqj/tW7Xzywtrm/xV2j4QFcVD4Y5rsmdLU3/R
- +NrY7QjBpkXuD1+27StkGs3V/OhevHqNOSuNhMPJpcg8uYqjGRR120LMIS2tRDkeTwsQ
- v1bfE4b3ltTmPj81k3o3TaGF2rMeOO3NWj6HEHeEcvwRgzdr+Z9ydJCqQw5s4Ruzew2E
- hx2JgNtyykOjTAh83taL0z4YHe+Fo5TNZfUEfhVX3Yz+MaUoC/BXjwhACkaT857wNqFn
- B5XQ==
+ bh=/Rpa2KPCDEBxNCflmEpuJYeXpFy53iygoDDJfMkG8dE=;
+ b=mmkbalkNfxVZYv/KCq/nL+IIyfI75aoNMY83KOJQygBmbMBuYhP6TFZa9CfiycVf8k
+ HLtr23fsdPwS/w4qqSWcn5g0+qJXiepAb+nf8quMgDI5lwb/n4bht289m/mrKaJ1JKfb
+ vx+tqgcxELqvI6/LN513mn6FxD4UT75/yaC/8DaY/xmi06Q9ahtCgETTr+nfF97DXQcr
+ 3kpPbx4nsW0QSpvGuA0u/wnG8sYiuIXfwA2t+ZYL4aXiiyA3NXPhrlUyiAgxSLOqn4vQ
+ L7Cyop+FcX1lRfDv0/+vjt5pNYDKCNV8wyEgZg7EMrn3m25A1uMFNf/fLiodBYLVMJRP
+ fgTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797610096; x=1798214896;
+ d=1e100.net; s=20260707; t=1797610081; x=1798214881;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=lD6NOKWB6N0K6v9Tch+CI3O5vS7UMwa6G6/FTb3i/d0=;
- b=lON3T8wEaKr5dWcxQ//bYjxc+GcZPPVeuKouz5XhhyTifLCZUjuOE7+MMDEziZfEMM
- wwgd9liHBq2Qyt+CSmcU13732Bmp0fXiNV8bI5s0lUdoU7g5G+HrYvQLs6ljFW2GzafW
- 2gPbDaQR6CYa75CeGxf0zkfhMTyyU8dMq8PgF5wVZlBXAe/0pqOt9SqlQtL7VlSpmUxn
- gk8UTjOwdYfWDwij+k6DhlcuBk/HAhBXYqE9uMane9A4jzCZeV7r9NLhFGo1IxyRgOsL
- DOBOnXfdmQR/vDaE7MkI/wX/eEnNsCaYAObFshHc//lBvobmNdYheuozoNY6QhqHfpr+
- WFQg==
-X-Gm-Message-State: AB4q+uGUJ0gw/8lqzeq6KSU/fcHrPpVT4KQm7xuR/o/6i6XIHileCseR
- /sRkVUnkhrZaIrD6k9aTvVi4/ZWIXRM+jkWWB6SmOCw5OOFR9j/esDNPDZjK1bLRrKAu0ujdn68
- tRC7hqT8=
-X-Gm-Gg: AZFdTZerPAxfvEet4z/9RJJqAxhaAuOHYsZ24W0PPquW7CDqM9GCdVGejSQw4KrviWF
- 539G6LFd5Mx+mP9riABdVQPXXiDvj87RdTv+R6fe47P9A4GrgxnBoOPkVrmMvPiF3zCSCNU0OBq
- MrPnsqcv9Py8mVz0UErhSR9fd+ik0CmnhMDmIcM4ON2Em7KeoCQdVBg0Gj6esbRLUoPusa7hmgD
- 8I9DddRuywYk7NFbaAiAr5bHBMGRu10iJoxoO03uVspzkwve2FeL/dYiKKHGq3rqQGaZV99OWTO
- Jp9dTaa+WTbL4a0J+d3mLU1qJXWfWRGL7iUVqGlmTcM6E4z8lxwPPsA174Pwi/y+fGNGwz77bxp
- WV0bTkg+wgb77APfBFXUsbJN3e3UOONBg69wKt3Q1fGN6DKBKtkgbMb2O6rRXjHFsOkGOa7P8+T
- c2Ww9HmQP2E8AsqkXS6enumUo3O9JP9yq9drenWBqzmYV9Lu3y0n8ZPF69i+tSvY+M3+ylNbNL7
- gGN13r3Stfm1EJv3vXrt2bBnQ0hOaE3dg59Kg7fTa/rq805EYe0rA9Juiv325Y1z6JIIKqD1UwW
- 20SNmaKBk1nIfXfdceNX1MHhsRY2Hds/MnQ6QiC6z6Bi1rFAF51oHQSRd9NNOtQlWklaeJOO+Np
- PFkEFNJJpp+j4NGbXnFbJJxRsZXGBhSmUubGLTlzH32fNNz2wsegBkGc=
-X-Received: by 2002:a05:600c:4e93:b0:4bd:972f:d350 with SMTP id
- 5b1f17b1804b1-4bd9e0ad2f1mr107622675e9.8.1797610095905; 
- Fri, 18 Dec 2026 08:08:15 -0800 (PST)
+ bh=/Rpa2KPCDEBxNCflmEpuJYeXpFy53iygoDDJfMkG8dE=;
+ b=wpq54WUVkG17rdztbJtc7rOR0z0u3bDJZr5rB7V7Q65XhkMchr6Xhwnnlj3/nEJwPG
+ gpyQ5xhBn0ecHFUsZADASSBiWPD4FkARB3/SLzhh5AjMEHUQs3/blIt2TfYP06WvIYB6
+ lzDvVIiuUsQxWaDv4oWee3vByMX8ffjnA8djzd6LCPaov2ulM944luPpNksgTXnvQejy
+ Con8W1IjEkdAezRGZeMqe1tlQkzuhXV/lGBu4P/0GzglazU2fSYYVZEt3U1LCsnBD7Vl
+ qJOXXdEyKwNVSjmyVxldXiQKUtdHYdfuTtyVT/3x9kQkE04UzDFsH9GEMj4f7w3CNtXO
+ 5cyQ==
+X-Gm-Message-State: AB4q+uEiQtpW/TVZEdxUKCCjpuaksI2IswSrQqWo6s/zG/I7NlFwY8QH
+ R5Meee+qJxSvMsMTbr90uB5USktvrVepPWlOCzPDbGCb8nWIFTAcQrojfY5xC1vgaTFUtQ2GKgh
+ VbMYZJzs=
+X-Gm-Gg: AZFdTZeN8cfWHEqd8uPxiFZ27Ivls88kU75QzlXH1NLtq/pCJU89+BblPhyADf08ZBX
+ IFE7DCLnkzJoZ+DTXWixcVD98lG7bw9GPTPB4e1FildboixogV5SZWFwXdoYChcn+LOMqjvDKQD
+ AZ0OyzvJ1Vj4yfioYvX9iHtJUbadAKQQ/lDa2f9/OOoj53H3weuoW/YUpjFwMAqy70rHqq6WVCs
+ yqs6DegylkJn18xXmVP/4jj/5dqfhFpLuov+ae2R/AhDoD3EjV58Ukpm6b/2PEjEPjgRJbtX05N
+ eVse9Db6byI2Opc74N+Bd/wVMGZWnR5tayBQyc4v7UZ89kani1juuXk6WVNsKV+H55Nvq/HLQe9
+ ec3X2hyjvqsoWeRkkcYMqwq59OjyslfSxF1/bYKzm4b0brtOTKiild715thsJA6FLdm3+T68vHO
+ GklPkp6Cva607lPikQV9Y/V57ZgsE5DF+cGAy6KjTyJo70TnLoeG1U/OT8rqBjpb5iRtJSCxl/C
+ wqawexeuaGHXYgz6vPiK4QEUjYd4GHagABdOMARgrCS5v4MzEAP+u6PnYn/JLnvDakL69EyN4CF
+ BKMAaVl7HGy0vo5RLNxAwBKoJbG2JnX5RcSZOlNzgBqwQDunQzR21pex1r1sRWtw4UyIBVOhffF
+ qez558ONmzGOf3HrzI0DK92otQhxFZq4vaaGjmPmePR68h8HAVxg1hkYkZKuqLZtOVvGtpoi5Ls
+ jE
+X-Received: by 2002:a05:600c:8b74:b0:4bc:366c:3a34 with SMTP id
+ 5b1f17b1804b1-4bd9e0be438mr98333725e9.14.1797610080814; 
+ Fri, 18 Dec 2026 08:08:00 -0800 (PST)
 Received: from lanath.. (wildly.archaic.org.uk. [81.2.115.145])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.08.15
+ 5b1f17b1804b1-4bdae2a9581sm6371875e9.4.2026.12.18.08.08.00
  for <qemu-devel@nongnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 08:08:15 -0800 (PST)
+ Fri, 18 Dec 2026 08:08:00 -0800 (PST)
 From: Peter Maydell <peter.maydell@linaro.org>
 To: qemu-devel@nongnu.org
-Subject: [PULL 40/42] hw/intc/arm_gicv3_redist: Fix LPI bounds check in
- gicv3_redist_mov_lpi()
-Date: Fri, 18 Dec 2026 16:07:34 +0000
-Message-ID: <20261218160736.656188-41-peter.maydell@linaro.org>
+Subject: [PULL 24/42] hw/intc/arm_gic: Pass physical CPU id in
+ gic_do_hyp_write()
+Date: Fri, 18 Dec 2026 16:07:18 +0000
+Message-ID: <20261218160736.656188-25-peter.maydell@linaro.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218160736.656188-1-peter.maydell@linaro.org>
 References: <20261218160736.656188-1-peter.maydell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
- envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x32f.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a;
+ envelope-from=peter.maydell@linaro.org; helo=mail-wm1-x32a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -110,38 +111,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Wei Zhang <q1969730106@gmail.com>
 
-In gicv3_redist_mov_lpi(), pendt_size is computed as 1ULL << (idbits + 1),
-which is the number of INTIDs (bits in the pending table), not bytes.
-Checking (irq / 8) >= pendt_size therefore allows INTIDs up to 8x past the
-end of the LPI pending table, and there is no lower-bound check against
-GICV3_LPI_INTID_START (which also catches negative irq values).
+gic_do_hyp_write() passes id + GIC_NCPU to gic_hyp_write(), even though
+gic_hyp_write() expects a physical CPU index (0 .. GIC_NCPU - 1),
+indexes s->h_hcr[cpu], s->h_apr[cpu], and s->h_lr[lr_idx][cpu] directly,
+and computes vcpu = cpu + GIC_NCPU internally.
 
-Reject INTIDs below GICV3_LPI_INTID_START or >= pendt_size, matching
-gicv3_redist_process_lpi().
+As a result, writes through processor-specific GICH windows offset into
+the next list register (GICH_LR<n> lands in GICH_LR<n+1>) and access
+other per-CPU GICH arrays out of bounds.
+
+Pass id directly, matching gic_do_hyp_read().
 
 Cc: qemu-stable@nongnu.org
-Fixes: 961b4912c133 ("hw/intc/arm_gicv3_its: Implement MOVI")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5121
+Fixes: 527d296f5d236 ("intc/arm_gic: Implement the virtual interface registers")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5171
 Signed-off-by: Wei Zhang <q1969730106@gmail.com>
-Message-id: 20261217163316.393513-1-q1969730106@gmail.com
+Message-id: 20261214062604.5171-1-q1969730106@gmail.com
 Reviewed-by: Peter Maydell <peter.maydell@linaro.org>
 Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 ---
- hw/intc/arm_gicv3_redist.c | 2 +-
+ hw/intc/arm_gic.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
-index 9a572636af5..96cac307627 100644
---- a/hw/intc/arm_gicv3_redist.c
-+++ b/hw/intc/arm_gicv3_redist.c
-@@ -953,7 +953,7 @@ void gicv3_redist_mov_lpi(GICv3CPUState *src, GICv3CPUState *dest, int irq)
-                  idbits);
+diff --git a/hw/intc/arm_gic.c b/hw/intc/arm_gic.c
+index 0236f45c3d1..e15a48c2787 100644
+--- a/hw/intc/arm_gic.c
++++ b/hw/intc/arm_gic.c
+@@ -2054,7 +2054,7 @@ static MemTxResult gic_do_hyp_write(void *opaque, hwaddr addr,
+     GICState *s = *backref;
+     int id = (backref - s->backref);
  
-     pendt_size = 1ULL << (idbits + 1);
--    if ((irq / 8) >= pendt_size) {
-+    if (irq < GICV3_LPI_INTID_START || (uint32_t)irq >= pendt_size) {
-         return;
-     }
+-    return gic_hyp_write(s, id + GIC_NCPU, addr, value, attrs);
++    return gic_hyp_write(s, id, addr, value, attrs);
+ 
+ }
  
 -- 
 2.43.0
