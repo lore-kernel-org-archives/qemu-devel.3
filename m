@@ -1,91 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8EC606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:47:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3D7606A32F
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 19:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lzy4jQEk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzFCKWzh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xecp8-000131-BR; Fri, 18 Dec 2026 13:36:58 -0500
+	id 1xecJN-0007Ax-8M; Fri, 18 Dec 2026 13:04:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xecp6-00012n-CR
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 13:36:56 -0500
-Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
+ id 1xecJM-0007Ap-Fz
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 13:04:08 -0500
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <anisa.su887@gmail.com>)
- id 1xecp2-00056O-TR
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 13:36:55 -0500
-Received: by mail-pf1-x432.google.com with SMTP id
- d2e1a72fcca58-8f156ce1844so1173334b3a.1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 10:36:52 -0800 (PST)
+ id 1xecHb-0006xR-6w
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 13:04:08 -0500
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8b2f59de176so1586094b3a.2
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 10:02:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797619011; x=1798223811; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797616916; x=1798221716; darn=nongnu.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:date:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=mwTRlP/W9QEbbaHFnArlNZ4xlaVrFgkS1nID3wFSqgU=;
- b=Lzy4jQEkgNXw9XlLdQhu0/jTNryBXoZVnEcxE9P+c7GCS2uZrS+hPwbNJQf0dEUbb9
- k1KdzyVZRvsH8QWKNM8JcP8TGJhcHqv8NF77YGpJYuPC5+bMpOIA6R3famBBDFeG4N8/
- 6OEiEWn+2n3xRroQvFOQCZA0JDcNxaHtohIJ8iGaDA1Ds7csMeU8Oek42IWNu/rE21oV
- szDfle90UvUKVhkGZwAJ5PEUX7BzrbPd621PuKWOBEEjI5xn7I6jZNzDgwqoMSHqbAEh
- 4qojIl2RrzRN8SzE01XFWmLb7FtrShDGN0sGpSz5M2l1V2UV+KOJoAfrhiGNiy3pT/NT
- 84Pg==
+ bh=E1gY6/h8pwgbxp9EG58ig5/7C6opIYPnAKk3L1CxxIw=;
+ b=WzFCKWzhYJNVq53z+lmDEhkRa8TA+wD8f0uHAS2HP0njRHZtiZB2FzH4exO0wSxbP0
+ pKIGPZLn4vPhTHXUNoc756qEa2dEMeg9vXl+mElUcB3YFcULzQV81AbUlZ3xvqfa7dLP
+ yLn7EwQoTpuYRgDv2wH3LDwcyvxgCsldta5ZsiwYXmf5rJVOLU1dUwrFg3cuRgibUVh2
+ ZUtA8h201ZEO9s1WrqzpgW888WgJ5lMoAoSyZzQTY0MffhIpRGbCc22PLwVRadkTpYan
+ 7eWKSTZQB1ergVTW2YhLdgipXjQ5S6tb3Udp7L+LUG0DvqquD5SxBxNmDM38NP9cw4Ix
+ YCnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797619011; x=1798223811;
+ d=1e100.net; s=20260707; t=1797616916; x=1798221716;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=mwTRlP/W9QEbbaHFnArlNZ4xlaVrFgkS1nID3wFSqgU=;
- b=bzbtTbRqAv73V9pkhtevOZD79q73DQ1jjfMil/0533aE7QvHxl91Lv/dlNTynNcEKu
- fS7U58yz+qBWPsFCqmzkRNgO+yH9FLVcwnMkVGYMuPIteUFwCo2pfAbaSudGF903q6lP
- MaA6eKIYOouWQyfa9oEmVJ6GsU26aYzIQql+7RwXskpFud1BrLdBhRWv7vhzQ2GpVyBO
- ERCHAPTx7jdH5HzdUi754FEgPHErTcqcG1TDAQe/7gPSywCF98gtBVMMwn97QvFUWgrs
- QbK272WnKvFj3XULZCWBbDLngv2hPtS5PRF0ziOvZxAXArdpPhAz0O5JrkqQkaVAYT43
- 4wvA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGPa19Hz3pU7UdXUuziLRwpDshEyU5ovASWBmyN6INmEOtT4TUrfwP9/s/p0KEJ1nwWDJVps+4kMkye@nongnu.org
-X-Gm-Message-State: AB4q+uEWwR+u3j7dfwaEEMp78OZvM/vD1A3j/iRLaSI4ne1yo17HQ5Gm
- 4UL6tbqFsJNAGG/cVl16XfXYPUOW4sSRS7rMRCi9ADQom6wAkUCtk4r1
-X-Gm-Gg: AZFdTZfA6mZwhPduexiMYbhO2yCthNw6MlyAWwcqfELhY02VS3geae0E//T+pWlx0T7
- VXkDQF6vghPQD5CiKjepwyf+Kqj+zZTyGyYsLfLDkpkjzOFeIN6lkd+DGgjWc4y/NS+KWAijoWa
- QUSVeAEvCWJ09vo1vtpfNFwMYoF3VTyNqDxcv5ymxdbYc6sfLWMA3ufDqL4ndg4lTutTRm0gBm4
- 5vUK6YU0Qvjs95eLcTYbNB94FRIO4Zc0cUTTapg8ZBzaXEwkyV+Gw5I9HXgwBtWyjIk16fMmA/l
- MuG+Mm/VcHVOgtpEpFVXDrlynGbIXRNGYVMSkhqNol6SMGvnAgoXwDPaCbF9qAyHK9sR44L852I
- UHTylelJ1x7PdcY/S5vAtUCkxPNdrZS634eU8+c3b4LDqr7aKwlqeOrhWGrwJ0Owlnq6sQMyZa7
- DpsuPWuZrpX0Kno4cWXMFdiz3C2vUC7IprfM5WCVWIcnqqfFRDrK8Fx1Gh2OOxH2DeNIQnkPzgf
- XMqOpngpNezuqKzIdF49NbuVvI4PZP+RbzG6JhuRJqq5EOtGLinr0pp4idxxIwULrthkKyIffdK
- jvrlb8gX2Eh40w7BZU/YVflrdlTKcWgY/0qUr5VZH+A0h1SoSbEKiT4X1AmghKK8Ob0zF/FjqoV
- g7WV5
-X-Received: by 2002:a17:90a:c09:b0:3b9:9dff:b5e8 with SMTP id
- 98e67ed59e1d1-3b99dffb703mr1038662a91.48.1797619011387; 
- Fri, 18 Dec 2026 10:36:51 -0800 (PST)
+ bh=E1gY6/h8pwgbxp9EG58ig5/7C6opIYPnAKk3L1CxxIw=;
+ b=EOxSOQI6T6xj76Gv+j884k45jMpVQ5mmNWmVh0yd6Jp7RsqSP9iZ69tg7ojLkSHl10
+ I5lF6Pejd22FMNDsTnfr+3d/Gm8QgDFcFN8dtq4NnZcGJq+mAMpA0fKNPG2SciN3fnbt
+ 7CYE/sKAEUZGAyg+cLxwLYUK2k2moUjnEJ/a+sVaZjuNt8ADXvvVIxvtop0mPGNZLW8a
+ 42AYNe0ABzRa2us55MaaRbR0GkLCt8Bq+lLWeoEZuPhLWCdC9vpJamRxgxCA9y0+S4on
+ n/aOI4QhSvYXpQtepApBjG2/fVlGoTncYRE0BjxX8To4Cv2TuRtw77NZGY1vmQuMRoou
+ eXHQ==
+X-Gm-Message-State: AB4q+uEr85JBMUbojGGeNvOb500VqS0fH50DXAnTdl6IVzJ2pPVGzBCZ
+ YRsYRcsREciDZP4ejpXRZrmpy4kVPCkWwwZGFDVaV6X1FJJ1FVP0pDG9
+X-Gm-Gg: AZFdTZeZpZFwOfX/dZ0JRIuHNbcrDMJ7wkcJALTup2UonnbetDtc6Erd5wwFMjNWf27
+ +hwjb5RJ6L7B6nhsdDfLgI8EHcpKQCe9g8imRsUDCQ0o+JMs8TG3rqTvpFu4tMHl3f7R/DeuMhY
+ n96X6cLrdgqDnUIcSO4XrbAZp3KOTJ96NJ6xVHVtSqQeFyvtTd6WwRVQiL1OzUx9EXEPHaFGhD3
+ TMSZwHLS0w/XNWgIxve4AhH335vHOaJnK5oBTAGTj4Xf6GEjHostppirlzIJktnxXSKwLeRQdn6
+ vf36PJyANQcvDZTcND065XuQRSXGMfCfpqLjp9kRIwGdvgaeXpm2yL7ggMFDHqagMwKnuheHu7P
+ rZUEwXwqSRxy6ZAV+keWCJ2p27w+L2DXUQegHBQRyKVYbrbmUKKpdWy2hUZsMIOCGwgWG1oNt77
+ rbWkAzOENtNYbihKr6o0H9zxvvUHoS75h8vklb24cHDyxDHEzBfrIpu3xNvsgylUaHEhOXLuy/K
+ +Q+svNGiUT0RqrMzaW0kDMJovtqHFryfXaT7mxtbDRhfBhL88KDpTqTIwueyYqenGzPTV/IpOn6
+ Nxlb74I8IDJccS/7i3mXdNtp0GVVyM3yduGeHC1aUdTLw4yg8aNwi55VNaEwhCtfxLoPJB+lGZN
+ MLQ0bJg==
+X-Received: by 2002:a17:90b:4fd0:b0:3b9:48ed:e89e with SMTP id
+ 98e67ed59e1d1-3b970259f56mr5024817a91.43.1797616915650; 
+ Fri, 18 Dec 2026 10:01:55 -0800 (PST)
 Received: from cxlqual ([220.120.90.131]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98c4e290bsm2935917a91.2.2026.12.18.10.36.49
+ d2e1a72fcca58-8ef79703cd4sm11366881b3a.14.2026.12.18.10.01.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 10:36:51 -0800 (PST)
+ Fri, 18 Dec 2026 10:01:55 -0800 (PST)
 From: Anisa Su <anisa.su887@gmail.com>
 X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Sat, 19 Dec 2026 03:39:54 +0900
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Junjie Cao <junjie.cao@linux.dev>, linux-cxl@vger.kernel.org,
- "Michael S . Tsirkin" <mst@redhat.com>, qemu-devel@nongnu.org
-Subject: Re: [QEMU PATCH 08/13] hw/cxl: Make media status check use correct
- state.
-Message-ID: <ayV9-uHjyRwY-Vde@cxlqual>
-References: <20261203220123.3082009-1-jonathan.cameron@oss.qualcomm.com>
- <20261203220123.3082009-9-jonathan.cameron@oss.qualcomm.com>
+Date: Sat, 19 Dec 2026 03:04:58 +0900
+To: Mirae Lim <lovemirae94@gmail.com>
+Cc: qemu-devel@nongnu.org, jic23@kernel.org, linux-cxl@vger.kernel.org,
+ junjie.cao@linux.dev
+Subject: Re: [PATCH v2] hw/cxl: reset the CXL Device DVSEC on Conventional
+ Reset
+Message-ID: <ayV1yuzgHYE3dR9J@cxlqual>
+References: <20261218102433.262208-1-lovemirae94@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203220123.3082009-9-jonathan.cameron@oss.qualcomm.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
- envelope-from=anisa.su887@gmail.com; helo=mail-pf1-x432.google.com
+In-Reply-To: <20261218102433.262208-1-lovemirae94@gmail.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
+ envelope-from=anisa.su887@gmail.com; helo=mail-pf1-x429.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -113,34 +110,146 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:01:18PM -0800, Jonathan Cameron wrote:
-> The check on media status that is used to decide if a mailbox command
-> can currently be run was not checking the state that we use to build
-> the equivalent register. Make it do that.
+On Fri, Dec 18, 2026 at 07:24:33PM +0900, Mirae Lim wrote:
+> The guest-writable fields of the CXL Device DVSEC (CXL r4.0 Section
+> 8.1.3) keep the values written by the previous guest across a system
+> reset or Secondary Bus Reset.
 > 
-> Fixes: 75b800dd3bd8 ("hw/cxl/mbox: replace sanitize_running() with cxl_dev_media_disabled()")
-> AI-used-for: Test that found the bug, understanding problem.
-> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
+> Linux writes only Mem_Enable in the DVSEC Control register.  On the
+> first boot Mem_Enable is 0, so Linux enables HDM decoding and sets
+> Mem_Enable to 1.  After a reboot Mem_Enable is still 1, so Linux takes
+> the device to be already configured through the DVSEC Range registers
+> and checks that those ranges fall inside a CFMWS.  Range Base is 0,
+> which is outside every CFMWS, and the endpoint fails to probe:
+> 
+>   cxl_pci 0000:0d:00.0: Range register decodes outside platform defined CXL ranges.
+>   cxl_mem mem0: endpoint2 failed probe
+> 
+> Restore Control to its initial value in ct3d_reset_hold(), which
+> clears Mem_Enable.  Control2, Lock and the Range 1/2 Base registers
+> are also guest-writable (cxl_component_create_dvsec() gives them a
+> write mask), so reset them to 0 along with it.  The DVSEC location
+> comes from the range recorded when the DVSEC was created
+> (cxl_cstate.dvsecs[PCIE_CXL_DEVICE_DVSEC]) and the field offsets from
+> CXLDVSECDevice, so nothing depends on the current config space layout.
+> Only these fields are written; the DVSEC header and the capability
+> chain are left intact.  Rebuilding the DVSEC instead, as Li Zhijian's
+> 2024 patch for this problem did, rewrites the extended capability next
+> pointer and drops the CDAT DOE capability that follows it.
+> 
+> The initial Control value is shared with build_dvsecs() through
+> CXL_DEVICE_DVSEC_CTRL_RESET.
+> 
+> Lock is RWO (CXL r4.0 Table 8-1) and is cleared upon a Conventional
+> Reset (Section 8.1.3.6), so the reset runs after the RESET_TYPE_WAKEUP
+> early return.
+> 
+> Fixes: e1706ea83da0 ("hw/cxl/device: Add a memory device (8.2.8.5)")
+> Signed-off-by: Mirae Lim <lovemirae94@gmail.com>
+My tested-by and signoff from v1 can still be applied since no code
+change.
 
+Tested-by: Anisa Su <anisa.su@samsung.com>
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
 > ---
->  include/hw/cxl/cxl_device.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/include/hw/cxl/cxl_device.h b/include/hw/cxl/cxl_device.h
-> index 3483148d4e..9cee352459 100644
-> --- a/include/hw/cxl/cxl_device.h
-> +++ b/include/hw/cxl/cxl_device.h
-> @@ -429,7 +429,7 @@ static inline void __toggle_media(CXLDeviceState *cxl_dstate, int val)
+> Notes:
+>     v2:
+>     - Cite CXL r4.0 instead of r3.1 in the commit message and code
+>       comments.
+>     - Rebase onto master fed0d8d56b.  No code changes.
+>     
+>     v1: https://lore.kernel.org/qemu-devel/20261201115128.597068-1-lovemirae94@gmail.com/
+>     
+>     Earlier attempt by Li Zhijian (2024).  v2 was dropped from the CXL tree
+>     because it broke the CDAT DOE:
+>       v1: https://www.mail-archive.com/qemu-devel@nongnu.org/msg1034316.html
+>       v2: https://www.mail-archive.com/qemu-devel@nongnu.org/msg1035281.html
+>       dropped from tree: https://www.mail-archive.com/qemu-devel@nongnu.org/msg1059233.html
+>     
+>     Testing:
+>     - Reproduced the endpoint2 probe failure on v11.2.0-rc2 without this
+>       patch.
+>     - With this patch, 3 guest reboots and a system_reset all pass.
+>     - Checked the five reset fields directly with setpci.
+>     - Also checked with sn= set, where the CXL Device DVSEC is at 0x10c.
+>     - Setting Secondary Bus Reset in the root port's Bridge Control
+>       register restores the five fields as well.
+>     - cxl-test passes.
+>     
+>     Not covered:
+>     - Root port, USP and DSP DVSECs are not handled.
+>     - RWL behaviour (fields becoming read-only once Lock is set) is not
+>       implemented.
+> 
+>  hw/mem/cxl_type3.c | 30 +++++++++++++++++++++++++++++-
+>  1 file changed, 29 insertions(+), 1 deletion(-)
+> 
+> diff --git a/hw/mem/cxl_type3.c b/hw/mem/cxl_type3.c
+> index 1ff01121f8..eebab91e73 100644
+> --- a/hw/mem/cxl_type3.c
+> +++ b/hw/mem/cxl_type3.c
+> @@ -334,6 +334,13 @@ static void ct3d_config_write(PCIDevice *pci_dev, uint32_t addr, uint32_t val,
+>   */
+>  #define UI64_NULL ~(0ULL)
 >  
->  static inline bool cxl_dev_media_disabled(CXLDeviceState *cxl_dstate)
+> +/*
+> + * Initial value of the CXL Device DVSEC Control register (CXL r4.0 Section
+> + * 8.1.3.2), used both when the DVSEC is built and when it is reset.
+> + * Only IO_Enable is set.
+> + */
+> +#define CXL_DEVICE_DVSEC_CTRL_RESET 0x2
+> +
+>  static void build_dvsecs(CXLType3Dev *ct3d)
 >  {
-> -    uint64_t dev_status_reg = cxl_dstate->mbox_reg_state64[R_CXL_MEM_DEV_STS];
-> +    uint64_t dev_status_reg = cxl_dstate->memdev_status;
->      return FIELD_EX64(dev_status_reg, CXL_MEM_DEV_STS, MEDIA_STATUS) == 0x3;
->  }
+>      CXLComponentState *cxl_cstate = &ct3d->cxl_cstate;
+> @@ -371,7 +378,7 @@ static void build_dvsecs(CXLType3Dev *ct3d)
 >  
+>      dvsec = (uint8_t *)&(CXLDVSECDevice){
+>          .cap = 0x1e,
+> -        .ctrl = 0x2,
+> +        .ctrl = CXL_DEVICE_DVSEC_CTRL_RESET,
+>          .status2 = 0x2,
+>          .range1_size_hi = range1_size_hi,
+>          .range1_size_lo = range1_size_lo,
+> @@ -1343,6 +1350,7 @@ static void ct3d_reset_hold(Object *obj, ResetType type)
+>      CXLType3Class *cvc = CXL_TYPE3_GET_CLASS(obj);
+>      uint32_t *reg_state = ct3d->cxl_cstate.crb.cache_mem_registers;
+>      uint32_t *write_msk = ct3d->cxl_cstate.crb.cache_mem_regs_write_mask;
+> +    uint8_t *dvsec;
+>  
+>      if (cvc->parent_phases.hold) {
+>          cvc->parent_phases.hold(obj, type);
+> @@ -1382,6 +1390,26 @@ static void ct3d_reset_hold(Object *obj, ResetType type)
+>          return;
+>      }
+>  
+> +    /*
+> +     * Restore the guest-writable fields of the CXL Device DVSEC (CXL r4.0
+> +     * Section 8.1.3) to their initial values, so that a guest booting after
+> +     * the reset does not find the Control, Lock and Range Base values left
+> +     * by the previous one.  Lock is RWO and must only be cleared by a
+> +     * Conventional Reset, hence this placement after the wakeup check.
+> +     * The header, Capability, Status and Range Size fields are read-only
+> +     * or device-defined and are left as they are.
+> +     */
+> +    dvsec = PCI_DEVICE(obj)->config +
+> +            range_lob(&ct3d->cxl_cstate.dvsecs[PCIE_CXL_DEVICE_DVSEC]);
+> +    pci_set_word(dvsec + offsetof(CXLDVSECDevice, ctrl),
+> +                 CXL_DEVICE_DVSEC_CTRL_RESET);
+> +    pci_set_word(dvsec + offsetof(CXLDVSECDevice, ctrl2), 0);
+> +    pci_set_word(dvsec + offsetof(CXLDVSECDevice, lock), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range1_base_hi), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range1_base_lo), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range2_base_hi), 0);
+> +    pci_set_long(dvsec + offsetof(CXLDVSECDevice, range2_base_lo), 0);
+> +
+>      cxl_discard_all_event_records(&ct3d->cxl_dstate);
+>      for (int i = 0; i < CXL_EVENT_TYPE_MAX; i++) {
+>          ct3d->cxl_dstate.event_logs[i].irq_enabled = false;
+> 
+> base-commit: fed0d8d56bfb507efe66c757cd0b8e41dac3e61f
 > -- 
-> 2.43.0
+> 2.34.1
 > 
 
