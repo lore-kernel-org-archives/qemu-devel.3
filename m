@@ -1,113 +1,117 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2E0606A31D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 06:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40648606A32D
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 06:56:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTo5/Oqv
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JH8BvJY3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeR7S-0007Bw-Th; Fri, 18 Dec 2026 01:07:07 -0500
+	id 1xeRsp-0000XO-5z; Fri, 18 Dec 2026 01:56:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xeR7M-0007BR-Bd
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 01:07:01 -0500
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <aleszlucero@gmail.com>)
- id 1xeR7D-0007Ej-R1
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 01:06:53 -0500
-Received: by mail-ej1-x62a.google.com with SMTP id
- a640c23a62f3a-c559930c761so223954266b.2
- for <qemu-devel@nongnu.org>; Thu, 17 Dec 2026 22:06:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797574009; cv=none;
- d=google.com; s=arc-20260327;
- b=QTReBqsjj5ekr+nyb9/rx518PM/q1YLYroV64C7VdzxMQYZn+R9QxJLgenpVYtEvMJ
- /LsDse4nDg0p2vUnCkGEH28VoL/ESc9cwFJ0YpGcdgMODxivw1Mt17R2p8fiyAcOWLbb
- Xsw3Ca+KkS7jxegXTAzudvmSeGMDXzMQEc3R5VRQXU08PJjpoGxpkQH+xd5xAmIg7U+n
- LUNZGLRHLDfJkJSeZbiTdLUlS8LAX75jw4skHbcpATkNKjoiVKGwkyOJXlKOzjXruYL9
- 4BikJ48v1hU/GSe8cd1p3D3bwazoKiO39q/h1uiiZVsUyUUq+SS6JtqILybqDh7xjYiQ
- kV2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=upfJAlsMSai1ESXdBy6FKcWhPiP3wUgoGg4Lq1H2J1U=;
- fh=D7Hlhh1d0u3xf6pSHuOk9Q+FzSjIoQFFGTrWGJOVVc0=;
- b=ZYzVF6UBwGOMhFsJnzulE9JS3VsO2XX3c7urfTH1Idodbnt4MQTE2NTjaJvn1Gu6LS
- YzQivrdpbV8xNukRqIbd9S1dVhdnXkjgQ3SiWTiF0h8IRcMCWbdwNPQ79dfZE5YoR5ho
- h1LjH8HjAF0l2dC490C6XX7IonEqRfw3QLaFfPbrpwWlnykoJw6W5wxfdEZlR6316md2
- F+VN17bPwXLitmXuEK6S9RKnT7b9+Lph+skBnwk4U9bAcDl/DNEjqcQgHeCChVmCQ5KV
- 7xfYNuBQ8oMZ5bln6efncagfmKCodCmivd0quh5X96LJvTQ8foX5X0iPfBV2p3wJ8dWM
- lm3g==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797574009; x=1798178809; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=upfJAlsMSai1ESXdBy6FKcWhPiP3wUgoGg4Lq1H2J1U=;
- b=VTo5/OqvWbLyv4iaaFbddg+ub/GBH8DO3q9pot8PtvmyAO5ajnuJxywkCimBO3kKO/
- UPe2j8LcFsJxFhpNtGtCCb2IpMGhLbOqWIKkEicOEPwejn6XNcJSDKjdSOy5yrTmPVzk
- ra6Ipf8cRNUXFtpu8pT78TdgbYGCjmFSHe/8550G7QFhf045UKmgqcFN6rHlVkszYd90
- IkT4D6EnEp7rKH43Fsq0Z6zpjrMES6g7onZaeY2HxVYE69OP/7x+tbs4ERUYOXhJzl7m
- tON3Q2YzP9DzQrkJ19+3tFPq0wLezs+mgdA52wVxuKqMmuGhJY0LMYmpK4xc7qfAl6W0
- UYBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797574009; x=1798178809;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=upfJAlsMSai1ESXdBy6FKcWhPiP3wUgoGg4Lq1H2J1U=;
- b=t6TYH2bDIRnbaDyo568toT7Q38ieXuwmQwDxB3jc1PHFtxscpFfoL26NOuXopqDvwN
- BSGQBL79dNJyR87rA45l8/9N3F8aN7ymOjYZy4W2FfYY4W7dtEDk3SEmF7dEuPGnPvsP
- edZf88vfXRwdDwg+PnUiT1JsylmKS5Bt6Fx50kEiXxf+lC5D/HnM//Lh+HpWX5vTFVne
- 3LV8QdenX9Y9ygo03mEHg9hsU4J2390uak0HvqZIlwIla1WayI286ziyZHP2CZWZMXwq
- styxliEWwcsuEioTDg7laHTaRhQd5ImufYvzoMOFBg70VouTO9sfpcm+rIm2/aoC9jiy
- SBlQ==
-X-Gm-Message-State: AB4q+uFtdt3BkG1/+ykU5Ps+gj712HtLVjXqdg0KMJTXlZ/s2+gtRNUe
- eUayndR1dEtYm3TRRddKtkVCPGVHu7RSZx8RyrZ6DVPZOjxR49/ChyGPfmfYiwusXQODeWass5O
- zgKdntcJwZHsNpOL/q1qnAHrwILj/HXE=
-X-Gm-Gg: AZFdTZcXORkvMHW8BdNhIMqn5OhmhoWICDc9e6v2GA7FAq5I2797URG/rc+qmsWvc/O
- xi2a5k7FP4V9kClVgpX21nMuZguMM9WNlVeDbTz3DNH5MxN82GyaM77TpgbVN810eAVhlA9X6TD
- 2Z2LnmlOySO1xobo8yVJ6iV/ooJkqjmwfHws812CAhpbEh/O9A6qMPQWvofou9Qig/GesQf1qCf
- FyqFnwOQ8U1wx7EVSIxjDchqsNEVrYDfOQVJ6IDk5N/ZQ60GxMY5PNSxlHSM5JKEJiXMszpbebZ
- EjNCva4ChOwtKp7AlUQzX0+QThNRmdhGJewaJu5Sp91rLcrarLtKGM30FI72FN/0IslTpVZhR9h
- 2wUhWWPtqqyhQC6iNQ9Qm1nuNyCSAeRxwuS2XlB6gVUE0ggGAoEOMMYDD1dFNDKTCOhuLVIFuLm
- e5guZJY4Ogp3OtJWPW93DlVK0cDzTSR1o=
-X-Received: by 2002:a17:907:7291:b0:c56:91bb:ddfd with SMTP id
- a640c23a62f3a-c56a3581d28mr248183066b.11.1797574008675; Thu, 17 Dec 2026
- 22:06:48 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <sbhat@linux.ibm.com>)
+ id 1xeRsm-0000Ww-R6; Fri, 18 Dec 2026 01:56:00 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <sbhat@linux.ibm.com>)
+ id 1xeRsk-0003OF-FG; Fri, 18 Dec 2026 01:56:00 -0500
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BI61Td9649049; Fri, 18 Dec 2026 06:55:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=gXZbfu
+ Pwx+IeslYI47yxOPBQl1S4Uq0FxG9skGDedjU=; b=JH8BvJY3TktawHNACjyp7z
+ +4KKmvIQdhVNag1e1wnAScTTLsLusGLFWvH9CREC7ovzsTSvtfwF2G4wZmiM9abl
+ X5Y69Ekset0UTzL/D9tIH7Tfr0F+3cJ3CRYG1ChtmRKJv7dZx6B763zvLo/KioQx
+ 8dTrXn0H84MkPWTOxze6LcLTx1rsrRb23uuSEzZLwaCWQqEilFaIdjGozdbG8F6F
+ dqcgYPZSpk8NgDd/xObS2FyRuy+T5RB/095l33M435vkkQ9BQeBNIlAvamr0gx6T
+ XEpg5Ixgj5z5YLGFtDEv61T/irfL9LMqf9YS2bxEjscDD3u7OD6Z8FayYVQHQA7Q
+ ==
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6u85uh-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Fri, 18 Dec 2026 06:55:54 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BI3nVN03601548; Fri, 18 Dec 2026 06:55:53 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh04dyg-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 18 Dec 2026 06:55:53 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com
+ [10.39.53.229])
+ by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BI6tpqR26870316
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 18 Dec 2026 06:55:52 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id DF0165805C;
+ Fri, 18 Dec 2026 06:55:51 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 731D95805B;
+ Fri, 18 Dec 2026 06:55:47 +0000 (GMT)
+Received: from [9.123.8.118] (unknown [9.123.8.118])
+ by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+ Fri, 18 Dec 2026 06:55:47 +0000 (GMT)
+Message-ID: <ea2a1c05-8a6b-4886-be0c-b2745cf8f1d6@linux.ibm.com>
+Date: Fri, 18 Dec 2026 12:25:45 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261218022707.3571607-1-brian.cain@oss.qualcomm.com>
- <20261218022707.3571607-2-brian.cain@oss.qualcomm.com>
-In-Reply-To: <20261218022707.3571607-2-brian.cain@oss.qualcomm.com>
-From: Alejandro Lucero <aleszlucero@gmail.com>
-Date: Fri, 18 Dec 2026 00:06:33 -0600
-X-Gm-Features: Aa3M54puHdSJH-wIUzMIUAzE5Sdtz7g5ARlTPRPuYfRUcV5oERT8ZZ0GY9rytP4
-Message-ID: <CAHDi9tobR0avf8413gnffHxTr5YDmy2vi+k61Ve4oswBEhB7kw@mail.gmail.com>
-Subject: Re: [PATCH 01/12] hw/misc: add the QUP wrapper device
-To: Brian Cain <brian.cain@oss.qualcomm.com>
-Cc: qemu-devel@nongnu.org, 
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>, 
- philmd@oss.qualcomm.com, Laurent Vivier <lvivier@redhat.com>, 
- =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
- Fabiano Rosas <farosas@suse.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2a00:1450:4864:20::62a;
- envelope-from=aleszlucero@gmail.com; helo=mail-ej1-x62a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] ppc/spapr: Fix MSI-X shadow and BAR mmap handling
+ during EEH PE reset
+To: Narayana Murty N <nnmlinux@linux.ibm.com>, qemu-devel@nongnu.org,
+ qemu-ppc@nongnu.org, mahesh@linux.ibm.com, sourabhjain@linux.ibm.com,
+ adityag@linux.ibm.com, npiggin@gmail.com, harshpb@linux.ibm.com,
+ alex@shazbot.org, =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@redhat.com>
+Cc: amachhiw@linux.ibm.com, hbathini@linux.ibm.com, shivangu@linux.ibm.com,
+ anushree.mathur@linux.ibm.com
+References: <20261215131248.80076-1-nnmlinux@linux.ibm.com>
+Content-Language: en-US
+From: Shivaprasad G Bhat <sbhat@linux.ibm.com>
+In-Reply-To: <20261215131248.80076-1-nnmlinux@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfX2FsjCbz69+3H
+ EvbSE2tLu+cVfviiug03WOiGHV/WWtn4sorAIfmCxTdRyt5L4lZthWTaWR0dfkoN38OsP0byUNg
+ /kizHGmQRDN1+ehoPDzHKzkZ5Mmgs3+al9lWcZrvsF9rMMt5NxOjEnh/4MWFpc1cs9hGYhL8dnr
+ ivlrX4NvjvRvPOSnZsYcrMtajkyuyVJNkU505173MtioTMF4jG6wUEWNcnbapu0VjwNsyQB6GmK
+ fRPYj61cfwrMhVxNGpKcqkhz7RLB5HqpEnmcdJRGHg6ZkuVmiVQFGy9SVokbLAjW88z4okiCD/+
+ 4Ov6aibNkqS/mR3PXAMCiM3fPcVlYsrkqvKeW0zh+iG167o2kkmhbj5YSxoijJpP9na9ZYtKrLV
+ rX9nwyd4i+HP+MX1sF2YS/4pawaCFTMyEwRWC64TnC6mO15Q9wdSwjSGdFvwWaI4FSGpyRa9PKH
+ fU60neSO64UvPHUPUoQ==
+X-Proofpoint-ORIG-GUID: vcDtAxk9It2I82t5PIGPGGYF6vzpjb-w
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b24d8fa cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=CwDImwLgPV7SCQ7iNiwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 11MPnUHDShEmGAXegAlLQbP3P_n1Mwvc
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfXxMcgnyRj/sCR
+ se3osesZZ1bAz4N8Tx8cu/lEs/Uv45m+bQyjqLsIeuNzXHxxTWDxtELQT1Spym21F1UsK6MwvSp
+ iOHwMlHE3Qrg/CNQrzHV/8mYq0O2g9A=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1011 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180025
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=sbhat@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -120,251 +124,160 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Brian,
 
-qup_wrapper_ops sets .valid =3D { .min_access_size =3D 1, .max_access_size =
-=3D 4 }
-with .impl =3D { .min_access_size =3D 4, .max_access_size =3D 4 }, while
-qup_wrapper_read() switches directly on offset and only matches
-REG_QUPV3_HW_VER (0x4).
-Sub word reads inside 0x4..0x7 still reach qup_wrapper_read() with the
-unaligned offset, so they fall through to default and return 0 instead
-of the corresponding slice of hw_version:
-$ printf 'readl 0x1000a004\nreadb 0x1000a007\nreadw 0x1000a006\n' |
-./qemu-system-hexagon -machine virt -display none -d unimp -qtest stdio
-[I 0.000000] OPENED
-[R +0.068100] readl 0x1000a004
-[S +0.068182] OK 0x0000000030100000
-OK 0x0000000030100000
-[R +0.068225] readb 0x1000a007
-qup-wrapper: read from unknown offset 0x7
-[S +0.068290] OK 0x0000000000000000
-OK 0x0000000000000000
-[R +0.068326] readw 0x1000a006
-qup-wrapper: read from unknown offset 0x6
-[S +0.068371] OK 0x0000000000000000
-OK 0x0000000000000000
-[I +0.068483] CLOSED
-If the wrapper only supports 32-bit accesses (like qup_ops in patch 2),
-setting .valid.min_access_size =3D 4 would match that. Otherwise, decoding
-the aligned offset and shifting by the byte lane fixes sub-word reads:
-switch (offset & ~3ULL) {
-case REG_QUPV3_HW_VER:
-value =3D s->hw_version >> ((offset & 3ULL) * 8);
-break;
-With that change locally:
-$ printf 'readl 0x1000a004\nreadw 0x1000a006\nreadb 0x1000a007\n' |
-./build/qemu-system-hexagon -machine virt -display none -d unimp -qtest std=
-io
-[I 0.000000] OPENED
-[R +0.045337] readl 0x1000a004
-[S +0.045396] OK 0x0000000030100000
-OK 0x0000000030100000
-[R +0.045421] readw 0x1000a006
-[S +0.045437] OK 0x0000000000003010
-OK 0x0000000000003010
-[R +0.045462] readb 0x1000a007
-[S +0.045483] OK 0x0000000000000030
-OK 0x0000000000000030
-[I +0.045542] CLOSED
+
+On 12/15/26 6:42 PM, Narayana Murty N wrote:
+> Enhanced Error Handling (EEH) is an existing POWER platform feature
+> for detecting, isolating and recovering from PCI errors. EEH operates
+> at the Partitionable Endpoint (PE) level, where a PE represents an
+> isolation domain that may contain one or more PCI devices or functions.
+> 
+> Unlike PCIe AER, which provides standardized PCIe error reporting,
+> EEH provides platform-specific error isolation and recovery through
+> firmware interfaces, RTAS on pSeries and OPAL on PowerNV.
+> 
+> For VFIO passthrough devices in a pSeries guest, the guest EEH
+> subsystem drives recovery through RTAS (Run-Time Abstraction Services)
+> calls. QEMU implements these RTAS services and forwards the recovery
+> requests to the host through the existing VFIO EEH PE operations.
+> The guest device driver participates in recovery through the standard
+> PCI error recovery callbacks.
+> 
+> The Linux EEH documentation [1], PCI error recovery documentation [2]
+> and QEMU sPAPR documentation [3][4] provide further details.
+> 
+> This series addresses two issues in the existing sPAPR VFIO EEH
+> recovery path.
+> 
+> 1. MSI-X shadow preservation:
+> 
+> On pSeries, QEMU maintains the MSI-X messages programmed through
+> the ibm,change-msi RTAS call in its software shadow.
+> 
+> The existing EEH pre-reset path calls msix_reset(), which clears
+> this state. Since the guest EEH recovery sequence does not necessarily
+> reissue ibm,change-msi, the MSI-X message address and data required
+> for interrupt restoration may be lost.
+> 
+> Preserve the MSI-X shadow by clearing only MSI-X Enable through the
+> normal PCI configuration-write path.
+> 
+> 2. BAR mmap handling across PE reset:
+> 
+> For devices where the MSI-X table is excluded from direct mmap,
+> the BAR can be split into multiple mmap-backed subregions.
+> 
+> Testing with a VFIO-passed-through BCM5719 device showed that
+> restoring direct BAR mmap access after VFIO_EEH_PE_CONFIGURE could
+> leave the device inaccessible again during guest driver resume,
+> while keeping BAR accesses on the VFIO region read/write path
+> allowed recovery to complete.
+> 
+> The previous revision disabled these mmap subregions persistently,
+> but retained the underlying host mappings.
+> 
+> Following Cédric's review, this revision releases the existing
+> BAR mappings instead of retaining them in a disabled state.
+> The VFIO region read/write path remains available, subject to
+> the device's recovery state.
+> 
+> Direct BAR mmap access remains blocked for the lifetime of the
+> VFIO device object, as a safe mechanism for re-establishing the
+> mappings following EEH recovery has not yet been established.
+> 
+> Relationship with generic VFIO PCI error recovery:
+> 
+> Shameer's proposed VFIO PCI error recovery framework [5][6] introduces
+> host-driven PCI error recovery and recovery state notification to
+> userspace.
+> 
+> The existing sPAPR EEH mechanism already provides platform-specific
+> error isolation and guest-driven recovery through VFIO EEH PE
+> operations and RTAS interfaces.
+> 
+> The subsequent RFC v3 [7] also excludes EEH-enabled configurations
+> because their recovery callbacks do not provide the locking guarantees
+> required by the proposed recovery implementation.
+> 
+> This series is therefore intended to fix MSI-X shadow and BAR mapping
+> handling within the existing sPAPR EEH recovery path, rather than
+> introduce another PCI error recovery mechanism.
+> 
+> Patch organization:
+> 
+> Patch 1 provides a generic VFIO helper to release and persistently
+> block direct BAR mappings.
+> 
+> Patch 2 uses this helper in the existing sPAPR EEH pre-reset path
+> and preserves the MSI-X software shadow.
+> 
+> Testing:
+> 
+> The series was tested on both pSeries and PowerNV platforms with
+> VFIO-passed-through PCI devices in QEMU/KVM pSeries guests.
+> 
+> 1. pSeries (POWER10)
+> 
+>     Host platform: pSeries LPAR
+>     Processor: POWER10 (architected)
+>     Guest platform: pSeries
+>     PCI device: Broadcom BCM5719 Ethernet controller
+>     Guest driver: tg3
+> 
+> Without the fixes, EEH recovery reports success for the passed-through
+> BCM5719 device, but the network interface fails to recover its link:
+> 
+> <snip>
+>      EEH: Beginning: 'resume'
+>      PCI 0001:00:01.0#0001: EEH: Invoking tg3->resume()
+>      PCI 0001:00:01.0#0001: EEH: tg3 driver reports: 'none'
+>      EEH: Finished:'resume'
+>      EEH: Recovery successful.
+> # ethtool enP1p0s1 | grep Link
+>          Link detected: no
+> </snip>
+> 
+> With the series applied, EEH recovery completes and the network
+> link is restored:
+> 
+> <snip>
+>      EEH: Beginning: 'resume'
+>      PCI 0001:00:01.0#0001: EEH: Invoking tg3->resume()
+>      PCI 0001:00:01.0#0001: EEH: tg3 driver reports: 'none'
+>      EEH: Finished:'resume'
+>      EEH: Recovery successful.
+>      tg3 0001:00:01.0 enP1p0s1: Link is up at 1000 Mbps, full duplex
+>      tg3 0001:00:01.0 enP1p0s1: Flow control is on for TX and on for RX
+> # ethtool enP1p0s1 | grep Link
+>          Link detected: yes
+> </snip>
+> 
+> 2. PowerNV
+> 
+>     Host platform: PowerNV (POWER9)
+>     Guest platform: pSeries
+>     PCI device: VFIO-passed-through NVMe controller
+>     Guest driver: nvme
+> 
+> An EEH error was injected on the host for the passed-through NVMe
+> device. The error was detected and recovery completed successfully.
+> Following recovery, the guest was able to resume filesystem mount
+> operations and successfully unmount the filesystem.
+> 
+
+I see the patches recover the nvme card at L2 level running on both
+pSeries and PowerNV after EEH.
+
+Tested-by: Shivaprasad G Bhat <sbhat@linux.ibm.com>
 
 Thanks,
-Alejandro
+Shivaprasad
 
-El jue, 17 dic 2026 a la(s) 8:30=E2=80=AFp.m., Brian Cain
-(brian.cain@oss.qualcomm.com) escribi=C3=B3:
->
-> The Linux qcom_geni_serial driver expects a GENI UART to be a child of
-> a QUP wrapper.
->
-> Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
-> ---
->  MAINTAINERS                   |  2 +
->  include/hw/misc/qup-wrapper.h | 27 ++++++++++++
->  hw/misc/qup-wrapper.c         | 81 +++++++++++++++++++++++++++++++++++
->  hw/misc/Kconfig               |  3 ++
->  hw/misc/meson.build           |  3 ++
->  5 files changed, 116 insertions(+)
->  create mode 100644 include/hw/misc/qup-wrapper.h
->  create mode 100644 hw/misc/qup-wrapper.c
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index e35c8d865a0..cd711bc6abf 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1388,8 +1388,10 @@ R: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm=
-.com>
->  S: Supported
->  F: hw/hexagon/
->  F: hw/misc/qcom-qdsp6ss-clk.c
-> +F: hw/misc/qup-wrapper.c
->  F: include/hw/hexagon/
->  F: include/hw/misc/qcom-qdsp6ss-clk.h
-> +F: include/hw/misc/qup-wrapper.h
->  F: configs/devices/hexagon-softmmu/default.mak
->  F: docs/system/hexagon/
->  F: tests/functional/hexagon/
-> diff --git a/include/hw/misc/qup-wrapper.h b/include/hw/misc/qup-wrapper.=
-h
-> new file mode 100644
-> index 00000000000..6180092b799
-> --- /dev/null
-> +++ b/include/hw/misc/qup-wrapper.h
-> @@ -0,0 +1,27 @@
-> +/*
-> + * QUP wrapper (GENI SE QUP) device
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +#ifndef HW_MISC_QUP_WRAPPER_H
-> +#define HW_MISC_QUP_WRAPPER_H
-> +
-> +#include "hw/core/sysbus.h"
-> +#include "qom/object.h"
-> +
-> +#define TYPE_QUP_WRAPPER "qup-wrapper"
-> +OBJECT_DECLARE_SIMPLE_TYPE(QupWrapperState, QUP_WRAPPER)
-> +
-> +#define QUP_WRAPPER_MMIO_SIZE 0x6000
-> +
-> +struct QupWrapperState {
-> +    SysBusDevice parent_obj;
-> +
-> +    MemoryRegion iomem;
-> +
-> +    uint32_t hw_version;
-> +};
-> +
-> +#endif /* HW_MISC_QUP_WRAPPER_H */
-> diff --git a/hw/misc/qup-wrapper.c b/hw/misc/qup-wrapper.c
-> new file mode 100644
-> index 00000000000..c53e9a9ec1a
-> --- /dev/null
-> +++ b/hw/misc/qup-wrapper.c
-> @@ -0,0 +1,81 @@
-> +/*
-> + * QUP wrapper device
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + * SPDX-License-Identifier: GPL-2.0-or-later
-> + */
-> +
-> +#include "qemu/osdep.h"
-> +#include "hw/core/qdev-properties.h"
-> +#include "hw/misc/qup-wrapper.h"
-> +#include "qemu/log.h"
-> +
-> +#define REG_QUPV3_HW_VER 0x4
-> +
-> +OBJECT_DEFINE_SIMPLE_TYPE(QupWrapperState, qup_wrapper, QUP_WRAPPER,
-> +                          SYS_BUS_DEVICE)
-> +
-> +static uint64_t qup_wrapper_read(void *opaque, hwaddr offset, unsigned s=
-ize)
-> +{
-> +    QupWrapperState *s =3D QUP_WRAPPER(opaque);
-> +    uint64_t value =3D 0;
-> +
-> +    switch (offset) {
-> +    case REG_QUPV3_HW_VER:
-> +        value =3D s->hw_version;
-> +        break;
-> +    default:
-> +        qemu_log_mask(LOG_UNIMP, "qup-wrapper: read from unknown offset =
-0x%"
-> +                      HWADDR_PRIx "\n", offset);
-> +        break;
-> +    }
-> +
-> +    return value;
-> +}
-> +
-> +static void qup_wrapper_write(void *opaque, hwaddr offset, uint64_t valu=
-e,
-> +                              unsigned size)
-> +{
-> +    qemu_log_mask(LOG_UNIMP, "qup-wrapper: write to offset 0x%"
-> +                  HWADDR_PRIx " value 0x%" PRIx64 "\n", offset, value);
-> +}
-> +
-> +static const MemoryRegionOps qup_wrapper_ops =3D {
-> +    .read =3D qup_wrapper_read,
-> +    .write =3D qup_wrapper_write,
-> +    .endianness =3D DEVICE_LITTLE_ENDIAN,
-> +    .valid =3D {
-> +        .min_access_size =3D 1,
-> +        .max_access_size =3D 4,
-> +    },
-> +    .impl =3D {
-> +        .min_access_size =3D 4,
-> +        .max_access_size =3D 4,
-> +    },
-> +};
-> +
-> +static void qup_wrapper_init(Object *obj)
-> +{
-> +    QupWrapperState *s =3D QUP_WRAPPER(obj);
-> +
-> +    memory_region_init_io(&s->iomem, obj, &qup_wrapper_ops, s,
-> +                          TYPE_QUP_WRAPPER, QUP_WRAPPER_MMIO_SIZE);
-> +    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);
-> +}
-> +
-> +static const Property qup_wrapper_properties[] =3D {
-> +    DEFINE_PROP_UINT32("hw-version", QupWrapperState, hw_version,
-> +                       0x30100000),
-> +};
-> +
-> +static void qup_wrapper_finalize(Object *obj)
-> +{
-> +}
-> +
-> +static void qup_wrapper_class_init(ObjectClass *klass, const void *data)
-> +{
-> +    DeviceClass *dc =3D DEVICE_CLASS(klass);
-> +
-> +    device_class_set_props(dc, qup_wrapper_properties);
-> +    dc->desc =3D "Qualcomm QUP wrapper";
-> +}
-> diff --git a/hw/misc/Kconfig b/hw/misc/Kconfig
-> index 685b7ff1e7a..5f596b91808 100644
-> --- a/hw/misc/Kconfig
-> +++ b/hw/misc/Kconfig
-> @@ -299,6 +299,9 @@ config K230_DECOMP_GZIP
->  config SOPHGO_CV1800B_CLK
->      bool
->
-> +config QUP_WRAPPER
-> +    bool
-> +
->  source macio/Kconfig
->
->  config QCOM_QDSP6SS_CLK
-> diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-> index 7a071af82b0..940dee704bd 100644
-> --- a/hw/misc/meson.build
-> +++ b/hw/misc/meson.build
-> @@ -182,3 +182,6 @@ system_ss.add(when: 'CONFIG_AXIADO_CLK', if_true: fil=
-es('axiado_clk.c'))
->
->  # Qualcomm Hexagon DSP subsystems
->  system_ss.add(when: 'CONFIG_QCOM_QDSP6SS_CLK', if_true: files('qcom-qdsp=
-6ss-clk.c'))
-> +
-> +# Qualcomm QUP devices
-> +system_ss.add(when: 'CONFIG_QUP_WRAPPER', if_true: files('qup-wrapper.c'=
-))
-> --
-> 2.34.1
->
 
