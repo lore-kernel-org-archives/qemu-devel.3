@@ -1,98 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A692606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 17:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D7B606A32F
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 18:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSdcj1Sw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h/X+gsxB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xebyz-0004Ru-C3; Fri, 18 Dec 2026 12:43:05 -0500
+	id 1xecG8-0006zY-0p; Fri, 18 Dec 2026 13:00:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
- id 1xebyv-0004Rc-GZ
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:43:01 -0500
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+ (Exim 4.90_1) (envelope-from <precinctlxy@gmail.com>)
+ id 1xebPh-0003se-1o
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:06:37 -0500
+Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <visitorckw@gmail.com>)
- id 1xebyj-0003KP-Uq
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:42:59 -0500
-Received: by mail-pl1-x62f.google.com with SMTP id
- d9443c01a7336-2f045b921caso12636825ad.3
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 09:42:49 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <precinctlxy@gmail.com>)
+ id 1xebPa-0008L0-CP
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:06:36 -0500
+Received: by mail-pg1-x52d.google.com with SMTP id
+ 41be03b00d2f7-ce3f51d444aso467247a12.0
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 09:06:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797615603; x=1798220403; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=721kGJVTHUC+s99ldXDc4AZ+dnH+cv7EqIunhlUSsvs=;
- b=VSdcj1Sw4ENTA2EbRDYmewsjr+x3sDCFaCQfsL+3aVT3Z8cpsxMhHyQp2weB5tl5j6
- ReH/w8pOou2bKsrqaI4wTEBVObkV97UPrOQptSOS9YDqG+MypxpPopoP251A679HzTS4
- 05ybakd3ngO1goM11KaaB2AzW5B0EKUJFtK6gkRoSD1L8oQ72EbN6VkK4YMFIwqBnMHX
- N0llO+cS8GUz19wTG2dienfsIyNBsOEbtqIa362nDP01l7XhotPFx4Tv4YJNib95I/45
- yF7YjB75OSAVqhXAED3EGQKZeksB6Kf/aZpF9TOgDjeKL2Noi+qsBdkLGkKfFvclmH0v
- MEhw==
+ d=gmail.com; s=20260707; t=1797613583; x=1798218383; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=SsJzR7NfuRpMwyPGlvmBhQ20MRxCdEOuOpHuGWSrQEk=;
+ b=h/X+gsxBpmTsmuknC9e4ozNoTPW3ep+cFBKsnHUXwmGSKeHQJdRVwY+7MEbZoZqfqU
+ sEpknZKH2qPBN0+8CER0A7fM323fcesMKOB0LAA8oDR3Cr/Ftqwb2afYqnuk4xge7+P0
+ TZlZmQzxMDzx8Zo1TT73laQnYajRcVqkqKi9/VmZnoexjFnfyKVRuZS5Xbg5j3LiF7jR
+ ihQil/0tF1n1+4TqBqUE2JzReAjd3mFn8ZbrGeE5o0g7dSIbMS4EJqeYi8B38PcAX5Dp
+ 7y/pbig+UTOhe6TL+kcZrBHfxBa9dSKQp64ydnczp9AxE6PVVqdI5/BeEwktLH3W3qkG
+ Ntbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797615603; x=1798220403;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=721kGJVTHUC+s99ldXDc4AZ+dnH+cv7EqIunhlUSsvs=;
- b=QCXkKgrcpxa3M7XtYT4JPq58b39tnpzY4ocl3m5SLaJmvvo4S74ij7ArkJ3Ai1PfcK
- +QBF0brzb1sPTb0tQ/ClVKhl9xGaUmp1Yfvoio9lf4qm2M30A30nLUAjMDkupHE2+RNs
- XjU2WLBT7BKiJ+SKnmbHKcLoOAwps8SrrsFvn+tviUNpMoEcKDcV/4Qj1USJJsmtoKr5
- ESF6ujSlZZyhrm9T/s4d/qLEw13udY6pNRkJWyXc8LgPU9Kt2HL97Lp4isw68ZA2ycCa
- Bc1ZBXMy321+2/SPsZBojSOEX4SXd1srwcGZ0d0AjuYzyvWJ84tGHtnTryqXdBIjBUcN
- ZIxA==
-X-Gm-Message-State: AB4q+uF1Gf9HRbdziB7VIbV+ShhSmr9/qATQbeaoFqJylcrCcsAafTDg
- XHAK1rWsN3/rJ6FlSAeEeyS8KB+e2ZNTFexrXFzcs/f80M2LdX9fCyBr
-X-Gm-Gg: AZFdTZcnyXIjF+ewSwZiGhaHsFwo22XU0lQlLRP1RRYksIlVD++20x6a9XyMItIgbBa
- 5cXflEpOcYPrjU3wu7tSWxcY791rXJcdzOHAm5yVGJ7XxaYo9KgLSfDZH33XkoC5BOCdL68bsjT
- 3VIVa2MzyY1LtQxECl4tXR2yb300dzHiFNeNKnsP2/8Ylbax+9++Xn34STcHurcr8P1Co5yHzmf
- 6UyPMzpflEtVQRDr3WuBuJ0knt02fZJndrzWuvsLrKLxClw3jCl2WVEc3YDsEl3w6mCnHWymT4D
- kZ5ePWiW1kJ/6jSWByxkeup5uaCfKpTuPoXtmzo6X/KYUU21YnwZm3C0PoGrbr5rn8M8RUG/N//
- ojJVyvclc1NPTVsHs9Qrf/xjt7JtLJsKUWK7cUII45X4uT/NCnAdoppRXJ8/zsbjCV55bQaFlHX
- J3871c4Wossu2Zjtjf66uAqWReInVOHgdOyaRlCFdEgBaKw3AytzNuEdFwDDReaNBi1eWcWemiD
- EC/E/OtkaunS2RwozMrLYw9XtM+eSftuJIQIEmV7b06gWAzO+FMaJWSrlCzgVPFCr3uIcBd26OM
- 7LN6Oi8Pqbq8yuWq95EW0dZ4jLgOMMO4GG/O8nDH4QSrYYl5YSpANkTXwkI8/9Qp/cL56XDH4jv
- oRIYsp2Yqaw==
-X-Received: by 2002:a17:903:37c4:b0:2f5:7bd4:c728 with SMTP id
- d9443c01a7336-2f57bd4c7b3mr18281445ad.61.1797615602830; 
- Fri, 18 Dec 2026 09:40:02 -0800 (PST)
-Received: from google.com (61-230-28-125.dynamic-ip.hinet.net. [61.230.28.125])
+ d=1e100.net; s=20260707; t=1797613583; x=1798218383;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=SsJzR7NfuRpMwyPGlvmBhQ20MRxCdEOuOpHuGWSrQEk=;
+ b=ftlCMDAnCKI+DDKbudPm/lMmrp07qWqQ18K+4xhlRIh4Mjh+mJMGhnABCWlxOFjjEi
+ UYCCd9QXpkySAEvWW9eqUtpPCyLIFcR+odZGAf+3z0bjMSnyoEhSsrIdmamggvLVwRa/
+ 0jOabWH7rqd7UQIJRsFvCQ7fPUJrlPEhvajDUmEIjN9Y1MY9zHH4xU5zYwdnBt3Bdzt5
+ RxEqO2Pg1HhwMbULpFRiDnCPLomIkCrgJ+nAg7LHaNnsVdoYH4YIFUPb8EtjSaUyg2K2
+ JRYRtyKl6Y4/cvjJZW7uJlb+VlONBT2oiEtkw01CG0HNIJA2Fb4bg947k+PN8JI3LJfy
+ 1GdQ==
+X-Gm-Message-State: AB4q+uE1rEo4vOeVPcOZcDcEKgc+Z8hC17eBMyVoPuxmF2s8gEY8ELhu
+ P4kjBDXgQek5QDEhzrMJGbc4QBeuKvauIMO6GD4fnHjZm6w84Q3TQKAxEy1c0fP9AIC8xOS8
+X-Gm-Gg: AZFdTZe0e16xBDBvcinvBz84s8vOfBm1FWHbarabgDvpTmOCpuHqliT59KMqEjKGgs0
+ MpnnjafFiK+lHUgYdABRC1/c+VBP2piIqEm1HoxAhCNJQvD8ABubmwWbynyJ42tS8sQX/7fq+5u
+ PW+fProXeMrj8xIawY7uc1gq/kBCqmowIsg1xqNfG0NS347vLNaDihuNDNbCVodUkyPE67GMXYL
+ pEx668yQrPJMBmSWcUPSIqtI0zw0ZpRT5SQmPU0102x9yQpITZC8sgeuvTmEBv8HDP6VGBXNxv4
+ /ZHbvIPiy/ki+bqhyYCXc91DjdYBQH6uBDqK3oOSMk+cQQ37jIIZlyD5p1K/lsSDrWAuzu6ETZ5
+ 1GzSiZSiRpuOJ17rZMoenKRRixgiccE8M7yc4uw7ZLSLf8cDQCiUHWDw8dT2zgZxbO6M4FD2KPc
+ 5jfK/pxcnKrbGqeBQKADCgsxwazvi3ihDbCe43DPEXwaZvzqx7U6whYo73z5aAJDoDpvO8T90xe
+ HVHugf/i6VSAMO2zdq9SqLUvHhey6B97HB6DTvwdEsEnTqrjPsXPJPGYgH/nPI62geFfC19OfhE
+ mj+TLRLM1irKh0qHTMvMv5ICZG8Vx/R3u4Pq1Bsgl9Sqi8iptDoj4Ck=
+X-Received: by 2002:a05:6a20:7f82:b0:41d:9f71:c945 with SMTP id
+ adf61e73a8af0-42c3b76fd8cmr426057637.3.1797613583173; 
+ Fri, 18 Dec 2026 09:06:23 -0800 (PST)
+Received: from lxy-MS-7D25 ([123.123.133.127])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509a56697sm99737045ad.30.2026.12.18.09.39.59
+ 41be03b00d2f7-ce403c9413csm2945536a12.8.2026.12.18.09.06.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 09:40:02 -0800 (PST)
-Date: Sat, 19 Dec 2026 01:39:57 +0800
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: Munkhbaatar Enkhbaatar <munkhuu0825@gmail.com>
-Cc: qemu-devel@nongnu.org, qemu-riscv@nongnu.org, qemu-stable@nongnu.org,
- palmer@dabbelt.com, alistair.francis@wdc.com, liwei1518@gmail.com,
- daniel.barboza@oss.qualcomm.com, zhiwei_liu@linux.alibaba.com,
- chao.liu@processmission.com
-Subject: Re: [PATCH] hw/riscv/cv1800b: Fix timebase frequency to match device
- tree
-Message-ID: <ayVv7b5C9rpFCKkx@google.com>
-References: <20261216100855.34564-1-munkhuu0825@gmail.com>
+ Fri, 18 Dec 2026 09:06:22 -0800 (PST)
+From: Xinyu Li <precinctlxy@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: 17746591750@163.com,
+	maobibo@loongson.cn,
+	lixianglai@loongson.cn
+Subject: [PATCH] target/loongarch: Report the 3A6000 identity for LA664
+Date: Sat, 19 Dec 2026 01:06:00 +0800
+Message-ID: <20261218170600.2627026-1-precinctlxy@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216100855.34564-1-munkhuu0825@gmail.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
- envelope-from=visitorckw@gmail.com; helo=mail-pl1-x62f.google.com
-X-Spam_score_int: 12
-X-Spam_score: 1.2
-X-Spam_bar: +
-X-Spam_report: (1.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- FSL_HELO_FAKE=3.296, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
+ envelope-from=precinctlxy@gmail.com; helo=mail-pg1-x52d.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
+X-Spam_bar: -
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HK_RANDOM_ENVFROM=0.016, HK_RANDOM_FROM=0.998, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 18 Dec 2026 13:00:40 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,77 +97,84 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Munkhbaatar,
+LA664 inherits the LA464 processor ID, so Linux reports an LA464 core
+and GCC selects -march=la464 for -march=native.
 
-On Wed, Dec 16, 2026 at 06:08:55PM +0800, Munkhbaatar Enkhbaatar wrote:
-> While looking into the implementation of Milk-V Duo I found that its
+Set the 3A6000 PRID, IOCSR name and DT compatible string for la664 and
+max. Keep the host CPU's existing defaults by sharing only the LA v1.1
+feature initialization.
 
-Thanks for the patch.
-The code change itself looks good.
+Fixes: 2dfba02c3050 ("target/loongarch: Add la664 CPU type")
+AI-used-for: code
+Signed-off-by: Xinyu Li <precinctlxy@gmail.com>
+---
+ target/loongarch/cpu.c | 17 +++++++++++++++--
+ target/loongarch/cpu.h |  1 +
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-Just nitpicking, "While looking into the implementation of Milk-V Duo"
-feels a bit redundant, since we can tell from the subject prefix or
-diffstat that it modifies milk-d duo code.
+diff --git a/target/loongarch/cpu.c b/target/loongarch/cpu.c
+index 1f3022265a..b0bcac6310 100644
+--- a/target/loongarch/cpu.c
++++ b/target/loongarch/cpu.c
+@@ -461,7 +461,7 @@ static void loongarch_la132_initfn(Object *obj)
+     cpu->ptw = ON_OFF_AUTO_OFF;
+ }
+ 
+-static void loongarch_la664_initfn(Object *obj)
++static void loongarch_init_v1_1(Object *obj)
+ {
+     LoongArchCPU *cpu = LOONGARCH_CPU(obj);
+     uint32_t data;
+@@ -487,6 +487,19 @@ static void loongarch_la664_initfn(Object *obj)
+     cpu->env.cpucfg[3] = data;
+ }
+ 
++static void loongarch_la664_initfn(Object *obj)
++{
++    LoongArchCPU *cpu = LOONGARCH_CPU(obj);
++    uint32_t data;
++
++    loongarch_init_v1_1(obj);
++
++    data = FIELD_DP32(cpu->env.cpucfg[0], CPUCFG0, PRID, 0);
++    cpu->env.cpucfg[0] = FIELD_DP32(data, CPUCFG0, SERID, PRID_SERIES_LA664);
++    cpu->dtb_compatible = "loongarch,Loongson-" CPU_MODEL_3A6000;
++    memccpy(&cpu->env.cpu_id, CPU_MODEL_3A6000, 0, 8);
++}
++
+ static void loongarch_max_initfn(Object *obj)
+ {
+     /* '-cpu max': use it for max supported CPU features */
+@@ -571,7 +584,7 @@ static void loongarch_host_initfn(Object *obj)
+     uint64_t cpuid;
+     LoongArchCPU *cpu = LOONGARCH_CPU(obj);
+ 
+-    loongarch_max_initfn(obj);
++    loongarch_init_v1_1(obj);
+     data = get_host_cpucfg(0);
+     if (data) {
+         cpu->env.cpucfg[0] = data;
+diff --git a/target/loongarch/cpu.h b/target/loongarch/cpu.h
+index 8dae4e12cf..0d39e3aea1 100644
+--- a/target/loongarch/cpu.h
++++ b/target/loongarch/cpu.h
+@@ -327,6 +327,7 @@ typedef struct CPUTimerState {
+ 
+ #define CPU_VENDOR_LOONGSON   "Loongson"
+ #define CPU_MODEL_3A5000      "3A5000"
++#define CPU_MODEL_3A6000      "3A6000"
+ #define CPU_MODEL_1C101       "1C101"
+ typedef struct CPUSysState {
+     /* LoongArch CSRs */
+-- 
+2.53.0
 
-> timebase frequency 10MHz does not match the Linux timebase frequency
-> 25MHz.
-> 
-> https://github.com/torvalds/linux/blob/master/arch/riscv/boot/dts/sophgo/cv180x-cpus.dtsi
-
-Also just nitpicking, the file name or path in upstream Linux might
-change in the future, so I would prefer pointing to a specific version,
-such as:
-
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/riscv/boot/dts/sophgo/cv180x-cpus.dtsi?h=v7.3
-
-and marking it with a Link: tag.
-
-> 
-> Fixes: ec48d0112915 ("hw/riscv: Add Sophgo CV1800B SoC support")
-> Signed-off-by: Munkhbaatar Enkhbaatar <munkhuu0825@gmail.com>
-
-With the above changes:
-
-Reviewed-by: Kuan-Wei Chiu <visitorckw@gmail.com>
-
-Regards,
-Kuan-Wei
-
-> ---
->  hw/riscv/cv1800b.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/hw/riscv/cv1800b.c b/hw/riscv/cv1800b.c
-> index 9386c40de8..7fd971966d 100644
-> --- a/hw/riscv/cv1800b.c
-> +++ b/hw/riscv/cv1800b.c
-> @@ -19,6 +19,8 @@
->  #include "hw/sd/sdhci.h"
->  #include "hw/misc/unimp.h"
->  
-> +#define CV1800B_ACLINT_TIMEBASE_FREQ 25000000
-> +
->  const MemMapEntry cv1800b_memmap[] = {
->      [CV1800B_DEV_TOP_MISC]     = { 0x03000000,      0x1000 },
->      [CV1800B_DEV_PINMUX]       = { 0x03001000,      0x1000 },
-> @@ -79,7 +81,7 @@ static void cv1800b_soc_realize(DeviceState *dev, Error **errp)
->                                 RISCV_ACLINT_DEFAULT_MTIMER_SIZE,
->                                 0, num_harts, RISCV_ACLINT_DEFAULT_MTIMECMP,
->                                 RISCV_ACLINT_DEFAULT_MTIME,
-> -                               RISCV_ACLINT_DEFAULT_TIMEBASE_FREQ, true);
-> +                               CV1800B_ACLINT_TIMEBASE_FREQ, true);
->  
->      plic_hart_config = riscv_plic_hart_config_string(num_harts);
->      s->plic = sifive_plic_create(
-> -- 
-> 2.50.1 (Apple Git-155)
-> 
 
