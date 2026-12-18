@@ -1,53 +1,51 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D38606A32D
-	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:31:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB40606A334
+	for <qemu-devel@archiver.kernel.org>; Fri, 18 Dec 2026 17:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=XL3x1vwz
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=qnZa97Gl
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xearc-0002qk-03; Fri, 18 Dec 2026 11:31:24 -0500
+	id 1xebZH-00054p-6S; Fri, 18 Dec 2026 12:16:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
- id 1xearV-0002qR-TP
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:31:18 -0500
+ (Exim 4.90_1)
+ (envelope-from <f83503df2da5212f123fba845d5d7a7185268364@kylie.crudebyte.com>)
+ id 1xebZC-00054c-Ln
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:16:26 -0500
 Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
- id 1xearP-0002cE-GJ
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 11:31:17 -0500
+ (Exim 4.90_1)
+ (envelope-from <f83503df2da5212f123fba845d5d7a7185268364@kylie.crudebyte.com>)
+ id 1xebYz-0006NV-W9
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 12:16:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=crudebyte.com; s=kylie; h=Content-Type:Content-Transfer-Encoding:
- MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
- Content-ID:Content-Description;
- bh=s7NleDyDP1odnMuDFHFelbbwMrNhr4CQk6P48/5A2Wc=; b=XL3x1vwzoydN8Wspsr7ULu8ylE
- n2gvp2x6j7uqwb/gVW8jHiTE1hQzkCDF7lFog/4TVN3qtHedPkbj1eP7xGPNJJHjXN0cEsnyPxH/n
- 0dYWHaIWdbr9vTd5Hzjc3jYwo7PWtlZ613lBu5oFsVciQMHmnyp9Y2CdItiNVs/e6bm2AbxdSBskN
- PjDynGEKBW4wLwbOt8kfpp3Z8I7OjCTtd74Y8Ba8vKJJTnuS4peTNxbHQrsUCdQM4JMcjy6rSdG9E
- RWVT2JkROo4sSL392PG0GUJLUiEOacFRAV/9yaHPw4Gum0acXo55Qy1bkE9wGwGDwSAxXJxXVKseY
- y1wAFDPWbRPzg/GfhbvBV+wLJ8LhhHUMOaBwRSH6dOAB1jxe1gtEkFTo/CaxazD4Hgovi+Vdi3BWg
- oWpAE/yoGxWy74AUMq1zUZkgl78hcmH4pATZlyQqc19X6KIacn30a0ujKTvnnYUPiHy2ZatyjRaeO
- ZOCCIGyYY/IDMLu2Lv2dy6bgJcoLYlbvZTHapd3CLCDwAlRk5Vop+4SxGbSILtWpAYQNjue73oQY/
- Am/HSqf0yTruDIml81x7rpZn4QAMRJRe+55Xy4W+7X+tIS9WPuq4cGhqK71dUeWwPmDUboG4pEfWr
- 0PYSGzXbIvviE7z8/i7wsY6PyKkSVqdYhgYqc7k94=;
+ d=crudebyte.com; s=kylie; h=Message-Id:Cc:To:Subject:Date:From:Content-Type:
+ Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Content-ID:
+ Content-Description; bh=g9/8UeBOlMnhuKTGOTU0rtBueDMOuYb9bJBzhIDkMAs=; b=qnZa9
+ 7GlkR3iLVH+/PVJ7gFW9VYA2Z/BNVyBbNSeQwTsBD3Ii+FjI4VFFUHXKjW9fO4KaABeOjynG353m3
+ V53HEhQH9B4UxaNOnAW/qxFStM053lZ3bg4cEd3knB5WK0d2XYTIGLdqSntkhiv+MnHaP6GwxHLTl
+ iFFz002YQXqAPcwEO43a0SE+NJrJfldjFfoMbYWmr7I7WY2KwtbgafS6wYwMyhWDto0wfihj1rePX
+ MV8CiDNwr3YtO2Jl/QJqNAHH4FLRpGaH7uBWA0o+aHgUEj6dhnXgfd+1D0Pm3gtdTnYsgL3OfjREX
+ gcMMu/5GNaa64Pde1hlLvOUA9151ySCKTcm+hUwWZEikZbXluu1ULUZUiF0Ftfqw4OdK7uHPvlMk0
+ 7Ox2mOc3A3AL6prinsiIYwHl5OBDr6fO68N/u/4VGsSMM8tEa2jYYWYgNkXvXPbQlWjTLY6OLX9wg
+ Mit3Ola4xDCP6luFQTnGCIzsTUzz2LEh5RFHz7+GSAfyxRAGJI6yLMEL+WVKSx0mE94lWMrNQR1kY
+ ++PnSqYX5Cy4v7rpjnqelTIn6w10OubApBATy8Sd6+clm67udR1/OAdEy1C3lcunim/Q52vIIUsxA
+ HuBHWUZLHBCvVCbjR8ftlDKdLyzwfUS/ys9ejIDHYnIMyVy7nZCFGkGU1L3oc4=;
 From: Christian Schoenebeck <qemu_oss@crudebyte.com>
-To: Peter Maydell <peter.maydell@linaro.org>
-Cc: qemu-devel@nongnu.org, Greg Kurz <groug@kaod.org>
-Subject: Re: [PULL 0/8] 9p queue 2026-12-17
-Date: Fri, 18 Dec 2026 17:31:05 +0100
-Message-ID: <5124681.GXAFRqVoOG@weasel>
-In-Reply-To: <CAFEAcA--QjmKaZaDutpWUf+wdLdhtAv-mkd9jz8ZXVfefUKGBA@mail.gmail.com>
-References: <cover.1797505880.git.qemu_oss@crudebyte.com>
- <CAFEAcA--QjmKaZaDutpWUf+wdLdhtAv-mkd9jz8ZXVfefUKGBA@mail.gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Date: Fri, 18 Dec 2026 18:10:08 +0100
+Subject: [PATCH 1/1] tests/unit: exclude test-9p-internals from
+ --disable-system builds
+To: qemu-devel@nongnu.org
+Cc: Greg Kurz <groug@kaod.org>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Peter Maydell <peter.maydell@linaro.org>
+Message-Id: <E1xebYb-000000007rg-3yHd@kylie.crudebyte.com>
 Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=qemu_oss@crudebyte.com; helo=kylie.crudebyte.com
+ envelope-from=f83503df2da5212f123fba845d5d7a7185268364@kylie.crudebyte.com;
+ helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -65,42 +63,58 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Friday, 18 December 2026 16:14:07 CET Peter Maydell wrote:
-> On Thu, 17 Dec 2026 at 11:20, Christian Schoenebeck
-> 
-> <qemu_oss@crudebyte.com> wrote:
-> > ----------------------------------------------------------------
-> > 9pfs changes:
-> > 
-> > - Hardening against export root escape attempts (as follow-up on
-> > 
-> >   CVE-2026-93834, already fixed by fe9e30899ff).
-> > 
-> > - Optimize CVE-2026-93834 fix fe9e30899ff (by reducing contention).
-> > 
-> > - Tests: Add new 9p test suite test-9p-internals.c, which tests specific
-> > 
-> >   9p server-internal functions by calling them directly.
-> > 
-> > ----------------------------------------------------------------
-> 
-> It looks like this pullreq broke the "build-docs-and-tools-debian"
-> CI job, e.g.:
-> https://gitlab.com/qemu-project/qemu/-/jobs/19097028522
+Only build test-9p-internals if system targets were enabled, which fixes
+the following compiler error:
 
-Yeah, Richard already told me a couple hours ago. I'll send a patch in a 
-minute. It's just a one-liner Meson change for --disable-system builds.
+  Compiling C object tests/unit/test-9p-internals.p/.._.._hw_9pfs_9p.c.o
+  ...
+  In file included from ../hw/9pfs/9p.c:35:
+  ../hw/9pfs/trace.h:1:10: fatal error: trace/trace-hw_9pfs.h: No such file or directory
+      1 | #include "trace/trace-hw_9pfs.h"
+        |          ^~~~~~~~~~~~~~~~~~~~~~~
 
-Thanks!
+test-9p-internals are testing specific 9p server-internal functions by
+calling them directly, and therefore this test suite compiles 9p server's
+hw/9pfs source files on its own. Those 9p server source files include the
+auto generated trace/trace-hw_9pfs.h header though, which is not auto
+generated by this test suite target; only by the 9pfs server target, and
+the latter only happens for system builds (have_system).
 
-/Christian
+So let's just disable these 9p unit tests for --disable-system builds,
+which is consistent with how it is already done for other unit tests.
 
+This fixes the following 'build-tools-and-docs-debian' CI job error:
+https://gitlab.com/qemu-project/qemu/-/jobs/19106408934#L1624
+
+Fixes: 02ef1ea11190 ("tests/unit: add test-9p-internals.c")
+Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
+---
+ tests/unit/meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/unit/meson.build b/tests/unit/meson.build
+index 6e7dd2829a..185765e44f 100644
+--- a/tests/unit/meson.build
++++ b/tests/unit/meson.build
+@@ -52,7 +52,7 @@ tests = {
+   'test-envlist': [],
+ }
+ 
+-if have_virtfs
++if have_virtfs and have_system
+   tests += {
+     'test-9p-internals': [files('../../hw/9pfs/9p.c',
+                                 '../../hw/9pfs/9p-local.c',
+-- 
+2.47.3
 
 
