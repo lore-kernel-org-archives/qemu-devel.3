@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131D2606A32F
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 13:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782CF606A32F
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 13:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZNGnUZlJ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SV7giT6X
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeuKe-0001Bj-MJ; Sat, 19 Dec 2026 08:18:40 -0500
+	id 1xeuKt-0001LY-Te; Sat, 19 Dec 2026 08:18:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xeuKC-00016O-Pu
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:12 -0500
+ id 1xeuKr-0001Kd-C8
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:54 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xeuKA-00007b-Jo
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:11 -0500
+ id 1xeuKp-0003Ul-NT
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:52 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797686288;
+ s=mimecast20190719; t=1797686330;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=0EwMOq/ZV1jFzKBOQRyRCpqZ/H2/+ZPswN7C7OGcL+E=;
- b=ZNGnUZlJbafhlST2eFjPCvz4WB1ccKTzrN6CR866YNyoBGSJ9rHlfISVLrlTPpqA9iXhQZ
- K6SxHdfmfA+SOO6UMGpoEkp7GgwbV7VhMMddMYlPo9WRzkoQuHiMxAWZmqiWYVPRNHkAfh
- dKWVliTrVv3IXb5GEfLcsyPOFvWYFFY=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ bh=TFLYwuMFgfSi3YS243GuxxvixQqFvaVrBt8TRo6pzy4=;
+ b=SV7giT6X86zcuVAWd2TKDDRPeYJweUXlthOAF/eLaMY9i8+Aq58vMO4q2HvBWkFdSv/L1N
+ ObxQeGIEN0RNUACXdnzcK1b5FdPgcDvOxCry1oDytRlEvtRBHavv169Gix9dEuezh4o/d3
+ 319F4icgS0CEI4aEXx274dbAY6O6g/k=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-441-LHaddAjkN-iEtjCWm3UzMQ-1; Sat,
- 19 Dec 2026 13:18:07 +0000
-X-MC-Unique: LHaddAjkN-iEtjCWm3UzMQ-1
-X-Mimecast-MFC-AGG-ID: LHaddAjkN-iEtjCWm3UzMQ_1797686286
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-21-n_gF5v5bNYmyEUKV1dsPvg-1; Sat,
+ 19 Dec 2026 13:18:46 +0000
+X-MC-Unique: n_gF5v5bNYmyEUKV1dsPvg-1
+X-Mimecast-MFC-AGG-ID: n_gF5v5bNYmyEUKV1dsPvg_1797686325
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 31BF4180047B
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 13:18:06 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id A98691800473
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 13:18:45 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 71B0A41F; Sat, 19 Dec 2026 13:18:04 +0000 (UTC)
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id A76461800286; Sat, 19 Dec 2026 13:18:44 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Sat, 19 Dec 2026 17:17:41 +0400
-Subject: [PATCH 06/23] ui/vdagent: limit chunk size
+Date: Sat, 19 Dec 2026 17:17:54 +0400
+Subject: [PATCH 19/23] ui/vdagent: release receive buffers before load
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261219-vdagent-v1-6-16c0418cff2d@redhat.com>
+Message-Id: <20261219-vdagent-v1-19-16c0418cff2d@redhat.com>
 References: <20261219-vdagent-v1-0-16c0418cff2d@redhat.com>
 In-Reply-To: <20261219-vdagent-v1-0-16c0418cff2d@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2108;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1752;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=ryezwUrnKIwlctwYMbp8PuepXsike8ELLl20lV71fSE=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrJoP23j9kwgof2y4zDK6of9T/FTnCsvYw6Z5GN
- 5iR/zLXTtqJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCayaD9gAKCRDa6OEJdZac
- 5f8QD/9emMw6e4jIDl4d1SYNmepWGmYv8WbjCvuJ32Z9bitHhdvmkX5iIWmmrkEvoVVeMiMQ9XZ
- h4x34OK9LZcJ7lnwKc5wlv9QuQK48pjrq2dPKK+8g8+pXAsrFhMu6Dmv7RlpkA2qtry2NcbvoZa
- 0VlNE2O934DSDV+TXcLAGhIw3WPQ3NNuF/UnCrie7q6VneBgc1PFyqXeON/HqApYx4u7gxG4NrL
- nnYrqW9mt4LgH6nCAbtsc02InAn8XeOfvupCIGbfPky20/CE5a23yq24BhJaxUJxbaUXf3tBq77
- aROZ3sv4R+zrxV5lpU3Z8T9siUvrLuOX0M6uRantdouOGikJezM3jqy8zknf8+ATj8P1nH6eLaF
- IUloi8wOQOfxmT+kW3l6SGlJOWAER4CtOqcYp9wAWXJ3A2gMchjtDMkgAAYtp23XCM13gcTaSgb
- ZC+Cz6HmQMxpe7OKDds+dlhRsbZ5qoCZ5CCjNPd2GbDMGwUF0EwyGu1O8SK1YL3JkixU5SLkJhu
- OTUOTiwRDmOn64PK8BPh2NahntzX0vwan86vVTbHAMVP3TqohcpXGebgh7UxctEs53qBN91mD9S
- A2DZFzI8B7wrIo13LUdXgubJ+rYkHe70ZMnul0PVBoOqrkiptLXjhck+PhFY5qACiphQzg8lgmH
- aNKwz8nzyMNAw/Q==
+ bh=uSYNPkUFwb77Q4T+lPbvJgfrC7k1m84jHumzgnjf+jw=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrJoP3DKamlKTjsfdjLqFSBBCdqp35BTT8u1BWM
+ 7DAKb6ilfKJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCayaD9wAKCRDa6OEJdZac
+ 5QuxD/oDVlud3Uz4001T3PH1mmfmpvbcXEWiVNALSJ6uRBFOeNzkr+ETrWHNvQMzxkv7SubUWlz
+ mEuDbGFQH2m3t9JLkwfIoBES8fDmsYny1NanNWIBczdeK9EBO0PPR0X0UGBC2Dgq0haYu+xp8A/
+ jNAnioWKjGQHn3UAOZlQf9Aa/LMmXcpWkJf+psU+QXuhNA6o6hi0gNHTr942vG7wJrabAe9hv+S
+ xLCUYnYIiR/+BYQc7m6MjJC8AtSDy9RFE7Y7UJoA6zXO2daUwwB2qKJEUw3OEb0h/ve8TgvdCyO
+ CigmIixNJB6y8i5OZg4J6ye0nSHQBCq4mpas4zjokUqO+gMysx0VsG811SIU8uQ35ZPdWsiLZE7
+ kJr8jq/EmtWll3uxmHgKrZp0LvDcsGRrQBTv89psjil2N0wU30fQ/KPTC1F10eqoqZMvYprXFh4
+ GvXgSMdaWbbsnrHYtaIFvaEX7Ju77k/n4CMZZL7cJbLwV0Y15+RNwQkVNWx9XWodiH38PYKTQcf
+ +UDqh8WsfAugZUcc39nC2LRdHYJF5sOOBXHai13eYfy+hh1vBxsANiC+oYyKZpE/RearJi9loOZ
+ 31VRSsRc/ikxFgzOz9P4ItQMz+IQiT6WfL0I0px0XUrSBy5WOLInUqioH+NZzaTVn/LyHGdy0Io
+ t8DfT68vwj5z4Xg==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -106,61 +106,54 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The chunk size, which sizes the chunk buffer, is guest-controlled and
-unbounded: an 8-byte chunk header can make QEMU allocate ~4GiB before any
-payload is even sent.
+VMSTATE_VBUFFER_ALLOC_UINT32() replaces msgbuf and xbuf without freeing
+the old buffers, and does not touch them at all when the loaded size is
+zero. A loadvm therefore leaks them, and can leave a stale msgbuf
+behind, which later trips the assert in vdagent_chr_write().
 
-The agent does not send chunks larger than VD_AGENT_MAX_DATA_SIZE
-(2 KiB). Reject chunks above VDAGENT_BUFFER_LIMIT (1 MiB) and reset the
-connection, as done for oversized messages.
+Release both buffers in a pre_load hook. Drop a pending protocol error
+as well: the loaded state carries its own in the protocol_error
+subsection, otherwise the port would be closed on resume for an error
+of the replaced state.
 
-Empty chunks are skipped as well, instead of reporting a spurious
-"message too small" error.
-
-Fixes: de74a22cc82d ("ui/vdagent: core infrastructure")
 AI-used-for: code
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- ui/vdagent.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ ui/vdagent.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/ui/vdagent.c b/ui/vdagent.c
-index f38f78893f78..86ea19453c41 100644
+index 4df9f94ccc9b..d93c1984fd99 100644
 --- a/ui/vdagent.c
 +++ b/ui/vdagent.c
-@@ -875,6 +875,13 @@ static int vdagent_chr_write(Chardev *chr, const uint8_t *buf, int len)
-             }
+@@ -1054,6 +1054,19 @@ static void vdagent_chr_class_init(ObjectClass *oc, const void *data)
+                                    set_migration_blocked);
+ }
  
-             assert(vd->msgbuf == NULL);
-+            if (vd->chunk.size > VDAGENT_BUFFER_LIMIT) {
-+                error_report("%s: chunk too large: %u > %u", __func__,
-+                             vd->chunk.size, (uint32_t)VDAGENT_BUFFER_LIMIT);
-+                vdagent_protocol_error(vd);
-+                break;
-+            }
-+            /* NULL for an empty chunk */
-             vd->msgbuf = g_malloc0(vd->chunk.size);
-         }
- 
-@@ -882,14 +889,16 @@ static int vdagent_chr_write(Chardev *chr, const uint8_t *buf, int len)
-         if (copy > len) {
-             copy = len;
-         }
--        memcpy(vd->msgbuf + vd->msgsize, buf, copy);
-+        if (vd->msgbuf) {
-+            memcpy(vd->msgbuf + vd->msgsize, buf, copy);
-+        }
-         vd->msgsize += copy;
-         buf += copy;
-         len -= copy;
- 
-         if (vd->msgsize == vd->chunk.size) {
-             trace_vdagent_recv_chunk(vd->chunk.size);
--            if (!vdagent_chr_recv_chunk(vd)) {
-+            if (vd->msgbuf && !vdagent_chr_recv_chunk(vd)) {
-                 vdagent_protocol_error(vd);
-                 break;
-             }
++static int pre_load(void *opaque)
++{
++    VDAgentChardev *vd = QEMU_VDAGENT_CHARDEV(opaque);
++
++    vdagent_reset_bufs(vd);
++    vdagent_reset_xbuf(vd);
++    /* set again by the protocol_error subsection, if present */
++    qemu_bh_cancel(vd->protocol_error_bh);
++    vd->protocol_error = false;
++
++    return 0;
++}
++
+ static int post_load(void *opaque, int version_id)
+ {
+     VDAgentChardev *vd = QEMU_VDAGENT_CHARDEV(opaque);
+@@ -1198,6 +1211,7 @@ static const VMStateDescription vmstate_vdagent = {
+     .name = "vdagent",
+     .version_id = 0,
+     .minimum_version_id = 0,
++    .pre_load = pre_load,
+     .post_load = post_load,
+     .subsections = (const VMStateDescription * const []) {
+         &vmstate_vdagent_protocol_error,
 
 -- 
 2.56.1.663.g77904e546de3
