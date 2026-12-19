@@ -1,43 +1,42 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1781606A32F
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 10:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D39606A32F
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 10:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cE8lyln8
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xWcTzGwy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xerRX-0005wE-IH; Sat, 19 Dec 2026 05:13:35 -0500
+	id 1xerRX-0005wC-F8; Sat, 19 Dec 2026 05:13:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lyndra@linux.alibaba.com>)
- id 1xerRF-0005jz-7v; Sat, 19 Dec 2026 05:13:18 -0500
+ id 1xerRE-0005jj-FK; Sat, 19 Dec 2026 05:13:16 -0500
 Received: from [115.124.30.100] (helo=out30-100.freemail.mail.aliyun.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lyndra@linux.alibaba.com>)
- id 1xerR6-0006hz-2R; Sat, 19 Dec 2026 05:13:16 -0500
+ id 1xerR6-0006O2-Pl; Sat, 19 Dec 2026 05:13:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1797675174; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To;
- bh=5V8BX9noKcjTfsA2IT42PVsKIZs1GrVem2AfM9rIG0I=;
- b=cE8lyln8r1T+jbMiaq7INc+axC1h0oTIeiN1DYKI/s95TRlpDIXbeOXliy3NnxteG+o4ajXxSaWC6kkX6SI42e471t1I1hneir+1HBZKuQmbZ03KVa6EIKH0e51ySgdIQJ1E8l+tB835ZX8Frs89FPTSO1TU8Z6cXuqjDjJ4eXw=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R181e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037026112;
+ t=1797675172; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To;
+ bh=faC17+p0zRE4nerFzlR7vEJOpdRGl/oADHBhvXZORKA=;
+ b=xWcTzGwygZ+L1IMwLiYFiTQtoW9TmnD5CMxuhEf65BVqV+b+6HBjfuNcQMnpDrklj9Lm6copcBAvfOZaQco4hNqaiqkV/GiSZwDEJjm2EuBDgAoz+ARdZhwxLMcJnBOySN1dVHIjaQpgwuJHV2AqX5PWQB1i5ZlKeSgIeVOgu+w=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R171e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033065142238;
  MF=lyndra@linux.alibaba.com; NM=1; PH=DS; RN=9; SR=0;
- TI=SMTPD_---0XHgY9bQ_1797675173; 
+ TI=SMTPD_---0XHgY9ag_1797675171; 
 Received: from ea134-sw06.eng.xrvm.cn(mailfrom:lyndra@linux.alibaba.com
- fp:SMTPD_---0XHgY9bQ_1797675173 cluster:ay36) by smtp.aliyun-inc.com;
- Sat, 19 Dec 2026 18:12:53 +0800
+ fp:SMTPD_---0XHgY9ag_1797675171 cluster:ay36) by smtp.aliyun-inc.com;
+ Sat, 19 Dec 2026 18:12:51 +0800
 From: TANG Tiancheng <lyndra@linux.alibaba.com>
-Date: Sat, 19 Dec 2026 18:12:48 +0800
-Subject: [PATCH RFC v2 7/9] target/riscv: Add 48-bit and 64-bit decoder
- dispatch
+Date: Sat, 19 Dec 2026 18:12:44 +0800
+Subject: [PATCH RFC v2 3/9] disas/riscv: Decode Zl instruction lengths
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-zl-master-v2-7-691207cdf9c6@linux.alibaba.com>
+Message-Id: <20261219-zl-master-v2-3-691207cdf9c6@linux.alibaba.com>
 References: <20261219-zl-master-v2-0-691207cdf9c6@linux.alibaba.com>
 In-Reply-To: <20261219-zl-master-v2-0-691207cdf9c6@linux.alibaba.com>
 To: qemu-devel@nongnu.org
@@ -49,11 +48,11 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Chao Liu <chao.liu@processmission.com>, 
  TANG Tiancheng <lyndra@linux.alibaba.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797675170; l=7443;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797675170; l=4501;
  i=lyndra@linux.alibaba.com; s=20250909; h=from:subject:message-id;
- bh=HtFMM0sIPSGwLWwLY7fveBXXk/wpiho2cwo2EgghXBo=;
- b=cZqwbEQVP9rSMQMvds1+KGMmhowOMFza0E+vZp13QzYvZ5B3kW4hSn3nd8KVcmLoRvpcHHgSg
- 4p6rxTRxm1bCYUxISVeoDpgg21P8D1M1qn3lbwRw7EaH/4Xb/otsbfS
+ bh=hpokHGdO9C/PxP/dxXOJifpkRNqAGUm6B9v+eIBjnXc=;
+ b=SCTJCv/D58+4LaeuoL4p5kjUQadEJDWwksXjUQLS92sOM2hlzc7utq3S8qcPbhVLlOU3vFboK
+ L4KbFeu5ifnDJJgycQYPlkCP3mU27OSA0ha1VD3xurdhXmcjjCF+wBb
 X-Developer-Key: i=lyndra@linux.alibaba.com; a=ed25519;
  pk=GQh4uOSLVucXGkaZfEuQ956CrYS14cn1TA3N8AiIjBw=
 X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.100 (deferred)
@@ -79,189 +78,142 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-31.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The dynamic decoder list stores callbacks taking a 32-bit encoding.
-Long instructions need callbacks that preserve all 48 or 64 bits.
+The Zl draft identifies long instructions from parcel A and determines
+their 48/64-bit length from parcel C.
 
-Store decoder descriptors in the list, with an instruction length and
-separate 32-bit and 64-bit callback types. Select entries by length before
-calling the matching callback.
+Read six bytes for 48-bit encodings and eight bytes for 64-bit
+encodings and reserved lengths. The disassembler does not yet decode
+instruction mnemonics for these encodings, so print "unknown".
+When opcode display is enabled, also print the full encoding in hexadecimal.
 
-Add empty 48-bit and 64-bit decodetree inputs and register their generated
-decoders when Zl is enabled.
+Link: https://github.com/riscv/riscv-long-instruction/blob/65c377a665feb29a4848384ad566a9873c5fd423/src/unpriv/zl.adoc
 
 Signed-off-by: TANG Tiancheng <lyndra@linux.alibaba.com>
 ---
- target/riscv/cpu.h           |  2 +-
- target/riscv/cpu_cfg.h       |  1 +
- target/riscv/insn48.decode   |  2 ++
- target/riscv/insn64.decode   |  2 ++
- target/riscv/meson.build     |  2 ++
- target/riscv/tcg/tcg-cpu.c   |  2 +-
- target/riscv/tcg/tcg-cpu.h   | 12 +++++++++---
- target/riscv/tcg/translate.c | 34 +++++++++++++++++++++++-----------
- 8 files changed, 41 insertions(+), 16 deletions(-)
+ disas/riscv.c              | 29 +++++++++++++++++++++++------
+ disas/riscv.h              |  4 ++--
+ target/riscv/insn_length.h | 11 +++++++++++
+ 3 files changed, 36 insertions(+), 8 deletions(-)
 
-diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
-index d815083364f7b54365bd6075916cd20ce4006d98..e645f9dab5f53e6c16979847d83d8cf7c6fd6f7d 100644
---- a/target/riscv/cpu.h
-+++ b/target/riscv/cpu.h
-@@ -592,7 +592,7 @@ struct ArchCPU {
-     GHashTable *user_options;
-     GHashTable *misa_ext_user_opts;
-     GHashTable *multi_ext_user_opts;
--    const GPtrArray *decoders;
-+    const GPtrArray *decoders; /* Enabled RISCVDecoder entries. */
- };
+diff --git a/disas/riscv.c b/disas/riscv.c
+index 5d65505deaa14bfd25887bddeff0098687b6621f..5d05e561d23bc71fc4b8fecafe624c53b8e67166 100644
+--- a/disas/riscv.c
++++ b/disas/riscv.c
+@@ -3489,17 +3489,21 @@ static GString *disasm_inst(rv_isa isa, uint64_t pc, rv_inst inst,
+     return format_inst(24, &dec, op);
+ }
  
- typedef struct RISCVCSR RISCVCSR;
-diff --git a/target/riscv/cpu_cfg.h b/target/riscv/cpu_cfg.h
-index d6db1cfb7cc4828fcb5cc6b4c674ee03148062c5..a35e186c2f1e2909fd31e05d30868c96884430cb 100644
---- a/target/riscv/cpu_cfg.h
-+++ b/target/riscv/cpu_cfg.h
-@@ -75,5 +75,6 @@ MATERIALISE_EXT_PREDICATE(xtheadmempair)
- MATERIALISE_EXT_PREDICATE(xtheadsync)
- MATERIALISE_EXT_PREDICATE(XVentanaCondOps)
- MATERIALISE_EXT_PREDICATE(xlrbr);
-+MATERIALISE_EXT_PREDICATE(zl)
+-#define INST_FMT_2 "%04x              "
+-#define INST_FMT_4 "%08x          "
++#define INST_FMT_2 "%04" PRIx64 "              "
++#define INST_FMT_4 "%08" PRIx64 "          "
++#define INST_FMT_6 "%012" PRIx64 "      "
++#define INST_FMT_8 "%016" PRIx64 "  "
  
+ static int
+ print_insn_riscv(bfd_vma memaddr, struct disassemble_info *info, rv_isa isa)
+ {
++    const RISCVCPUConfig *cfg = info->target_info;
+     bfd_byte packet[2];
+     rv_inst inst = 0;
+     size_t len = 2;
+     bfd_vma n;
+     int status;
++    bool zl = cfg && cfg->ext_zl;
+ 
+     /* Instructions are made of 2-byte packets in little-endian order */
+     for (n = 0; n < len; n += 2) {
+@@ -3514,7 +3518,10 @@ print_insn_riscv(bfd_vma memaddr, struct disassemble_info *info, rv_isa isa)
+         }
+         inst |= ((rv_inst) bfd_getl16(packet)) << (8 * n);
+         if (n == 0) {
+-            len = riscv_insn_len(inst);
++            /* Zl needs parcel C to determine a long instruction's length. */
++            len = zl && riscv_insn_is_long(inst) ? 6 : riscv_insn_len(inst);
++        } else if (zl && n == 4) {
++            len = riscv_zl_insn_length(inst >> 32);
+         }
+     }
+ 
+@@ -3526,14 +3533,24 @@ print_insn_riscv(bfd_vma memaddr, struct disassemble_info *info, rv_isa isa)
+         case 4:
+             (*info->fprintf_func)(info->stream, INST_FMT_4, inst);
+             break;
++        case 6:
++            (*info->fprintf_func)(info->stream, INST_FMT_6, inst);
++            break;
++        case 8:
++            (*info->fprintf_func)(info->stream, INST_FMT_8, inst);
++            break;
+         default:
+             g_assert_not_reached();
+         }
+     }
+ 
+-    g_autoptr(GString) str =
+-        disasm_inst(isa, memaddr, inst,
+-                    (const RISCVCPUConfig *)info->target_info);
++    /* Long instruction mnemonics are not decoded yet. */
++    if (len > 4) {
++        (*info->fprintf_func)(info->stream, "unknown");
++        return len;
++    }
++
++    g_autoptr(GString) str = disasm_inst(isa, memaddr, inst, cfg);
+     (*info->fprintf_func)(info->stream, "%s", str->str);
+ 
+     return len;
+diff --git a/disas/riscv.h b/disas/riscv.h
+index 4f1ffc4ae02fb1e5940e833ef972f80e28603a19..b49bcadab8e4fa1f32f28e1d5ed9035c5b55a359 100644
+--- a/disas/riscv.h
++++ b/disas/riscv.h
+@@ -11,7 +11,7 @@
+ 
+ /* types */
+ 
+-typedef uint32_t rv_inst;
++typedef uint64_t rv_inst;
+ typedef uint16_t rv_opcode;
+ 
+ /* enums */
+@@ -184,7 +184,7 @@ struct rv_opcode_data {
+ typedef struct {
+     const RISCVCPUConfig *cfg;
+     uint64_t  pc;
+-    uint64_t  inst;
++    rv_inst   inst;
+     int32_t   imm;
+     int32_t   imm1;
+     uint8_t   rd;
+diff --git a/target/riscv/insn_length.h b/target/riscv/insn_length.h
+index 3b0b6e74b20804a50431d7b4db9487a3bb4c33a7..6e2108626e3fdf5b0c3c6fcb56d8effd1ab06555 100644
+--- a/target/riscv/insn_length.h
++++ b/target/riscv/insn_length.h
+@@ -9,4 +9,15 @@ static inline int riscv_insn_len(uint16_t first_word)
+     return (first_word & 3) == 3 ? 4 : 2;
+ }
+ 
++static inline bool riscv_insn_is_long(uint16_t first_parcel)
++{
++    return (first_parcel & 0x1f) == 0x1f;
++}
++
++/* After parcel C, use 8 bytes for both 64-bit and reserved lengths. */
++static inline unsigned riscv_zl_insn_length(uint16_t third_parcel)
++{
++    return (third_parcel & 3) != 3 ? 6 : 8;
++}
++
  #endif
-diff --git a/target/riscv/insn48.decode b/target/riscv/insn48.decode
-new file mode 100644
-index 0000000000000000000000000000000000000000..6a1917e77157eeadb422ab813c4b123baa6cd584
---- /dev/null
-+++ b/target/riscv/insn48.decode
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+# RISC-V 48-bit instructions.
-diff --git a/target/riscv/insn64.decode b/target/riscv/insn64.decode
-new file mode 100644
-index 0000000000000000000000000000000000000000..5f8cbda4d0a1180e2f43e9c9b9196bf6df361ac8
---- /dev/null
-+++ b/target/riscv/insn64.decode
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+# RISC-V 64-bit instructions.
-diff --git a/target/riscv/meson.build b/target/riscv/meson.build
-index da1df1e74e60566e05740e804286aa034c9326e4..d9331d36a02606d99904be7f2d61b58610817ecf 100644
---- a/target/riscv/meson.build
-+++ b/target/riscv/meson.build
-@@ -2,6 +2,8 @@
- gen = [
-   decodetree.process('insn16.decode', extra_args: ['--static-decode=decode_insn16', '--insnwidth=16']),
-   decodetree.process('insn32.decode', extra_args: '--static-decode=decode_insn32'),
-+  decodetree.process('insn48.decode', extra_args: ['--static-decode=decode_insn48', '--insnwidth=48']),
-+  decodetree.process('insn64.decode', extra_args: ['--static-decode=decode_insn64', '--insnwidth=64']),
-   decodetree.process('xthead.decode', extra_args: '--static-decode=decode_xthead'),
-   decodetree.process('XVentanaCondOps.decode', extra_args: '--static-decode=decode_XVentanaCodeOps'),
-   decodetree.process('xmips.decode', extra_args: '--static-decode=decode_xmips'),
-diff --git a/target/riscv/tcg/tcg-cpu.c b/target/riscv/tcg/tcg-cpu.c
-index 5834ec1524f1616a8b18a4ce87a46441f8d9a815..35ac9140304c574e9d62b2de7dcd189bdb48980b 100644
---- a/target/riscv/tcg/tcg-cpu.c
-+++ b/target/riscv/tcg/tcg-cpu.c
-@@ -1264,7 +1264,7 @@ void riscv_tcg_cpu_finalize_dynamic_decoder(RISCVCPU *cpu)
-         if (decoder_table[i].guard_func &&
-             decoder_table[i].guard_func(&cpu->cfg)) {
-             g_ptr_array_add(dynamic_decoders,
--                            (gpointer)decoder_table[i].riscv_cpu_decode_fn);
-+                            (gpointer)&decoder_table[i]);
-         }
-     }
- 
-diff --git a/target/riscv/tcg/tcg-cpu.h b/target/riscv/tcg/tcg-cpu.h
-index a23716a5acf08070b63c3a0123c7dbba317ee5c0..5ec527df735a7e6f7cd4a07bcc2567eb4422aff4 100644
---- a/target/riscv/tcg/tcg-cpu.h
-+++ b/target/riscv/tcg/tcg-cpu.h
-@@ -30,13 +30,19 @@ extern const TCGCPUOps riscv_tcg_ops;
- 
- struct DisasContext;
- struct RISCVCPUConfig;
-+typedef bool (*riscv_cpu_decode32_fn)(struct DisasContext *, uint32_t);
-+typedef bool (*riscv_cpu_decode64_fn)(struct DisasContext *, uint64_t);
-+
- typedef struct RISCVDecoder {
-     bool (*guard_func)(const struct RISCVCPUConfig *);
--    bool (*riscv_cpu_decode_fn)(struct DisasContext *, uint32_t);
-+    unsigned insn_len; /* Instruction length in bytes. */
-+    union {
-+        riscv_cpu_decode32_fn decode32;
-+        /* Both 48-bit and 64-bit encodings use a uint64_t argument. */
-+        riscv_cpu_decode64_fn decode64;
-+    };
- } RISCVDecoder;
- 
--typedef bool (*riscv_cpu_decode_fn)(struct DisasContext *, uint32_t);
--
- extern const size_t decoder_table_size;
- 
- extern const RISCVDecoder decoder_table[];
-diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
-index 81be16646606946fab3e38d45364eddd0c45e608..1ddf17ab48fb6ab9c0802061f200a6bff71fda06 100644
---- a/target/riscv/tcg/translate.c
-+++ b/target/riscv/tcg/translate.c
-@@ -1241,15 +1241,20 @@ static uint32_t opcode_at(DisasContextBase *dcbase, target_ulong pc)
- /* Include decoders for factored-out extensions */
- #include "decode-XVentanaCondOps.c.inc"
- 
-+#include "decode-insn48.c.inc"
-+#include "decode-insn64.c.inc"
-+
- #define MAX_INSN_LEN  8
- 
- const RISCVDecoder decoder_table[] = {
--    { always_true_p, decode_insn32 },
--    { has_xmips_p, decode_xmips},
--    { has_xthead_p, decode_xthead},
--    { has_XVentanaCondOps_p, decode_XVentanaCodeOps},
--    { has_xlrbr_p, decode_xlrbr},
--    { has_xsf_p, decode_xsf },
-+    { always_true_p, 4, { .decode32 = decode_insn32 } },
-+    { has_xmips_p, 4, { .decode32 = decode_xmips } },
-+    { has_xthead_p, 4, { .decode32 = decode_xthead } },
-+    { has_XVentanaCondOps_p, 4, { .decode32 = decode_XVentanaCodeOps } },
-+    { has_xlrbr_p, 4, { .decode32 = decode_xlrbr } },
-+    { has_xsf_p, 4, { .decode32 = decode_xsf } },
-+    { has_zl_p, 6, { .decode64 = decode_insn48 } },
-+    { has_zl_p, 8, { .decode64 = decode_insn64 } },
- };
- 
- const size_t decoder_table_size = ARRAY_SIZE(decoder_table);
-@@ -1328,16 +1333,23 @@ static void decode_opc(CPURISCVState *env, DisasContext *ctx)
-         }
-         break;
-     case 4:
-+    case 6:
-+    case 8:
-         for (guint i = 0; i < ctx->decoders->len; ++i) {
--            riscv_cpu_decode_fn func = g_ptr_array_index(ctx->decoders, i);
--            if (func(ctx, (uint32_t)ctx->opcode)) {
-+            const RISCVDecoder *decoder = g_ptr_array_index(ctx->decoders, i);
-+            bool decoded;
-+
-+            if (decoder->insn_len != ctx->cur_insn_len) {
-+                continue;
-+            }
-+            decoded = ctx->cur_insn_len == 4 ?
-+                      decoder->decode32(ctx, (uint32_t)ctx->opcode) :
-+                      decoder->decode64(ctx, ctx->opcode);
-+            if (decoded) {
-                 return;
-             }
-         }
-         break;
--    case 6:
--    case 8:
--        break;
-     default:
-         g_assert_not_reached();
-     }
 
 -- 
 2.43.0
