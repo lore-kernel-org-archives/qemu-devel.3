@@ -1,42 +1,43 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D39606A32F
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 10:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E07606A32F
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 10:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xWcTzGwy
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tlCmfBji
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xerRX-0005wC-F8; Sat, 19 Dec 2026 05:13:35 -0500
+	id 1xerRV-0005tE-A4; Sat, 19 Dec 2026 05:13:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lyndra@linux.alibaba.com>)
- id 1xerRE-0005jj-FK; Sat, 19 Dec 2026 05:13:16 -0500
+ id 1xerRF-0005k0-Bv; Sat, 19 Dec 2026 05:13:18 -0500
 Received: from [115.124.30.100] (helo=out30-100.freemail.mail.aliyun.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lyndra@linux.alibaba.com>)
- id 1xerR6-0006O2-Pl; Sat, 19 Dec 2026 05:13:16 -0500
+ id 1xerR7-0006u2-Ec; Sat, 19 Dec 2026 05:13:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1797675172; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To;
- bh=faC17+p0zRE4nerFzlR7vEJOpdRGl/oADHBhvXZORKA=;
- b=xWcTzGwygZ+L1IMwLiYFiTQtoW9TmnD5CMxuhEf65BVqV+b+6HBjfuNcQMnpDrklj9Lm6copcBAvfOZaQco4hNqaiqkV/GiSZwDEJjm2EuBDgAoz+ARdZhwxLMcJnBOySN1dVHIjaQpgwuJHV2AqX5PWQB1i5ZlKeSgIeVOgu+w=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R171e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033065142238;
+ t=1797675175; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To;
+ bh=Rj+70fFjpK3uyd3VQ3uzzp3vFImEJ9gdsP4gNAztPKc=;
+ b=tlCmfBji6Pjl4Qs8X+uIsvoncGbEak7N0FECyCQnYNe/rL9RWqZSMd4K3JKXDDgpEvda6XwUESmqgZXU6jbriBxcdHxDmdJPLhX0FF0eo0rESqnrmjksrX6uXOJ/qLtAgWCm4MSvCUU7aQZ7NFSHJDhlUHTQVCd6oo8V0P0Yh70=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R791e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033071064103;
  MF=lyndra@linux.alibaba.com; NM=1; PH=DS; RN=9; SR=0;
- TI=SMTPD_---0XHgY9ag_1797675171; 
+ TI=SMTPD_---0XHgY9bd_1797675174; 
 Received: from ea134-sw06.eng.xrvm.cn(mailfrom:lyndra@linux.alibaba.com
- fp:SMTPD_---0XHgY9ag_1797675171 cluster:ay36) by smtp.aliyun-inc.com;
- Sat, 19 Dec 2026 18:12:51 +0800
+ fp:SMTPD_---0XHgY9bd_1797675174 cluster:ay36) by smtp.aliyun-inc.com;
+ Sat, 19 Dec 2026 18:12:54 +0800
 From: TANG Tiancheng <lyndra@linux.alibaba.com>
-Date: Sat, 19 Dec 2026 18:12:44 +0800
-Subject: [PATCH RFC v2 3/9] disas/riscv: Decode Zl instruction lengths
+Date: Sat, 19 Dec 2026 18:12:50 +0800
+Subject: [PATCH RFC v2 9/9] tests/tcg/riscv: Check Zl instruction fetches
+ and halfword alignment
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-zl-master-v2-3-691207cdf9c6@linux.alibaba.com>
+Message-Id: <20261219-zl-master-v2-9-691207cdf9c6@linux.alibaba.com>
 References: <20261219-zl-master-v2-0-691207cdf9c6@linux.alibaba.com>
 In-Reply-To: <20261219-zl-master-v2-0-691207cdf9c6@linux.alibaba.com>
 To: qemu-devel@nongnu.org
@@ -48,11 +49,11 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Chao Liu <chao.liu@processmission.com>, 
  TANG Tiancheng <lyndra@linux.alibaba.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797675170; l=4501;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797675170; l=7575;
  i=lyndra@linux.alibaba.com; s=20250909; h=from:subject:message-id;
- bh=hpokHGdO9C/PxP/dxXOJifpkRNqAGUm6B9v+eIBjnXc=;
- b=SCTJCv/D58+4LaeuoL4p5kjUQadEJDWwksXjUQLS92sOM2hlzc7utq3S8qcPbhVLlOU3vFboK
- L4KbFeu5ifnDJJgycQYPlkCP3mU27OSA0ha1VD3xurdhXmcjjCF+wBb
+ bh=MkynwCgpaa2Trp157deC4PHvGHKUnCah5FQjicR2Kxo=;
+ b=QwbRoNl8uWwLBJ0VkuzFuBab7kdnk1Uv/eyx3cUFoilZH0BaOamdQFCvkbPKlRDmu7eQoTsBy
+ fRGrF344Wx9ATbYST9/oHgqcFb0CuVkXQ1WtuxvlwdUFdAeboQTZOmC
 X-Developer-Key: i=lyndra@linux.alibaba.com; a=ed25519;
  pk=GQh4uOSLVucXGkaZfEuQ956CrYS14cn1TA3N8AiIjBw=
 X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.100 (deferred)
@@ -78,142 +79,310 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-31.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Zl draft identifies long instructions from parcel A and determines
-their 48/64-bit length from parcel C.
+Use unsupported custom encodings to distinguish illegal instruction
+exceptions after a complete fetch from instruction access faults
+when PMP denies access to a required parcel.
 
-Read six bytes for 48-bit encodings and eight bytes for 64-bit
-encodings and reserved lengths. The disassembler does not yet decode
-instruction mnemonics for these encodings, so print "unknown".
-When opcode display is enabled, also print the full encoding in hexadecimal.
+Check complete 6-byte and 8-byte fetches within a page and instruction
+access faults when a fetch crosses into a non-executable page. Verify
+that read-ahead does not cause premature instruction access faults
+when PMP permissions differ within a page.
 
-Link: https://github.com/riscv/riscv-long-instruction/blob/65c377a665feb29a4848384ad566a9873c5fd423/src/unpriv/zl.adoc
+Disable C and Zca to verify that Zl provides IALIGN=16 independently
+of compressed instruction support.
 
+AI-used-for: tests
 Signed-off-by: TANG Tiancheng <lyndra@linux.alibaba.com>
 ---
- disas/riscv.c              | 29 +++++++++++++++++++++++------
- disas/riscv.h              |  4 ++--
- target/riscv/insn_length.h | 11 +++++++++++
- 3 files changed, 36 insertions(+), 8 deletions(-)
+ MAINTAINERS                          |   1 +
+ tests/tcg/riscv/test-zl.S            | 221 +++++++++++++++++++++++++++++++++++
+ tests/tcg/riscv32/system/meson.build |   7 ++
+ tests/tcg/riscv64/system/meson.build |   7 ++
+ 4 files changed, 236 insertions(+)
 
-diff --git a/disas/riscv.c b/disas/riscv.c
-index 5d65505deaa14bfd25887bddeff0098687b6621f..5d05e561d23bc71fc4b8fecafe624c53b8e67166 100644
---- a/disas/riscv.c
-+++ b/disas/riscv.c
-@@ -3489,17 +3489,21 @@ static GString *disasm_inst(rv_isa isa, uint64_t pc, rv_inst inst,
-     return format_inst(24, &dec, op);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9d7a5e9ffc0f3cb3ce042e9481437e8842e8d3ef..ab5dee972d5967152353a6123d1ce5dbf2eb408f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -382,6 +382,7 @@ F: include/hw/riscv/
+ F: common-user/host/riscv*
+ F: tests/functional/riscv32
+ F: tests/functional/riscv64
++F: tests/tcg/riscv/
+ F: tests/tcg/riscv32/
+ F: tests/tcg/riscv64/
+ F: tests/qtest/iommu-riscv-test.c
+diff --git a/tests/tcg/riscv/test-zl.S b/tests/tcg/riscv/test-zl.S
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d31444a8250c669f45d1ace3abbeedd614074ec
+--- /dev/null
++++ b/tests/tcg/riscv/test-zl.S
+@@ -0,0 +1,221 @@
++/*
++ * Zl lengths, required fetches and IALIGN=16 with C/Zca disabled.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++    .option norvc
++    .option norelax
++    .text
++    .balign 4096
++    .global _start
++
++    /* s0: faulting PC; s1: cause; s2: tval; s3: resume PC. */
++    .macro expect_exception cause, offset=0
++    li s1, \cause
++    lla s3, 1f
++    jalr zero, \offset(s0)
++1:
++    .endm
++
++_start:
++    lla t0, trap_handler
++    csrw mtvec, t0
++    csrw mie, zero
++    li s4, 0
++    csrr t0, misa
++    andi t0, t0, 4
++    bnez t0, failed
++
++    /*
++     * Lock two read-only PMP regions so they also apply in M-mode:
++     * the last word of one page (NA4) and a separate 4 KiB page (NAPOT).
++     * Allow S-mode access everywhere else.
++     */
++    lla t0, noexec_word
++    srli t0, t0, 2
++    csrw pmpaddr0, t0
++    lla t0, noexec_page
++    srli t0, t0, 2
++    ori t0, t0, (4096 / 8 - 1)
++    csrw pmpaddr1, t0
++    li t0, -1
++    csrw pmpaddr2, t0
++    li t0, 0x1f9991             /* RWX NAPOT, locked R NAPOT, locked R NA4 */
++    csrw pmpcfg0, t0
++
++    /*
++     * These CPUs do not implement this 48-bit custom encoding, so a
++     * complete fetch leads to an illegal instruction exception.
++     * Fetching parcel D would instead cause an instruction access fault.
++     */
++    lla s0, page_tail
++#if __riscv_xlen == 64
++    li s2, 0x5a692468005f
++#else
++    li s2, 0x2468005f
++#endif
++    expect_exception 2
++
++    /* Change only C. Both 64-bit and reserved lengths require D. */
++    lla s2, noexec_page
++    li t0, 0x5a63
++    sh t0, 4(s0)
++    fence.i
++    expect_exception 1
++    li t0, 0x5a7f
++    sh t0, 4(s0)
++    fence.i
++    expect_exception 1
++
++    /* Move A and B forward by two bytes so that C faults instead. */
++    addi s0, s0, 2
++    li t0, 0x2468005f
++    sw t0, 0(s0)
++    fence.i
++    expect_exception 1
++
++    /* The ADDI must execute before fetching the protected word. */
++    lla s0, noexec_word
++    mv s2, s0
++    li a0, 0
++    expect_exception 1, -4
++    li t0, 1
++    bne a0, t0, failed
++
++    lla s0, insn64
++#if __riscv_xlen == 64
++    li s2, 0x9abc5a632468005f
++#else
++    li s2, 0x2468005f
++#endif
++    expect_exception 2
++
++    /* JAL and a word-aligned BEQ must reach halfword targets. */
++    jal zero, half_jal
++    j failed
++    .balign 4, 0
++    .2byte 0
++half_jal:
++    j branch_entry
++    .balign 4, 0
++branch_entry:
++    beq zero, zero, half_branch
++    j failed
++    .balign 4, 0
++    .2byte 0
++half_branch:
++    lla t0, half_return
++    andi t1, t0, 3
++    li t2, 2
++    bne t1, t2, failed
++    csrw mepc, t0
++    csrr t1, mepc
++    bne t0, t1, failed
++    li t1, 0x1800
++    csrs mstatus, t1
++    mret
++    .balign 4, 0
++    .2byte 0
++half_return:
++    lla s0, compressed
++    li s2, 1
++    expect_exception 2
++
++    /* Check the same reserved encoding in M-mode and S-mode. */
++    lla s0, insn_reserved
++#if __riscv_xlen == 64
++    li s2, 0x9abc5a7f2468005f
++#else
++    li s2, 0x2468005f
++#endif
++    expect_exception 2
++    li t0, 8
++    bne s4, t0, failed
++
++    lla t0, supervisor_trap_handler
++    csrw stvec, t0
++    li t0, 4
++    csrw medeleg, t0
++    csrw mepc, s0
++    li t0, 0x1800
++    csrc mstatus, t0
++    li t0, 0x800
++    csrs mstatus, t0
++    mret
++
++    .balign 4, 0
++trap_handler:
++    csrr t0, mcause
++    bne t0, s1, failed
++    csrr t0, mepc
++    bne t0, s0, failed
++    csrr t0, mtval
++    bne t0, s2, failed
++    addi s4, s4, 1
++    csrw mepc, s3
++    mret
++
++    .balign 4, 0
++supervisor_trap_handler:
++    csrr t0, scause
++    bne t0, s1, failed
++    csrr t0, sepc
++    bne t0, s0, failed
++    csrr t0, stval
++    bne t0, s2, failed
++    j passed
++
++    /* Use the custom opcode group (inst[6:5] = 10) on a generic CPU. */
++insn64:
++    .2byte 0x005f, 0x2468, 0x5a63, 0x9abc
++insn_reserved:
++    .2byte 0x005f, 0x2468, 0x5a7f, 0x9abc
++compressed:
++    .2byte 0x0001, 0
++
++    .balign 4, 0
++passed:
++    li a0, 4
++    lla a1, pass
++    .balign 16
++    slli zero, zero, 31
++    ebreak
++    srai zero, zero, 7
++    li a0, 0
++    j exit
++failed:
++    li a0, 1
++exit:
++    lla a1, semiargs
++#if __riscv_xlen == 64
++    sd a0, 8(a1)
++#else
++    sw a0, 4(a1)
++#endif
++    li a0, 0x20
++    .balign 16
++    slli zero, zero, 31
++    ebreak
++    srai zero, zero, 7
++    j .
++
++    .org 0x1000 - 8
++    addi a0, zero, 1
++noexec_word:
++    nop
++
++    .org 0x2000 - 6
++page_tail:
++    .2byte 0x005f, 0x2468, 0x5a69
++noexec_page:
++    .2byte 0x9abc
++
++    .data
++    .balign 8
++semiargs:
++#if __riscv_xlen == 64
++    .dword 0x20026, 0
++#else
++    .word 0x20026, 0
++#endif
++pass:
++    .asciz "Zl PASS\n"
+diff --git a/tests/tcg/riscv32/system/meson.build b/tests/tcg/riscv32/system/meson.build
+index 117ae6fbce4a0e26fea242a2a86fc7f6ecb448a4..d910c1d398fc299e93cd1c42d5520e6ca489b3fa 100644
+--- a/tests/tcg/riscv32/system/meson.build
++++ b/tests/tcg/riscv32/system/meson.build
+@@ -22,6 +22,13 @@ tests += {
+   },
  }
  
--#define INST_FMT_2 "%04x              "
--#define INST_FMT_4 "%08x          "
-+#define INST_FMT_2 "%04" PRIx64 "              "
-+#define INST_FMT_4 "%08" PRIx64 "          "
-+#define INST_FMT_6 "%012" PRIx64 "      "
-+#define INST_FMT_8 "%016" PRIx64 "  "
- 
- static int
- print_insn_riscv(bfd_vma memaddr, struct disassemble_info *info, rv_isa isa)
- {
-+    const RISCVCPUConfig *cfg = info->target_info;
-     bfd_byte packet[2];
-     rv_inst inst = 0;
-     size_t len = 2;
-     bfd_vma n;
-     int status;
-+    bool zl = cfg && cfg->ext_zl;
- 
-     /* Instructions are made of 2-byte packets in little-endian order */
-     for (n = 0; n < len; n += 2) {
-@@ -3514,7 +3518,10 @@ print_insn_riscv(bfd_vma memaddr, struct disassemble_info *info, rv_isa isa)
-         }
-         inst |= ((rv_inst) bfd_getl16(packet)) << (8 * n);
-         if (n == 0) {
--            len = riscv_insn_len(inst);
-+            /* Zl needs parcel C to determine a long instruction's length. */
-+            len = zl && riscv_insn_is_long(inst) ? 6 : riscv_insn_len(inst);
-+        } else if (zl && n == 4) {
-+            len = riscv_zl_insn_length(inst >> 32);
-         }
-     }
- 
-@@ -3526,14 +3533,24 @@ print_insn_riscv(bfd_vma memaddr, struct disassemble_info *info, rv_isa isa)
-         case 4:
-             (*info->fprintf_func)(info->stream, INST_FMT_4, inst);
-             break;
-+        case 6:
-+            (*info->fprintf_func)(info->stream, INST_FMT_6, inst);
-+            break;
-+        case 8:
-+            (*info->fprintf_func)(info->stream, INST_FMT_8, inst);
-+            break;
-         default:
-             g_assert_not_reached();
-         }
-     }
- 
--    g_autoptr(GString) str =
--        disasm_inst(isa, memaddr, inst,
--                    (const RISCVCPUConfig *)info->target_info);
-+    /* Long instruction mnemonics are not decoded yet. */
-+    if (len > 4) {
-+        (*info->fprintf_func)(info->stream, "unknown");
-+        return len;
-+    }
++tests += {
++  '../riscv/test-zl.S': {
++    'cflags': cflags + ['-march=rv32i_zicsr_zifencei'],
++    'qemu_args': ['-cpu', 'rv32,x-zl=true,c=false,zca=false', qemu_args],
++  },
++}
 +
-+    g_autoptr(GString) str = disasm_inst(isa, memaddr, inst, cfg);
-     (*info->fprintf_func)(info->stream, "%s", str->str);
- 
-     return len;
-diff --git a/disas/riscv.h b/disas/riscv.h
-index 4f1ffc4ae02fb1e5940e833ef972f80e28603a19..b49bcadab8e4fa1f32f28e1d5ed9035c5b55a359 100644
---- a/disas/riscv.h
-+++ b/disas/riscv.h
-@@ -11,7 +11,7 @@
- 
- /* types */
- 
--typedef uint32_t rv_inst;
-+typedef uint64_t rv_inst;
- typedef uint16_t rv_opcode;
- 
- /* enums */
-@@ -184,7 +184,7 @@ struct rv_opcode_data {
- typedef struct {
-     const RISCVCPUConfig *cfg;
-     uint64_t  pc;
--    uint64_t  inst;
-+    rv_inst   inst;
-     int32_t   imm;
-     int32_t   imm1;
-     uint8_t   rd;
-diff --git a/target/riscv/insn_length.h b/target/riscv/insn_length.h
-index 3b0b6e74b20804a50431d7b4db9487a3bb4c33a7..6e2108626e3fdf5b0c3c6fcb56d8effd1ab06555 100644
---- a/target/riscv/insn_length.h
-+++ b/target/riscv/insn_length.h
-@@ -9,4 +9,15 @@ static inline int riscv_insn_len(uint16_t first_word)
-     return (first_word & 3) == 3 ? 4 : 2;
+ if 'qemu-system-riscv32' in emulators
+   tcg_tests += {
+     'riscv32-softmmu': {
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index 9edab1fd7ad0f4d1536677a84819ca2b6e878278..7bd623faa814ec3506c15b5ad26e8762864a47ee 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -88,6 +88,13 @@ tests += {
+   }
  }
  
-+static inline bool riscv_insn_is_long(uint16_t first_parcel)
-+{
-+    return (first_parcel & 0x1f) == 0x1f;
++tests += {
++  '../riscv/test-zl.S': {
++    'cflags': cflags + ['-march=rv64i_zicsr_zifencei', '-mabi=lp64'],
++    'qemu_args': ['-cpu', 'rv64,x-zl=true,c=false,zca=false', qemu_args],
++  },
 +}
 +
-+/* After parcel C, use 8 bytes for both 64-bit and reserved lengths. */
-+static inline unsigned riscv_zl_insn_length(uint16_t third_parcel)
-+{
-+    return (third_parcel & 3) != 3 ? 6 : 8;
-+}
-+
- #endif
+ if 'qemu-system-riscv64' in emulators
+   tcg_tests += {
+     'riscv64-softmmu': {
 
 -- 
 2.43.0
