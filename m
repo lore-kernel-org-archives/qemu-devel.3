@@ -1,96 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE42606A331
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07681606A32D
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 05:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BOsZXMe8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0li1oMhf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xemtn-0004ov-Mk; Sat, 19 Dec 2026 00:22:27 -0500
+	id 1xenAD-0006fV-Ad; Sat, 19 Dec 2026 00:39:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xemtl-0004ok-VA
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 00:22:25 -0500
-Received: from mail-pg1-x533.google.com ([2607:f8b0:4864:20::533])
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xenAB-0006f9-5e
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 00:39:23 -0500
+Received: from mail-dy2-x02.google.com ([2607:f8b0:4864:36::2])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xemtk-0000Cb-5M
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 00:22:25 -0500
-Received: by mail-pg1-x533.google.com with SMTP id
- 41be03b00d2f7-ce1a8387e58so2320608a12.0
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 21:22:23 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xenA9-0006X0-GX
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 00:39:22 -0500
+Received: by mail-dy2-x02.google.com with SMTP id
+ 5a478bee46e88-33e5ae86ff2so498922eec.0
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 21:39:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797657743; x=1798262543; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Zg5GaLYlkIcegDOiAP1puPgkb1ACRG8K4+cfFUStwqQ=;
- b=BOsZXMe8yFx4IN1l8NuUX6UvSS3pP/oB1bkop3YTHF1xVIYjj6ffrPqUk79J1tG73a
- 0yMk6U7M6uAiaFpZfK9SCHMbtbZr+HvUDADQ43A890VFrSw0wSCKBQ0EQFJdwUq/CBg/
- WEGcysTDa/tQHbXvFXdcI/Q3ceLba8N/hGb0Xw5YvzR5iUNr8eA7AA1DUcs/RwKsP+PJ
- b635HhmIioZ1UUhoO+/enHUtvT/tw0nRXfxrezXCUSAyYLHiK39aocinIiojwWINY6iW
- nnHcCb2Zc6gBEKbm+oN/EbMzJ0SPsRYbOtjshNIWYaZef0cTSnqSK21VxSi41W8d/cLq
- 26nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797657743; x=1798262543;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:cc:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797658760; x=1798263560; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Zg5GaLYlkIcegDOiAP1puPgkb1ACRG8K4+cfFUStwqQ=;
- b=CiM9FPZnuh65xTvuXkXl3asKSSvcNUGxULfJnAyLtVulEWHfHH4/A6sDVfWtdC0jmU
- l8fUtYwKypxrCaVE6Q5WrHm/zCspl9Xt7X3/XHCsowXuS7aQZulMwjLPwmW50Z25i4S9
- dfRTuBh6BsH85c7QNmI4V8o7SlU+ewCnJie73dk7J2RKSoxL6nUL4lRNUVUfTvz3kblF
- HIKW2nHP0DvG89gX031CRgDtEQjjJRvVo4IXqt93Zs/Dzdsvhji/BxF6syNo0g7oglua
- Q0IRuQCG7ZrCqL7CAYws2KSc2fPIrMEmoXn/f6oRvwqAI+HVrUuHTTGhQsDvNEKpAQHs
- 85rg==
+ bh=UbIfgSRCMILAVjrt6t1zFhfkeDBlkggGbD1QVyaRAzs=;
+ b=0li1oMhfUWcV5IVRGn1nJOy4I/JeBWeJ8rTKAPmnDnTlfqIezPGBBPP4V2ABHZSSIC
+ DeYNwrqH5vZHC5FNYwOHolfTZ2OwvUuV2LIeNf8yti5yeMQC4eJoHeltl5fzniEDjmBH
+ EwlUZgRFszA/CI1Z+soAW/zOFbsqbnIJzwffQjJIdC2NiUf6jHE0vZW+BkIfZX3Gonw6
+ 1hupE38ppdsznTenRRjNt+ExGGjgJUwGlQHG5HUG93FWa5pzgxj7WHa+E8YeEwwWcw/l
+ MMKj0NgdKyWHfRsDtBrYGenkp8fZt5R7y5EajG2p1AbKYfgO0lSNOgHTvXwLxI6YV4so
+ ehvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797658760; x=1798263560;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=UbIfgSRCMILAVjrt6t1zFhfkeDBlkggGbD1QVyaRAzs=;
+ b=cMzvjCryEUf8NA35iDqo5RVYYCgOYyEsGpwWexI3DhEu64NxoXxrb3MUKW+0M1VGvv
+ XKHpzLf8PnnRYj4UxitZLVhm7XIDVvjdn+8htUgKwcyHcGR+gXuPYtc2skflNne3flsV
+ vtfmOPXVA6vkBs5W4B3/dElMUpMOVbjzOX3JAQH3v/DtPdmdpQZsJAehX5D+ZSqynY86
+ ud1xybLR6EYr0MW5fQScseyn4uoa9OR3WdfJmkPRDvghJRncuVyQIOV9pLJhCfgm5ah1
+ rz7P+uwLxt/xb0MJQ5CP8e9JspsN0xhCOdD6P/vWSNj0QZI3byZpaZdAnOffKAqfYpu9
+ tIIA==
 X-Forwarded-Encrypted: i=1;
- AL+hErE6HT0Dw8EZ+XIHoNpIJ9OViGOx8XOjWTHQt/So53sEaMDZQHKHpzrh4mjW8vWh4s8N/SKy6Iq5KTch@nongnu.org
-X-Gm-Message-State: AB4q+uHDjdge3f2FXlaJHG72YpOQ/7dRXp20gSqEd8U5itxTBe4xnnp7
- 6LESiNVtplKIXQVfeQK3440FWkc9yTXw4uluwt8FoQgvCS9ZqoWnkRr5CTalIj0AfYs=
-X-Gm-Gg: AZFdTZfqgprkaAOUlBmHeAUGfOi5jePHofGcVJip7iTJdYsWM2OuNhdCc1XZi1HqZsp
- 3rDYHQDCPXK+QYm03DJq1fTvyZG25JlFobsq1aeGyK8L91cnkZYDS1M9nk5gMS2V/tX0yeVNcHV
- M/tleOOyqBjUposVo2jLcmRFMBk/c1p093pP96jfHk2tPEZkiKh3WVus39bU5W1d9bEd5KfD9r/
- hiDwAAjJtwPFc877Hq9OaIssEry8X7b+mDoDuIAHb2Ejsq+C9U+uLUTaVrKCLn1A/rM/cKep27l
- E6odUVAwf3rrBpW+HhWwSDHsn8ln7YgJ2GmYW09sqf64CZJtZJtoYOK6WjbD94afcm/g/rMGAxc
- PsULfnho4dQAQNge0ocVxfPBUXKBlWPNaVV7rFL9qUB6OCLrMZqNz4vCqug0wSPpOobQW0jiTZb
- qrI66p5fHlNrijt3iqaOjrtnEUbPKwgt2CjfHXQYqylrsPas7E6lyOxiukeYFNUseodKa/lAiX7
- GGkbyvUDYyEfur55d6siBhWBzJdoZ528JbCfNPY2P+DRC3hGFOlRW/WE8fGA2+ZVT5rlOzgQnxP
- GQ258Ciu9qcluD2sf2zyhZkoXDI1dDs+WbAQzyw6LvvAQexiRPmhRgQkD1+akxo5Y16tI1aGu8s
- IcpvGjg==
-X-Received: by 2002:a17:90b:52c3:b0:3ab:a3ee:33ad with SMTP id
- 98e67ed59e1d1-3b9b3abc6d1mr674992a91.22.1797657742498; 
- Fri, 18 Dec 2026 21:22:22 -0800 (PST)
-Received: from [10.40.4.77] ([203.56.80.46]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98c4f5ffdsm3952871a91.3.2026.12.18.21.22.18
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 18 Dec 2026 21:22:22 -0800 (PST)
-Message-ID: <7b1364ca-5b8e-46c3-9279-af783b3e5f5d@linaro.org>
-Date: Sat, 19 Dec 2026 16:22:15 +1100
+ AL+hErF7AAM0+M8YD1DpkcoOor6pic7O5p8beEzJ7VsNnvmncTyODxiGdR+GgzLPXCTr9PzZcbtCEHW1Vyj0@nongnu.org
+X-Gm-Message-State: AB4q+uH5CpyA3Srok914XDnE51ZGMrcp7HVreJH93t7PLYP2wNofnVJw
+ hlZxAJwwQ62Rc/o8Dmxe+CsEk5yOHAeYtnlaNN4wCRSp52+DPe5fHeLJ
+X-Gm-Gg: AZFdTZdGpO8C4NxEiVAernF4NhZcTwqEri0dTeHA23Entk13aC+UETrnJttkQuGgTK1
+ GrzZm3IYEPerrxrUK3Q2PuvF2oOrqIFXfgB1dlpEHq4nd03S9vLk0qKr7fsyCd3xYPulKip+/cg
+ SLrUiQULMPmk7Mw8SEZJjTiwegIKbBlT2Zv5tdr+S8UFf8CU1gFkRir/KVhl35ngYvS09TqJyrm
+ a10o8FB8hORHygqgNVBsN/MWz/YFYsV0ehT+Chb3OFmyuFMzR6HSoqSWSH0psTnW2WUuHBE5aIH
+ 3CYL0Z7aebsBZoJVN/KvvvQA28hHJ10SM9YUGerAdTJN/eJbybok49Q6BgfboLcuHhl1h2QLFlR
+ kSRd/eclHkk+vyrkHHTDx7U7lwh+IRX61nKqP2+VDiVsITXBpGg1QNAZLjYgEJAioGyb04a/48d
+ dGsswWeai4AXMW8hj2eNqkHJMWEM0V1VGerG3b6NTYIpPsOCX2liR6phJERL4DBa/O8dCLGvNHT
+ BiZhncy9lZPCvZKON2zAzGoTTwkpP4sx27KuofbjftlAIjfIDZUR9nEXziWRkjYLTwVpgK/CHuW
+ 5ZxAs28BE4T0CnXEaJGueut83kD2Ys8tiAJEocAQDXYZTjgkqzPjKVHW/MpEwRjEMZ747FEmP6T
+ n13N6mhobVUbpd0ywcxM4eQY=
+X-Received: by 2002:a05:7300:1155:10b0:387:3dd4:e79 with SMTP id
+ 5a478bee46e88-38a9cfe677bmr536044eec.26.1797658759568; 
+ Fri, 18 Dec 2026 21:39:19 -0800 (PST)
+Received: from world ([108.181.4.107]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a9a3927a5sm2381335eec.22.2026.12.18.21.39.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 21:39:19 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Cc: Zixin Wang <w1355457260@gmail.com>, qemu-devel@nongnu.org,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Bin Meng <bmeng.cn@gmail.com>, qemu-block@nongnu.org,
+ Chao Liu <chao.liu@processmission.com>
+Subject: Re: [PATCH] hw/sd: sdhci: allow ADMA without SDMA capability
+Date: Fri, 18 Dec 2026 21:39:08 -0800
+Message-ID: <20261219053908.58150-1-w1355457260@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179765258413.2102512.15861663595813537041.b4-review@b4>
+References: <20261218124949.382031-1-w1355457260@gmail.com>
+ <179765258413.2102512.15861663595813537041.b4-review@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL v2 0/7] Hppa 715 updates
-To: Helge Deller <deller@kernel.org>, qemu-devel@nongnu.org
-Cc: Gerd Hoffmann <kraxel@redhat.com>, Mr Lalley <mr_lalley@yahoo.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Helge Deller <deller@gmx.de>,
- BALATON Zoltan <balaton@eik.bme.hu>, Keith Monahan <keith@techtravels.org>
-References: <20261218140815.17593-1-deller@kernel.org>
-From: Richard Henderson <richard.henderson@linaro.org>
-Content-Language: en-US
-In-Reply-To: <20261218140815.17593-1-deller@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::533;
- envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x533.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:36::2;
+ envelope-from=w1355457260@gmail.com; helo=mail-dy2-x02.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -104,47 +104,24 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/19/26 01:08, Helge Deller wrote:
-> From: Helge Deller<deller@gmx.de>
-> 
-> The following changes since commit 88504569ca0b866453260fbc01f7990bbbf40b47:
-> 
->    Update version for v11.2.0 release (2026-12-16 19:23:46 +1100)
-> 
-> are available in the Git repository at:
-> 
->    https://github.com/hdeller/qemu-hppa.git tags/hppa-715-updates-pull-request
-> 
-> for you to fetch changes up to 61a6e9bc1f93f17ea73ff71be1506da00d0116aa:
-> 
->    hw/misc: Harmony sound registers now handled by harmony driver (2026-12-18 14:57:17 +0100)
-> 
-> ----------------------------------------------------------------
-> HP-PARISC machine updates
-> 
-> Improve the emulation of the 716/64 machine, by:
-> - added Harmony sound emulation to LASI controller on 715 and B160L machines
-> - let hard disc show up as SEAGATE ST12400N to ease HP-UX 9.05 installation
-> - CPU will show up with 64 MHz instead of 250 MHz clock
-> 
-> Thanks to Keith Monahan who contributed the Harmony sound card emulation and
-> idea for the Seagate hard disc, and to Craig Lalley who provided the patches
-> and ideas around the CPU clock improvements.
-> 
-> v2:
-> - fixed small build problem in trace function in patch #4 (harmony driver)
-> - fixed AI tag as suggested by BALATON Zoltan
-> - added harmony files to MAINTAINERS file
+Hi Anirudh,
 
-Applied, thanks.
+Thanks for testing this on real hardware.  I am working on the K3 IOMMU
+part and was testing on our organization's downstream branch,
+https://github.com/processmission/qemu, where I ran into the capareg
+issue: 0x112834b4 (ADMA2 set, SDMA clear).  Since you read that register
+on a real k3-pico-itx board and did not see this value, it looks like our
+downstream implementation is wrong.  I will withdraw this patch.
 
-r~
+Thanks for the test results and explanation.
+
+Zixin
 
