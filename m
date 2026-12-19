@@ -1,77 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45549606A331
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 10:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F60606A32F
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 12:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fibU3MD5
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NjBsw637
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xerRV-0005uX-6o; Sat, 19 Dec 2026 05:13:33 -0500
+	id 1xetKg-0004fY-Uj; Sat, 19 Dec 2026 07:14:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lyndra@linux.alibaba.com>)
- id 1xerRG-0005k3-AH; Sat, 19 Dec 2026 05:13:18 -0500
-Received: from [115.124.30.130] (helo=out30-130.freemail.mail.aliyun.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lyndra@linux.alibaba.com>)
- id 1xerR6-0006CR-0P; Sat, 19 Dec 2026 05:13:18 -0500
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xetKe-0004d6-J4
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 07:14:36 -0500
+Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xetKc-0006Sn-Ru
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 07:14:36 -0500
+Received: by mail-pl1-x62a.google.com with SMTP id
+ d9443c01a7336-2f01f296937so24773685ad.3
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 04:14:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linux.alibaba.com; s=default;
- t=1797675171; h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To;
- bh=RfD2rkLQi5ewuhPws78cN2xyvuJNL61AF3qXtJlSwjs=;
- b=fibU3MD5RLUKK4t4KUDCtWyI2h0zdNPk9YTD/LCr6RVeYeDvgZmBv+0KGsldIHJIT9TMa0f1OobLx1VHFzF4DlunW/QEgKpOisruxbmXzVHuwC13K7xCBESnv5UOAlQ0edw1wwcNxSwHcOanhePmgj0vUBM2jISbVh++6+aijxk=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R611e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033071064103;
- MF=lyndra@linux.alibaba.com; NM=1; PH=DS; RN=10; SR=0;
- TI=SMTPD_---0XHgY9Ze_1797675169; 
-Received: from ea134-sw06.eng.xrvm.cn(mailfrom:lyndra@linux.alibaba.com
- fp:SMTPD_---0XHgY9Ze_1797675169 cluster:ay36) by smtp.aliyun-inc.com;
- Sat, 19 Dec 2026 18:12:50 +0800
-From: TANG Tiancheng <lyndra@linux.alibaba.com>
-Subject: [PATCH RFC v2 0/9] RISC-V: Experimental fetch support for 48-bit
- and 64-bit instructions
-Date: Sat, 19 Dec 2026 18:12:41 +0800
-Message-Id: <20261219-zl-master-v2-0-691207cdf9c6@linux.alibaba.com>
+ d=linaro.org; s=google; t=1797682473; x=1798287273; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=FEhJkpGi2abB796i47ZiNYVOuB9+1kZLseSssrux530=;
+ b=NjBsw637ZTvRFovTLcrLxG5tS4Kb9968zk0cora8JzUJcVvXMWQfRUf703Nn8TxPuw
+ 0/KeqaE+EP0D+AL8xuxcVEp0fHiYOp+9uVoYKJFrqNZNeSyRf3WoYJA1/svjvMBmDD9V
+ nvuzkeJtYcXIvJKdYLP3/t6VFjUYe5eI0n2dmhr6CmmMahLAvLkYzFQgO61rFNH1GZ9A
+ hmLdG9jvuxTzLzfg4sMS8WKpbCa/ehQ9Z6dv+3YtRsdMnCKnrdWleVMWDvWnH8maKuKS
+ nyOvvdxY4OWa79kmBJHh9swCoFn4vI1XcNK3O0v9Vt55uIGmu4rX+XT9ZYhASm6smUH0
+ Og1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797682473; x=1798287273;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:to:subject:user-agent:mime-version:date:message-id
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=FEhJkpGi2abB796i47ZiNYVOuB9+1kZLseSssrux530=;
+ b=hWD4xk9CHDxoJlZudXDEHD8VwKoi46q5Nn3AUAchJaqiOhucWRZsU+liKyM+rypW2p
+ Dr0yxd1yMkZN03bclshc/mjrRpfIFR44aRaBV9DXvnku2AG0Pazs+qk1cqjynO8rt6g8
+ BuF1Non0ONrTk/008C9J2iX6gjvPorjBGvpjsGTPs6btY/IK1J8UVxeVQYa4Zhq82ZgU
+ 9cCWuvdR7jKLlVD2q2WMjrWy8TEhUi696CJeOzg6uYnP6yR7IsxohKsZaH4JquLanpRg
+ cpMUhk4jjSPjJTrFfvj8GgJL3zUiBdPiCxpFuJiLTN/96EugwVy9ITM2tIroAF3i/QtL
+ arWw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErENR8GfjshwP9nk6IKL7ZeVqIDwJQPHvZF26ikwJWoOeUsRlOXKWl+zAaCxX0iJvLmtGFOxDkq/7ZpT@nongnu.org
+X-Gm-Message-State: AB4q+uH6NYZf44dZCg9eKJFdyOt03Zns1hgixZ87idy5RPe6eJrUlyne
+ lw5/y17dM9DPkRFiBf1zK3p3bdhyaoV38eXcaYas/C2y8HQu1c5SYfz/k3z0k5rc9cg=
+X-Gm-Gg: AZFdTZewoyVP7fnqLUzn/VWmcCL/Jr4f/Bt/yt+TU4YmaKvxOMAJHSMsJ/cLAt5iaba
+ mqvcbn3JpKtBHvwU8kjFAbCT4l/SdckK2wlRp26drrGCAUSMN5P7hy+G8tso/SNO2OJYl6RiK8i
+ gjazkVPQR0fS6MxIEZf0WzzQjf6WMFolKPOswtdPwZDQfJosNjcw51OcOxG+/6FZTy1NoMjHkA/
+ VqBGmnVAGaq8Nyyj+M4NBCMoc7R0uqILiLdtRnneNutYgKLmtznYXoebuWRaU/WQ8L8TF58qzc3
+ WM2kjD531we2ynTyxVOAbkNZpwHKq8qbwC2d97TscisaJEKbNOglxX9fmdiLiaUiy9LAOCoMUj7
+ 0p499NfF7fl88KNzn5KJbjaGtigxnZO8Ky767ccKYFt8jAHxQEAnzSB/22i3XBnayg4D5ght2RE
+ 3lfJRmvQ26aYGhhOVOXjeFmcQTbhnEjcny8UwwYXBzlU2yN4pXBqaRTBh7G3GEBnC1w25HGUBFh
+ YaDf682Gxj30lZP+IcWbPr4pZpmQIG4ZUZsUjts+VydrZR6e62gFHzcVPt0zuoMsYIlOhMZ4jP7
+ Z0mmeks4l93+7BwXT3Vv0xv0mlnj2v9FYKhj95KNUVYDPg6HPIPVjz0riuG0OgA4G2lsWQ==
+X-Received: by 2002:a17:903:181:b0:2f5:3e3f:1e8d with SMTP id
+ d9443c01a7336-2f58d218015mr14136515ad.57.1797682472820; 
+ Sat, 19 Dec 2026 04:14:32 -0800 (PST)
+Received: from [192.168.10.140] ([180.233.125.199])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f58a4ff7bfsm10442565ad.37.2026.12.19.04.14.29
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sat, 19 Dec 2026 04:14:31 -0800 (PST)
+Message-ID: <40a90f15-6071-4db0-ab87-fb9ad72c4455@linaro.org>
+Date: Sat, 19 Dec 2026 23:14:27 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 00/42] target-arm queue
+To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
+References: <20261218160736.656188-1-peter.maydell@linaro.org>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <20261218160736.656188-1-peter.maydell@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJlYJmsC/02OwQ6CMBBEf4Xs2SLFIMWTiYkf4NVw2NatbFLAt
- EhQwr8L6MHjTGbezAiBPFOAQzSCp54Dt80s0k0EpsLmToJvs4Y0SfdSyly8nagxdOSFIm0QKSm
- ynYU5//BkeVhZV7icT1DOpsZAQntsTLVgWmvZMLrtl7HUKg5d61/rg16u5d+Y+hvrpUiETAurM
- kqsUvnRcfMcYnSsUWNs2hrKaZo+xF7wcNEAAAA=
-X-Change-ID: 20261117-zl-master-8ebcaae0953f
-To: qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- qemu-riscv@nongnu.org, Weiwei Li <liwei1518@gmail.com>, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, 
- TANG Tiancheng <lyndra@linux.alibaba.com>, 
- Philipp Tomsich <philipp.tomsich@vrull.eu>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797675170; l=4906;
- i=lyndra@linux.alibaba.com; s=20250909; h=from:subject:message-id;
- bh=CKMY7Lyy4riQZd6PM+QD7I8zcYlc56NN04PuBWGwavw=;
- b=WWw3G5eQ+WmPg5mGkXe6PxqIAIbbVbuNn8rUbZi50Yl08HVOWHnDNwIm4Hfmjj0hVPwv5tcX7
- f1whscyNUuHDEOm+r3rNetczIe4oC2knqNs5x3AI+KbPARwb6RQLweZ
-X-Developer-Key: i=lyndra@linux.alibaba.com; a=ed25519;
- pk=GQh4uOSLVucXGkaZfEuQ956CrYS14cn1TA3N8AiIjBw=
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 115.124.30.130 (deferred)
-Received-SPF: pass client-ip=115.124.30.130;
- envelope-from=lyndra@linux.alibaba.com;
- helo=out30-130.freemail.mail.aliyun.com
-X-Spam_score_int: -166
-X-Spam_score: -16.7
-X-Spam_bar: ----------------
-X-Spam_report: (-16.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, ENV_AND_HDR_SPF_MATCH=-0.5,
- RCVD_IN_DNSWL_NONE=-0.0001, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001, USER_IN_DEF_DKIM_WL=-7.5,
- USER_IN_DEF_SPF_WL=-7.5 autolearn=no autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pl1-x62a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -83,108 +101,69 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QEMU's RISC-V TCG implementation currently supports only 16-bit
-compressed instructions and 32-bit instructions. This series adds
-experimental support for fetching 48-bit and 64-bit instructions and
-for halfword alignment, following Zl draft 65c377a [1].
+On 12/19/26 03:06, Peter Maydell wrote:
+> Hi; here's the first arm pullreq for 12.0. Mostly this is bugfixes of
+> various kinds. It does include my patches adding MemReentrancyGuard
+> support to the timer API.
+> 
+> (My CI testing pre-pull shows a failure on the build-docs-and-tools-debian
+> job, but that appears to be a pre-existing problem on master: 9p tests
+> related compile failure.)
+> 
+> thanks
+> -- PMM
+> 
+> The following changes since commit fed0d8d56bfb507efe66c757cd0b8e41dac3e61f:
+> 
+>    Merge tag 'misc-next-pull-request' ofhttps://gitlab.com/berrange/qemu into staging (2026-12-18 08:36:06 +1100)
+> 
+> are available in the Git repository at:
+> 
+>    https://gitlab.com/pm215/qemu.git tags/pull-target-arm-20261218
+> 
+> for you to fetch changes up to 925a80318cd95cc95f61e4499bfaa657350d1b0a:
+> 
+>    target/arm: Check element alignment for MVE VLD2/VLD4/VST2/VST4 (2026-12-18 16:02:12 +0000)
+> 
+> ----------------------------------------------------------------
+> target-arm queue:
+>   * target/arm: Clear elements of vertical element load first
+>   * target/arm: Move TLBI RIPAS2{, L}E1OS to tlbirange_reginfo[]
+>   * target/arm: Implement Outer-Shareable Stage-2 IPA TLBI instructions
+>   * target/arm: Implement FEAT_HAFT
+>   * docs/devel/testing: iotests check script should be run via 'run'
+>   * tests/functional: Allow Asset() to work with non-HTTP URLs
+>   * qtest: Support attrs on memory accesses
+>   * qtest/arm-cpu-features: Replace __builtin_clzll with clz64
+>   * target/arm: Make FMAXP, FMINP UNDEF when SVE2 is not implemented
+>   * hw/intc: gicv2m: disable KVM integration when not using KVM
+>   * hw/intc/arm_gicv3: Enforce RAZ/WI on Non-secure GICR_WAKER accesses when DS=0
+>   * hw/intc/arm_gicv3: enforce Non-secure WI on GICD_INMIR and GICR_INMIR0
+>   * hw/arm/armv7m: Register reset handler for all CPUs in armv7m_load_kernel
+>   * target/arm: Fix GCSPR_EL3 fieldoffset in gcs_reginfo
+>   * hw: Remove stray bits of dead OMAP code
+>   * hw/arm: Add Space Cubics SC-OBC Module A1 board
+>   * hw/intc/arm_gic: Pass physical CPU id in gic_do_hyp_write()
+>   * hw/arm/smmuv3: Various minor bugfixes
+>   * util/qemu-timer: Add MemReentrancyGuard support
+>   * hw/usb/hcd-xhci: Use timer reentrancy-guard API
+>   * hw/net/pcnet: Use timer_new_ns_guarded()
+>   * target/arm: Avoid 32-bit shift overflow in tlbi_aa64_get_range()
+>   * hw/intc/arm_gic: Only clear current CPU's PPI pending bit in GICD_ICPENDR
+>   * hw/intc/arm_gic: Filter GICD_SGIR target CPUs by security group
+>   * hw/intc/arm_gicv3_redist: Fix LPI bounds check in gicv3_redist_mov_lpi()
+>   * hw/intc/arm_gicv3: Don't let NS Group 1 NMI override higher-priority Secure interrupts
+>   * target/arm: Check element alignment for MVE VLD2/VLD4/VST2/VST4
 
-This work is motivated in part by an AME proposal that encodes operand
-datatypes in instructions and is still under evaluation [3]. Larger
-immediates and longer-range direct calls are other uses under discussion
-[1,2]. This series provides instruction-fetch, alignment and trap-reporting
-support for long instructions, without implementing individual instruction
-semantics.
+Applied, thanks.
 
-The x-zl CPU property is disabled by default and supported only under
-TCG. When enabled, the translator and built-in disassembler share the
-length rules, and halfword alignment does not require C/Zca. Compressed
-decoding remains disabled if C/Zca are disabled. Complete 48/64-bit
-encodings still raise illegal-instruction exceptions, and the
-disassembler prints "unknown".
-
-For reserved lengths, the translator and disassembler read eight
-bytes. If the fourth parcel cannot be fetched, the translator raises
-an instruction fetch fault. Otherwise, the illegal-instruction trap
-reports the instruction bits up to the width of the trap value CSR.
-
-RV32/RV64 bare-metal tests check instruction fetches across page and PMP
-boundaries, trap values, jumps and returns to halfword-aligned
-addresses, and rejection of compressed instructions with C/Zca
-disabled. The Zl tests and the existing mepc masking test passed
-with Capstone enabled and disabled.
-
-[1] https://github.com/riscv/riscv-long-instruction/blob/65c377a665feb29a4848384ad566a9873c5fd423/src/unpriv/zl.adoc
-[2] https://github.com/riscv/riscv-isa-manual/pull/3269#issuecomment-5328426143
-[3] https://riscv.atlassian.net/wiki/spaces/AMEX/pages/2445836308/2026-11-09+AME+Meeting+Notes
-
----
-Changes in v2:
-- Sent the disassembler fix from v1 (1/8) separately:
-  https://lore.kernel.org/qemu-devel/20261219-b4-riscv-disas-read-fix-v1-1-6a9381355334@linux.alibaba.com/
-- Rename the shared helper to riscv_insn_len() and fix continuation
-  line indentation.
-- Fetch eight bytes for reserved lengths in both TCG and the
-  disassembler. Keep the fetched bits for illegal instruction traps
-  instead of clearing them.
-- Avoid splitting a TB when the next instruction fits on the page.
-  Stop reading ahead at the TB instruction limit to avoid premature
-  instruction access faults at PMP boundaries.
-- Add separate 48-bit and 64-bit decodetree entries and select
-  decoders by instruction length.
-- Replace the end-of-RAM tests with PMP tests and check the
-  instruction bits reported to S-mode for a reserved length.
-
-Link to v1: https://lore.kernel.org/qemu-devel/20261118-zl-master-v1-0-129f85e0f887@linux.alibaba.com/
-
----
-TANG Tiancheng (9):
-      target/riscv: Share instruction length helper
-      target/riscv: Prepare Zl instruction alignment
-      disas/riscv: Decode Zl instruction lengths
-      target/riscv: Limit instruction bits to the trap CSR width
-      target/riscv: Avoid premature instruction access faults at PMP boundaries
-      target/riscv: Fetch 48-bit and 64-bit instructions
-      target/riscv: Add 48-bit and 64-bit decoder dispatch
-      target/riscv: Enable experimental Zl fetch support
-      tests/tcg/riscv: Check Zl instruction fetches and halfword alignment
-
- MAINTAINERS                                 |   1 +
- disas/riscv.c                               |  36 +++--
- disas/riscv.h                               |   4 +-
- target/riscv/cpu.c                          |   6 +
- target/riscv/cpu.h                          |  12 +-
- target/riscv/cpu_cfg.h                      |   1 +
- target/riscv/cpu_cfg_fields.h.inc           |   1 +
- target/riscv/insn48.decode                  |   2 +
- target/riscv/insn64.decode                  |   2 +
- target/riscv/insn_length.h                  |  23 +++
- target/riscv/internals.h                    |  10 +-
- target/riscv/meson.build                    |   2 +
- target/riscv/tcg/cpu_helper.c               |   7 +-
- target/riscv/tcg/csr.c                      |   9 +-
- target/riscv/tcg/insn_trans/trans_rvi.c.inc |   8 +-
- target/riscv/tcg/op_helper.c                |  10 +-
- target/riscv/tcg/tcg-cpu.c                  |   2 +-
- target/riscv/tcg/tcg-cpu.h                  |  12 +-
- target/riscv/tcg/translate.c                | 130 +++++++++++-----
- tests/tcg/riscv/test-zl.S                   | 221 ++++++++++++++++++++++++++++
- tests/tcg/riscv32/system/meson.build        |   7 +
- tests/tcg/riscv64/system/meson.build        |   7 +
- 22 files changed, 430 insertions(+), 83 deletions(-)
----
-base-commit: 14d577f8c9854463f166f37e17fd11a216b26b8b
-change-id: 20261117-zl-master-8ebcaae0953f
-
-Best regards,
--- 
-TANG Tiancheng <lyndra@linux.alibaba.com>
-
+r~
 
