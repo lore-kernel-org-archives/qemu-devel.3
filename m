@@ -1,104 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A3F606A32D
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:52:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D267606A32D
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+AQvGxw
+	dkim=pass (2048-bit key, unprotected) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=iE5CgMaJ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xelUZ-000568-DO; Fri, 18 Dec 2026 22:52:21 -0500
+	id 1xelYv-0006Ul-Dc; Fri, 18 Dec 2026 22:56:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xelUU-00055h-St
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:52:15 -0500
-Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xelYu-0006UN-3c
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:56:48 -0500
+Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xelUT-0000K0-64
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:52:14 -0500
-Received: by mail-pl1-x636.google.com with SMTP id
- d9443c01a7336-2f1a4443407so13469735ad.3
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:52:12 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
+ id 1xelYs-0003z9-A3
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:56:47 -0500
+Received: by mail-yw1-x112f.google.com with SMTP id
+ 00721157ae682-8b7c5cd6c67so26203207b3.2
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:56:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797652331; x=1798257131; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=HECRDhuWPKYeNCvKt3a50lESN1zgSOphPzy68+B50qw=;
- b=K+AQvGxww0A+S56CpxQuv9a4fYFZkHmwd/EaH8KBVXoAjVBKYw3D36nzh7aIk1Uz9M
- MqxR1yfTPXjbbwhd2WaOi/CC/Vj6A2nWfroq6i57vuinJL3qtPbnbckzo18+vst0ebDJ
- zIL4jrl21kW8iU48H9ZVpBMX8M+bg99oKyPUYbnkqoKMPOK2yOhMp9KMxKI5C0V5s8S5
- Lrv0JSGzW2YeoXpkdgzZfAhdWXzfI/MVvttfjr6wJfqp971drxQWOVO1UJzxmw5nIGXV
- TZreNb52kZ7kDuqBAWhXCvp+hw7hBYCzG0vmYpZB/ZFUW851FMx+5wGX9a17eeKgz6/X
- BQQA==
+ d=tenstorrent.com; s=google; t=1797652605; x=1798257405; darn=nongnu.org;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=MgQjfkN4LVGc9rAutTEj3XBjuL/5YHVpKdtUfAbvuqM=;
+ b=iE5CgMaJUR8tiD6c3a/tjHdwrrQHL9xw2LQLG3AbR8ZJcWXj7AKkW8tqsDWD1m4mlV
+ GCgQKsnJHjUww8+ZZnHsX3FBZPQQgHT41Jm3WCIwwHWHif48GS6TaShLjmCMAJTGA4te
+ ch88JnQWTBfUOqf63B4XtClXCysCNfR+6EgotQqGql5qEmePCeBD2rtPzHcJHwDkD00d
+ 9fDg8kgzz5TjuyqDqzGGgXztmxXV7V2FkrinqkuxCzSXPvFWnVtUstCIlb3FWwIKaucj
+ vdp7K5THXPZBGzZXm/EtZU+jIJgkZHjcqhBL8iC+h8FVqMh0PZ1VdgqFyJ5lVn14B5wx
+ XVrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797652331; x=1798257131;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HECRDhuWPKYeNCvKt3a50lESN1zgSOphPzy68+B50qw=;
- b=eempibl8xpSPdw0innaidHuq+o1PsKr1fILmb7lxFyAWnUXFZNAPiPAurKzk4NKtai
- +Zy3rzFu62Etwyajh8WAFEjCmO7IA+fIk0AFWZO+TvvZ+Ac+KL0RNLTOwqmm/Pmk9aiy
- smdRE9iQfNwAsTnU6fjOc1n98zcEoFjYYQ4iYCqy9KvtLv+XMhLnE0TGJS+oV6HjLI0m
- qyJuypYWgICZjpPJnSZuA+fYEXeQuQNdzqrDtvlKkXdQz1Lqujs3I1cxqrBsAx9KXkao
- tpQvAwa9zX/zFSNP6BYxV7zKAzn+i5QseNzX4jaNoJbGAV97glSp5SmF3PTOZxDaG4Nh
- v1xA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEzNGI7yxH3jZVn3q1ze3kzYXwIA07ChLrEyhplebyX2U0G+teUnLckI/PoazjZhoyQRfJxLhCuoINc@nongnu.org
-X-Gm-Message-State: AB4q+uGTfoN8/RGG6DR+tX480PBMjUn4ojCqj3uLSTN2DJ/YML906uDL
- uivhmyTCjEuPG+rDGopuQU3pGsVdCeurTaTPgzlpQjqlfU3EaKLAmOan
-X-Gm-Gg: AZFdTZf49MO1NLZ+Oi06agWrWArv1amNm8dCU1utD0M2rLKlokRqw+BY4htB0VjRMZe
- uK99cbbFcWidKd6EnXMNFs9o+y9icd+DTQHObuJKWUv6CMHE+2NJd1B3b9cbYA40BnXjhKtJSmY
- yOOfdkNADfq/Xcvj2zo1Pg/1P2XGCSoAGKZQ/vfE5gGl9J5pcSNfI+ZjIP6TYF0wxGCxhgalNK5
- J92Cdl2t4Yazwxw3SBF8Uw6nfeC5+1HN5izhWGkhfjCjvQq1/v+krR6pQdB6jvkorK69mRLtkEp
- Ld1ARa2eanqki6cUQz0+3lsVqNpm5zxZzy8x62QY/BhUNeEeTF04Bk77joGI46vDvSI8uA51xxw
- /SmUdonvh2csqBOD6EfeIfvbCdhyQ9TN38lEvZy4TGF9k8YLipiHAzPgKC+PvwMcR3Ad8GS8m3W
- n5Yaax3fUaYe5W0e0Y/8WxgfZI52v3TX1ALZog+eiSUqlQBkE4zcdQj9U7EkikijmU9f5NQBCtQ
- WwyQtno2bnCoIoTsp8Y/jVtGjWoSJXzpJOK7Qlz60F2rRhZdWdlC3dXXEbihas63rYqOhZf3ndC
- K3Fhh/Qt5YYLC67754Bs8lkr65rE3UtByQ7o9mCPt8P5AYxyehB+6TFshqn1zjUBODdbqakivvb
- XMkHkSNw2GPqO6tUOJfj7xeuVISFReqj6ZYvXTEpua+qmEoqSwEk=
-X-Received: by 2002:a17:902:ce8e:b0:2e2:d09f:d770 with SMTP id
- d9443c01a7336-2f590d7957cmr3656345ad.26.1797652331492; 
- Fri, 18 Dec 2026 19:52:11 -0800 (PST)
-Received: from [127.0.0.1]
- (ec2-3-0-181-108.ap-southeast-1.compute.amazonaws.com. [3.0.181.108])
+ d=1e100.net; s=20260707; t=1797652605; x=1798257405;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=MgQjfkN4LVGc9rAutTEj3XBjuL/5YHVpKdtUfAbvuqM=;
+ b=SEhgrkpsOdTBj3xAXi4Ol5/eFTli3FNe6QLqJ2/dRJTnmXYv3gQ4wMJqE8wz650W3g
+ xQapJCP49t0X/+qCxCSOwKTT2suD4MZ1Y/pCtmhYu8Td9ev3sSQ5OWDJ4hGejBMXf8uO
+ 1e/dkIeLg+76CycwOYr2Eq6c/sIOiU65ge5sL5MnlRsdhBOlJUW9+D9/a8MmT88HDn8r
+ wILUnZQI4Ka0o8uUai8BzDr8y8HmubHubQpqlYhW9/IEPeEiqSk2jc6H2vxK0qle6MpV
+ S1znCfiVvwnyWHUVston4D7bsSHngX32gR5b8xMu63TYTl4SpOnpmBCa/tGPkmi5KfV2
+ aE7Q==
+X-Gm-Message-State: AB4q+uEjJO6kPgwzdscHy/zA7kD8B1/NnXK9QePeHbbyZZhicpCdSwJ2
+ Q2hHZPyc/uY7AYgHNz45IMsJcKafkigPAENTRkAfEgdKhQ7jynP4qhByWP78y16i9fg=
+X-Gm-Gg: AZFdTZfBK9cKQLh2w7zWbMIBqQSc5+HL+lbpy2+8s9mN2nS4PvJcKXxyq0b8JtiiSHM
+ 29FldGpmzpstTsde7Aki5C0zamLlqApXGgjGK+Rrai1k3cQKmJz/haItWVbGHYPYz4RjWS7AcRT
+ hn+LeHMorzm9Jsek8g/5dUE79iE420fQJFd6qxDLUbtbEUM5ig9cn2zcr827gtQjgF6jeuS3yB2
+ dRt629t84iD6Dn3pXLnZ48lMNRq4JfydvhKRoUhwAc8nXd29aGhpIK3LN5B8hL6hpfRHc2rgCqk
+ 3seUbGNA7REPyiHhRCc7RXC/5yGEx7i+A4MOzktJCysUlsqQnY0aYqIvxnfrXvkVZfNuZbIt8+u
+ DvnnHJs56kNttcVPitzLKhdiOeNWBa8ufi6kQg5S2tklt0HNUewPQ+zaz06AuOD7fafDpmH50oo
+ Ra3Psld9XLnc2HaX+8cogyxwg+bDxSqV1Nli4Ojd/8y4yEhDsSp5exGQHXy6VJel3BcVvOxiEcG
+ vFngDFguB8OYf/lcCfeQmwGmIxpBDbJPXgoFenYHySPB2pxsndsVqZajJnUUd9ZzXD1of46zfi2
+ +aemCM5hls2avdICWNOcwtY/wgdfmY1Q8uVHF0Gm9S7D5hVoCE1EQTaF3ol5vqGZ1gphSvlt8RA
+ XvglXI1DpeV7UrHV0rCdr3Vpdx10F+A==
+X-Received: by 2002:a05:690e:47a1:20b0:67d:ba83:cd1f with SMTP id
+ 956f58d0204a3-681d972fc3fmr81273d50.1.1797652604796; 
+ Fri, 18 Dec 2026 19:56:44 -0800 (PST)
+Received: from [192.168.2.129] ([2600:1700:220:59e0:cffc:5136:1023:343c])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f58a21241csm3008935ad.20.2026.12.18.19.52.05
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 18 Dec 2026 19:52:11 -0800 (PST)
-Message-ID: <b902a0e1-b184-4ed8-bdf0-bdc707dd8f22@gmail.com>
-Date: Sat, 19 Dec 2026 11:52:02 +0800
+ 00721157ae682-8b8e2d3fdcesm4091777b3.4.2026.12.18.19.56.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 19:56:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] target/riscv: apply pointer masking to flh/fsh
-To: Rishab Pradeep <rishab@rispop.dev>, qemu-devel@nongnu.org
-Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
- liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
- zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
- Tarun Patanjali <tarun.patanjali@utexas.edu>,
- Christopher Elwood <christopher.elwood2024@gmail.com>
-References: <20261204201732.254081-1-rishab@rispop.dev>
- <20261204201732.254081-2-rishab@rispop.dev>
-Content-Language: en-US
-From: WX Chen <wxchen0913@gmail.com>
-In-Reply-To: <20261204201732.254081-2-rishab@rispop.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
- envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x636.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Subject: Re: [PATCH] hw/sd: sdhci: allow ADMA without SDMA capability
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+To: Zixin Wang <w1355457260@gmail.com>
+Cc: qemu-devel@nongnu.org, 
+ =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ Bin Meng <bmeng.cn@gmail.com>, qemu-block@nongnu.org, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Chao Liu <chao.liu@processmission.com>
+In-Reply-To: <20261218124949.382031-1-w1355457260@gmail.com>
+References: <20261218124949.382031-1-w1355457260@gmail.com>
+Date: Fri, 18 Dec 2026 21:56:24 -0600
+Message-Id: <179765258413.2102512.15861663595813537041.b4-review@b4>
+X-Mailer: b4 0.15.1
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112f;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x112f.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,72 +103,45 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, 18 Dec 2026 04:49:49 -0800, Zixin Wang <w1355457260@gmail.com> wrote:
+> The SDHCI capabilities register can advertise ADMA1/ADMA2 without
+> advertising SDMA.  sdhci_write() currently clears SDHC_TRNS_DMA whenever
+> the SDMA capability bit is missing, so an ADMA-only controller can never
+> enable DMA even though the selected DMA engine is supported.  The
+> transfer dispatcher also enters the SDMA path without checking the SDMA
+> capability, unlike the ADMA1/ADMA2 paths.
+> 
+> Accept a SDHC_TRNS_DMA write when any DMA engine is advertised, and
+> reject an SDMA transfer when the SDMA capability bit is clear.
+> 
+> This is needed by controllers that advertise ADMA2 without SDMA, such
+> as the SpacemiT K3 SDHCI (capareg 0x112834b4: ADMA2 set, SDMA clear),
+> whose U-Boot port uses ADMA2 to load the next boot stage.
 
-On 12/5/26 04:17, Rishab Pradeep wrote:
-> trans_flh() and trans_fsh() used the base register directly as the
-> effective address, without get_address(), so with pointer masking
-> enabled a tagged pointer was used unmasked and raised an access
-> fault.
->
-> Use get_address(), as flw/fsw and fld/fsd do, so the mask is applied
-> to every explicit memory access.
->
-> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4967
-> Co-developed-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
-> Signed-off-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
-> Co-developed-by: Christopher Elwood <christopher.elwood2024@gmail.com>
-> Signed-off-by: Christopher Elwood <christopher.elwood2024@gmail.com>
-> Signed-off-by: Rishab Pradeep <rishab@rispop.dev>
-> ---
->   target/riscv/tcg/insn_trans/trans_rvzfh.c.inc | 14 ++------------
->   1 file changed, 2 insertions(+), 12 deletions(-)
->
-> diff --git a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-> index 4af717ce54..229299ad2b 100644
-> --- a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-> +++ b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
-> @@ -54,12 +54,7 @@ static bool trans_flh(DisasContext *ctx, arg_flh *a)
->           memop |= MO_ALIGN;
->       }
->       decode_save_opc(ctx, 0);
-> -    t0 = get_gpr(ctx, a->rs1, EXT_NONE);
-> -    if (a->imm) {
-> -        TCGv temp = tcg_temp_new();
-> -        tcg_gen_addi_tl(temp, t0, a->imm);
-> -        t0 = temp;
-> -    }
-> +    t0 = get_address(ctx, a->rs1, a->imm);
->   
->       dest = cpu_fpr[a->rd];
->       tcg_gen_qemu_ld_i64(dest, t0, ctx->mem_idx, memop);
-> @@ -82,12 +77,7 @@ static bool trans_fsh(DisasContext *ctx, arg_fsh *a)
->           memop |= MO_ALIGN;
->       }
->       decode_save_opc(ctx, 0);
-> -    t0 = get_gpr(ctx, a->rs1, EXT_NONE);
-> -    if (a->imm) {
-> -        TCGv temp = tcg_temp_new();
-> -        tcg_gen_addi_tl(temp, t0, a->imm);
-> -        t0 = temp;
-> -    }
-> +    t0 = get_address(ctx, a->rs1, a->imm);
->   
->       tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], t0, ctx->mem_idx, memop);
->   
->
-LGTM.
+I am not seeing this capareg value when I try reading the value on my
+real k3-pico-itx board. Reading 0xd4280040 (SDHCI base of 0xd4280000
++ offset 0x40), I get a value of 0x35fc0080. This value indicates
+ADMA2 and SDMA supported.
 
-Thanks,
-Chen
+Right now, the capareg value in that QEMU adverties for the SD controller
+is 0x057834b4, which advertises both ADMA2 and SDMA.
 
+I tried running the vendor U-Boot in QEMU to test the SD controller. It
+doesn't enable it by default for the deb_1 board (which uses the same
+DT as pico-itx in the vendor U-Boot), so I had to force enabled. SD reads
+(mmc read 0x140000000 0x800 1) seem to work fine in all 3 cases. It uses
+ADMA in both the ADMA2+SDMA enabled cases, and PIO in the ADMA2+no SDMA
+case.
 
+Could you tell me how you are testing and what issue/error you got?
+
+-- 
+Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
