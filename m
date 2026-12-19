@@ -1,99 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03219606A32E
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 02:33:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF898606A32D
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DnQOwXm/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H42EjNWf
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xekF5-0004US-SF; Fri, 18 Dec 2026 21:32:15 -0500
+	id 1xelCg-0000WM-0m; Fri, 18 Dec 2026 22:33:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xekF3-0004Tz-IQ
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 21:32:13 -0500
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xelCe-0000Vh-5b
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:33:48 -0500
+Received: from mail-dy2-x08.google.com ([2607:f8b0:4864:36::8])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
- id 1xekF1-0003lZ-L2
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 21:32:13 -0500
-Received: by mail-pl1-x633.google.com with SMTP id
- d9443c01a7336-2f3f8e00920so6446885ad.1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 18:32:11 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <w1355457260@gmail.com>)
+ id 1xelCc-0001vY-Bh
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:33:47 -0500
+Received: by mail-dy2-x08.google.com with SMTP id
+ 5a478bee46e88-38741546de9so685718eec.0
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797647530; x=1798252330; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=neHBVqLapZfgugu5NSbKfJ0WixzelLg718lARmMPn4w=;
- b=DnQOwXm/V3wo8MmiogYoTndJNymlL1S3tSOqAtyHXWIphN8DU9U4nDx/dPjIPzo/HG
- LSHh7GMWL6bMusSZw7QMs7GAu2tRbUTI6s87lDzsx3KjNSuLcG3x62Hn5qp3iCgYnWQ0
- hBgpuC/0BfavOG/i6bnCbT/f35ijqkk0/RouEEONuWH7iX+SO8MpZTz4oB4ZD3G8vFDC
- CIjLMcFq3SeBYnlPUSnYL3L6v/oobZyHWq8nY3eIB+uNBboulEFA+SR2ke/jSaY7BC9m
- nhkXYNPDZgGT3tdF6q3rVyuTwz4B2Pnl953hVNpwPf9UJ1TGQk8MqVKWzLr7amAKMMDY
- vFdQ==
+ d=gmail.com; s=20260707; t=1797651225; x=1798256025; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=jUuuGJl3Xf5KgZwN+3+6EfajezXuJuA0aDxz08qk9qA=;
+ b=H42EjNWfCor8Vv8PenmjvqizgpmKPKfZ4Z+TYJCG1pOi3pVy1eSjJLWYfmrlBvkaKL
+ cdm1mbWLxT+jtTQjBjty3LK80H2g8WxodyaFCOiMKuoCT4z5Qqoc61hMpcFY/XMxg+Hs
+ POFsnx7vS07gdpcmhOcDNVMs0eKRqbrXY+9fuRyOWcIQSFlSZYKbuArSIMZF7UcO/9ep
+ fiqSijWxU161hsBDqrCbmQCh2rrx+7RJoJmsNvIzubwQuDoktJmPAdph+2OG/avNC/Qh
+ DpaIoVpRKVLxMSYoDGG9MkYX/1QvGCjQSazICi7Pgx8zlnp3NZoET3z+4XY5mmtTTNB1
+ MR7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797647530; x=1798252330;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=neHBVqLapZfgugu5NSbKfJ0WixzelLg718lARmMPn4w=;
- b=owtPogQ2bvj1S1WFLpP8DnGauSh95qs9FKhWj2a4PDZiqFXQtipfIw75lXuf+CYpym
- MUlucOlZLickEnWjQZMwcuQU3wA1YJ+iOULkmo1oZkex4zm/mfpWSWgL0b7WgMaram/H
- pIgBa1uqcCNhDPEtEaIbiEwOQa1EJGjXnwnfV2dExWgwEwc6jL5ZEXCDPFEJyfjDC0fG
- FNvo+E+2/uOOfcZMrtQnVou1cecuTzt/flmLTMnLjatBOC/qVhEusxiZi6OFLSvw00Nw
- +UEn/bCkYbIS4FyNtm5cwyFO6eW9x/qBfLT8/omnCQsUsXoo4aoypJvHahIM9Xr+pQLg
- 813w==
-X-Gm-Message-State: AB4q+uEUXGPsU3N2i8lhtay0p5n0S0iJnwXUFIa6Bvx1cPZzbQ3VRRDc
- FrTmVU3NnuLrlP7uMYJX0p9lP+bTOU+F3SJlFcksQYfX4mi7gcpovViPpCxuwW8V
-X-Gm-Gg: AZFdTZdZFTon9ea3/rOwk7fCQyF7fzivslblTE84haHYLL5xRcSG8MOXYQ2oEfrM243
- VkETzKzWpZ3FBlZptAAJ2ZCJagjpxE2OO/zl93qw1m3ZAeB+vW4/0lxgp7xfXb/6Gfu3atvTHG3
- 6EqwWMiR9/yh913AL41htJA2Xe9EhJwwmJYMWbzbt2TwyWe3ZiAuPTT+u8OGBDfLP0Za/2ofOSG
- ahZKKm3VQcBLtVZzTyO0h+UZ1m1KJ1+o55F4DXRFIlh5fbRe9oOkKHBmHnpiVr2wOPSwdOwo56C
- zq/1IAwr38RnnbyukV9uQ2qXh6Vhm7mkfYLir9WEz9kVuCXBE5qMrwU5tPozP/vxxFr52RiSoKm
- ZhoeOg3cLuLMPMgPjbWx7WPtjSRjO8vg89mHFd4H1T9N9f0z5IM3monq+JZsF69wvDnwxx4rdwG
- l3KETHwjRoT8waejzZe8vjs54DmrRFV7demTgHl4HntfrjLSMKCzc1rYfhdixpbXFS7CsbzE5V8
- ouUxEuER/5UooG90USBJXI5j7AZ+Gz9RVWpfUCFxeQeVdgwFeCwrrk+DpA1sIFxSEJGpl1CbirU
- 7xnaAWgaX7Y9gzQQdvrtre+u6Z9N9kncwnwe1UsvDQ9HlCVk
-X-Received: by 2002:a17:903:38d0:b0:2f4:dceb:d726 with SMTP id
- d9443c01a7336-2f58ccb018bmr2331475ad.11.1797647530198; 
- Fri, 18 Dec 2026 18:32:10 -0800 (PST)
-Received: from [127.0.1.1] ([14.19.74.200]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f58a212a89sm2179295ad.24.2026.12.18.18.32.05
+ d=1e100.net; s=20260707; t=1797651225; x=1798256025;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=jUuuGJl3Xf5KgZwN+3+6EfajezXuJuA0aDxz08qk9qA=;
+ b=hOp/cpTmN1kuJjoaYH5djoPww2TQuaA9S0ASenN52w21W0Y2TJhB+Y171L1BoXKzdK
+ GLne6mKM781K/MRtQTYyDexSU+np4ADO5+JsIka3hT3hRMNymBk6dquZAGhLtCbnabVo
+ ESdNijo+6pe4EWpmHzjpDL+S8IwBZVGaUiH8bpK+MbcGT+2Jx7DeR849nYZpFQ7GP5FG
+ fmGwaCG5/zCYEWBqLUm9smJHcXPs+0Dmbrem9QV+M92dShjeaTd9zaTZiDIQwNpoC/pd
+ n8uk0WLVBnk10/IfyMQ1H82OnkWpVvFF+B0I0YZTlMciDrUq38cKppv9iX5DGvrYvW4s
+ r2/Q==
+X-Gm-Message-State: AB4q+uGMDDtbrpvnWBcivtaACnWPff1X9s4T8wkQ09qnqNvT619Te1P8
+ I6OdqeXLmwhAKd25qZwyytdtdnr4j2qNylYA/Bgh+uF+fOt7fhX0wg0qGPRb7EcKPdBJnwb3Lig
+ =
+X-Gm-Gg: AZFdTZfIEUQ3dnFQl8PAUlEn7UoR7ZOP/URx6hqAfmzIHZXqfKf1czQdEeqnptvh2X7
+ mtkB2bGiGvMETHwoNa7NYE0gKe9c1CYCoxzj7kF5eHZAJMyieYgXPcyFxqTDJc5B/4Z64hICh7Q
+ h7S0/WFMT2WQJvvytbxQxX650WmLzR1sKYeORhoFIP6eeGZU0U6b3lCy2z0A8qWnJxxSgRul0RC
+ 4RJWfbB+2lMGexcV3uafY0KeacGJRwpvClDzbaOheVJlxli+82oNIJW1Gu8rwTFTJIGQWEgfIx/
+ MhYe+YE7gFuLRSbyoK+DuJQOzmxHUks/zh6KsP0jOLRBzpU7TF+hbctbsXCmTOAsDWnI9d84GcZ
+ HWWghTPz9DHYfesmXh8WSVy/ziy+hpVH3T8Sf0gj5lzUWg1IAs9bqRCvP+Qb6kGEL8HHQpGHhrl
+ wLhJwO04Xl76Fo9pOowi70f4VT+T0RRYo62JXTV90s19iRqjcqnoZ4fizKSELAf85WgpUXo2aSM
+ IBhj46AfaIHQwvJtPbv/dhL4/n07W6Yr7/oYIDxcA30vxQhzW1fKHH2GoaleTPby42ezdoSew7r
+ 6oHzTLhojDrcxbFIY6rsd1vZA3HXC6BiP/Cf3ZHLetI4EWrbZlctFnF3hd0ay8LCyimDJmVPx64
+ OWQ==
+X-Received: by 2002:a05:7022:41:b0:1b2:366a:e7d1 with SMTP id
+ a92af1059eb24-1c15152aa5emr1325652c88.32.1797651224464; 
+ Fri, 18 Dec 2026 19:33:44 -0800 (PST)
+Received: from world ([108.181.5.105]) by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c153320c87sm2088437c88.0.2026.12.18.19.33.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 18:32:08 -0800 (PST)
-From: WX Chen <wxchen0913@gmail.com>
-Date: Sat, 19 Dec 2026 10:27:15 +0800
-Subject: [PATCH 5/5] tests/tcg/riscv64: test Zalasr load release ordering
+ Fri, 18 Dec 2026 19:33:43 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: Zixin Wang <w1355457260@gmail.com>, qemu-riscv@nongnu.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Weiwei Li <liwei1518@gmail.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Chao Liu <chao.liu@processmission.com>
+Subject: [PATCH] hw/riscv: riscv-iommu-sys: make wired interrupt count
+ configurable
+Date: Fri, 18 Dec 2026 19:33:33 -0800
+Message-ID: <20261219033333.37350-1-w1355457260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-fix-riscv-memory-ordering-20261211-v1-5-f14e5172d1bb@gmail.com>
-References: <20261219-fix-riscv-memory-ordering-20261211-v1-0-f14e5172d1bb@gmail.com>
-In-Reply-To: <20261219-fix-riscv-memory-ordering-20261211-v1-0-f14e5172d1bb@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Weiwei Li <liwei1518@gmail.com>, 
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Chao Liu <chao.liu@processmission.com>, 
- Tao Tang <tangtao1634@phytium.com.cn>, qemu-riscv@nongnu.org, 
- WX Chen <wxchen0913@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797647502; l=5617;
- i=wxchen0913@gmail.com; s=20260725; h=from:subject:message-id;
- bh=F3XhgpMFzbJtu6jvYwqkK3h22PgTvs+HHCsxmcAuYQc=;
- b=TtQoWU/SEsEDy8nV5MOQ333/rc/yuHK/Zub0iv+t6ozY3z/aHCC7/M0iUv2WzmG57UrZqHMAV
- 2FQkd/QhloBA8BtichziST/0B6k6nQBVmm+Ylyu4ZYpeM1iXoaRRWtc
-X-Developer-Key: i=wxchen0913@gmail.com; a=ed25519;
- pk=FX63IRxmtz1BCNzHxOOWDPTo8L/D0YUxlIKc1WKi7wo=
-Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
- envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x633.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:36::8;
+ envelope-from=w1355457260@gmail.com; helo=mail-dy2-x08.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -121,197 +111,96 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add tests for zalasr load release ordering, which requires R->R and
-W->R ordering. The corresponding instruction is l{b,h,w,d}.aqrl.
-SB(Store Buffering) for W->R.
-MP(Message Passing) for R->R.
+The RISC-V IOMMU system platform device always exposes four wired
+interrupts (RISCV_IOMMU_INTR_COUNT) and advertises four available
+vectors through ICVEC (0x3333).  A platform IOMMU with a different
+number of wired interrupts cannot be modelled with the wrapper: the
+SpacemiT K3 T100 IOMMU, for example, has a single wired interrupt, so a
+fixed count of four would claim unused APLIC sources and report four
+available vectors to software.
 
-Run this test on RK3576, Aarch64 Linux 6.1.118, 1000000 iterations.
-Here's the result:
-        Before fix          After fix
-SB      24804 (2.4804%)     0 (0%)
-MP        818 (0.0818%)     0 (0%)
+Add an "irq-count" property, defaulting to RISCV_IOMMU_INTR_COUNT so
+existing users (virt, server_platform_ref) are unchanged.  Validate the
+value, derive the ICVEC available-vector mask from it (0x1111 *
+(irq-count - 1), which is the previous 0x3333 for four interrupts) and
+create/connect only the requested number of wired IRQs.  Propagate
+qdev_realize() failure instead of continuing with a partially realized
+IOMMU.
 
-AI-used-for: tests
-Signed-off-by: WX Chen <wxchen0913@gmail.com>
+Link: https://lore.kernel.org/qemu-devel/20261129-spacemit_k3-v2-0-462c078463e9@oss.tenstorrent.com/
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
 ---
- tests/tcg/riscv64/meson.build   |   4 ++
- tests/tcg/riscv64/test-zalasr.c | 150 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 154 insertions(+)
+ hw/riscv/riscv-iommu-sys.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/tests/tcg/riscv64/meson.build b/tests/tcg/riscv64/meson.build
-index 0eae651d7b91472c323aecfee3faa58a8e28810e..07e695b9fe2b1485c614a7e04381cab8e174c0c9 100644
---- a/tests/tcg/riscv64/meson.build
-+++ b/tests/tcg/riscv64/meson.build
-@@ -17,6 +17,10 @@ tests += {
-     'cflags': ['-nostdlib'],
-     'qemu_args': ['-cpu', 'rv64,c=false'],
-   },
-+  'test-zalasr.c': {
-+    'cflags': ['-pthread'],
-+    'qemu_args': ['-cpu', 'rv64,zalasr=true,ztso=false'],
-+  },
+diff --git a/hw/riscv/riscv-iommu-sys.c b/hw/riscv/riscv-iommu-sys.c
+index 258c171efd..13162e1b4f 100644
+--- a/hw/riscv/riscv-iommu-sys.c
++++ b/hw/riscv/riscv-iommu-sys.c
+@@ -31,8 +31,6 @@
+ 
+ #include "riscv-iommu.h"
+ 
+-#define RISCV_IOMMU_SYSDEV_ICVEC_VECTORS 0x3333
+-
+ #define RISCV_IOMMU_PCI_MSIX_VECTORS 5
+ 
+ /* RISC-V IOMMU System Platform Device Emulation */
+@@ -41,6 +39,7 @@ struct RISCVIOMMUStateSys {
+     SysBusDevice     parent;
+     uint64_t         addr;
+     uint32_t         base_irq;
++    uint32_t         irq_count;
+     DeviceState      *irqchip;
+     RISCVIOMMUState  iommu;
+ 
+@@ -182,7 +181,16 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
+     PCIBus *pci_bus;
+     qemu_irq irq;
+ 
+-    qdev_realize(DEVICE(&s->iommu), NULL, errp);
++    if (s->irq_count < 1 || s->irq_count > RISCV_IOMMU_INTR_COUNT) {
++        error_setg(errp, "irq-count must be between 1 and %u",
++                   RISCV_IOMMU_INTR_COUNT);
++        return;
++    }
++
++    s->iommu.icvec_avail_vectors = UINT64_C(0x1111) * (s->irq_count - 1);
++    if (!qdev_realize(DEVICE(&s->iommu), NULL, errp)) {
++        return;
++    }
+     sysbus_init_mmio(SYS_BUS_DEVICE(dev), &s->iommu.regs_mr);
+     if (s->addr) {
+         sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, s->addr);
+@@ -195,8 +203,8 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
+ 
+     s->iommu.notify = riscv_iommu_sysdev_notify;
+ 
+-    /* 4 IRQs are defined starting from s->base_irq */
+-    for (int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
++    /* Wired IRQs are defined starting from s->base_irq */
++    for (unsigned int i = 0; i < s->irq_count; i++) {
+         sysbus_init_irq(sysdev, &s->irqs[i]);
+         irq = qdev_get_gpio_in(s->irqchip, s->base_irq + i);
+         sysbus_connect_irq(sysdev, i, irq);
+@@ -213,7 +221,6 @@ static void riscv_iommu_sys_init(Object *obj)
+     object_initialize_child(obj, "iommu", iommu, TYPE_RISCV_IOMMU);
+     qdev_alias_all_properties(DEVICE(iommu), obj);
+ 
+-    iommu->icvec_avail_vectors = RISCV_IOMMU_SYSDEV_ICVEC_VECTORS;
+     riscv_iommu_set_cap_igs(iommu, RISCV_IOMMU_CAP_IGS_BOTH);
  }
  
- tests += {
-diff --git a/tests/tcg/riscv64/test-zalasr.c b/tests/tcg/riscv64/test-zalasr.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..cb0bea89ecf41282a8acad6d9ed2f9d614ed11e0
---- /dev/null
-+++ b/tests/tcg/riscv64/test-zalasr.c
-@@ -0,0 +1,150 @@
-+/*
-+ * Test release ordering of Zalasr loads (RVWMO rule 6).
-+ *
-+ * Store buffering (W->R): each thread stores 1 to one location and
-+ * reads the other with lw.aqrl. Both loads cannot read zero.
-+ *
-+ * Message passing (R->R): the writer orders its stores to x and y
-+ * with fence w,w. If the reader sees y = 1, its subsequent lw.aqrl
-+ * must see x = 1.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include <stdio.h>
-+#include <assert.h>
-+#include <stdint.h>
-+#include <pthread.h>
-+#include <sched.h>
-+
-+#define ROUNDS 100000
-+
-+static _Alignas(128) uint32_t x;
-+static _Alignas(128) uint32_t y;
-+
-+static struct {
-+    _Alignas(128) unsigned int seq;
-+    uint32_t value;
-+} peer[2];
-+
-+static unsigned int sb_failures, mp_failures;
-+
-+static void sync_peer(unsigned int thread_id, unsigned int seq)
-+{
-+    unsigned int spins = 0;
-+
-+    __atomic_store_n(&peer[thread_id].seq, seq, __ATOMIC_RELEASE);
-+    while (__atomic_load_n(&peer[1 - thread_id].seq, __ATOMIC_ACQUIRE) < seq) {
-+        /* Let the peer run if both threads share a CPU. */
-+        if (++spins == 256) {
-+            sched_yield();
-+            spins = 0;
-+        }
-+    }
-+}
-+
-+/*
-+ * Delay the first access without changing its address. Keep the
-+ * address of the following lw.aqrl independent of the multiplies.
-+ */
-+static const volatile uintptr_t factor = 1;
-+#define DELAY_ADDR ".rept 8\n\t"                    \
-+                   "mul %[addr], %[addr], %[k]\n\t" \
-+                   ".endr\n\t"
-+
-+static uint32_t sb_access(const uint32_t *src, uint32_t *dst)
-+{
-+    uint32_t value;
-+
-+    /* Encode lw.aqrl %[value], (%[src]) for assemblers without Zalasr. */
-+    asm volatile(DELAY_ADDR
-+                 "sw %[one], 0(%[addr])\n\t"
-+                 ".insn r 0x2f, 2, 0x1b, %[value], %[src], x0"
-+                 : [addr] "+&r" (dst), [value] "=r" (value)
-+                 : [k] "r" (factor), [one] "r" (1), [src] "r" (src)
-+                 : "memory");
-+    return value;
-+}
-+
-+static void mp_read(void)
-+{
-+    uint32_t *addr = &y;
-+    uint32_t r0, r1;
-+
-+    /* The release annotation on lw.aqrl must order the two loads. */
-+    asm volatile(DELAY_ADDR
-+                 "lw %[r0], 0(%[addr])\n\t"
-+                 ".insn r 0x2f, 2, 0x1b, %[r1], %[x], x0"
-+                 : [addr] "+&r" (addr), [r0] "=&r" (r0), [r1] "=r" (r1)
-+                 : [k] "r" (factor), [x] "r" (&x)
-+                 : "memory");
-+
-+    if (r0 == 1 && r1 == 0) {
-+        mp_failures++;
-+    }
-+}
-+
-+static void mp_write(void)
-+{
-+    asm volatile("sw %[one], 0(%[x])\n\t"
-+                 "fence w, w\n\t"
-+                 "sw %[one], 0(%[y])\n\t"
-+                 :
-+                 : [one] "r" (1), [x] "r" (&x), [y] "r" (&y)
-+                 : "memory");
-+}
-+
-+static void *worker(void *arg)
-+{
-+    unsigned int id = (uintptr_t)arg;
-+    unsigned int seq = 0;
-+    uint32_t *src = id ? &x : &y;
-+    uint32_t *dst = id ? &y : &x;
-+
-+    for (int round = 0; round < ROUNDS; ++round) {
-+        *src = 0;
-+        sync_peer(id, ++seq);
-+
-+        peer[id].value = sb_access(src, dst);
-+
-+        sync_peer(id, ++seq);
-+
-+        if (!id && peer[0].value == 0 && peer[1].value == 0) {
-+            sb_failures++;
-+        }
-+    }
-+
-+    for (int round = 0; round < ROUNDS; ++round) {
-+        *src = 0;
-+        sync_peer(id, ++seq);
-+        if (id) {
-+            mp_read();
-+        } else {
-+            mp_write();
-+        }
-+        sync_peer(id, ++seq);
-+    }
-+    return NULL;
-+}
-+
-+int main(void)
-+{
-+    pthread_t thread;
-+    int ret;
-+
-+    ret = pthread_create(&thread, NULL, worker, (void *)1);
-+    assert(ret == 0);
-+    worker(NULL);
-+    ret = pthread_join(thread, NULL);
-+    assert(ret == 0);
-+
-+    if (sb_failures) {
-+        fprintf(stderr, "Zalasr SB: r1=0, r2=0 in %u of %d samples\n",
-+                sb_failures, ROUNDS);
-+    }
-+    if (mp_failures) {
-+        fprintf(stderr, "Zalasr MP: y=1, x=0 in %u of %d samples\n",
-+                mp_failures, ROUNDS);
-+    }
-+    return sb_failures || mp_failures;
-+}
-
+@@ -245,6 +252,8 @@ DeviceState *riscv_create_iommu_sys(DeviceState *mmio_irqchip,
+ static const Property riscv_iommu_sys_properties[] = {
+     DEFINE_PROP_UINT64("addr", RISCVIOMMUStateSys, addr, 0),
+     DEFINE_PROP_UINT32("base-irq", RISCVIOMMUStateSys, base_irq, 0),
++    DEFINE_PROP_UINT32("irq-count", RISCVIOMMUStateSys, irq_count,
++                       RISCV_IOMMU_INTR_COUNT),
+     DEFINE_PROP_LINK("irqchip", RISCVIOMMUStateSys, irqchip,
+                      TYPE_DEVICE, DeviceState *),
+ };
 -- 
-2.48.1
+2.56.1
 
 
