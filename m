@@ -1,88 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EB3606A32D
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A3F606A32D
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtXh6awL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+AQvGxw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xelHu-0001I6-Mz; Fri, 18 Dec 2026 22:39:16 -0500
+	id 1xelUZ-000568-DO; Fri, 18 Dec 2026 22:52:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xelHo-0001Gu-7u
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:39:10 -0500
-Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xelUU-00055h-St
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:52:15 -0500
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xelHm-0003Ix-MU
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:39:07 -0500
-Received: by mail-dl1-x1230.google.com with SMTP id
- a92af1059eb24-15ea896ddc8so3271404c88.0
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:39:05 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <wxchen0913@gmail.com>)
+ id 1xelUT-0000K0-64
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:52:14 -0500
+Received: by mail-pl1-x636.google.com with SMTP id
+ d9443c01a7336-2f1a4443407so13469735ad.3
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797651544; x=1798256344; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=rzeobIKBUbxZ8HANnwkm8CbW7LbIDD96rOfHA/mNDTA=;
- b=QtXh6awLvdMTwjOhJhvt0iG+vjQ2zxYmNsyvoTO/pL4j46ZJgrG1rXbfXIcD1Qz/+S
- N+LKdiPbaUrT734FtK4hvh9JWn842x9gV6uQBYw4qFyPsymJ0h9GU9pZAonz92VmnyKR
- +VSh9x4wP9FXANH6k4k+wuBv9oCm5vVO1fYQWppPuk8X4t++sJaz22QdkngrnQZr+cyG
- AcIQUx+HBqVTfOZQ67vii3gKMbU8NZPvgD75p+9QC1zo95rUdsX84CEYV+fKcFnbbvOA
- dwat+7OkKl6IXzZkSQKssD0XBNjgpcHtP/ch3VFIgsNWhpd3m5Sboqt+y+fsWI/f32C5
- Uwrw==
+ d=gmail.com; s=20260707; t=1797652331; x=1798257131; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=HECRDhuWPKYeNCvKt3a50lESN1zgSOphPzy68+B50qw=;
+ b=K+AQvGxww0A+S56CpxQuv9a4fYFZkHmwd/EaH8KBVXoAjVBKYw3D36nzh7aIk1Uz9M
+ MqxR1yfTPXjbbwhd2WaOi/CC/Vj6A2nWfroq6i57vuinJL3qtPbnbckzo18+vst0ebDJ
+ zIL4jrl21kW8iU48H9ZVpBMX8M+bg99oKyPUYbnkqoKMPOK2yOhMp9KMxKI5C0V5s8S5
+ Lrv0JSGzW2YeoXpkdgzZfAhdWXzfI/MVvttfjr6wJfqp971drxQWOVO1UJzxmw5nIGXV
+ TZreNb52kZ7kDuqBAWhXCvp+hw7hBYCzG0vmYpZB/ZFUW851FMx+5wGX9a17eeKgz6/X
+ BQQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797651544; x=1798256344;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:sender:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=rzeobIKBUbxZ8HANnwkm8CbW7LbIDD96rOfHA/mNDTA=;
- b=QhACBdBCJtFO6DIEgY4oV9BaWwa+6cF5774GKablUbvm1BMvxA/xxalGHBzm++YWkW
- NiC6pdtJSU/IoJdj6wjKAuOzX/fcwN2/sIvYfvgX1zhSHlZLwqWUw+USxnjWJ9HtATeG
- k41le5zSyXYei/tS49JBT0YS0M8oBcLFzch45DkaEbe982QCDEgp4PFQxZOebnLUA/Bl
- sGZRQvMcGoNfbMPcUkreFB0s5OUVk9whASHI/MA0yZm0kh4VcX5NCxTy3cIwwgY8MmJo
- FAz+mCxINbXlSVJpjXYL1tkveFgPv03NJAKvegeS9R/GNMkGAdrn/q9qmJAgodi1FHTO
- Zz3g==
-X-Gm-Message-State: AB4q+uHEwngoY19tZ1NAJu6++Nq/pIHw8FwzKp+sLh5VQp+FsbjPWZWR
- WEq/tbdrGDQM46sOornbLF94u+s8ECLEk8OkBcuZaYp0UnEoBlFUA7OYkcGFrdnCVv0=
-X-Gm-Gg: AZFdTZfA0sVnyMCm4Qab1uBHPHl6DCChVPhRMAOf+1SluHyOeil4PKAMgKd3/giXZxh
- MDJrPsmqzGKWms8gr+yrucB50rxvKp0jUg0bATLoeQgaliFW9w63RRD9BD/3QayTQ8lB+FgiLAk
- cICG9gRiH1ucQwV2bb71+fcadGR6/VVfCUsyRufankxwG39fZNLzy3gdaAKEmUiDN8gs1zz49Ut
- TxWAMCXUTQ1dalPxOqP7Gyb6TmOikvgc44csdwFiJN8g1TytWpwIxyJ+O0xfDEAgnHl/Jf/SyiT
- hqUgzTp2plPicoD5smcEhPU5KmJOYJ5sWuUkIhF+2WJh0jp7CkxdF5sLHct9FmSmFZz0WIYiXUP
- bHpKxhafL3unf9ap5UvVjU7O9ZvznvawsO3OyLq4+arVjMrcrhOhzYUWSCfi0fx7qoXItuMX5C8
- bXGLcFtgqYRWmdNkR3ei9SjugqYM2IeaQFftlxQEQPkIMXGiMhYlLjujxVdc9pjJmCwKRi9ab+c
- P8+d54CGCu+h9nAcEmna5lCViBFROkuix2mvNiUDR8gl9vLnsCXuGmdtsB69wpkUFcqhDKjtGoy
- ipmdWfpLb1jmeJTRbE7jArHCL8lzP3VBGxoptK2JX2iBlhTtFBP+5TTM5s/nT2txo2I13comfGK
- JKTwYRMSq7raNWg==
-X-Received: by 2002:a05:7022:b158:20b0:1b5:e38d:302b with SMTP id
- a92af1059eb24-1c150c80830mr741130c88.27.1797651544118; 
- Fri, 18 Dec 2026 19:39:04 -0800 (PST)
-Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([144.225.124.35])
+ d=1e100.net; s=20260707; t=1797652331; x=1798257131;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=HECRDhuWPKYeNCvKt3a50lESN1zgSOphPzy68+B50qw=;
+ b=eempibl8xpSPdw0innaidHuq+o1PsKr1fILmb7lxFyAWnUXFZNAPiPAurKzk4NKtai
+ +Zy3rzFu62Etwyajh8WAFEjCmO7IA+fIk0AFWZO+TvvZ+Ac+KL0RNLTOwqmm/Pmk9aiy
+ smdRE9iQfNwAsTnU6fjOc1n98zcEoFjYYQ4iYCqy9KvtLv+XMhLnE0TGJS+oV6HjLI0m
+ qyJuypYWgICZjpPJnSZuA+fYEXeQuQNdzqrDtvlKkXdQz1Lqujs3I1cxqrBsAx9KXkao
+ tpQvAwa9zX/zFSNP6BYxV7zKAzn+i5QseNzX4jaNoJbGAV97glSp5SmF3PTOZxDaG4Nh
+ v1xA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEzNGI7yxH3jZVn3q1ze3kzYXwIA07ChLrEyhplebyX2U0G+teUnLckI/PoazjZhoyQRfJxLhCuoINc@nongnu.org
+X-Gm-Message-State: AB4q+uGTfoN8/RGG6DR+tX480PBMjUn4ojCqj3uLSTN2DJ/YML906uDL
+ uivhmyTCjEuPG+rDGopuQU3pGsVdCeurTaTPgzlpQjqlfU3EaKLAmOan
+X-Gm-Gg: AZFdTZf49MO1NLZ+Oi06agWrWArv1amNm8dCU1utD0M2rLKlokRqw+BY4htB0VjRMZe
+ uK99cbbFcWidKd6EnXMNFs9o+y9icd+DTQHObuJKWUv6CMHE+2NJd1B3b9cbYA40BnXjhKtJSmY
+ yOOfdkNADfq/Xcvj2zo1Pg/1P2XGCSoAGKZQ/vfE5gGl9J5pcSNfI+ZjIP6TYF0wxGCxhgalNK5
+ J92Cdl2t4Yazwxw3SBF8Uw6nfeC5+1HN5izhWGkhfjCjvQq1/v+krR6pQdB6jvkorK69mRLtkEp
+ Ld1ARa2eanqki6cUQz0+3lsVqNpm5zxZzy8x62QY/BhUNeEeTF04Bk77joGI46vDvSI8uA51xxw
+ /SmUdonvh2csqBOD6EfeIfvbCdhyQ9TN38lEvZy4TGF9k8YLipiHAzPgKC+PvwMcR3Ad8GS8m3W
+ n5Yaax3fUaYe5W0e0Y/8WxgfZI52v3TX1ALZog+eiSUqlQBkE4zcdQj9U7EkikijmU9f5NQBCtQ
+ WwyQtno2bnCoIoTsp8Y/jVtGjWoSJXzpJOK7Qlz60F2rRhZdWdlC3dXXEbihas63rYqOhZf3ndC
+ K3Fhh/Qt5YYLC67754Bs8lkr65rE3UtByQ7o9mCPt8P5AYxyehB+6TFshqn1zjUBODdbqakivvb
+ XMkHkSNw2GPqO6tUOJfj7xeuVISFReqj6ZYvXTEpua+qmEoqSwEk=
+X-Received: by 2002:a17:902:ce8e:b0:2e2:d09f:d770 with SMTP id
+ d9443c01a7336-2f590d7957cmr3656345ad.26.1797652331492; 
+ Fri, 18 Dec 2026 19:52:11 -0800 (PST)
+Received: from [127.0.0.1]
+ (ec2-3-0-181-108.ap-southeast-1.compute.amazonaws.com. [3.0.181.108])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15eb472absm2017496c88.8.2026.12.18.19.39.02
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 19:39:03 -0800 (PST)
-From: Wei Zhang <q1969730106@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org,
-	peter.maydell@linaro.org
-Subject: Re: [PATCH RESEND] hw/intc/arm_gic: Bank GICD_ICFGR1 PPI trigger
- configuration per CPU
-Date: Sat, 19 Dec 2026 11:39:00 +0800
-Message-ID: <20261219033900.3162656-1-q1969730106@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210094825.5125-1-q1969730106@gmail.com>
-References: <20261210094825.5125-1-q1969730106@gmail.com>
+ d9443c01a7336-2f58a21241csm3008935ad.20.2026.12.18.19.52.05
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 18 Dec 2026 19:52:11 -0800 (PST)
+Message-ID: <b902a0e1-b184-4ed8-bdf0-bdc707dd8f22@gmail.com>
+Date: Sat, 19 Dec 2026 11:52:02 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1230;
- envelope-from=q1969730106@gmail.com; helo=mail-dl1-x1230.google.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] target/riscv: apply pointer masking to flh/fsh
+To: Rishab Pradeep <rishab@rispop.dev>, qemu-devel@nongnu.org
+Cc: qemu-riscv@nongnu.org, palmer@dabbelt.com, alistair.francis@wdc.com,
+ liwei1518@gmail.com, daniel.barboza@oss.qualcomm.com,
+ zhiwei_liu@linux.alibaba.com, chao.liu@processmission.com,
+ Tarun Patanjali <tarun.patanjali@utexas.edu>,
+ Christopher Elwood <christopher.elwood2024@gmail.com>
+References: <20261204201732.254081-1-rishab@rispop.dev>
+ <20261204201732.254081-2-rishab@rispop.dev>
+Content-Language: en-US
+From: WX Chen <wxchen0913@gmail.com>
+In-Reply-To: <20261204201732.254081-2-rishab@rispop.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
+ envelope-from=wxchen0913@gmail.com; helo=mail-pl1-x636.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -102,16 +110,72 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gentle ping whenever you have a moment to take a look -- no rush with
-the holidays coming up, and happy to rebase or adjust if needed.
+
+On 12/5/26 04:17, Rishab Pradeep wrote:
+> trans_flh() and trans_fsh() used the base register directly as the
+> effective address, without get_address(), so with pointer masking
+> enabled a tagged pointer was used unmasked and raised an access
+> fault.
+>
+> Use get_address(), as flw/fsw and fld/fsd do, so the mask is applied
+> to every explicit memory access.
+>
+> Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4967
+> Co-developed-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+> Signed-off-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+> Co-developed-by: Christopher Elwood <christopher.elwood2024@gmail.com>
+> Signed-off-by: Christopher Elwood <christopher.elwood2024@gmail.com>
+> Signed-off-by: Rishab Pradeep <rishab@rispop.dev>
+> ---
+>   target/riscv/tcg/insn_trans/trans_rvzfh.c.inc | 14 ++------------
+>   1 file changed, 2 insertions(+), 12 deletions(-)
+>
+> diff --git a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
+> index 4af717ce54..229299ad2b 100644
+> --- a/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
+> +++ b/target/riscv/tcg/insn_trans/trans_rvzfh.c.inc
+> @@ -54,12 +54,7 @@ static bool trans_flh(DisasContext *ctx, arg_flh *a)
+>           memop |= MO_ALIGN;
+>       }
+>       decode_save_opc(ctx, 0);
+> -    t0 = get_gpr(ctx, a->rs1, EXT_NONE);
+> -    if (a->imm) {
+> -        TCGv temp = tcg_temp_new();
+> -        tcg_gen_addi_tl(temp, t0, a->imm);
+> -        t0 = temp;
+> -    }
+> +    t0 = get_address(ctx, a->rs1, a->imm);
+>   
+>       dest = cpu_fpr[a->rd];
+>       tcg_gen_qemu_ld_i64(dest, t0, ctx->mem_idx, memop);
+> @@ -82,12 +77,7 @@ static bool trans_fsh(DisasContext *ctx, arg_fsh *a)
+>           memop |= MO_ALIGN;
+>       }
+>       decode_save_opc(ctx, 0);
+> -    t0 = get_gpr(ctx, a->rs1, EXT_NONE);
+> -    if (a->imm) {
+> -        TCGv temp = tcg_temp_new();
+> -        tcg_gen_addi_tl(temp, t0, a->imm);
+> -        t0 = temp;
+> -    }
+> +    t0 = get_address(ctx, a->rs1, a->imm);
+>   
+>       tcg_gen_qemu_st_i64(cpu_fpr[a->rs2], t0, ctx->mem_idx, memop);
+>   
+>
+LGTM.
 
 Thanks,
-Wei
+Chen
+
+
 
