@@ -1,87 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415E8606A32D
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EB3606A32D
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYKNi0rJ
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtXh6awL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xelHg-0001FJ-T4; Fri, 18 Dec 2026 22:39:00 -0500
+	id 1xelHu-0001I6-Mz; Fri, 18 Dec 2026 22:39:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xelHf-0001EN-C0
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:38:59 -0500
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+ id 1xelHo-0001Gu-7u
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:39:10 -0500
+Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <q1969730106@gmail.com>)
- id 1xelHd-0002Hc-Qj
- for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:38:59 -0500
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-387609bc451so982958eec.1
- for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:38:57 -0800 (PST)
+ id 1xelHm-0003Ix-MU
+ for qemu-devel@nongnu.org; Fri, 18 Dec 2026 22:39:07 -0500
+Received: by mail-dl1-x1230.google.com with SMTP id
+ a92af1059eb24-15ea896ddc8so3271404c88.0
+ for <qemu-devel@nongnu.org>; Fri, 18 Dec 2026 19:39:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797651536; x=1798256336; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797651544; x=1798256344; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
  :message-id:reply-to:content-type;
  bh=rzeobIKBUbxZ8HANnwkm8CbW7LbIDD96rOfHA/mNDTA=;
- b=UYKNi0rJmZ1XlPUgfl3IhIz/CX4zaGbuKqDA3smcRirBhCakYX0Pb5gyLV6iWEaAbf
- Pzgt9tHtvGacW1zP4YMTsZDfP3X5/kU/w1nv3jlS9NMI4J8QE8i1sp3nDwV8A34wClRg
- I53ciLZZuuW0gqeghEEqHx/lkjfG/1n3ZOAYz5rY//gN3oj+00jiPlVq7f/oD/sBCMVe
- 1UD5LZW/oYFzIUAAGxWlOYKYbmgWNLe9+WdOP3Cg6Nl9/PdE4xOycm2puR+h6k026TMI
- zYuqkSwHEo0Xrym6L4bFOxgRhafk3tSaL4EP+Lv/gpGEveiFbgoEmv8Iu6zT8M8LGhOv
- 97gg==
+ b=QtXh6awLvdMTwjOhJhvt0iG+vjQ2zxYmNsyvoTO/pL4j46ZJgrG1rXbfXIcD1Qz/+S
+ N+LKdiPbaUrT734FtK4hvh9JWn842x9gV6uQBYw4qFyPsymJ0h9GU9pZAonz92VmnyKR
+ +VSh9x4wP9FXANH6k4k+wuBv9oCm5vVO1fYQWppPuk8X4t++sJaz22QdkngrnQZr+cyG
+ AcIQUx+HBqVTfOZQ67vii3gKMbU8NZPvgD75p+9QC1zo95rUdsX84CEYV+fKcFnbbvOA
+ dwat+7OkKl6IXzZkSQKssD0XBNjgpcHtP/ch3VFIgsNWhpd3m5Sboqt+y+fsWI/f32C5
+ Uwrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797651536; x=1798256336;
+ d=1e100.net; s=20260707; t=1797651544; x=1798256344;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:sender:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
  bh=rzeobIKBUbxZ8HANnwkm8CbW7LbIDD96rOfHA/mNDTA=;
- b=VjITrbpPbzmx96ABHzo/lxvwvJGt2qnIOlG/0xgXq8zKiNqwSnG4iGLbgokpravTsp
- 2+GRO1gufACcKdNXNkCzfwJjGdtpdqhYSoAjCNqqQJA8uEsAuTAhuBgnlHe0YkcsyYMJ
- StNohF/KPLb1E74mbap+uKqUQfXPR1xGqAW4a0OirBn68j7fq78Wn5UB8T0i6i4K1cR5
- i7/z861rKOZWob3xaMzmJ8EmVbNIK9ZB5k7SgxuhK+adSJXpw7cMdx8R2lv4VSve7CrZ
- /qYt8GoiNsoEnrA0Q2/PD7W9hPD9CUEasHCg9LmAvBjBlx8nXtsCRiIBoazLD+ADrq40
- 0NXg==
-X-Gm-Message-State: AB4q+uG4yb/cudjaoynSpKG2sHXkkixt+wrY0OD8kQHfVc8ih8BCZjOM
- QVD8jDwOGX5aaou7iGnvLH6PF1537lipeXCZBOQg32TDCSKW0NjDh5KCYxz8abMFr6g=
-X-Gm-Gg: AZFdTZedpXDS3vF8TgME1kQRVKiDuH0dYq+/pmJoVYvipoucsGKYT41OJgqqKqYaP1I
- eFeAD8uVhEZMQNrKhj+iGUgjCK2Z8r82H33WYnZDum7KKRX3i1eNpMzFC7aIB5qoPDrLJ4hv+5K
- Uj39gZhUAyLSTQbEQYlN2v2cqK359gPGKbUUJE4jPtKag4VDiMBOfS8PVg+El8m9ia0+DmW/7pU
- myAnpIdjYIFaWe7VbFRxxXPz0myKqsw7iV4QyXQKy7y5r8cI/RvA9Z+RBZjtPMbtI2LArBDzfjw
- 7+lP+3dIfJ0yeaIQuyaS+dzSlHaaRS6TrQCRn3JYSe6zkH/TZ9Zy1hGZrGDYy+8/RXrsY0OmYhD
- vONt3CPUVY62o6yuYs0xhsYPx3kjIwAfSM8bjfrhJaxLi/ftVbb6d1U5AxK4kf3HnXieZ7mnrXr
- dxzcg4AjY4iLnLQbIca2b3s20pAkU0YVHL152EROQVja4R1RKMPtgjPf4Dq8ykPtRhBrk4rTHD3
- wiTqKabBattXfWdaS/CYXVc7o8/RIdPPjEj67TiZO3Of2rGn2Ee7lVCxtmbmlAc4h+GKtX68oxj
- 9S8x1CHIvsxso1gmsA/isyYEmYG2+RdhosIYgg/BwcjJPEIcePb+/xN2znHZ3a4OF6BL1T7cKji
- ZpEQThTLW7/q8/Q==
-X-Received: by 2002:a05:7300:2215:b0:38a:71e2:8bed with SMTP id
- 5a478bee46e88-38a9a0dc38cmr1056370eec.9.1797651536064; 
- Fri, 18 Dec 2026 19:38:56 -0800 (PST)
+ b=QhACBdBCJtFO6DIEgY4oV9BaWwa+6cF5774GKablUbvm1BMvxA/xxalGHBzm++YWkW
+ NiC6pdtJSU/IoJdj6wjKAuOzX/fcwN2/sIvYfvgX1zhSHlZLwqWUw+USxnjWJ9HtATeG
+ k41le5zSyXYei/tS49JBT0YS0M8oBcLFzch45DkaEbe982QCDEgp4PFQxZOebnLUA/Bl
+ sGZRQvMcGoNfbMPcUkreFB0s5OUVk9whASHI/MA0yZm0kh4VcX5NCxTy3cIwwgY8MmJo
+ FAz+mCxINbXlSVJpjXYL1tkveFgPv03NJAKvegeS9R/GNMkGAdrn/q9qmJAgodi1FHTO
+ Zz3g==
+X-Gm-Message-State: AB4q+uHEwngoY19tZ1NAJu6++Nq/pIHw8FwzKp+sLh5VQp+FsbjPWZWR
+ WEq/tbdrGDQM46sOornbLF94u+s8ECLEk8OkBcuZaYp0UnEoBlFUA7OYkcGFrdnCVv0=
+X-Gm-Gg: AZFdTZfA0sVnyMCm4Qab1uBHPHl6DCChVPhRMAOf+1SluHyOeil4PKAMgKd3/giXZxh
+ MDJrPsmqzGKWms8gr+yrucB50rxvKp0jUg0bATLoeQgaliFW9w63RRD9BD/3QayTQ8lB+FgiLAk
+ cICG9gRiH1ucQwV2bb71+fcadGR6/VVfCUsyRufankxwG39fZNLzy3gdaAKEmUiDN8gs1zz49Ut
+ TxWAMCXUTQ1dalPxOqP7Gyb6TmOikvgc44csdwFiJN8g1TytWpwIxyJ+O0xfDEAgnHl/Jf/SyiT
+ hqUgzTp2plPicoD5smcEhPU5KmJOYJ5sWuUkIhF+2WJh0jp7CkxdF5sLHct9FmSmFZz0WIYiXUP
+ bHpKxhafL3unf9ap5UvVjU7O9ZvznvawsO3OyLq4+arVjMrcrhOhzYUWSCfi0fx7qoXItuMX5C8
+ bXGLcFtgqYRWmdNkR3ei9SjugqYM2IeaQFftlxQEQPkIMXGiMhYlLjujxVdc9pjJmCwKRi9ab+c
+ P8+d54CGCu+h9nAcEmna5lCViBFROkuix2mvNiUDR8gl9vLnsCXuGmdtsB69wpkUFcqhDKjtGoy
+ ipmdWfpLb1jmeJTRbE7jArHCL8lzP3VBGxoptK2JX2iBlhTtFBP+5TTM5s/nT2txo2I13comfGK
+ JKTwYRMSq7raNWg==
+X-Received: by 2002:a05:7022:b158:20b0:1b5:e38d:302b with SMTP id
+ a92af1059eb24-1c150c80830mr741130c88.27.1797651544118; 
+ Fri, 18 Dec 2026 19:39:04 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([144.225.124.35])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a394418sm1651036eec.27.2026.12.18.19.38.54
+ a92af1059eb24-1c15eb472absm2017496c88.8.2026.12.18.19.39.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 19:38:55 -0800 (PST)
+ Fri, 18 Dec 2026 19:39:03 -0800 (PST)
 From: Wei Zhang <q1969730106@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org, richard.henderson@linaro.org
-Subject: Re: [PATCH RESEND] target/arm: Cancel PMU timer and deassert
- pmu_interrupt on CPU reset
-Date: Sat, 19 Dec 2026 11:38:52 +0800
-Message-ID: <20261219033852.3162606-1-q1969730106@gmail.com>
+Cc: qemu-arm@nongnu.org,
+	peter.maydell@linaro.org
+Subject: Re: [PATCH RESEND] hw/intc/arm_gic: Bank GICD_ICFGR1 PPI trigger
+ configuration per CPU
+Date: Sat, 19 Dec 2026 11:39:00 +0800
+Message-ID: <20261219033900.3162656-1-q1969730106@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210094728.5123-1-q1969730106@gmail.com>
-References: <20261210094728.5123-1-q1969730106@gmail.com>
+In-Reply-To: <20261210094825.5125-1-q1969730106@gmail.com>
+References: <20261210094825.5125-1-q1969730106@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
- envelope-from=q1969730106@gmail.com; helo=mail-dy1-x132b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1230;
+ envelope-from=q1969730106@gmail.com; helo=mail-dl1-x1230.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -89,7 +90,7 @@ X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
