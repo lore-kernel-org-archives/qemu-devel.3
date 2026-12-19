@@ -1,84 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2527A606A32F
-	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 13:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20387606A32F
+	for <qemu-devel@archiver.kernel.org>; Sat, 19 Dec 2026 13:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WsbHO+dE
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fjqALvaF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xeuKb-0001AY-69; Sat, 19 Dec 2026 08:18:37 -0500
+	id 1xeuKm-0001Jl-Qk; Sat, 19 Dec 2026 08:18:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xeuKO-00018d-OR
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:26 -0500
+ id 1xeuKl-0001JM-Tl
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:47 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xeuKM-0001Bt-AF
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:23 -0500
+ id 1xeuKk-00035K-Bs
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 08:18:47 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797686301;
+ s=mimecast20190719; t=1797686325;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=IcuAyPn+Hbcxhv58/RXyUrOeh2QFxTMRib56I8gE0OY=;
- b=WsbHO+dEunWfMuPHg/dmMyuORbvRhneiAtb87q1Rr0x0jVTTVSpjWeiYIbMkVWoX88SAfI
- BSj5h/B+tCjz6aSRDaOo1wwoAwPQZa+QUVqt9HEViFmjshOXmU9ukwthDiDrm0/YnQtVx9
- kEBKNNTLQH2k5mRD4/ovXNLcSG5FZH4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ bh=/VPedvYFQKRGRaeUutnJQy264vvBgl/lfbcg1qS7ucQ=;
+ b=fjqALvaFxkdPzhBK5Zed8WOfEa4JODK7VbpZkWr8LupQtm+biMTk1cWB4R1oxgsDgQrDUT
+ PBAHXx9djQsenOo0QhIhiwETpeyMF68etIz65mWpKfcs/6B+GYDHyun3Pr6M6JNeyjJcv5
+ ReU/NyRUU8151V/OAhTIK0wtDGvVyw4=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-325-ROiIx72dNpC8oeU1tzpYBw-1; Sat,
- 19 Dec 2026 13:18:19 +0000
-X-MC-Unique: ROiIx72dNpC8oeU1tzpYBw-1
-X-Mimecast-MFC-AGG-ID: ROiIx72dNpC8oeU1tzpYBw_1797686298
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-561-OLktgYdrNESaGzBjPpyAqg-1; Sat,
+ 19 Dec 2026 13:18:43 +0000
+X-MC-Unique: OLktgYdrNESaGzBjPpyAqg-1
+X-Mimecast-MFC-AGG-ID: OLktgYdrNESaGzBjPpyAqg_1797686322
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 9C99119560A2
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 13:18:18 +0000 (UTC)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 9DAE3195609F
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 13:18:42 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id D35901956086; Sat, 19 Dec 2026 13:18:17 +0000 (UTC)
+ by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id EB01F18004F9; Sat, 19 Dec 2026 13:18:41 +0000 (UTC)
 From: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-Date: Sat, 19 Dec 2026 17:17:45 +0400
-Subject: [PATCH 10/23] ui/vdagent: drop stale handlers on capability
- re-announcement
+Date: Sat, 19 Dec 2026 17:17:53 +0400
+Subject: [PATCH 18/23] ui/vdagent: update mouse and clipboard state on load
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261219-vdagent-v1-10-16c0418cff2d@redhat.com>
+Message-Id: <20261219-vdagent-v1-18-16c0418cff2d@redhat.com>
 References: <20261219-vdagent-v1-0-16c0418cff2d@redhat.com>
 In-Reply-To: <20261219-vdagent-v1-0-16c0418cff2d@redhat.com>
 To: qemu-devel@nongnu.org
 Cc: =?utf-8?q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2196;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1482;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=uNx87SqF8L/arsrBsdSY3MhkfzzNczl1x5wbIzXD8bw=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrJoP34uuPzXDEhm82AuaR4U3s+zTN8/DVVkq1C
- 6A1l2RQJCaJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCayaD9wAKCRDa6OEJdZac
- 5cbAD/9BmpFPNWDT9l5OZ8G7YxVZzrDk+eV4LmxkEPjaeUIN6ZqcnIkgoDoDgtC8SZEz52AlKPs
- bSFdedQTd6JjRNPdJJ7ItP1Um7Ktrydyy2Qssz2cVX8wq9rG9Gg3Ntql90iRdPCRwbCtB7gs/td
- 3CHy+j2Zv9yLX7k59RowHPEnkgrdWhXNLaSYWEuMe30GY0s6buSP299irURoN1nrlp/KewZScSB
- LMeL+Y8tlPnx8BPVZqhVrFy2vw/lThmn3Tzpqzoxv122cQxNSby0n3u3Hh+YEsRaPzSkMnMvE2w
- 83bDEgEQ4aFsQn4jduq5crirR7xcztS/bp1krDuTMwdLJkmpNdbxDnsyz7DdSkn008rnxFBzvrs
- fsIrUkgz6gKe5gDfKc87Lm4GiYYMOFdwuSqWTyynW9tYeD7iAJqzKf6W3gn/0Dno2Wvg2MoQFK5
- QjumZZVh32gJ213Qcs8v9TpltqfE8zhx8hC/Ytl7yvT389o7RdIBo5mFFw6Y2k+YeOOjeq3ZbDi
- PUAYbTVVLGAXJ88SNzy84gnRMlLjMTITaaVNPIJQ1nCpIUVujvBpbLs6tcLStuop/ADzvHP+1rp
- 8nmwDTDc8tBS0Xvb4rkKpi65RRqbk8MnnFYcKEK4FL3SlT8Qw5LIdFdt5+ePjj+M1nfmfPIdb0E
- 6sJYziCobUYd6WQ==
+ bh=pTx/c+6aHT9mxlw1K9Fzy4Jp+yiKyWYFY+mCy6Az+F0=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrJoP3jDWFq8pFXD9qLnpi6PrrJATZ1AKecfhfk
+ 09obY2+MYeJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCayaD9wAKCRDa6OEJdZac
+ 5QWCD/9bHyCBaKnOXiLwcu9YYhtW5zbvqssbYdBENLH1MsG5FVQ0K8xwvRWklYdxQJCyh52jefw
+ PpBe6SFsXpaD5cjjH6exzymvSaCdSI2Wq/db+5k6bypHFBbrgLZ2EevfBmsZ272KgCGP4a8jP1f
+ J+a2QhNvgTsIRiLDIgrHpoXHWcS2z/nPBv/D/aPbofqg3H4cVJZTVTMxm5aooXE80GV2PfSK1tL
+ UcVTLS1/pyRX9VAxMzHcz6cFE/45FqavjjXlrRd1Ohr/OSfqC9iv5CJgXWenGHc8lZBz06t+a7s
+ a2a6Y/LTgA8CjBWXRXEsnvYxIFq8i98lTNaWEkMghPwmMahjH5AxHcDQ2e3yIvNfGaCiJb78Utz
+ dNSPZLlWtsJ86+tdeO0klsJyf55DqVqb0ILceLJkP0H5Xsf0ABp4UiYDVjU73TvtQHp0nS8Vquv
+ Rhqz4Oakq4DOUpbGCloy06QIt3JqsFQ1S/hxsPNdjky14Ts9Tkqha5x3RTBjTJuUJQKwEbom3Fw
+ tqcxk6EW5hlggg05kCA9AoLN6CHArtfQhuCVIcq0ATkjq3IgwfeINOvdgihOtXKVigyerA22WVG
+ mWn/61uuWR4dvBM8Ie1Am5Vh2VP7zQmm8dAYCMBm+V3ofF6JfFhVL+Fhh2j1S8yN9U2rcp9smXS
+ q0zkKfky1w/X2Ug==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 Received-SPF: pass client-ip=170.10.129.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -108,60 +107,50 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vdagent_chr_recv_caps() only enables the mouse input handler and the
-clipboard peer. A guest may announce its capabilities again and drop
-VD_AGENT_CAP_MOUSE_STATE or VD_AGENT_CAP_CLIPBOARD_BY_DEMAND; the
-handler and the peer then stay active, so QEMU keeps consuming input
-and sending clipboard messages to a guest that no longer supports them.
+post_load() only activated the mouse handler and registered the
+clipboard peer. When the restored snapshot has different capabilities,
+the previous state stays behind. Use the shared state helpers, so the
+loaded capabilities decide both directions.
 
-Deactivate the mouse handler and unregister the clipboard peer when the
-new capabilities drop them.
-
-Fixes: 56081919801f ("ui/vdagent: add mouse support")
-Fixes: de74a22cc82d ("ui/vdagent: core infrastructure")
 AI-used-for: code
 Signed-off-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 ---
- ui/vdagent.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ ui/vdagent.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/ui/vdagent.c b/ui/vdagent.c
-index f205f5f42cbf..b37775e90cef 100644
+index 5eb545018470..4df9f94ccc9b 100644
 --- a/ui/vdagent.c
 +++ b/ui/vdagent.c
-@@ -709,6 +709,7 @@ static void vdagent_clipboard_peer_register(VDAgentChardev *vd)
- static void vdagent_chr_recv_caps(VDAgentChardev *vd, VDAgentMessage *msg)
+@@ -748,7 +748,11 @@ static void vdagent_update_clipboard_peer(VDAgentChardev *vd)
  {
-     VDAgentAnnounceCapabilities *caps = (void *)msg->data;
-+    bool had_mouse = have_mouse(vd);
-     int i;
- 
-     if (msg->size < (sizeof(VDAgentAnnounceCapabilities) +
-@@ -726,8 +727,12 @@ static void vdagent_chr_recv_caps(VDAgentChardev *vd, VDAgentMessage *msg)
-     if (caps->request) {
-         vdagent_send_caps(vd, false);
+     if (have_clipboard(vd)) {
+         vdagent_clipboard_peer_register(vd);
+-    } else if (vd->cbpeer.notifier.notify) {
++        return;
++    }
++
++    memset(vd->cbpending, 0, sizeof(vd->cbpending));
++    if (vd->cbpeer.notifier.notify) {
+         qemu_clipboard_peer_unregister(&vd->cbpeer);
+         memset(&vd->cbpeer, 0, sizeof(vd->cbpeer));
      }
+@@ -1074,13 +1078,8 @@ static int post_load(void *opaque, int version_id)
+         vd->msgbuf = g_realloc(vd->msgbuf, vd->chunk.size);
+     }
+ 
 -    if (have_mouse(vd) && vd->mouse_hs) {
 -        qemu_input_handler_activate(vd->mouse_hs);
-+    if (have_mouse(vd)) {
-+        if (vd->mouse_hs) {
-+            qemu_input_handler_activate(vd->mouse_hs);
-+        }
-+    } else if (had_mouse && vd->mouse_hs) {
-+        qemu_input_handler_deactivate(vd->mouse_hs);
-     }
+-    }
+-
+-    if (have_clipboard(vd)) {
+-        vdagent_clipboard_peer_register(vd);
+-    }
++    vdagent_update_mouse(vd);
++    vdagent_update_clipboard_peer(vd);
  
-     memset(vd->last_serial, 0, sizeof(vd->last_serial));
-@@ -735,6 +740,9 @@ static void vdagent_chr_recv_caps(VDAgentChardev *vd, VDAgentMessage *msg)
-     if (have_clipboard(vd)) {
-         qemu_clipboard_reset_serial();
-         vdagent_clipboard_peer_register(vd);
-+    } else if (vd->cbpeer.notifier.notify) {
-+        qemu_clipboard_peer_unregister(&vd->cbpeer);
-+        memset(&vd->cbpeer, 0, sizeof(vd->cbpeer));
-     }
+     return 0;
  }
- 
 
 -- 
 2.56.1.663.g77904e546de3
