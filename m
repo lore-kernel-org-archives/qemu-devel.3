@@ -1,86 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEA1606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:31:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D5D606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKj7/mCT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwsWVoFQ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf9VO-0004dM-H8; Sun, 20 Dec 2026 00:30:46 -0500
+	id 1xf9ZM-0005AM-Oi; Sun, 20 Dec 2026 00:34:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9VG-0004cw-Nj
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:30:40 -0500
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+ id 1xf9ZI-0005AD-Jc
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:34:48 -0500
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9VE-0000nz-Ni
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:30:38 -0500
-Received: by mail-pj1-x1030.google.com with SMTP id
- 98e67ed59e1d1-3b9c1371301so247099a91.3
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:30:36 -0800 (PST)
+ id 1xf9ZG-0000Oy-R3
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:34:48 -0500
+Received: by mail-dy1-x132f.google.com with SMTP id
+ 5a478bee46e88-33fb4680717so6427415eec.1
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:34:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797744635; x=1798349435; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797744883; x=1798349683; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Bso4EIj9Ly6rpV1zAJUSJM0heYK5W7Chi26Z0JwOi6E=;
- b=WKj7/mCTKkiakZRRZhmwhDACU0VUGW3GFEpEdU0zlpwh88f8sU7592a3KuIWz26nG1
- kLJI5yZ2+YWl+bNZwHvJqfrymBdb3P9jF5V+iGLDcZdStCdTEowckOYmahOweJEia6im
- j83lCLY7frsjL/uPnVv3a3pgzmXz50jygs3YOGO4WC36Bl5tpB7DF+NLy11tlLEor0+C
- e8aVTblwhhxs/oNZAmnDZ3LCu2PzX+qodrBeLMc4oMntINU3o61QOLS+1zhvwPWfxxtv
- iWZ5Jpi1zn7pNEqkv9sEI09UADFZnzd8ZDlUab+jpyhL8HH24a1mU6MVaodBaDXq6E5O
- Urgg==
+ bh=M/uOqrS1tEG7y/tJvvIWASn1xaM8CMYAlaSzKoSzupA=;
+ b=nwsWVoFQtRy67cRm2/4/ENgpSudrvUDJmQnqF3JzkwupQEjzfyihs1CWiGjwY4rIXu
+ EqG8UHTIahU+q6vxybG7Vg9+iLMaIKMzMQQsF8jw9Ldk+EgMqBWmN7b7kaKnNITLoBt2
+ LaBe4cfDcKmvfZKKGE9sldIa/P+2+JDT/m7QlRl5gTtmf85LGuw3vPuRKJwR6GeVlyIa
+ eFyqxRAFjcDJHQuLPbkm08TMKkGlpo2EeZj+renGxAB+A4+Wqi5cWFKsIMXYAc/VtG/b
+ dAHCQVOBfjfmPjHHoRdG0JTv41R55MmV4G2yy61sIbRq0nBcJV5CEowp6g3Qah2qaEjI
+ Mgtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797744635; x=1798349435;
+ d=1e100.net; s=20260707; t=1797744883; x=1798349683;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Bso4EIj9Ly6rpV1zAJUSJM0heYK5W7Chi26Z0JwOi6E=;
- b=O14gwZS/GwValp+LRu4wtK7XA0qG8juV3cnBdNnlwH95jJc+v/FrtjApz0h+AdnBA0
- NSjXBeNTynfs+N1t8GeL0O0evD+2YTOTF1diKCamhZoJQUGN2NH3bgU46B/1wMrAy69T
- wYqzPKc24vxQsLhapv3h+FpwXuDE+As891T6L8up5etU2mbNLu2USU/fBNZwoXsyJ0Sj
- zoOtY6FSzVpXpKr8Laa9JN2m/hi0L5ppFObD8URz2BZ2HMAWNIJo6dOs0Su0K7p5x7t9
- KvZfhOGHjFk8WhfAzo/rWSuDVr8q8SnIvHypS4QDEsZbfgVOMpLgJ3TPEQXf1nkfgef7
- HPyg==
-X-Gm-Message-State: AB4q+uGBsKNLn0N0UM9LqSalkykxOsNrqPKGjxMxuiyuEVYj9F/Tb80i
- tFOvN13UFm0Lkle/zpdm2TxFwZ2UbvnZXE1RD1E9XGOe24429EEjsujOenk+XVVY9a8=
-X-Gm-Gg: AZFdTZeIYEi29Zh1xwsSp2l6lPB9eDRMnJNcUDFudR9MdYbTLKMkk0c/+4rU/aY+iwZ
- 6CljflgbczPAtdfTgErVIEhpsBCOax+eJ6mzHlcdgqVJkI6wRZyTdVEldQomqNLRVJfiZ+zX8+x
- vJ4VS4c5kEXbTAyTPr8R3PrVu6vgNeyUAzR9ZVYoFfKgRE5WdFt+ae8n+xJPbOHXrLE9wEzfyUL
- tnpK7AQ2bysUgbSiSvXTmfdwO6/exsX7Nokd+vHWg6GZvHb8ZrlIvb8ik8F3HEYiTv6U6+BmTh7
- mQpfMUxBO00napWSc8OofMbMKwm3wrCY4VVpuC43JEqoE4ETsP/OOEx+6Ayu6qtNKUDDx7d4X6H
- nKmLdMvCGm6QK3SK9cOX3ycJK7nRQ2V7kK2fAth4mgwEvhRxyt8jw6BOhKCWn7iT5ZiCy5m2HYo
- zuEzlMrp3Kv0ysqW7PLh+TmSRwbRPQ3MTyR3O7TOUKESyEeT2zwt9IZrXrsGV9wRKW5m3mFNdTS
- uq8IG63ZOSee/nOA080oiBeLpv4jwanUP1+FyD5LT+c/yJnCSXldKNXmuzW+ZBCUPDqcArjXtl3
- UQlpDcmMBLzp20RkGz/LNQPZLCiAtvtComX7D2zUCsc=
-X-Received: by 2002:a17:90a:d2cf:b0:3b7:e55b:c579 with SMTP id
- 98e67ed59e1d1-3b9b4211503mr2292085a91.63.1797744634968; 
- Sat, 19 Dec 2026 21:30:34 -0800 (PST)
+ bh=M/uOqrS1tEG7y/tJvvIWASn1xaM8CMYAlaSzKoSzupA=;
+ b=aGDmAUiqRro4ZT9MlYld6kNR0/pgRKbEpQ6LFjdi5FqA05e8EFRhEEV/Ow/a/2l4Gg
+ p8lJD6sAogS/lAq9wh2LYU/ZDO37IJvZH1GzbiggBdwTkzKRdwd+ePnl+zmiOFT4vdG7
+ iXxt1DKIwJgpQ4ibFWNZtPbehCwzArIkIHzVT79VEIB631nJ2iTunLNeTgktgGR3EIuZ
+ 7E1RExal2iVpe2tw1II0Ry0DpXa6uUkzb+8wzi2587CxuGoNPJWTosAYyFtDkk//P/Gw
+ qAC6I0HQY6kUkGQF+dc+r3uAL1clIKNnvZQZrR29FpWZI/LvW5d3P7+vAyvYSeDP+3X1
+ eL1A==
+X-Gm-Message-State: AB4q+uExmtz2XqfYALT9t+NONfJlrYoM4BMa3J98KVu/LQIh+G2frsZP
+ 8awIkJu0d5VvpLd1/zNbSeT0xlWvQCXT9Ga5VNiyr0s9nc05s4VK4QYuZfCZE2tRM1Y=
+X-Gm-Gg: AZFdTZcLKmiYyN+aHbBgBmeOWk7iselAig55RCFBb0uYWMAjvtfWfmSC2ie0Wd4S7zQ
+ pOzjNXXe3KKQfRpsbcfzHuLjnMm/8FF0eo83AQ1gjqw/J1KA4y0fii3FTqvVBXwqNpppk3ZhIAK
+ ojgl7ujDsQo1VGcIOXImdAmxg7DrYHzwnSHii1zHzXCAfqD5Ji2WRKoSo/W9n9RiUpq36cvI7z9
+ O/eFqLypKBH64reYUXJLWSLQB14JhEUXqmnh6BpkLDHmYe7xle310XWomZDJhOuMos9mOte1q4+
+ o/vouFMPnSVfLVZ/D3Rd3vHUpMUtX95VGB9Bacfb8g3AvWg0WEHoNk/7MpeRSLhVXzj7PSOlSxM
+ ldEJIrzA6k/5sVKVVg/EbHJrs+XPihaHnvVxaBeAqXBGSVYsxYYJ5wGF5f07+HL0U/e4gyMYo7N
+ GMWVHcXO60MATQnW/lHV2yNtzz44P5lB9nTi4N9LMEfJCGd2fzLTc/zineuSgd51oXteQTPwpB6
+ MrzJyCBoG6dpDgJboZWIff+OGiUvOsC0BBJrBzvGdB33EqpNX6D6IAtTNp9KBqQPXp7Extt3Sv5
+ BVeyF/3LK6CYLQxbX1ljBiNZ12bOkjeFrIz+MdTZJko=
+X-Received: by 2002:a05:7300:4350:b0:369:21a:dcca with SMTP id
+ 5a478bee46e88-38a9a33edafmr5300563eec.10.1797744882435; 
+ Sat, 19 Dec 2026 21:34:42 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9a6b229c3sm6404925a91.7.2026.12.19.21.30.33
+ 5a478bee46e88-38a9a2ffc12sm12791587eec.7.2026.12.19.21.34.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 21:30:34 -0800 (PST)
+ Sat, 19 Dec 2026 21:34:42 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>
-Subject: [PATCH] linux-user/mips: convert SI_TIMER, SI_MESGQ and SI_ASYNCIO
-Date: Sun, 20 Dec 2026 14:30:31 +0900
-Message-ID: <20261220053031.97271-1-takano32@gmail.com>
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+Subject: [PATCH] linux-user: resend a signal that reaches a thread without a
+ CPU
+Date: Sun, 20 Dec 2026 14:34:39 +0900
+Message-ID: <20261220053439.101407-1-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
- envelope-from=takano32@gmail.com; helo=mail-pj1-x1030.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
+ envelope-from=takano32@gmail.com; helo=mail-dy1-x132f.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -108,192 +107,126 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MIPS numbers these si_codes differently from every other architecture:
-SI_ASYNCIO is -2, SI_TIMER -3 and SI_MESGQ -4, where the generic values
-are -4, -2 and -3.  QEMU passes si_code through unchanged, so a MIPS
-guest sees a POSIX timer signal as SI_ASYNCIO, and glibc's SIGEV_THREAD
-helper, which waits for SI_TIMER, never calls the callback.
+QEMU's helper threads, such as the RCU thread, leave SIGILL and SIGFPE
+unblocked.  When a guest blocks one of them and sends it to itself
+with kill(), the host may deliver it to such a helper thread.
+host_signal_handler() then calls get_task_state() on a NULL thread_cpu
+and QEMU crashes.
 
-Give MIPS its own TARGET_SI_* values and convert these three codes by
-name when siginfo goes to the guest, to signalfd, and back to the host
-in rt_sigqueueinfo.
+When a signal that was sent by a process reaches a thread with no CPU,
+block it in that thread and send it to the process again, so that the
+host delivers it to a guest thread or keeps it pending.  The original
+siginfo (si_code, sender pid and uid, si_value) is lost, because QEMU
+sends the signal again itself.
 
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/fd-trans.c         |  2 +-
- linux-user/signal-common.h    |  1 +
- linux-user/signal.c           | 33 ++++++++++++++++++++++++++++++++-
- linux-user/syscall_defs.h     |  8 +++++++-
- tests/tcg/multiarch/signals.c | 35 +++++++++++++++++++++++++++++++++++
- 5 files changed, 76 insertions(+), 3 deletions(-)
+ linux-user/signal.c                           | 17 ++++++-
+ .../tcg/multiarch/linux/linux-kill-blocked.c  | 46 +++++++++++++++++++
+ tests/tcg/multiarch/meson.build               |  1 +
+ 3 files changed, 62 insertions(+), 2 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-kill-blocked.c
 
-diff --git a/linux-user/fd-trans.c b/linux-user/fd-trans.c
-index 7f55a0690bc..bc80ab6d4e0 100644
---- a/linux-user/fd-trans.c
-+++ b/linux-user/fd-trans.c
-@@ -1802,7 +1802,7 @@ host_to_target_signalfd_siginfo(struct signalfd_siginfo *tinfo,
- 
-     tinfo->ssi_signo = tswap32(sig);
-     tinfo->ssi_errno = tswap32(tinfo->ssi_errno);
--    tinfo->ssi_code = tswap32(info->ssi_code);
-+    tinfo->ssi_code = tswap32(host_to_target_si_code(info->ssi_code));
-     tinfo->ssi_pid = tswap32(info->ssi_pid);
-     tinfo->ssi_uid = tswap32(info->ssi_uid);
-     tinfo->ssi_fd = tswap32(info->ssi_fd);
-diff --git a/linux-user/signal-common.h b/linux-user/signal-common.h
-index 8a44714251a..19aee544d74 100644
---- a/linux-user/signal-common.h
-+++ b/linux-user/signal-common.h
-@@ -69,6 +69,7 @@ void queue_signal(CPUArchState *env, int sig, int si_type,
- void host_to_target_siginfo(target_siginfo_t *tinfo, const siginfo_t *info);
- void target_to_host_siginfo(siginfo_t *info, const target_siginfo_t *tinfo);
- int host_to_target_signal(int sig);
-+int host_to_target_si_code(int code);
- long do_sigreturn(CPUArchState *env);
- long do_rt_sigreturn(CPUArchState *env);
- abi_long do_sigaltstack(abi_ulong uss_addr, abi_ulong uoss_addr,
 diff --git a/linux-user/signal.c b/linux-user/signal.c
-index cabcc2bb288..0cfed846650 100644
+index cabcc2bb288..70f87fd3658 100644
 --- a/linux-user/signal.c
 +++ b/linux-user/signal.c
-@@ -338,6 +338,35 @@ abi_long target_restore_altstack(target_stack_t *uss, CPUArchState *env)
- 
- /* siginfo conversion */
- 
-+/* MIPS numbers SI_TIMER, SI_MESGQ and SI_ASYNCIO differently. */
-+int host_to_target_si_code(int code)
-+{
-+    switch (code) {
-+    case SI_TIMER:
-+        return TARGET_SI_TIMER;
-+    case SI_MESGQ:
-+        return TARGET_SI_MESGQ;
-+    case SI_ASYNCIO:
-+        return TARGET_SI_ASYNCIO;
-+    default:
-+        return code;
-+    }
-+}
-+
-+static int target_to_host_si_code(int code)
-+{
-+    switch (code) {
-+    case TARGET_SI_TIMER:
-+        return SI_TIMER;
-+    case TARGET_SI_MESGQ:
-+        return SI_MESGQ;
-+    case TARGET_SI_ASYNCIO:
-+        return SI_ASYNCIO;
-+    default:
-+        return code;
-+    }
-+}
-+
- static inline void host_to_target_siginfo_noswap(target_siginfo_t *tinfo,
-                                                  const siginfo_t *info)
+@@ -1037,8 +1037,8 @@ static uintptr_t host_sigbus_handler(CPUState *cpu, siginfo_t *info,
+ static void host_signal_handler(int host_sig, siginfo_t *info, void *puc)
  {
-@@ -416,7 +445,8 @@ static inline void host_to_target_siginfo_noswap(target_siginfo_t *tinfo,
-         break;
-     }
+     CPUState *cpu = thread_cpu;
+-    CPUArchState *env = cpu_env(cpu);
+-    TaskState *ts = get_task_state(cpu);
++    CPUArchState *env;
++    TaskState *ts;
+     target_siginfo_t tinfo;
+     host_sigcontext *uc = puc;
+     struct emulated_sigtable *k;
+@@ -1047,6 +1047,19 @@ static void host_signal_handler(int host_sig, siginfo_t *info, void *puc)
+     bool sync_sig = false;
+     void *sigmask;
  
--    tinfo->si_code = deposit32(si_code, 16, 16, si_type);
-+    tinfo->si_code = deposit32(host_to_target_si_code(si_code),
-+                               16, 16, si_type);
- }
- 
- static void tswap_siginfo(target_siginfo_t *tinfo,
-@@ -496,6 +526,7 @@ void target_to_host_siginfo(siginfo_t *info, const target_siginfo_t *tinfo)
-     __get_user(info->si_signo, &tinfo->si_signo);
-     __get_user(info->si_errno, &tinfo->si_errno);
-     __get_user(info->si_code, &tinfo->si_code);
-+    info->si_code = target_to_host_si_code(info->si_code);
-     __get_user(info->si_pid, &tinfo->_sifields._rt._pid);
-     __get_user(info->si_uid, &tinfo->_sifields._rt._uid);
-     __get_user(sival_ptr, &tinfo->_sifields._rt._sigval.sival_ptr);
-diff --git a/linux-user/syscall_defs.h b/linux-user/syscall_defs.h
-index f5831a6badd..ad47b9e8683 100644
---- a/linux-user/syscall_defs.h
-+++ b/linux-user/syscall_defs.h
-@@ -631,9 +631,15 @@ typedef struct target_siginfo {
- #define TARGET_SI_USER          0       /* sent by kill, sigsend, raise */
- #define TARGET_SI_KERNEL        0x80    /* sent by the kernel from somewhere */
- #define TARGET_SI_QUEUE -1              /* sent by sigqueue */
-+#if defined(TARGET_MIPS)
-+#define TARGET_SI_ASYNCIO       -2      /* sent by AIO completion */
-+#define TARGET_SI_TIMER -3              /* sent by timer expiration */
-+#define TARGET_SI_MESGQ -4 /* sent by real time mesq state change */
-+#else
- #define TARGET_SI_TIMER -2              /* sent by timer expiration */
--#define TARGET_SI_MESGQ -3              /* sent by real time mesq state change */
-+#define TARGET_SI_MESGQ -3 /* sent by real time mesq state change */
- #define TARGET_SI_ASYNCIO       -4      /* sent by AIO completion */
-+#endif
- #define TARGET_SI_SIGIO -5              /* sent by queued SIGIO */
- 
- /*
-diff --git a/tests/tcg/multiarch/signals.c b/tests/tcg/multiarch/signals.c
-index 998c8fdefd6..229caa7951d 100644
---- a/tests/tcg/multiarch/signals.c
-+++ b/tests/tcg/multiarch/signals.c
-@@ -16,6 +16,7 @@
- #include <string.h>
- #include <signal.h>
- #include <time.h>
-+#include <sys/syscall.h>
- #include <sys/time.h>
- 
- static void error1(const char *filename, int line, const char *fmt, ...)
-@@ -100,6 +101,9 @@ static void sig_alarm(int sig, siginfo_t *info, void *puc)
-     if (sig != SIGRTMIN) {
-         error("unexpected signal");
-     }
-+    if (info->si_code != SI_TIMER) {
-+        error("unexpected si_code %d", info->si_code);
++    /*
++     * The host may deliver a signal sent to the process to a QEMU
++     * helper thread, which has no guest CPU.  Block it there and send
++     * it again, so that it reaches a guest thread.
++     */
++    if (!cpu && info->si_code <= 0) {
++        sigaddset(host_signal_mask(uc), host_sig);
++        kill(getpid(), host_sig);
++        return;
 +    }
-     signal_count++;
-     __atomic_fetch_add(&total_signal_count, 1, __ATOMIC_SEQ_CST);
- }
-@@ -142,8 +146,39 @@ static void test_signals(void)
-     chk_error(timer_delete(tid));
- }
- 
-+/* Written by the signal handler. */
-+static volatile int queued_si_code;
++    env = cpu_env(cpu);
++    ts = get_task_state(cpu);
 +
-+static void sig_queued(int sig, siginfo_t *info, void *puc)
+     if (host_sig == host_interrupt_signal) {
+         ts->signal_pending = 1;
+         cpu_exit(thread_cpu);
+diff --git a/tests/tcg/multiarch/linux/linux-kill-blocked.c b/tests/tcg/multiarch/linux/linux-kill-blocked.c
+new file mode 100644
+index 00000000000..3cad7ee82f4
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/linux-kill-blocked.c
+@@ -0,0 +1,46 @@
++/*
++ * Test that a blocked SIGILL or SIGFPE sent with kill() stays pending.
++ *
++ * QEMU's helper threads do not block these signals, so the host may
++ * deliver them to a thread that has no guest CPU.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include <assert.h>
++#include <signal.h>
++#include <stdlib.h>
++#include <sys/wait.h>
++#include <time.h>
++#include <unistd.h>
++
++static void test_signal(int sig)
 +{
-+    queued_si_code = info->si_code;
++    struct timespec timeout = { .tv_sec = 5 };
++    sigset_t set;
++    int status;
++    pid_t pid;
++
++    /* Fork so that each round starts with fresh helper threads. */
++    pid = fork();
++    assert(pid != -1);
++    if (pid == 0) {
++        sigemptyset(&set);
++        sigaddset(&set, sig);
++        assert(sigprocmask(SIG_BLOCK, &set, NULL) == 0);
++        assert(kill(getpid(), sig) == 0);
++        _exit(sigtimedwait(&set, NULL, &timeout) == sig ? 0 : 1);
++    }
++    assert(waitpid(pid, &status, 0) == pid);
++    assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
 +}
 +
-+/* A si_code queued by the guest must come back unchanged. */
-+static void test_queued_si_code(void)
++int main(void)
 +{
-+    struct sigaction act;
-+    siginfo_t info;
++    int i;
 +
-+    act.sa_sigaction = sig_queued;
-+    sigemptyset(&act.sa_mask);
-+    act.sa_flags = SA_SIGINFO;
-+    chk_error(sigaction(SIGRTMIN + 1, &act, NULL));
-+
-+    memset(&info, 0, sizeof(info));
-+    info.si_signo = SIGRTMIN + 1;
-+    info.si_code = SI_ASYNCIO;
-+    info.si_pid = getpid();
-+    info.si_uid = getuid();
-+    chk_error(syscall(SYS_rt_sigqueueinfo, getpid(), SIGRTMIN + 1, &info));
-+    if (queued_si_code != SI_ASYNCIO) {
-+        error("unexpected si_code %d", queued_si_code);
++    for (i = 0; i < 10; i++) {
++        test_signal(SIGILL);
++        test_signal(SIGFPE);
 +    }
++    return EXIT_SUCCESS;
 +}
-+
- int main(int argc, char **argv)
- {
-+    test_queued_si_code();
-     test_signals();
-     return 0;
- }
+diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
+index 8f2f57d9ab4..9fa9653d676 100644
+--- a/tests/tcg/multiarch/meson.build
++++ b/tests/tcg/multiarch/meson.build
+@@ -56,6 +56,7 @@ tests += {
+ 
+ # Linux tests
+ tests += {
++  multiarch/'linux/linux-kill-blocked.c': {},
+   multiarch/'linux/linux-madvise.c': {},
+   multiarch/'linux/linux-null-buffer.c': {},
+   multiarch/'linux/linux-shmat-maps.c': {},
 
 base-commit: e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49
 -- 
