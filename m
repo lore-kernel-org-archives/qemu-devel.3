@@ -1,89 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD528606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB4F606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2/0SFij
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AuLa66P4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf9iu-0006F6-77; Sun, 20 Dec 2026 00:44:44 -0500
+	id 1xf9iu-0006FE-6o; Sun, 20 Dec 2026 00:44:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9ip-0006Et-OJ
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:40 -0500
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+ id 1xf9io-0006Ej-4Q
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:38 -0500
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9io-0003fo-4S
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:39 -0500
-Received: by mail-pg1-x52b.google.com with SMTP id
- 41be03b00d2f7-ce3ecf37de5so2521930a12.1
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:44:37 -0800 (PST)
+ id 1xf9im-0003Ld-CW
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:37 -0500
+Received: by mail-pf1-x42d.google.com with SMTP id
+ d2e1a72fcca58-8f22973cad1so1132584b3a.2
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:44:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797745477; x=1798350277; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797745475; x=1798350275; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=+W5GZWFcqHAZJfpXUlIapYAuehGxDhZxD1htW1uXFYo=;
- b=U2/0SFijChicI1QCinIqFVk/7t9fxiEMR8bzfy82TMqlMO1+5wvxr3sqqhzr9mHzyO
- JFwkvhkkJP5nU1mSuNdvzrvIvAoJLxHYgY/5rMzaFOhs0NkogTv/DbnlPadLX8MKnGQR
- xVFD4NDHm74mvMIagvWCfepKZxtyYMl64gpyBP3luQFajaRykuXDSfJgzpyQXxeqbIDC
- gWUwXDmCep1Xf2fDOXR0DWcQix9WwakH2FlNfYq5als0mgJw5DcJ+BOfY3mDvm34PTF2
- 4ZkXj9HGVjByhxsGaoentfY2cdQmAypjyI+F9IFETu0SkmGLgN5Ka8kgByz9NPzxOHc4
- e0fg==
+ bh=ZdjHRVA0rG59M/T50FirdvR7lFHbwyDdSLA15HiXX70=;
+ b=AuLa66P4QPX4L4r2akVWUILCCO7mNBsqgj559aypMUJ7adWT+fiHGHwPNeIy31aAio
+ zMZ+lTyI6fw6XeKK/8ikZPjO+09coesq9sp3nw3pdts2e4iA+52olAfQYVX4sxGUlOEw
+ xIC/nWChCbbMhkFwy3t+HiVDXsGLoz/v8Ysoq6ydDTO0jp2nmh6PNcCM2nLf9OG/+rSd
+ jEhBLlIE/uaiQd2kaCh1qqyNTlAIID5qtd+Smu1Zxof0y382i52imKuZ/gPdHFbox15B
+ HIVIU1jv5p5FErW6qjs6fSBNZ0TormvthI9xmh4DB24vp+53C09plof9xt1NU435GeKT
+ +EyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797745477; x=1798350277;
+ d=1e100.net; s=20260707; t=1797745475; x=1798350275;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+W5GZWFcqHAZJfpXUlIapYAuehGxDhZxD1htW1uXFYo=;
- b=Ld35UeQDu9X05zxTVyi1N+7UwBVUR2VrvXxZ1yYFrhzEVx0rJtNp8eUa1ls3TfUxH0
- suLg9/N+y8IAdQ0sKYWrqGqLp0eTDMBAzyOR2i4mI+ZfGXJbq9XBvfoIKUS8kaPSLfah
- 6Wy4KqXU0txBabqoDCSpqlZ4cEVgLTs/xeHXUVFKTRYatQWq3S6Jb9z8wWZYGSw92o6z
- eaiCAx1BJtDSBFH+LPjHqFcwIvAV9+kVkrXWe8k6AXnZbR8ZOjMECrpTcoUQqxBSxkIW
- UVtYBTEIgq9/1eqOkGYLVM5ULk6lWpVR1wQReQ268BsGdbPvOMOXpwhrtwURKYr7lkDJ
- 6thw==
-X-Gm-Message-State: AB4q+uGY3MnWTXRZ8Zfv0jAlEbNWe3sD0YYON6QZwjrPBjaBZvjaAbLN
- k93gAxlHBzJuINjvPJPF5+6arbJx85R/NjBpyt048AW400B6nqsZ3FjhUPkGyKmuJFk=
-X-Gm-Gg: AZFdTZfujh4fFaVPgQff0q5J7wtSdZEp3YU4PDmpZwh/bTmT3SvGUjZFlx0Cjk9o/Vf
- jvMiLTPMt7yEunIoqqRoig7y4MvhEsJaWhpB/GIHIA32UH8SnP718iO5MVBuhuCDVoVo9j5JR6e
- FwyRdyJUWPaYrWxbqHZ6dSeUat2E5X4sdfnjHDKjaCPRz/hlmThr1Tx7ILr/UbuJx9qxHoz/fJu
- sLfZGcOZPb29ZN0D8d4BBbqLk1gn1PO8htZh5EUQ2f0/ePMCR6RWFsY86+ci+HwUL7Giie6u1dX
- Gmzkp2bkgl5hR8U33awkonhcdKeUi0TuEcmLA0iL//tlg+xlouhX2yF5jT0UGADc2XJtOIvKbTx
- sbQq8fsajo0/ZOHlC0/PbkCyIRHgZ5yvU+/ozsOgo46Ui1Uk1dch3kr71N4GLLOraKHtq1bJSTj
- bPlgNeAIQHDD4hGg51Gs5CjkiPv0l+5Y/aOk/dBEnB4MGSOCrQEhdIKbXKcCaqq6ZDaxtA4KX8T
- SfCG3q7XEwUGzF/rlMsKublCqs1R2yklFEisL+mx5S2X9nfPKOvCTcClC60ud52dBkOpBXMZQxF
- YttnD+2+YY00DX+LS6BGCEuk1LdEhpC3NTa2mfd87A==
-X-Received: by 2002:a17:90a:e184:b0:3b9:b75d:c4b3 with SMTP id
- 98e67ed59e1d1-3b9b75dc4e2mr2247167a91.15.1797745476724; 
- Sat, 19 Dec 2026 21:44:36 -0800 (PST)
+ bh=ZdjHRVA0rG59M/T50FirdvR7lFHbwyDdSLA15HiXX70=;
+ b=f+up4JueObOFcwKWW3Eo8x3TdfS2s+E/DnPR13mjw36y9Xv5RGBtW/9D6QEdOLoYk7
+ CwXauSMcDhIjvMyFKpmu7QX+KVTWYoAwfxb5jOU9jXLcEWnaStJzXpKAujAhCF7KpVZd
+ +T4iHeXy8xIRyGKFdJvBbh3WFSQ3QWKbGlBvza7ABgY5reykfWXw48CgulYBr6HL4jFh
+ hGCowt7kg7UcsF9ddggsc54gJDI6LQd+j081dn2ohF/C8955mO/1BKcV/zCdAJYzCL3q
+ v4UYcCXg//nCJh+FUtxookTrAUCC7H49CVpeJ58LzL6wz5dnnwYNiryD++Py1WtqnIfv
+ KHFQ==
+X-Gm-Message-State: AB4q+uHIoh0ZHRHKEU+X2SjkLWHwUmYXFg/nOL9wS9sOHL2EJmdF0qK3
+ +7Q5Kf1M6czyts8lSTIHzhzWaQ8PhKy2N7Xgwls+5tbpurFoed6JO24AYTBye2SW
+X-Gm-Gg: AZFdTZf4JvUPzZChnBzFIu7zyWGkM1CAW/IchgRBLobymGmkrEwVbNFhTiTxeT2QVsh
+ LkYLI/BJuJsE18KhKXZ6d3ZTK815VcdRHqyk6+EaG0M3GZ4zm45/K8lPpjpyPrFL7olSsFNctYM
+ 3LUkQffT2/NVcdOn/4kQ7TZqYmjdcPAF0/5Pjp1gRYgWCBw7goHTdsXtpFjxSR8+CKsofCoPauD
+ Sr0WjsS59zfHZvu2VzCmgZGKad2ySOAQf94YuvcmcSnfwHRNfmMOppCSvZONkf8FWgzvEMaMiej
+ kNPqtUBI5czdi0/QJjyRxcNY7u6I27VHZQ0KRO4Y+G7WpPVzfv5YbYMmfN3dsElM2t7JTSgJS2l
+ Ga9HidYAejrZA+3UXVOPT3qtEemFKtG2tAxTtZrf9x7riYiwDZEAATmzZT2b7e3XiH+eZUrpwFQ
+ Hy5ifmjbwVz3l2FIWIaqicEHpBdgaHMRLf5B/SClhc44BoWKcvN9sdQESsb3lfqGBLKdnC3dpeE
+ ZNve25iT3/ZrBhgqglygHVEc7cvfdiJvGgKEXh+Lixiq+Uq6CyLk6ILkOX7O6cdkkmhvsasA/xy
+ n2m7uji8ZENhQUTPZpMwMB65FHqhLFM00/xPSy63Ig==
+X-Received: by 2002:a17:90b:4cce:b0:3bb:6edc:fdb4 with SMTP id
+ 98e67ed59e1d1-3bb6edcff9bmr742865a91.2.1797745474757; 
+ Sat, 19 Dec 2026 21:44:34 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98c4ed87bsm6019962a91.2.2026.12.19.21.44.35
+ 98e67ed59e1d1-3b98c4ed87bsm6019962a91.2.2026.12.19.21.44.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 21:44:36 -0800 (PST)
+ Sat, 19 Dec 2026 21:44:34 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Michael Tokarev <mjt@tls.msk.ru>
-Subject: [PATCH 3/3] linux-user: allocate the pollfd array of poll/ppoll on
- the heap
-Date: Sun, 20 Dec 2026 14:44:27 +0900
-Message-ID: <20261220054427.110917-4-takano32@gmail.com>
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
+Subject: [PATCH 2/3] linux-user: allocate the sched_*affinity mask on the heap
+Date: Sun, 20 Dec 2026 14:44:26 +0900
+Message-ID: <20261220054427.110917-3-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220054427.110917-1-takano32@gmail.com>
 References: <20261220054427.110917-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
- envelope-from=takano32@gmail.com; helo=mail-pg1-x52b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
+ envelope-from=takano32@gmail.com; helo=mail-pf1-x42d.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -111,94 +109,99 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-do_ppoll() allocates nfds struct pollfd on the stack, so a large nfds
-crashes QEMU instead of returning EINVAL from the host poll() when it
-is above RLIMIT_NOFILE.  Allocate the array with g_try_new() instead,
-and fail with ENOMEM if that fails.
+sched_getaffinity and sched_setaffinity allocate a mask of the guest's
+length on the stack, so a large length crashes QEMU.  The kernel only
+uses as many bytes as a CPU mask needs.  Allocate the mask with
+g_try_malloc0() instead, and fail with ENOMEM if that fails.
 
-Michael Tokarev posted a broader rewrite of do_ppoll() that also
-removes this alloca() in 2023; it was not merged.
-
-Cc: Michael Tokarev <mjt@tls.msk.ru>
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                      |  9 ++++++---
- tests/tcg/multiarch/linux/linux-big-len.c | 17 +++++++++++++++++
- 2 files changed, 23 insertions(+), 3 deletions(-)
+ linux-user/syscall.c                      | 15 ++++++++++-----
+ tests/tcg/multiarch/linux/linux-big-len.c | 10 ++++++++++
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 94dece72989..03f8040956b 100644
+index ae7a191b25c..94dece72989 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -1546,11 +1546,10 @@ static abi_long do_ppoll(abi_long arg1, abi_long arg2, abi_long arg3,
- {
-     struct target_pollfd *target_pfd;
-     unsigned int nfds = arg2;
--    struct pollfd *pfd;
-+    g_autofree struct pollfd *pfd = NULL;
-     unsigned int i;
-     abi_long ret;
+@@ -12003,7 +12003,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+     case TARGET_NR_sched_getaffinity:
+         {
+             unsigned int mask_size;
+-            unsigned long *mask;
++            g_autofree unsigned long *mask = NULL;
  
--    pfd = NULL;
-     target_pfd = NULL;
-     if (nfds) {
-         if (nfds > (INT_MAX / sizeof(struct target_pollfd))) {
-@@ -1562,7 +1561,11 @@ static abi_long do_ppoll(abi_long arg1, abi_long arg2, abi_long arg3,
-             return -TARGET_EFAULT;
-         }
+             /*
+              * sched_getaffinity needs multiples of ulong, so need to take
+@@ -12014,8 +12014,10 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+             }
+             mask_size = (arg2 + (sizeof(*mask) - 1)) & ~(sizeof(*mask) - 1);
  
--        pfd = alloca(sizeof(struct pollfd) * nfds);
-+        pfd = g_try_new(struct pollfd, nfds);
-+        if (!pfd) {
-+            unlock_user(target_pfd, arg1, 0);
-+            return -TARGET_ENOMEM;
-+        }
-         for (i = 0; i < nfds; i++) {
-             pfd[i].fd = tswap32(target_pfd[i].fd);
-             pfd[i].events = tswap16(target_pfd[i].events);
+-            mask = alloca(mask_size);
+-            memset(mask, 0, mask_size);
++            mask = g_try_malloc0(mask_size);
++            if (mask_size && !mask) {
++                return -TARGET_ENOMEM;
++            }
+             ret = get_errno(sys_sched_getaffinity(arg1, mask_size, mask));
+ 
+             if (!is_error(ret)) {
+@@ -12043,7 +12045,7 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+     case TARGET_NR_sched_setaffinity:
+         {
+             unsigned int mask_size;
+-            unsigned long *mask;
++            g_autofree unsigned long *mask = NULL;
+ 
+             /*
+              * sched_setaffinity needs multiples of ulong, so need to take
+@@ -12053,7 +12055,10 @@ static abi_long do_syscall1(CPUArchState *cpu_env, int num, abi_long arg1,
+                 return -TARGET_EINVAL;
+             }
+             mask_size = (arg2 + (sizeof(*mask) - 1)) & ~(sizeof(*mask) - 1);
+-            mask = alloca(mask_size);
++            mask = g_try_malloc0(mask_size);
++            if (mask_size && !mask) {
++                return -TARGET_ENOMEM;
++            }
+ 
+             ret = target_to_host_cpu_mask(mask, mask_size, arg3, arg2);
+             if (ret) {
 diff --git a/tests/tcg/multiarch/linux/linux-big-len.c b/tests/tcg/multiarch/linux/linux-big-len.c
-index b8f6190b3b6..c44c7442d93 100644
+index d0c9019b43d..b8f6190b3b6 100644
 --- a/tests/tcg/multiarch/linux/linux-big-len.c
 +++ b/tests/tcg/multiarch/linux/linux-big-len.c
-@@ -7,9 +7,11 @@
- #define _GNU_SOURCE
+@@ -4,8 +4,10 @@
+  *
+  * SPDX-License-Identifier: GPL-2.0-or-later
+  */
++#define _GNU_SOURCE
  #include <assert.h>
  #include <errno.h>
-+#include <poll.h>
- #include <sched.h>
++#include <sched.h>
  #include <stdlib.h>
  #include <sys/mman.h>
-+#include <sys/resource.h>
  #include <sys/socket.h>
- #include <unistd.h>
- 
-@@ -40,6 +42,20 @@ static void test_affinity_len(void *buf)
-     assert(sched_setaffinity(0, BIG_LEN, buf) == 0);
+@@ -31,6 +33,13 @@ static void test_sockaddr_len(void *buf)
+     close(sv[1]);
  }
  
-+static void test_poll_nfds(void *buf)
++static void test_affinity_len(void *buf)
 +{
-+    struct rlimit rl;
-+
-+    /* The kernel rejects more fds than RLIMIT_NOFILE. */
-+    assert(getrlimit(RLIMIT_NOFILE, &rl) == 0);
-+    if (rl.rlim_cur > 1024) {
-+        rl.rlim_cur = 1024;
-+        assert(setrlimit(RLIMIT_NOFILE, &rl) == 0);
-+    }
-+    assert(poll(buf, BIG_LEN / sizeof(struct pollfd), 0) == -1);
-+    assert(errno == EINVAL);
++    /* The kernel only uses the bytes that a CPU mask needs. */
++    assert(sched_getaffinity(0, BIG_LEN, buf) == 0);
++    assert(sched_setaffinity(0, BIG_LEN, buf) == 0);
 +}
 +
  int main(void)
  {
      void *buf;
-@@ -49,5 +65,6 @@ int main(void)
+@@ -39,5 +48,6 @@ int main(void)
+                MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
      assert(buf != MAP_FAILED);
      test_sockaddr_len(buf);
-     test_affinity_len(buf);
-+    test_poll_nfds(buf);
++    test_affinity_len(buf);
      return EXIT_SUCCESS;
  }
 -- 
