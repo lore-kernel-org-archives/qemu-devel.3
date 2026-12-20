@@ -1,58 +1,59 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF878606A69C
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907E2606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1JXGjyL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7/SUARr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfL5K-0004KH-3D; Sun, 20 Dec 2026 12:52:38 -0500
+	id 1xfL5K-0004Lu-Sg; Sun, 20 Dec 2026 12:52:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL56-0004HQ-Kg
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:26 -0500
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5A-0004IB-5U
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:29 -0500
+Received: from tor.source.kernel.org ([172.105.4.254])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL54-0003AI-Ge
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:24 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL58-0003KJ-4W
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:27 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 654A843C52;
- Sun, 20 Dec 2026 17:52:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D291F000D9;
- Sun, 20 Dec 2026 17:52:19 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AE57A60E76;
+ Sun, 20 Dec 2026 17:52:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2BB1F000DA;
+ Sun, 20 Dec 2026 17:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797789140;
- bh=XhP52qWwyzNANExP5OLzNyr4JGRAs+xb5gLZ3lT4FkM=;
- h=From:To:Cc:Subject:Date;
- b=T1JXGjyLFfA+PN7FtFFUiEZOXP0WTML4NtMLRwfIn27R3rZgxLiSV/+8IdiH2O0Gg
- 4WECuyPUE7xDpmLcDE1HbyeweAXjSg0cthcp9jCyuZlFc2+YR9sRJuTr8lGl6XQ2MC
- Hgip4AcKT3YO5aJBRBESc9N4AMQkWwDxWkC3Ol/8M+AM09hw5edIqQG4vc8IGLNJXA
- Z6jM9uwc0vKFHU+LQIcQUmbFd4pmYe5wCPj6b3fGreqdIHZ8mcIzAi9Cj44104n70I
- vsaq7nFIOwn4kskp7bq4mVqtAkycOfbqPPQ3eZZr8SJoqPXOUpRWMj97+EvYfYZjtz
- dx3ZePbpaW57g==
+ s=k20260515; t=1797789143;
+ bh=Nj573jjrlUSzPdY9ITUFyK6zTioXuDCcMsPXpiYrF0Q=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=l7/SUARrtTHo6SHFytclms2dA8ijbKtDIQmsoPwqihUYGN1o8f2S+Pg5J9IOY1gCP
+ keJHKLyVjZRqELMTspjYttH4Rfh6eiYPq5PcLRa35yOXvrHNdqTG1jdYHDGiYvgJYp
+ tKU8pJbSdBXWXTHUAEOa6DQviZ5JZeelkwkISw+MRxKwgKnyV7CxLW8GwXJF+MjaUT
+ Li7llOktWfsL8POwzbn3GX8TgwCiRzh9V72oswVW08uTTFdFac25FIqEAKjEQkqIMR
+ IWLom9hCb+hWGEVGa9S57IRvs1G7UHoDS0giF7a6HhnIibrfYQY0tivdSoZVmNd4Q1
+ DxQymOPtvZlaw==
 From: Helge Deller <deller@kernel.org>
 To: Richard Henderson <richard.henderson@linaro.org>,
 	qemu-devel@nongnu.org
-Cc: Helge Deller <deller@gmx.de>,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PULL v3 00/18] Linux user updates
-Date: Sun, 20 Dec 2026 18:51:59 +0100
-Message-ID: <20261220175217.13751-1-deller@kernel.org>
+Cc: Helge Deller <deller@gmx.de>, TAKANO Mitsuhiro <takano32@gmail.com>,
+ Artemii Mashanov <ralerrdirsardx@gmail.com>
+Subject: [PULL v3 02/18] linux-user/x86_64: fix modify_ldt ABI and lm handling
+Date: Sun, 20 Dec 2026 18:52:01 +0100
+Message-ID: <20261220175217.13751-3-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261220175217.13751-1-deller@kernel.org>
+References: <20261220175217.13751-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
- envelope-from=deller@kernel.org; helo=sea.source.kernel.org
-X-Spam_score_int: -57
-X-Spam_score: -5.8
-X-Spam_bar: -----
-X-Spam_report: (-5.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
+Received-SPF: pass client-ip=172.105.4.254; envelope-from=deller@kernel.org;
+ helo=tor.source.kernel.org
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -67,99 +68,202 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Helge Deller <deller@gmx.de>
+From: Artemii Mashanov <ralerrdirsardx@gmail.com>
 
-The following changes since commit 88504569ca0b866453260fbc01f7990bbbf40b47:
+Linux uses a 16-byte user_desc on x86_64, with a 32-bit base_addr.
+QEMU expects 24 bytes instead and rejects valid modify_ldt writes.
 
-  Update version for v11.2.0 release (2026-12-16 19:23:46 +1100)
+Use a 32-bit base_addr and swap it accordingly. Ignore lm when
+building LDT entries, matching Linux. Add a shared i386/x86_64
+regression test for the ABI size and descriptor contents.
 
-are available in the Git repository at:
+Based on the diagnosis and proposed fix by naehrwert in issue #4691.
 
-  https://github.com/hdeller/qemu-hppa.git tags/linux-user-next-pull-request
-
-for you to fetch changes up to 5b583977bdf7a98c9300d5df57b0107111692b72:
-
-  linux-user: align target_time64_t like a pair of longs (2026-12-20 18:45:49 +0100)
-
-----------------------------------------------------------------
-Linux user updates
-
-Many patches for linux-user, add MAP_SHARED_VALIDATE, hppa stack- and vdso
-clock fixes, new QEMU_MMAP_TOP option and modify_ldt ABI fixes on x86-64.
-Additional parameter checking in setsockopt(), a target_time64_t alignment fix
-and some more syscall locking fixes.
-
-----------------------------------------------------------------
-
-Alex Rønne Petersen (2):
-  linux-user/mmap: reject writable MAP_SHARED_VALIDATE fragments
-  linux-user/mmap: fix MAP_SHARED_VALIDATE for guest page size != host
-    page size
-
-Artemii Mashanov (2):
-  linux-user: honor dirfd for synthetic proc opens
-  linux-user/x86_64: fix modify_ldt ABI and lm handling
-
-Matt Turner (2):
-  linux-user/hppa: export the vdso's clock functions
-  linux-user/hppa: lay out the initial stack as the kernel does
-
-TAKANO Mitsuhiro (12):
-  linux-user: return the timeout from getsockopt(SO_RCVTIMEO,
-    SO_SNDTIMEO)
-  linux-user: lock the whole filter in setsockopt(SO_ATTACH_FILTER)
-  linux-user: validate the filter in setsockopt(SO_ATTACH_FILTER)
-  linux-user: lock msgsz bytes of the message in msgsnd
-  linux-user: check the ifc_buf pointer in SIOCGIFCONF
-  linux-user: reject a zero length after page rounding in mprotect
-  linux-user: return EINVAL when mremap's new_size rounds to zero
-  linux-user: check mremap's new_size against the host page size too
-  linux-user: do not write mtype when msgrcv fails
-  linux-user: add SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY
-  linux-user: convert si_signo in target_to_host_siginfo()
-  linux-user: align target_time64_t like a pair of longs
-
- linux-user/elfload.c                          |  32 +-
- linux-user/hppa/cpu_loop.c                    |   4 +-
- linux-user/hppa/vdso.S                        |  20 +
- linux-user/hppa/vdso.ld                       |  17 +-
- linux-user/hppa/vdso.so                       | Bin 2224 -> 2592 bytes
- linux-user/mmap.c                             |  33 +-
- linux-user/signal.c                           |   8 +-
- linux-user/syscall.c                          | 379 +++++++++++++-----
- linux-user/x86_64/target_syscall.h            |   4 +-
- tests/tcg/i386/meson.build                    |   1 +
- tests/tcg/i386/modify-ldt.c                   |  72 ++++
- tests/tcg/multiarch/linux/linux-ifconf.c      |  65 +++
- tests/tcg/multiarch/linux/linux-msgrcv.c      |  79 ++++
- .../tcg/multiarch/linux/linux-msgsnd-range.c  |  68 ++++
- tests/tcg/multiarch/linux/linux-null-buffer.c |  17 +
- .../tcg/multiarch/linux/linux-pidfd-siginfo.c |  80 ++++
- .../multiarch/linux/linux-sockopt-filter.c    |  84 ++++
- .../tcg/multiarch/linux/linux-sysv-stat-any.c | 124 ++++++
- tests/tcg/multiarch/linux/linux-test.c        |  58 +++
- tests/tcg/multiarch/linux/proc-openat.c       |  94 +++++
- tests/tcg/multiarch/linux/proc-openat2.c      |  83 ++++
- tests/tcg/multiarch/meson.build               |   8 +
- tests/tcg/multiarch/test-mmap.c               |  30 ++
- tests/tcg/x86_64/meson.build                  |   1 +
- 24 files changed, 1230 insertions(+), 131 deletions(-)
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4691
+Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
+Reviewed-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Helge Deller <deller@gmx.de>
+---
+ linux-user/syscall.c               | 10 +----
+ linux-user/x86_64/target_syscall.h |  4 +-
+ tests/tcg/i386/meson.build         |  1 +
+ tests/tcg/i386/modify-ldt.c        | 72 ++++++++++++++++++++++++++++++
+ tests/tcg/x86_64/meson.build       |  1 +
+ 5 files changed, 78 insertions(+), 10 deletions(-)
  create mode 100644 tests/tcg/i386/modify-ldt.c
- create mode 100644 tests/tcg/multiarch/linux/linux-ifconf.c
- create mode 100644 tests/tcg/multiarch/linux/linux-msgrcv.c
- create mode 100644 tests/tcg/multiarch/linux/linux-msgsnd-range.c
- create mode 100644 tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
- create mode 100644 tests/tcg/multiarch/linux/linux-sockopt-filter.c
- create mode 100644 tests/tcg/multiarch/linux/linux-sysv-stat-any.c
- create mode 100644 tests/tcg/multiarch/linux/proc-openat.c
- create mode 100644 tests/tcg/multiarch/linux/proc-openat2.c
 
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index c4693c43ac..7023ea9f9f 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -6237,7 +6237,7 @@ static abi_long write_ldt(CPUX86State *env,
+     struct target_modify_ldt_ldt_s ldt_info;
+     struct target_modify_ldt_ldt_s *target_ldt_info;
+     int seg_32bit, contents, read_exec_only, limit_in_pages;
+-    int seg_not_present, useable, lm;
++    int seg_not_present, useable;
+     uint32_t *lp, entry_1, entry_2;
+ 
+     if (bytecount != sizeof(ldt_info))
+@@ -6245,7 +6245,7 @@ static abi_long write_ldt(CPUX86State *env,
+     if (!lock_user_struct(VERIFY_READ, target_ldt_info, ptr, 1))
+         return -TARGET_EFAULT;
+     ldt_info.entry_number = tswap32(target_ldt_info->entry_number);
+-    ldt_info.base_addr = tswapal(target_ldt_info->base_addr);
++    ldt_info.base_addr = tswap32(target_ldt_info->base_addr);
+     ldt_info.limit = tswap32(target_ldt_info->limit);
+     ldt_info.flags = tswap32(target_ldt_info->flags);
+     unlock_user_struct(target_ldt_info, ptr, 0);
+@@ -6258,11 +6258,6 @@ static abi_long write_ldt(CPUX86State *env,
+     limit_in_pages = (ldt_info.flags >> 4) & 1;
+     seg_not_present = (ldt_info.flags >> 5) & 1;
+     useable = (ldt_info.flags >> 6) & 1;
+-#ifdef TARGET_ABI32
+-    lm = 0;
+-#else
+-    lm = (ldt_info.flags >> 7) & 1;
+-#endif
+     if (contents == 3) {
+         if (oldmode)
+             return -TARGET_EINVAL;
+@@ -6309,7 +6304,6 @@ static abi_long write_ldt(CPUX86State *env,
+         ((seg_not_present ^ 1) << 15) |
+         (seg_32bit << 22) |
+         (limit_in_pages << 23) |
+-        (lm << 21) |
+         0x7000;
+     if (!oldmode)
+         entry_2 |= (useable << 20);
+diff --git a/linux-user/x86_64/target_syscall.h b/linux-user/x86_64/target_syscall.h
+index 68f55f8e7b..06f3af5c31 100644
+--- a/linux-user/x86_64/target_syscall.h
++++ b/linux-user/x86_64/target_syscall.h
+@@ -17,7 +17,7 @@
+ #if 0 // Redefine this
+ struct target_modify_ldt_ldt_s {
+ 	unsigned int  entry_number;
+-        abi_ulong     base_addr;
++        abi_uint      base_addr;
+ 	unsigned int  limit;
+ 	unsigned int  seg_32bit:1;
+ 	unsigned int  contents:2;
+@@ -30,7 +30,7 @@ struct target_modify_ldt_ldt_s {
+ #else
+ struct target_modify_ldt_ldt_s {
+ 	unsigned int  entry_number;
+-        abi_ulong     base_addr;
++        abi_uint      base_addr;
+ 	unsigned int  limit;
+         unsigned int flags;
+ };
+diff --git a/tests/tcg/i386/meson.build b/tests/tcg/i386/meson.build
+index 02ac2bbd6c..d80522ad34 100644
+--- a/tests/tcg/i386/meson.build
++++ b/tests/tcg/i386/meson.build
+@@ -8,6 +8,7 @@ tests += {
+   'hello-i386.c': {
+     'cflags': ['-ffreestanding', '-fno-stack-protector', '-nostdlib'],
+   },
++  'modify-ldt.c': {},
+   'test-aes.c': {'cflags': ['-O1', '-msse2', '-maes']},
+   'test-i386-adcox.c': {'cflags': ['-O2']},
+   'test-i386-blendv.c': {'cflags': ['-msse4.1']},
+diff --git a/tests/tcg/i386/modify-ldt.c b/tests/tcg/i386/modify-ldt.c
+new file mode 100644
+index 0000000000..4bfa4eadcb
+--- /dev/null
++++ b/tests/tcg/i386/modify-ldt.c
+@@ -0,0 +1,72 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#define _GNU_SOURCE
++#include <asm/ldt.h>
++#include <assert.h>
++#include <errno.h>
++#include <stdint.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++static void check_entry(const struct user_desc *desc, int func,
++                        uint64_t expected)
++{
++    uint64_t entries[2];
++
++    assert(syscall(SYS_modify_ldt, func, desc, sizeof(*desc)) == 0);
++    assert(syscall(SYS_modify_ldt, 0, entries, sizeof(entries)) ==
++           sizeof(entries));
++    /* Linux sets the accessed bit when installing a descriptor. */
++    assert((entries[desc->entry_number] & ~(UINT64_C(1) << 40)) == expected);
++}
++
++int main(void)
++{
++    struct user_desc desc = {
++        .entry_number = 1,
++        .base_addr = 0x89abcdef,
++        .limit = 0x54321,
++        .seg_32bit = 1,
++        .limit_in_pages = 1,
++        .useable = 1,
++    };
++    const unsigned int invalid_sizes[] = {0, 15, 17, 24};
++
++    _Static_assert(sizeof(desc) == 16, "modify_ldt user_desc must be 16 bytes");
++    for (unsigned int i = 0;
++         i < sizeof(invalid_sizes) / sizeof(invalid_sizes[0]); i++) {
++        long ret = syscall(SYS_modify_ldt, 0x11, &desc, invalid_sizes[i]);
++
++        /* Linux returns int-sized errors; libc may have translated them. */
++        assert((int)ret == -EINVAL || (ret == -1 && errno == EINVAL));
++    }
++    for (int func = 1; func <= 0x11; func += 0x10) {
++        for (int contents = MODIFY_LDT_CONTENTS_DATA;
++             contents <= MODIFY_LDT_CONTENTS_CODE; contents += 2) {
++            uint64_t expected = UINT64_C(0x89c5f2abcdef4321);
++
++            desc.contents = contents;
++            if (contents == MODIFY_LDT_CONTENTS_CODE) {
++                expected |= UINT64_C(1) << 43;
++            }
++            if (func == 0x11) {
++                expected |= UINT64_C(1) << 52;
++            }
++            check_entry(&desc, func, expected);
++#ifdef __x86_64__
++            desc.lm = 1;
++            check_entry(&desc, func, expected);
++            desc.lm = 0;
++#endif
++        }
++    }
++    desc = (struct user_desc) {
++        .entry_number = 1,
++        .read_exec_only = 1,
++        .seg_not_present = 1,
++    };
++#ifdef __x86_64__
++    desc.lm = 1;
++#endif
++    check_entry(&desc, 0x11, 0);
++    return 0;
++}
+diff --git a/tests/tcg/x86_64/meson.build b/tests/tcg/x86_64/meson.build
+index 1efb35cf2e..5de946944b 100644
+--- a/tests/tcg/x86_64/meson.build
++++ b/tests/tcg/x86_64/meson.build
+@@ -25,6 +25,7 @@ test_mmx_h = custom_target('test_mmx_h',
+                            output: 'test-mmx.h')
+ 
+ tests += {
++  '../i386/modify-ldt.c': {},
+   '../i386/test-i386-ssse3.c': {},
+   '../i386/test-3dnow.c': {
+     'cflags': ['-I', meson.current_build_dir(),
 -- 
 2.54.0
 
