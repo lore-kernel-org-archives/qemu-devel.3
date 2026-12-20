@@ -1,85 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D5D606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F3EE606A332
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwsWVoFQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xWy/v7qB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf9ZM-0005AM-Oi; Sun, 20 Dec 2026 00:34:52 -0500
+	id 1xf9in-0006EU-Nc; Sun, 20 Dec 2026 00:44:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9ZI-0005AD-Jc
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:34:48 -0500
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+ id 1xf9im-0006Dy-Dk
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:36 -0500
+Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9ZG-0000Oy-R3
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:34:48 -0500
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-33fb4680717so6427415eec.1
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:34:44 -0800 (PST)
+ id 1xf9ik-000332-K6
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:36 -0500
+Received: by mail-pg1-x536.google.com with SMTP id
+ 41be03b00d2f7-ce1b8d16c31so1491695a12.1
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:44:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797744883; x=1798349683; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=M/uOqrS1tEG7y/tJvvIWASn1xaM8CMYAlaSzKoSzupA=;
- b=nwsWVoFQtRy67cRm2/4/ENgpSudrvUDJmQnqF3JzkwupQEjzfyihs1CWiGjwY4rIXu
- EqG8UHTIahU+q6vxybG7Vg9+iLMaIKMzMQQsF8jw9Ldk+EgMqBWmN7b7kaKnNITLoBt2
- LaBe4cfDcKmvfZKKGE9sldIa/P+2+JDT/m7QlRl5gTtmf85LGuw3vPuRKJwR6GeVlyIa
- eFyqxRAFjcDJHQuLPbkm08TMKkGlpo2EeZj+renGxAB+A4+Wqi5cWFKsIMXYAc/VtG/b
- dAHCQVOBfjfmPjHHoRdG0JTv41R55MmV4G2yy61sIbRq0nBcJV5CEowp6g3Qah2qaEjI
- Mgtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797744883; x=1798349683;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797745473; x=1798350273; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=M/uOqrS1tEG7y/tJvvIWASn1xaM8CMYAlaSzKoSzupA=;
- b=aGDmAUiqRro4ZT9MlYld6kNR0/pgRKbEpQ6LFjdi5FqA05e8EFRhEEV/Ow/a/2l4Gg
- p8lJD6sAogS/lAq9wh2LYU/ZDO37IJvZH1GzbiggBdwTkzKRdwd+ePnl+zmiOFT4vdG7
- iXxt1DKIwJgpQ4ibFWNZtPbehCwzArIkIHzVT79VEIB631nJ2iTunLNeTgktgGR3EIuZ
- 7E1RExal2iVpe2tw1II0Ry0DpXa6uUkzb+8wzi2587CxuGoNPJWTosAYyFtDkk//P/Gw
- qAC6I0HQY6kUkGQF+dc+r3uAL1clIKNnvZQZrR29FpWZI/LvW5d3P7+vAyvYSeDP+3X1
- eL1A==
-X-Gm-Message-State: AB4q+uExmtz2XqfYALT9t+NONfJlrYoM4BMa3J98KVu/LQIh+G2frsZP
- 8awIkJu0d5VvpLd1/zNbSeT0xlWvQCXT9Ga5VNiyr0s9nc05s4VK4QYuZfCZE2tRM1Y=
-X-Gm-Gg: AZFdTZcLKmiYyN+aHbBgBmeOWk7iselAig55RCFBb0uYWMAjvtfWfmSC2ie0Wd4S7zQ
- pOzjNXXe3KKQfRpsbcfzHuLjnMm/8FF0eo83AQ1gjqw/J1KA4y0fii3FTqvVBXwqNpppk3ZhIAK
- ojgl7ujDsQo1VGcIOXImdAmxg7DrYHzwnSHii1zHzXCAfqD5Ji2WRKoSo/W9n9RiUpq36cvI7z9
- O/eFqLypKBH64reYUXJLWSLQB14JhEUXqmnh6BpkLDHmYe7xle310XWomZDJhOuMos9mOte1q4+
- o/vouFMPnSVfLVZ/D3Rd3vHUpMUtX95VGB9Bacfb8g3AvWg0WEHoNk/7MpeRSLhVXzj7PSOlSxM
- ldEJIrzA6k/5sVKVVg/EbHJrs+XPihaHnvVxaBeAqXBGSVYsxYYJ5wGF5f07+HL0U/e4gyMYo7N
- GMWVHcXO60MATQnW/lHV2yNtzz44P5lB9nTi4N9LMEfJCGd2fzLTc/zineuSgd51oXteQTPwpB6
- MrzJyCBoG6dpDgJboZWIff+OGiUvOsC0BBJrBzvGdB33EqpNX6D6IAtTNp9KBqQPXp7Extt3Sv5
- BVeyF/3LK6CYLQxbX1ljBiNZ12bOkjeFrIz+MdTZJko=
-X-Received: by 2002:a05:7300:4350:b0:369:21a:dcca with SMTP id
- 5a478bee46e88-38a9a33edafmr5300563eec.10.1797744882435; 
- Sat, 19 Dec 2026 21:34:42 -0800 (PST)
+ bh=2cMpvmJpGgEqpez3JViupcBNXTrwBdPRbcqwgq8dZVY=;
+ b=xWy/v7qBzEK80pwQ5gatiAMd284ipYXxZKtY5dT8U7+xhh3KOY/TtRAF9gXTKv71J6
+ sPVJYtHcqH1HHhp5lFDzMcWLxuHV4R45kMu3QbH3E3XpJ662b5AgcK42+H2Gc0K+BI2i
+ 5LcLFXUtP4Q7ORmks5QODIWz2Xn8+BoFyouHw+d4Dt27uou4ypVvuXpMFM58KadyB7nf
+ jBnZ/jt/pb8RsclF6sw4n4Z+Y/9bNantU/HcvSXg4aYHT2arEwwHfmFf/gjTeceb6Px+
+ +Sk4eS3SbzmJe3hiPeTWuyCH/HfyGVPxQBaQ2bJhrphFyOja/nHCKlzPcpeKy3Yz6b23
+ rv6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797745473; x=1798350273;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=2cMpvmJpGgEqpez3JViupcBNXTrwBdPRbcqwgq8dZVY=;
+ b=aLB7zJ5VdhD0BYekiGNNO6o1uD70wKmiH85NBikI1xu+N2Z072hq9EL6DJQoRw0A4X
+ YV0ML+hB2T9+N/wpezSO0Jn149QlHWduDGxyuzJjBYDcAhmZX5RUe4JK5GYG1Qtg+IMC
+ 0LvCwJ0eRhPmjq6XiAPCB3FNGgCxnxT80wtJFgb5wGIH0bC7OXsp++ideU0x7GTN96Ts
+ G9Z9sj7slk0HohLAOyHe8CE/+DNCGRfnKU/rvndAHeySnHoqUTcV86ziOM2yN2Om6yi0
+ oGllgILlGaDiyzAx5ILWbUVNViaarmY+ML/m4IDdLU80rlfqoCFRNzEtr4Nce98XBStg
+ e6pQ==
+X-Gm-Message-State: AB4q+uGu5IDiHWf58NwNhoDHDEDRu5ioQf0OgjrSkRoeOsLKvyQVwv2e
+ AhJkQFUQZYxLalrrhvs6k2dYURP+Iq9sBkNxt5v/gqF27AAjW0wvtfD+2RgW6u/5UBU=
+X-Gm-Gg: AZFdTZfoSD/nrLuT7EcyYFXNPjOM7n8qsIryTD8xN34L99GvDMFjwMMbedr8HpyvYe1
+ XJ9Pywsc113XB2N86kUnzHJLHb3i/KFnYA3+oada4HFwiKxFjWm68PEE62zCcng/CRA0tnSZ63A
+ od0hFQ3tL3TujgsaiIGwk1IPrBm7tlGX22PMPbfgA/PYwriPli84qPU1WDOTrwg6XUbbkjKBSAA
+ 4NnOgNQGG7j/jBrK1B6+3+gbv7KVHD52J2Jums1BPLjl0H+HTieeWBG8s2zJZ4NtJqJgZk9W/Th
+ WU56z6fkidmvfn2+JZWMrtd/PUckR3epvChNciz/W5Vnwdg9HHe7dQsDISpTeW+06i9LLaNEF1Z
+ uvXjTCbJ5TNS0Zleu1dz5pERJezx9IN0AuLXCaTucv5k8G7+lr98QPmLTj9CqktvcG6K7gpten+
+ t9YykA5MMi/9Xmn9mlniDmbH7PR09wEoCDPt/g4j+TVj7T3QVh3GEvOI+vmnTH3XPVehbq5eN3q
+ 5fjIVlZf0ZfK8fJaaSG7r/FsY2WQQWIaU5zJPSOc53hLA/luc4bcQ7RHE13/fhASgEskh1P0QcK
+ zE12wHw6u/Fe7VzK9LHvwHaU5oh3tlyBA8LT+V9UNA==
+X-Received: by 2002:a17:90b:3b4b:b0:3b0:e2a9:3466 with SMTP id
+ 98e67ed59e1d1-3b9b3f24f72mr2626006a91.16.1797745472865; 
+ Sat, 19 Dec 2026 21:44:32 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a2ffc12sm12791587eec.7.2026.12.19.21.34.41
+ 98e67ed59e1d1-3b98c4ed87bsm6019962a91.2.2026.12.19.21.44.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 21:34:42 -0800 (PST)
+ Sat, 19 Dec 2026 21:44:32 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH] linux-user: resend a signal that reaches a thread without a
- CPU
-Date: Sun, 20 Dec 2026 14:34:39 +0900
-Message-ID: <20261220053439.101407-1-takano32@gmail.com>
+Subject: [PATCH 1/3] linux-user: limit the address buffer to a sockaddr_storage
+Date: Sun, 20 Dec 2026 14:44:25 +0900
+Message-ID: <20261220054427.110917-2-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220054427.110917-1-takano32@gmail.com>
+References: <20261220054427.110917-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
- envelope-from=takano32@gmail.com; helo=mail-dy1-x132f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
+ envelope-from=takano32@gmail.com; helo=mail-pg1-x536.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -107,128 +109,133 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QEMU's helper threads, such as the RCU thread, leave SIGILL and SIGFPE
-unblocked.  When a guest blocks one of them and sends it to itself
-with kill(), the host may deliver it to such a helper thread.
-host_signal_handler() then calls get_task_state() on a NULL thread_cpu
-and QEMU crashes.
-
-When a signal that was sent by a process reaches a thread with no CPU,
-block it in that thread and send it to the process again, so that the
-host delivers it to a guest thread or keeps it pending.  The original
-siginfo (si_code, sender pid and uid, si_value) is lost, because QEMU
-sends the signal again itself.
+do_accept4(), do_getpeername(), do_getsockname() and do_recvfrom()
+allocate the guest's addrlen bytes on the stack, so a large addrlen
+crashes QEMU.  The kernel never returns an address longer than struct
+sockaddr_storage, so allocate at most that much; the length reported
+back to the guest stays the full one, as in move_addr_to_user().
 
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/signal.c                           | 17 ++++++-
- .../tcg/multiarch/linux/linux-kill-blocked.c  | 46 +++++++++++++++++++
- tests/tcg/multiarch/meson.build               |  1 +
- 3 files changed, 62 insertions(+), 2 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-kill-blocked.c
+ linux-user/syscall.c                      | 19 +++++-----
+ tests/tcg/multiarch/linux/linux-big-len.c | 43 +++++++++++++++++++++++
+ tests/tcg/multiarch/meson.build           |  1 +
+ 3 files changed, 52 insertions(+), 11 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-big-len.c
 
-diff --git a/linux-user/signal.c b/linux-user/signal.c
-index cabcc2bb288..70f87fd3658 100644
---- a/linux-user/signal.c
-+++ b/linux-user/signal.c
-@@ -1037,8 +1037,8 @@ static uintptr_t host_sigbus_handler(CPUState *cpu, siginfo_t *info,
- static void host_signal_handler(int host_sig, siginfo_t *info, void *puc)
- {
-     CPUState *cpu = thread_cpu;
--    CPUArchState *env = cpu_env(cpu);
--    TaskState *ts = get_task_state(cpu);
-+    CPUArchState *env;
-+    TaskState *ts;
-     target_siginfo_t tinfo;
-     host_sigcontext *uc = puc;
-     struct emulated_sigtable *k;
-@@ -1047,6 +1047,19 @@ static void host_signal_handler(int host_sig, siginfo_t *info, void *puc)
-     bool sync_sig = false;
-     void *sigmask;
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index d2a6cfb4547..ae7a191b25c 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -3550,9 +3550,8 @@ static abi_long do_accept4(int fd, abi_ulong target_addr,
+         return -TARGET_EFAULT;
+     }
  
-+    /*
-+     * The host may deliver a signal sent to the process to a QEMU
-+     * helper thread, which has no guest CPU.  Block it there and send
-+     * it again, so that it reaches a guest thread.
-+     */
-+    if (!cpu && info->si_code <= 0) {
-+        sigaddset(host_signal_mask(uc), host_sig);
-+        kill(getpid(), host_sig);
-+        return;
-+    }
-+    env = cpu_env(cpu);
-+    ts = get_task_state(cpu);
-+
-     if (host_sig == host_interrupt_signal) {
-         ts->signal_pending = 1;
-         cpu_exit(thread_cpu);
-diff --git a/tests/tcg/multiarch/linux/linux-kill-blocked.c b/tests/tcg/multiarch/linux/linux-kill-blocked.c
+-    addr = alloca(addrlen);
+-
+-    ret_addrlen = addrlen;
++    ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
++    addr = alloca(ret_addrlen);
+     ret = get_errno(safe_accept4(fd, addr, &ret_addrlen, host_flags));
+     if (!is_error(ret)) {
+         host_to_target_sockaddr(target_addr, addr, MIN(addrlen, ret_addrlen));
+@@ -3582,9 +3581,8 @@ static abi_long do_getpeername(int fd, abi_ulong target_addr,
+         return -TARGET_EFAULT;
+     }
+ 
+-    addr = alloca(addrlen);
+-
+-    ret_addrlen = addrlen;
++    ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
++    addr = alloca(ret_addrlen);
+     ret = get_errno(getpeername(fd, addr, &ret_addrlen));
+     if (!is_error(ret)) {
+         host_to_target_sockaddr(target_addr, addr, MIN(addrlen, ret_addrlen));
+@@ -3614,9 +3612,8 @@ static abi_long do_getsockname(int fd, abi_ulong target_addr,
+         return -TARGET_EFAULT;
+     }
+ 
+-    addr = alloca(addrlen);
+-
+-    ret_addrlen = addrlen;
++    ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
++    addr = alloca(ret_addrlen);
+     ret = get_errno(getsockname(fd, addr, &ret_addrlen));
+     if (!is_error(ret)) {
+         host_to_target_sockaddr(target_addr, addr, MIN(addrlen, ret_addrlen));
+@@ -3719,8 +3716,8 @@ static abi_long do_recvfrom(int fd, abi_ulong msg, size_t len, int flags,
+             ret = -TARGET_EINVAL;
+             goto fail;
+         }
+-        addr = alloca(addrlen);
+-        ret_addrlen = addrlen;
++        ret_addrlen = MIN(addrlen, sizeof(struct sockaddr_storage));
++        addr = alloca(ret_addrlen);
+         ret = get_errno(safe_recvfrom(fd, host_msg, len, flags,
+                                       addr, &ret_addrlen));
+     } else {
+diff --git a/tests/tcg/multiarch/linux/linux-big-len.c b/tests/tcg/multiarch/linux/linux-big-len.c
 new file mode 100644
-index 00000000000..3cad7ee82f4
+index 00000000000..d0c9019b43d
 --- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-kill-blocked.c
-@@ -0,0 +1,46 @@
++++ b/tests/tcg/multiarch/linux/linux-big-len.c
+@@ -0,0 +1,43 @@
 +/*
-+ * Test that a blocked SIGILL or SIGFPE sent with kill() stays pending.
-+ *
-+ * QEMU's helper threads do not block these signals, so the host may
-+ * deliver them to a thread that has no guest CPU.
++ * Test syscalls that take a buffer length from the guest with very
++ * large lengths.
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +#include <assert.h>
-+#include <signal.h>
++#include <errno.h>
 +#include <stdlib.h>
-+#include <sys/wait.h>
-+#include <time.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
 +#include <unistd.h>
 +
-+static void test_signal(int sig)
-+{
-+    struct timespec timeout = { .tv_sec = 5 };
-+    sigset_t set;
-+    int status;
-+    pid_t pid;
++#define BIG_LEN (16 * 1024 * 1024)
 +
-+    /* Fork so that each round starts with fresh helper threads. */
-+    pid = fork();
-+    assert(pid != -1);
-+    if (pid == 0) {
-+        sigemptyset(&set);
-+        sigaddset(&set, sig);
-+        assert(sigprocmask(SIG_BLOCK, &set, NULL) == 0);
-+        assert(kill(getpid(), sig) == 0);
-+        _exit(sigtimedwait(&set, NULL, &timeout) == sig ? 0 : 1);
-+    }
-+    assert(waitpid(pid, &status, 0) == pid);
-+    assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++static void test_sockaddr_len(void *buf)
++{
++    socklen_t len;
++    char c;
++    int sv[2];
++
++    assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) == 0);
++    len = BIG_LEN;
++    assert(getsockname(sv[0], buf, &len) == 0);
++    len = BIG_LEN;
++    assert(getpeername(sv[0], buf, &len) == 0);
++    len = BIG_LEN;
++    assert(recvfrom(sv[0], &c, 1, MSG_DONTWAIT, buf, &len) == -1);
++    assert(errno == EAGAIN);
++    close(sv[0]);
++    close(sv[1]);
 +}
 +
 +int main(void)
 +{
-+    int i;
++    void *buf;
 +
-+    for (i = 0; i < 10; i++) {
-+        test_signal(SIGILL);
-+        test_signal(SIGFPE);
-+    }
++    buf = mmap(NULL, BIG_LEN, PROT_READ | PROT_WRITE,
++               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++    assert(buf != MAP_FAILED);
++    test_sockaddr_len(buf);
 +    return EXIT_SUCCESS;
 +}
 diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index 8f2f57d9ab4..9fa9653d676 100644
+index 8f2f57d9ab4..4e4f18ac471 100644
 --- a/tests/tcg/multiarch/meson.build
 +++ b/tests/tcg/multiarch/meson.build
 @@ -56,6 +56,7 @@ tests += {
  
  # Linux tests
  tests += {
-+  multiarch/'linux/linux-kill-blocked.c': {},
++  multiarch/'linux/linux-big-len.c': {},
    multiarch/'linux/linux-madvise.c': {},
    multiarch/'linux/linux-null-buffer.c': {},
    multiarch/'linux/linux-shmat-maps.c': {},
-
-base-commit: e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49
 -- 
 2.53.0
 
