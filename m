@@ -1,84 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EF0606A325
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD528606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uD+XNmMJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2/0SFij
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf9im-0006Dw-7k; Sun, 20 Dec 2026 00:44:36 -0500
+	id 1xf9iu-0006F6-77; Sun, 20 Dec 2026 00:44:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9ik-0006Dl-C3
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:35 -0500
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+ id 1xf9ip-0006Et-OJ
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:40 -0500
+Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9ii-0002iC-DQ
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:33 -0500
-Received: by mail-pj1-x102e.google.com with SMTP id
- 98e67ed59e1d1-3b9c0600071so459821a91.1
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:44:32 -0800 (PST)
+ id 1xf9io-0003fo-4S
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:44:39 -0500
+Received: by mail-pg1-x52b.google.com with SMTP id
+ 41be03b00d2f7-ce3ecf37de5so2521930a12.1
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:44:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797745471; x=1798350271; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=hPMDnZ7YyVJmWYkPm9M9h9/kTOqc9ZHHaFCDUnU3jA8=;
- b=uD+XNmMJN90PxJBENJ4svRADzFL5OxSfbLW8yeTv8r4zY6KXlBjKflZEwhm9lkqFBy
- Syko1XFjafWS4C8uuUg4wJ6vS27WNkbAwTi847bt14RBNURwAVvJiglzDlSM0qMjUrkS
- MGyxnqt4S3G/JnXKWTbXxK+pyPMHWSYmjiAd/z4HfAnhRaYLWlsqhmGahKq/LFot4vt1
- DCYFSg7f2z2gP/Q2pPlm1RCFXVYRjVI74y07iUPwvM8L12zA0eVokFtZWN0ESIBlhjbz
- BNivUZx4yH08wUQq7MT6ozKjeU4LYcGBdfnqpAv4GnCLVkBiGMj5kmvFRonNE99zYi5p
- PE8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797745471; x=1798350271;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797745477; x=1798350277; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=hPMDnZ7YyVJmWYkPm9M9h9/kTOqc9ZHHaFCDUnU3jA8=;
- b=urnmTJXRb3UG26+dgDtGqj0sIZdaLIwXIvORAWcRdmgUVAZjdrEv9CMbLAJgYDghJb
- 9WkcgHZa8+MmtO8lqEQLV8dMhXjycuHyWrFhkNF+AE6GSin4xfB4Gj4ynBgaVdKtTqyW
- Ayds474mGQ0PEhsWsV4n4EysAj43VjkX+xEqmDoUgu9WJU1+meNIn0I2eVaAg3XI5Zd2
- xzXCxVZjqxLrYBy9bS/UepQHphHZwgoiKsSAhRGi5zVchajDo9eE5x1yu/EQ8PniJhLQ
- Bli8GVDT1gf5f2ULq8uIWXA9N4sVRmfxS3dGO/64dcRvnCqNkoImXvTLY83dXjcKN863
- c9pA==
-X-Gm-Message-State: AB4q+uEdVK4lgMzX5FV9wSC+TZvU1LEVmxtNDogfKmXVlcQhxWsi7z8C
- wOwYnS+ZhlJ7NuYk2Hk4FAsqlbGe8UVdSSbxm2/12eJ+BVLIjeZC0hasMO3VW1cd44U=
-X-Gm-Gg: AZFdTZeIU74O1zbXW0Ag+cYCC0Eo59diRqLTg/dbz8/NaEwqhjpix1rMu8kyOYeJZmr
- QZnd3L8uU05PTnTGVUQNndCrm/MJnqBw5tMtuMrKnKLq2DfryJcir4ol30hzmzl1p+6Ej5Vxrlq
- JPTsw9c71F2ay29YngYzZ72HEGHhwTTpBOSWwcvBtg1rH8l5hKZknFvQ8GZA6SnmfT+o06GxHhV
- WTMhiY5t5pVHJjP7o9XpEpqe9dv9S2fwjwkXXqGX3DnmJdavWdJpqyiJ/+Nw5xcwPOLCVviXsCz
- OxiQQrCYH0B8xd40L7B6V1yGoNderpdzIxnMjg5rGKs/lmj0doa6BAtFt3PTMZY6YicegNfzL+q
- 7ITgiVciejRs4ktDxID7UnrdTIFArlchiUMlbK1WqDsGbl9F/lmQk5BxjPrwZobMZdqQw5nPi4t
- G45lAJ5YDmKXWavPx28ifjRaIObg8zxpPbd2NTfrJiYt5wpTvNzEjLUChS3YwbHasx+XLwdDbBp
- LJAR2oDBrPcuXgcKj7CsSmUFxWXwlydh8rOUx5ntL38Q/dHv56JjJXNqv91dXljLKGQdFu9B88i
- ijX3HrBjrjywDYqO2jeriEmtEyN+qLuFrr8Gj7MOcw==
-X-Received: by 2002:a17:90b:28cb:b0:3b9:7d36:bade with SMTP id
- 98e67ed59e1d1-3b9b3866542mr2749854a91.2.1797745470956; 
- Sat, 19 Dec 2026 21:44:30 -0800 (PST)
+ bh=+W5GZWFcqHAZJfpXUlIapYAuehGxDhZxD1htW1uXFYo=;
+ b=U2/0SFijChicI1QCinIqFVk/7t9fxiEMR8bzfy82TMqlMO1+5wvxr3sqqhzr9mHzyO
+ JFwkvhkkJP5nU1mSuNdvzrvIvAoJLxHYgY/5rMzaFOhs0NkogTv/DbnlPadLX8MKnGQR
+ xVFD4NDHm74mvMIagvWCfepKZxtyYMl64gpyBP3luQFajaRykuXDSfJgzpyQXxeqbIDC
+ gWUwXDmCep1Xf2fDOXR0DWcQix9WwakH2FlNfYq5als0mgJw5DcJ+BOfY3mDvm34PTF2
+ 4ZkXj9HGVjByhxsGaoentfY2cdQmAypjyI+F9IFETu0SkmGLgN5Ka8kgByz9NPzxOHc4
+ e0fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797745477; x=1798350277;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+W5GZWFcqHAZJfpXUlIapYAuehGxDhZxD1htW1uXFYo=;
+ b=Ld35UeQDu9X05zxTVyi1N+7UwBVUR2VrvXxZ1yYFrhzEVx0rJtNp8eUa1ls3TfUxH0
+ suLg9/N+y8IAdQ0sKYWrqGqLp0eTDMBAzyOR2i4mI+ZfGXJbq9XBvfoIKUS8kaPSLfah
+ 6Wy4KqXU0txBabqoDCSpqlZ4cEVgLTs/xeHXUVFKTRYatQWq3S6Jb9z8wWZYGSw92o6z
+ eaiCAx1BJtDSBFH+LPjHqFcwIvAV9+kVkrXWe8k6AXnZbR8ZOjMECrpTcoUQqxBSxkIW
+ UVtYBTEIgq9/1eqOkGYLVM5ULk6lWpVR1wQReQ268BsGdbPvOMOXpwhrtwURKYr7lkDJ
+ 6thw==
+X-Gm-Message-State: AB4q+uGY3MnWTXRZ8Zfv0jAlEbNWe3sD0YYON6QZwjrPBjaBZvjaAbLN
+ k93gAxlHBzJuINjvPJPF5+6arbJx85R/NjBpyt048AW400B6nqsZ3FjhUPkGyKmuJFk=
+X-Gm-Gg: AZFdTZfujh4fFaVPgQff0q5J7wtSdZEp3YU4PDmpZwh/bTmT3SvGUjZFlx0Cjk9o/Vf
+ jvMiLTPMt7yEunIoqqRoig7y4MvhEsJaWhpB/GIHIA32UH8SnP718iO5MVBuhuCDVoVo9j5JR6e
+ FwyRdyJUWPaYrWxbqHZ6dSeUat2E5X4sdfnjHDKjaCPRz/hlmThr1Tx7ILr/UbuJx9qxHoz/fJu
+ sLfZGcOZPb29ZN0D8d4BBbqLk1gn1PO8htZh5EUQ2f0/ePMCR6RWFsY86+ci+HwUL7Giie6u1dX
+ Gmzkp2bkgl5hR8U33awkonhcdKeUi0TuEcmLA0iL//tlg+xlouhX2yF5jT0UGADc2XJtOIvKbTx
+ sbQq8fsajo0/ZOHlC0/PbkCyIRHgZ5yvU+/ozsOgo46Ui1Uk1dch3kr71N4GLLOraKHtq1bJSTj
+ bPlgNeAIQHDD4hGg51Gs5CjkiPv0l+5Y/aOk/dBEnB4MGSOCrQEhdIKbXKcCaqq6ZDaxtA4KX8T
+ SfCG3q7XEwUGzF/rlMsKublCqs1R2yklFEisL+mx5S2X9nfPKOvCTcClC60ud52dBkOpBXMZQxF
+ YttnD+2+YY00DX+LS6BGCEuk1LdEhpC3NTa2mfd87A==
+X-Received: by 2002:a17:90a:e184:b0:3b9:b75d:c4b3 with SMTP id
+ 98e67ed59e1d1-3b9b75dc4e2mr2247167a91.15.1797745476724; 
+ Sat, 19 Dec 2026 21:44:36 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98c4ed87bsm6019962a91.2.2026.12.19.21.44.29
+ 98e67ed59e1d1-3b98c4ed87bsm6019962a91.2.2026.12.19.21.44.35
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 21:44:30 -0800 (PST)
+ Sat, 19 Dec 2026 21:44:36 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH 0/3] linux-user: stop putting guest-sized buffers on the stack
-Date: Sun, 20 Dec 2026 14:44:24 +0900
-Message-ID: <20261220054427.110917-1-takano32@gmail.com>
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Michael Tokarev <mjt@tls.msk.ru>
+Subject: [PATCH 3/3] linux-user: allocate the pollfd array of poll/ppoll on
+ the heap
+Date: Sun, 20 Dec 2026 14:44:27 +0900
+Message-ID: <20261220054427.110917-4-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220054427.110917-1-takano32@gmail.com>
+References: <20261220054427.110917-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
- envelope-from=takano32@gmail.com; helo=mail-pj1-x102e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
+ envelope-from=takano32@gmail.com; helo=mail-pg1-x52b.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -98,38 +103,104 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-accept4(), getpeername(), getsockname(), recvfrom(), sched_getaffinity(),
-sched_setaffinity() and poll()/ppoll() allocate buffers on the stack with
-alloca() using lengths that come straight from the guest, so a large
-length overruns QEMU's stack and kills it with a SIGSEGV, even when the
-guest has mapped enough memory for the call to succeed natively.
+do_ppoll() allocates nfds struct pollfd on the stack, so a large nfds
+crashes QEMU instead of returning EINVAL from the host poll() when it
+is above RLIMIT_NOFILE.  Allocate the array with g_try_new() instead,
+and fail with ENOMEM if that fails.
 
-Patch 1 limits the address buffers to a sockaddr_storage, which is all
-the kernel ever returns.  Patch 2 moves the CPU mask of
-sched_*affinity() to the heap, and patch 3 does the same for the
-pollfd array of poll()/ppoll().
+Michael Tokarev posted a broader rewrite of do_ppoll() that also
+removes this alloca() in 2023; it was not merged.
 
-TAKANO Mitsuhiro (3):
-  linux-user: limit the address buffer to a sockaddr_storage
-  linux-user: allocate the sched_*affinity mask on the heap
-  linux-user: allocate the pollfd array of poll/ppoll on the heap
+Cc: Michael Tokarev <mjt@tls.msk.ru>
+AI-used-for: code, tests
+Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+---
+ linux-user/syscall.c                      |  9 ++++++---
+ tests/tcg/multiarch/linux/linux-big-len.c | 17 +++++++++++++++++
+ 2 files changed, 23 insertions(+), 3 deletions(-)
 
- linux-user/syscall.c                      | 43 ++++++++------
- tests/tcg/multiarch/linux/linux-big-len.c | 70 +++++++++++++++++++++++
- tests/tcg/multiarch/meson.build           |  1 +
- 3 files changed, 95 insertions(+), 19 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-big-len.c
-
-
-base-commit: e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index 94dece72989..03f8040956b 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -1546,11 +1546,10 @@ static abi_long do_ppoll(abi_long arg1, abi_long arg2, abi_long arg3,
+ {
+     struct target_pollfd *target_pfd;
+     unsigned int nfds = arg2;
+-    struct pollfd *pfd;
++    g_autofree struct pollfd *pfd = NULL;
+     unsigned int i;
+     abi_long ret;
+ 
+-    pfd = NULL;
+     target_pfd = NULL;
+     if (nfds) {
+         if (nfds > (INT_MAX / sizeof(struct target_pollfd))) {
+@@ -1562,7 +1561,11 @@ static abi_long do_ppoll(abi_long arg1, abi_long arg2, abi_long arg3,
+             return -TARGET_EFAULT;
+         }
+ 
+-        pfd = alloca(sizeof(struct pollfd) * nfds);
++        pfd = g_try_new(struct pollfd, nfds);
++        if (!pfd) {
++            unlock_user(target_pfd, arg1, 0);
++            return -TARGET_ENOMEM;
++        }
+         for (i = 0; i < nfds; i++) {
+             pfd[i].fd = tswap32(target_pfd[i].fd);
+             pfd[i].events = tswap16(target_pfd[i].events);
+diff --git a/tests/tcg/multiarch/linux/linux-big-len.c b/tests/tcg/multiarch/linux/linux-big-len.c
+index b8f6190b3b6..c44c7442d93 100644
+--- a/tests/tcg/multiarch/linux/linux-big-len.c
++++ b/tests/tcg/multiarch/linux/linux-big-len.c
+@@ -7,9 +7,11 @@
+ #define _GNU_SOURCE
+ #include <assert.h>
+ #include <errno.h>
++#include <poll.h>
+ #include <sched.h>
+ #include <stdlib.h>
+ #include <sys/mman.h>
++#include <sys/resource.h>
+ #include <sys/socket.h>
+ #include <unistd.h>
+ 
+@@ -40,6 +42,20 @@ static void test_affinity_len(void *buf)
+     assert(sched_setaffinity(0, BIG_LEN, buf) == 0);
+ }
+ 
++static void test_poll_nfds(void *buf)
++{
++    struct rlimit rl;
++
++    /* The kernel rejects more fds than RLIMIT_NOFILE. */
++    assert(getrlimit(RLIMIT_NOFILE, &rl) == 0);
++    if (rl.rlim_cur > 1024) {
++        rl.rlim_cur = 1024;
++        assert(setrlimit(RLIMIT_NOFILE, &rl) == 0);
++    }
++    assert(poll(buf, BIG_LEN / sizeof(struct pollfd), 0) == -1);
++    assert(errno == EINVAL);
++}
++
+ int main(void)
+ {
+     void *buf;
+@@ -49,5 +65,6 @@ int main(void)
+     assert(buf != MAP_FAILED);
+     test_sockaddr_len(buf);
+     test_affinity_len(buf);
++    test_poll_nfds(buf);
+     return EXIT_SUCCESS;
+ }
 -- 
 2.53.0
 
