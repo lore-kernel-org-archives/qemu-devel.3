@@ -1,60 +1,58 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F681606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF878606A69C
 	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VffqXa+R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1JXGjyL
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfL5Q-0004PX-Ej; Sun, 20 Dec 2026 12:52:44 -0500
+	id 1xfL5K-0004KH-3D; Sun, 20 Dec 2026 12:52:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5K-0004Ld-G3
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:38 -0500
-Received: from sea.source.kernel.org ([172.234.252.31])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL56-0004HQ-Kg
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:26 -0500
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5H-0004EY-DA
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:36 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL54-0003AI-Ge
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:24 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 650A5438FE;
- Sun, 20 Dec 2026 17:52:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5428B1F000DB;
- Sun, 20 Dec 2026 17:52:33 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 654A843C52;
+ Sun, 20 Dec 2026 17:52:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D291F000D9;
+ Sun, 20 Dec 2026 17:52:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797789154;
- bh=rbfx7S4gR7Ri3XFY/+DfNj+HsZvtaH4K1+IWp12pjhE=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=VffqXa+R9YCmgkgdxlZ3S8DGjyaBWxhax6f6V+y2CI8i+WHZScn06hnK/MGDk2ed3
- Sb427JfaG25mmqeibXYIg68z6Bl08pYJU3QurrEN/aUUF7vYSVtuQplOl0pgL6Wsp5
- fgYaZVv9V5GCVPDmrXBlZciBiA4Wm7Rlc0Y2bbTI3Yef/az35qVtUo51zfPiIQIB/R
- 31h6rz9bp1PFdvwuZ3+nK0W+tzchKv9Vq6uaDyt/8iqXXBtbnkQptBDzVcTMkq7Q54
- 1dsDPCx/gXbgKUdmVhlYVDU6LiaPu27BuZbHvSJtmnC7TcZMNj6V6uVS8RsTFD/4pz
- x/zztx50vimYQ==
+ s=k20260515; t=1797789140;
+ bh=XhP52qWwyzNANExP5OLzNyr4JGRAs+xb5gLZ3lT4FkM=;
+ h=From:To:Cc:Subject:Date;
+ b=T1JXGjyLFfA+PN7FtFFUiEZOXP0WTML4NtMLRwfIn27R3rZgxLiSV/+8IdiH2O0Gg
+ 4WECuyPUE7xDpmLcDE1HbyeweAXjSg0cthcp9jCyuZlFc2+YR9sRJuTr8lGl6XQ2MC
+ Hgip4AcKT3YO5aJBRBESc9N4AMQkWwDxWkC3Ol/8M+AM09hw5edIqQG4vc8IGLNJXA
+ Z6jM9uwc0vKFHU+LQIcQUmbFd4pmYe5wCPj6b3fGreqdIHZ8mcIzAi9Cj44104n70I
+ vsaq7nFIOwn4kskp7bq4mVqtAkycOfbqPPQ3eZZr8SJoqPXOUpRWMj97+EvYfYZjtz
+ dx3ZePbpaW57g==
 From: Helge Deller <deller@kernel.org>
 To: Richard Henderson <richard.henderson@linaro.org>,
 	qemu-devel@nongnu.org
 Cc: Helge Deller <deller@gmx.de>,
 	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PULL v3 09/18] linux-user: validate the filter in
- setsockopt(SO_ATTACH_FILTER)
-Date: Sun, 20 Dec 2026 18:52:08 +0100
-Message-ID: <20261220175217.13751-10-deller@kernel.org>
+Subject: [PULL v3 00/18] Linux user updates
+Date: Sun, 20 Dec 2026 18:51:59 +0100
+Message-ID: <20261220175217.13751-1-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220175217.13751-1-deller@kernel.org>
-References: <20261220175217.13751-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.234.252.31; envelope-from=deller@kernel.org;
- helo=sea.source.kernel.org
-X-Spam_score_int: -34
-X-Spam_score: -3.5
-X-Spam_bar: ---
-X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
+Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
+ envelope-from=deller@kernel.org; helo=sea.source.kernel.org
+X-Spam_score_int: -57
+X-Spam_score: -5.8
+X-Spam_bar: -----
+X-Spam_report: (-5.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -67,67 +65,101 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+From: Helge Deller <deller@gmx.de>
 
-The kernel's bpf_check_basics_ok() rejects a NULL filter, a zero length
-and a length above BPF_MAXINSNS with EINVAL before allocating anything.
-do_setsockopt() goes straight to lock_user() and g_try_new(), so those
-calls return EFAULT or ENOMEM where the kernel says EINVAL.
+The following changes since commit 88504569ca0b866453260fbc01f7990bbbf40b47:
 
-Check the three conditions once the program has been read and before the
-instructions are locked, in the kernel's order.
+  Update version for v11.2.0 release (2026-12-16 19:23:46 +1100)
 
-AI-used-for: code, tests
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Reviewed-by: Helge Deller <deller@gmx.de>
-Signed-off-by: Helge Deller <deller@gmx.de>
----
- linux-user/syscall.c                             | 6 ++++++
- tests/tcg/multiarch/linux/linux-sockopt-filter.c | 8 ++++++++
- 2 files changed, 14 insertions(+)
+are available in the Git repository at:
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index e44e41a412..cf30c05841 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -2442,6 +2442,12 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
-                 }
- 
-                 fprog.len = tswap16(tfprog->len);
-+                /* Like the kernel's bpf_check_basics_ok() */
-+                if (!tfprog->filter || fprog.len == 0 ||
-+                    fprog.len > BPF_MAXINSNS) {
-+                    unlock_user_struct(tfprog, optval_addr, 1);
-+                    return -TARGET_EINVAL;
-+                }
-                 tfilter = lock_user(VERIFY_READ, tswapal(tfprog->filter),
-                                     fprog.len * sizeof(*tfilter), 1);
-                 if (!tfilter) {
-diff --git a/tests/tcg/multiarch/linux/linux-sockopt-filter.c b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-index 41fb1c5512..bf42bb0ca9 100644
---- a/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-+++ b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-@@ -72,5 +72,13 @@ int main(void)
-     errno = 0;
-     assert(attach(fd, insn, 64) == -1 && errno == EFAULT);
- 
-+    /* EINVAL comes first, whatever the array looks like. */
-+    errno = 0;
-+    assert(attach(fd, insn, 0) == -1 && errno == EINVAL);
-+    errno = 0;
-+    assert(attach(fd, NULL, 1) == -1 && errno == EINVAL);
-+    errno = 0;
-+    assert(attach(fd, insn, BPF_MAXINSNS + 1) == -1 && errno == EINVAL);
-+
-     return EXIT_SUCCESS;
- }
+  https://github.com/hdeller/qemu-hppa.git tags/linux-user-next-pull-request
+
+for you to fetch changes up to 5b583977bdf7a98c9300d5df57b0107111692b72:
+
+  linux-user: align target_time64_t like a pair of longs (2026-12-20 18:45:49 +0100)
+
+----------------------------------------------------------------
+Linux user updates
+
+Many patches for linux-user, add MAP_SHARED_VALIDATE, hppa stack- and vdso
+clock fixes, new QEMU_MMAP_TOP option and modify_ldt ABI fixes on x86-64.
+Additional parameter checking in setsockopt(), a target_time64_t alignment fix
+and some more syscall locking fixes.
+
+----------------------------------------------------------------
+
+Alex Rønne Petersen (2):
+  linux-user/mmap: reject writable MAP_SHARED_VALIDATE fragments
+  linux-user/mmap: fix MAP_SHARED_VALIDATE for guest page size != host
+    page size
+
+Artemii Mashanov (2):
+  linux-user: honor dirfd for synthetic proc opens
+  linux-user/x86_64: fix modify_ldt ABI and lm handling
+
+Matt Turner (2):
+  linux-user/hppa: export the vdso's clock functions
+  linux-user/hppa: lay out the initial stack as the kernel does
+
+TAKANO Mitsuhiro (12):
+  linux-user: return the timeout from getsockopt(SO_RCVTIMEO,
+    SO_SNDTIMEO)
+  linux-user: lock the whole filter in setsockopt(SO_ATTACH_FILTER)
+  linux-user: validate the filter in setsockopt(SO_ATTACH_FILTER)
+  linux-user: lock msgsz bytes of the message in msgsnd
+  linux-user: check the ifc_buf pointer in SIOCGIFCONF
+  linux-user: reject a zero length after page rounding in mprotect
+  linux-user: return EINVAL when mremap's new_size rounds to zero
+  linux-user: check mremap's new_size against the host page size too
+  linux-user: do not write mtype when msgrcv fails
+  linux-user: add SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY
+  linux-user: convert si_signo in target_to_host_siginfo()
+  linux-user: align target_time64_t like a pair of longs
+
+ linux-user/elfload.c                          |  32 +-
+ linux-user/hppa/cpu_loop.c                    |   4 +-
+ linux-user/hppa/vdso.S                        |  20 +
+ linux-user/hppa/vdso.ld                       |  17 +-
+ linux-user/hppa/vdso.so                       | Bin 2224 -> 2592 bytes
+ linux-user/mmap.c                             |  33 +-
+ linux-user/signal.c                           |   8 +-
+ linux-user/syscall.c                          | 379 +++++++++++++-----
+ linux-user/x86_64/target_syscall.h            |   4 +-
+ tests/tcg/i386/meson.build                    |   1 +
+ tests/tcg/i386/modify-ldt.c                   |  72 ++++
+ tests/tcg/multiarch/linux/linux-ifconf.c      |  65 +++
+ tests/tcg/multiarch/linux/linux-msgrcv.c      |  79 ++++
+ .../tcg/multiarch/linux/linux-msgsnd-range.c  |  68 ++++
+ tests/tcg/multiarch/linux/linux-null-buffer.c |  17 +
+ .../tcg/multiarch/linux/linux-pidfd-siginfo.c |  80 ++++
+ .../multiarch/linux/linux-sockopt-filter.c    |  84 ++++
+ .../tcg/multiarch/linux/linux-sysv-stat-any.c | 124 ++++++
+ tests/tcg/multiarch/linux/linux-test.c        |  58 +++
+ tests/tcg/multiarch/linux/proc-openat.c       |  94 +++++
+ tests/tcg/multiarch/linux/proc-openat2.c      |  83 ++++
+ tests/tcg/multiarch/meson.build               |   8 +
+ tests/tcg/multiarch/test-mmap.c               |  30 ++
+ tests/tcg/x86_64/meson.build                  |   1 +
+ 24 files changed, 1230 insertions(+), 131 deletions(-)
+ create mode 100644 tests/tcg/i386/modify-ldt.c
+ create mode 100644 tests/tcg/multiarch/linux/linux-ifconf.c
+ create mode 100644 tests/tcg/multiarch/linux/linux-msgrcv.c
+ create mode 100644 tests/tcg/multiarch/linux/linux-msgsnd-range.c
+ create mode 100644 tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
+ create mode 100644 tests/tcg/multiarch/linux/linux-sockopt-filter.c
+ create mode 100644 tests/tcg/multiarch/linux/linux-sysv-stat-any.c
+ create mode 100644 tests/tcg/multiarch/linux/proc-openat.c
+ create mode 100644 tests/tcg/multiarch/linux/proc-openat2.c
+
 -- 
 2.54.0
 
