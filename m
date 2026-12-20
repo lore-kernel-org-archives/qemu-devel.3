@@ -1,88 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C28606A32F
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 03:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1256B606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 03:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kQxybune
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qouyKTR3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf7U5-0003D9-I7; Sat, 19 Dec 2026 22:21:19 -0500
+	id 1xf7UA-0003Ea-KU; Sat, 19 Dec 2026 22:21:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf7Tu-0003Ch-EP
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:21:08 -0500
-Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf7U2-0003DN-2p
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:21:15 -0500
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf7Ts-0008BW-Kw
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:21:06 -0500
-Received: by mail-dy1-x1333.google.com with SMTP id
- 5a478bee46e88-38aad6102a7so259974eec.1
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 19:21:04 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf7U0-00012m-AI
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:21:13 -0500
+Received: by mail-dy1-x1330.google.com with SMTP id
+ 5a478bee46e88-3282db206d3so8095735eec.0
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 19:21:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797736863; x=1798341663; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797736871; x=1798341671; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=oBOkMus/sj21ybP5u4zKG2rWJrfELG+apATZoypGRhA=;
- b=kQxybunelcO05Hv3x6X1oLU9x3wgkJAZUMANSjtptiUfiLinKh9sJkIcleRUC18Pqc
- PqMRu/KqRdxxvCCWaJuLRLRNIwrDaV4no//IHL1aKxTfUNIUevvFFTl3phpA8x4TzM/m
- +gYQf+roy33AGxLxOatWsJnqz5gJt4I4+aBGxuztuLpNtyHPUueYl6zHKs0QX9FI55I+
- pvImMJwDERD7zI2GX3rZ73b8w8tv9F4I8/UunCXyG2wb4zorfqhFZ+b4n63wxbIhoUPk
- CZLyK66bU+jy6ICfNAtD0iAO1G5giDj4XsuTYK0lRySBZVdo21C/4vM2F0joH0cdpNOD
- 7baA==
+ bh=kqamvbpVdgA2J0EM2fFO2D5ZJRAhsx7uFUjTbCkGGS4=;
+ b=qouyKTR3H5MU+Juld5DRzqOcNUNPTm17miZ7FEyCdzmUsKvXqqvHY7MGxHGbHhr8G2
+ +pwJPzjVoqQBGYQphcZ5fVZsyPe26qaAp2LJjmYT/CQ9BL2clsjFyyyeiX6Lt/1vUOOb
+ rEmWgZPiSTWavnqG+KxpmbEhdARaoRmHAdpcvp0B4KY3eZGNjJPIUw9M9thXAZs1j1ua
+ KYzytrtH25gR+9/TZZy3O4FWi8rpwvVOPgbKbKNzdPEhSXlJXC/WwKu+EEUcPUeb7omn
+ s2GXeo7XIYDT5BFRj52WbuGwpRD3am8lT6y27qh5p/jHDzD+Q2ns9MHCTbhEHJB/gzfr
+ b0ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797736863; x=1798341663;
+ d=1e100.net; s=20260707; t=1797736871; x=1798341671;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oBOkMus/sj21ybP5u4zKG2rWJrfELG+apATZoypGRhA=;
- b=djq6MLQaPD7ALFGuuwFWHsYAW+BnCWyRCaSafBogZ/OvwmiNqglzTrN8bQGExcOfC1
- XAdgHMn4y7Y6rdMyaV6bKVobonaFqV5Rg1fE61Qx2twFPz+Ff1G6SXmmmtIotdYCVqGZ
- PnOeQeOPFfIpyWGK6bPiw4O3SsKbcnwTUnP2HFwLepaZ76X3aQKKwDhiPKqzeH2NwmcN
- bPcGZvUkA/4VmsAJph5Pa0UID/z10PrVzhDRPF9IqkkqFwFOTFTsiz7z0+JCTRVH9gPT
- p8W5JEyWfrS1/PXil2TxKHXN0DejgH2Z14FRs8KXmSIqGrHJdxY8T8dlKLw6UegsgE79
- PaPg==
-X-Gm-Message-State: AB4q+uGV49zfqxdI9HAqS6TWDS1nfw5us7n0TiRZaf7AhO+Kbso4Tte3
- 5DvP4w7eXt2cVfmel17t0BqtWJI/01hhHMW4DKK693Nj6jCPPV+3l8+LrWHa8QBKdBw=
-X-Gm-Gg: AZFdTZfpPplLDu5vN7fYPLzfcLMkwp/L55afojz8jhAvZYvG18wlAuPPk7SeASUBCyd
- AV0YnDi2a83WbRHu2UDqPE0a4a2eHaBCgxHo9GVeIw44VI+d4cLvEjSo5OllucqeXxcwk3ZGQ4q
- U12+jXJmLd7AHF2TkmhsQcBSZdpbHf8wFzpp8s1JuuwU19kIm6AU+tM5OO3m/bdYy3lpHkaGP3y
- mNSjFwUWuC7+kHbf55OYaO28+9mkUIfte8wERAY5Ag/27iBSYcAAgXfffRpBTMqyNscMFBIgB2J
- RDSSyonyKWjItlDPMoQC7dXc6RUsZVDkD4C1d98QKgeNL8Q2cgD7mscyKbocWQVpEjsZLed2ztu
- qbn9fRLSu7llR+rHXhdx+8Gp//TGzctMpRvJcoHwv2dzpfAOz6dJ833xzOrcNQB1AXM+hrRtdiC
- VtI7leiw3lPyLQlza9N8dnsG7R8KJC3cBFycoGhf1a9cVz3Cg/SifRBagMMRnBineMYUAAoGysk
- 46AX9wDTjxRwiqJnverUCsLbO1Z//CFhGIWYKOvKyYEcfgIsyC702qgWb8iZvGUclC9mXCTpTuc
- Yv3RhamQTH3GAXhtlH2aKKXT/pRfNvQTZx0CtVTf25s+krdHbICd8IuQcGIdk6qzIwigHfjMrsg
- 0VRseGts=
-X-Received: by 2002:a05:693c:2285:b0:386:9e9c:867 with SMTP id
- 5a478bee46e88-38a9a0dc397mr5573458eec.10.1797736862662; 
- Sat, 19 Dec 2026 19:21:02 -0800 (PST)
+ bh=kqamvbpVdgA2J0EM2fFO2D5ZJRAhsx7uFUjTbCkGGS4=;
+ b=YwLc/YBxPMooTFkBdTnUYsH1qbjVQNIl1WxB0TWT2F4yF3HQ91DLcpw3u5t/9Rr+9H
+ AC66shrecm3HjgQR3mG6dSwxIsVUxLYe6r+kdEXagmqQNv4SRa4IX9yhUAeBENWjob72
+ YSIjyHyG1QiiZvJ36ot8igreQBbncMKcdGreGh2sdoXvNGaV1QzClm5pHQZ+f2fvmnaw
+ 5fNIIeGF850gEEmHXs7SLCz6BqyvPoqIh9M9nbnZFeNPI0TtQOWgIM4CQmhhPhYm+jSQ
+ LOQ3IvyzfQPfwVQJojSV6Th0QBQzz5ckm81ZPYiBuRqFf9+wwYHHmSKgxNBh5gvR2eiw
+ 87lA==
+X-Gm-Message-State: AB4q+uHZU36ss4UCSaJFsk/M4KKzTnddlFgmsrctIfKCxrziW48hqVfO
+ mZKAna+co/dijxISmF9ZSpWou/48iUrXERr7bxSQT4xPgZ4tPZQsnsdmkiSZTzIW5P0=
+X-Gm-Gg: AZFdTZftU7Lqqh+HHFzUlQ5/jBjyqcZshr5C3K9WlpWlkw6dXbrMkR0W22cBF0KMYcB
+ gHcWFXZcfZl9nMmmCtHBIWFBedwmjubBruR+QZiiq/RExVMbmU9jin5X+lTRJzS+Ged7tR916nC
+ vvzejUMnOfxhOkKo0MdS+oFq7Pqn6SVnts37ZknQMsB4jAwzRRWXEA4h14uQ6z/q7so2TbdOAp8
+ qHmto0W/Knng8V10kaMgQu+hl4UM4BESZV3W3zkgvW2zFxdEJ6nNXMwRwThTGk0megl3d+rfohG
+ fyoWtEx/JbIvE/qso3UDMKfAYXHbIYRy0kDmp35xWyKZoC9ew9jcSBd4V7Q1aAIXUQ0clBgepR2
+ CtnOHyqsah/hA388nhzCncT9jiG/2Nu5mMjRafZPlT44GkeHY9bumu+uXRoe7x0aqpIimsOcTwj
+ r6rnwzJOkCPctKRAZp42KRP4YT+5VS9gtsyfKN/qT56lLGnxB4TkWbord4j4kbepTTCbBfyrj1F
+ LkQR+NbnJY4yfgjV6I0E/92K4Z71VZrdBx2camDdfNWwDmG+ZaVOD+TbY4+t/C95T0fLTPhRV0v
+ wqssEIk5eVwmGq7Cugk734mGNE7cQEJ+/g6KP8ZyXfUfC62DUDDul1fLWLRyCJLIZD5k2qlTP0x
+ U2ezXaNw=
+X-Received: by 2002:a05:7300:72cf:b0:38a:b4f3:1e48 with SMTP id
+ 5a478bee46e88-38ab4f325b4mr309586eec.2.1797736870608; 
+ Sat, 19 Dec 2026 19:21:10 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([144.225.124.35])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a392856sm10610863eec.23.2026.12.19.19.21.01
+ 5a478bee46e88-38a9a363e7csm11027467eec.17.2026.12.19.19.21.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 19:21:02 -0800 (PST)
+ Sat, 19 Dec 2026 19:21:10 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
 To: qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org, richard.henderson@linaro.org
-Subject: [PATCH] target/arm: Transition CPU power state to PSCI_ON_PENDING
- before async CPU_ON
-Date: Sun, 20 Dec 2026 11:20:57 +0800
-Message-ID: <20261220032058.3580239-1-boxzxd@gmail.com>
+Cc: qemu-arm@nongnu.org,
+	peter.maydell@linaro.org
+Subject: [PATCH] hw/intc/arm_gicv3: Reject Secure ICC_SGI1R_EL1 to Group 0
+ when DS=0
+Date: Sun, 20 Dec 2026 11:21:06 +0800
+Message-ID: <20261220032106.3586260-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1333.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1330;
+ envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1330.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -98,98 +99,55 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-arm_set_cpu_on() and arm_set_cpu_on_and_reset() both check for
-PSCI_ON_PENDING to reject overlapping power-on requests, but neither
-actually transitions target_cpu->power_state to PSCI_ON_PENDING before
-queueing the asynchronous startup callback with async_run_on_cpu().
+In icc_generate_sgi(), a GICV3_G1 request is already converted to
+GICV3_G0 whenever GICD_CTLR.DS == 1. Any GICV3_G1 request reaching
+gicv3_redist_send_sgi() is therefore in a two-security-state (DS == 0)
+configuration.
 
-Until the queued callback runs on the target vCPU, target_cpu->power_state
-remains PSCI_OFF, so:
-- an immediate level-0 PSCI AFFINITY_INFO query reports OFF (1) instead
-  of ON_PENDING (2);
-- a concurrent CPU_ON from another PE succeeds and queues a second
-  startup instead of returning ON_PENDING (-5).
+Per Arm IHI 0069 Table 4-15 and Table 8-14, when DS == 0:
+- Non-secure ICC_ASGI1R_EL1 (ns == true, grp == GICV3_G1) may target a
+  Secure Group 0 SGI subject to GICR_NSACR checks;
+- Secure ICC_SGI1R_EL1 (ns == false, grp == GICV3_G1) must not be
+  forwarded to a Secure Group 0 SGI.
 
-Transition target_cpu to PSCI_ON_PENDING before queueing async startup
-work, keep halt_reason set to HALT_PSCI whenever power_state != PSCI_ON
-so arm_cpu_has_work() keeps the target halted until startup finishes,
-and clear PSCI_ON_PENDING back to PSCI_OFF in arm_set_cpu_off() so
-rapid reset-controller off/on sequences (e.g. xlnx-zcu102 CRF_APB) do
-not fail with ON_PENDING while queued FIFO async works drain.
+gicv3_redist_send_sgi() unconditionally coerced grp == GICV3_G1 to
+GICV3_G0 when irqgrp == GICV3_G0, allowing Secure ICC_SGI1R_EL1 writes
+to pend Secure Group 0 SGIs under DS == 0. Gate the coercion on ns.
 
-Fixes: 062ba099e01f ("target-arm/powerctl: defer cpu reset work to CPU context")
-Fixes: ea824b97424a ("target/arm/arm-powerctl: Add new arm_set_cpu_on_and_reset()")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5227
+Fixes: b1a0eb777d93 ("hw/intc/arm_gicv3: Implement CPU i/f SGI generation registers")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5228
 Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
 ---
- target/arm/arm-powerctl.c | 15 ++++++++++++++-
- target/arm/cpu.c          |  2 +-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ hw/intc/arm_gicv3_redist.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/target/arm/arm-powerctl.c b/target/arm/arm-powerctl.c
-index ef14a1f..2fc3220 100644
---- a/target/arm/arm-powerctl.c
-+++ b/target/arm/arm-powerctl.c
-@@ -50,7 +50,7 @@ void arm_set_cpu_power_state(ARMCPU *cpu, ARMPSCIState state)
-     CPUARMState *env = &cpu->env;
+diff --git a/hw/intc/arm_gicv3_redist.c b/hw/intc/arm_gicv3_redist.c
+index 96cac30..9de64a2 100644
+--- a/hw/intc/arm_gicv3_redist.c
++++ b/hw/intc/arm_gicv3_redist.c
+@@ -1165,11 +1165,14 @@ void gicv3_redist_send_sgi(GICv3CPUState *cs, int grp, int irq, bool ns)
+     /* Update redistributor state for a generated SGI */
+     int irqgrp = gicv3_irq_group(cs->gic, cs, irq);
  
-     qatomic_set(&cpu->power_state, state);
--    qatomic_set(&env->halt_reason, state == PSCI_OFF ? HALT_PSCI : NOT_HALTED);
-+    qatomic_set(&env->halt_reason, state == PSCI_ON ? NOT_HALTED : HALT_PSCI);
- }
- 
- static void arm_set_cpu_on_async_work(CPUState *target_cpu_state,
-@@ -175,6 +175,8 @@ int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
-     info->target_el = target_el;
-     info->target_aa64 = target_aa64;
- 
-+    arm_set_cpu_power_state(target_cpu, PSCI_ON_PENDING);
-+
-     async_run_on_cpu(target_cpu_state, arm_set_cpu_on_async_work,
-                      RUN_ON_CPU_HOST_PTR(info));
- 
-@@ -233,6 +235,8 @@ int arm_set_cpu_on_and_reset(uint64_t cpuid)
-         return QEMU_ARM_POWERCTL_ON_PENDING;
-     }
- 
-+    arm_set_cpu_power_state(target_cpu, PSCI_ON_PENDING);
-+
-     async_run_on_cpu(target_cpu_state, arm_set_cpu_on_and_reset_async_work,
-                      RUN_ON_CPU_NULL);
- 
-@@ -273,6 +277,15 @@ int arm_set_cpu_off(uint64_t cpuid)
-         return QEMU_ARM_POWERCTL_IS_OFF;
-     }
- 
+-    /* If we are asked for a Secure Group 1 SGI and it's actually
+-     * configured as Secure Group 0 this is OK (subject to the usual
+-     * NSACR checks).
 +    /*
-+     * If a power-on is still pending in the async queue, transition back to
-+     * PSCI_OFF immediately so subsequent reset-controller or PSCI power-on
-+     * requests do not fail with ON_PENDING while the FIFO async works drain.
-+     */
-+    if (target_cpu->power_state == PSCI_ON_PENDING) {
-+        arm_set_cpu_power_state(target_cpu, PSCI_OFF);
-+    }
-+
-     /* Queue work to run under the target vCPUs context */
-     async_run_on_cpu(target_cpu_state, arm_set_cpu_off_async_work,
-                      RUN_ON_CPU_NULL);
-diff --git a/target/arm/cpu.c b/target/arm/cpu.c
-index dde03ff..2e06e22 100644
---- a/target/arm/cpu.c
-+++ b/target/arm/cpu.c
-@@ -150,7 +150,7 @@ static bool arm_cpu_has_work(CPUState *cs)
-      * Only another PSCI call can wake the CPU up in which case the
-      * power_state would be set by arm_set_cpu_on_and_reset_async_work()
++     * Non-secure ICC_ASGI1R_EL1 requests (ns && grp == GICV3_G1) may target a
++     * Secure Group 0 SGI subject to the GICR_NSACR check below (IHI 0069
++     * Table 4-15 / Table 8-14). Secure ICC_SGI1R_EL1 targeting a Group 0 SGI
++     * is only forwarded when GICD_CTLR.DS == 1, which icc_generate_sgi() has
++     * already converted to GICV3_G0.
       */
--    if (qatomic_read(&cpu->power_state) == PSCI_OFF) {
-+    if (qatomic_read(&cpu->power_state) != PSCI_ON) {
-         g_assert(halt_reason == HALT_PSCI);
-         return false;
+-    if (grp == GICV3_G1 && irqgrp == GICV3_G0) {
++    if (ns && grp == GICV3_G1 && irqgrp == GICV3_G0) {
+         grp = GICV3_G0;
      }
+ 
 -- 
 2.43.0
 
