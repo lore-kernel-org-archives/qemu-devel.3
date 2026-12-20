@@ -1,88 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74AB606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF030606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:25:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guc/REWv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D8KDX3CU
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf9Q4-0002s8-Ss; Sun, 20 Dec 2026 00:25:16 -0500
+	id 1xf9Q4-0002sC-T1; Sun, 20 Dec 2026 00:25:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9Py-0002pi-L4
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:25:10 -0500
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+ id 1xf9Pz-0002qk-6a
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:25:11 -0500
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9Pw-0006YN-1W
+ id 1xf9Px-0006ff-Gm
  for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:25:10 -0500
-Received: by mail-pf1-x436.google.com with SMTP id
- d2e1a72fcca58-8b2382bf051so1523322b3a.3
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:25:07 -0800 (PST)
+Received: by mail-pf1-x431.google.com with SMTP id
+ d2e1a72fcca58-8e0bcaeed37so2218283b3a.0
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:25:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797744307; x=1798349107; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797744308; x=1798349108; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=9MtdcnbtJQSzndexrZW5CitbPAXWq1r+cAcNXR1pLbo=;
- b=guc/REWvQgpj8E99J8UgBxRyZzy9i/Isl+rxxxLFzavz4VnIR+IVE9JfrT+JYxAnY/
- QoxC6KZmCjzXqChQDuQstQhUnGbMB7cGi9yCmqE+B83alt+pnUj6iUTFYtDlfzn/k+eh
- cebXO2fgpj/NbG2jH8hkMTBeenBhQVHzVWL/Sz54V633SLsUoqfU13amXeYo/DdreCd+
- fxQOGd4uKKGONm0mGeOaGWfW8DORtwr1JIxEqzSP1u95xhOHwxpnbJvQvkMf+M+Aop6w
- S7NlGsuN9qpvoZtLjEOOqmva8Ll+cGzdYZSugW13pfgmCCrawoFibdHZJGQjVUerdqy0
- n+iQ==
+ bh=AgHG1pJ/Iy9EXpdBbRa8xNbJr/KeXI9/T/WkHX2NRV4=;
+ b=D8KDX3CUpQuS4TBj5tYCUD5zAh+GufaB6tCqrxt4XsSxp3VqbZeZWUNhpLs3XWQrQI
+ fibMT9YFsLF/01BUgydVliBoeBC9oiqh9CnM35Cu8z7wPT2OHmlk1fEcoAh5/KrzexFG
+ RNmjawAfdws8htVCon73ObZm03GuZF+COchd9Gd8UFAl2UJsz982tomH5dFrptIkmRx9
+ QZ8J2rt79tjFBDtzYtMaePnnXJSuo3ZQSEWrnyPZxZVOliwUBcLpSH/k/VkziaUu/13B
+ 7bqYzfOTMBQW6XZAJPYoG8O6msdorET2O5IHBHWdn0ea3OM6w9w1DlfgrqnkSglm1KVO
+ TO+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797744307; x=1798349107;
+ d=1e100.net; s=20260707; t=1797744308; x=1798349108;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9MtdcnbtJQSzndexrZW5CitbPAXWq1r+cAcNXR1pLbo=;
- b=uoTAlS5JTonj7iCmReHNZ3ad9jHBk2MVfWthrQhv+sWXwv4Uj4CgHkPtuNNZRLnmr2
- Q/bbhXsCKxeTANz7cL6vH9TuYMKHzCptl6tOByyMnE5rUlYUzkFBqOdh/9zyZSP0gSw9
- Min9YnnnEXNddXZd9XCB2KCoo1uIEBTPAsBJBnoDZYhyR/CpCYT7B2L+tFN4wgs4URX+
- qScEx2b4BpHQXuj+VPj1j54v7I6OHJJqT3G2NDju1tC2aNR2hhfRR44N6eXMGEd605k6
- F/1f3Z74LH6ld5OSXLv2KS0q4iO3Yu/By7cPMyyom71ebMDsmgz+gFxxkNQWdgPlGMGj
- 7kbw==
-X-Gm-Message-State: AB4q+uFcWi2zvsTCuaYQps8pPVQydpRkQISUjgJUafqT/ekQF3HRHhNf
- lGrIWhIb1g1il+NzQ9fmZCvvs7/E9D9jhNgW9uNW4pRhWLvcfvfDiL/vthtajsiW
-X-Gm-Gg: AZFdTZd3xCMp6EH4DGJFz+Jv+UUUbBwEHqnSYxKRIPJkHPgMEXhR6exe7mGbzbvs04O
- MDipbevrabi6NzLMX1SPBS1GyDJSES1WKNr7U+qesC6Ke8G36OuBAlg4dDjIsvWSUX7fCrh7xe+
- 0CItpU6oyuSaMz+ZIm4qpeB50trhOqwq9eutjhH3SbfBsC9Eq5k30V1udWYOtr/oKh4nYHEw6hH
- sYQc+YukEW2VHIWMDIF9c9vIJOtImu2x9dAjXk59Cil6L04biMnNGKcM43aw05o7SmkM5Jgo/su
- /Tf/CNb28fe7aMQRIKm20/nDNh2QBqSfz7AU7JvI+hRuKSeu06In0Al8N0+OwL+t56rzDfqyKEW
- 57PVp+Uvd2elrIzD+BuJ789JHav2cjnKheg2zXCbHigBmjnRMEmzsV066ye02SaB4OtYpoSPyoV
- 3YSk4zUq0a2s7FXUO8+KBDQGgCYmxjKs0wgmyBpeh29j59JZkvaTsawfk/Iw7+2y9YbCIAysCF/
- kEUcAdKa3ugobZuFSrSmzZHJYWBiHkYuJDw0/rizFZMDlT0w+g6xm/pk31V+pNB1RaxSr1ri8mA
- MyJSGK1K0jpLARi4J7iVdmOFLTi3/9ouAkumawqd1g==
-X-Received: by 2002:a17:90b:2792:b0:3bb:7591:4a9a with SMTP id
- 98e67ed59e1d1-3bb75914b46mr420628a91.33.1797744306494; 
- Sat, 19 Dec 2026 21:25:06 -0800 (PST)
+ bh=AgHG1pJ/Iy9EXpdBbRa8xNbJr/KeXI9/T/WkHX2NRV4=;
+ b=bfT3voAdT/ATIcQlhKVN3Iq9tJwNACCmya2Ua0vuh6RkhqdigmTiRF5fkbE779IYE8
+ 5yDfQ2hlh9p3tT1PQIheW2MrX81PVBiw8nyYBs5/RUd9T4gCDu13CAKhagTGfo2MXZc2
+ LVHbMTg6nPLkHh4CdBVi/TAwE6Qovw+5bxuhlG1yz6bRun5+XmImA4oYDKlNNG4gHBSG
+ j92iXv0NCxlJzPEG5Y/5wPJGuxMMTe9BLqAe9RiU+wlXYM1nEXkGhN40X7ElJV3pwTHN
+ ugcaakuSuSwhwHXAk8MweCFzPAgUe+ps76wcbFztg3PV3DlpCBpTAFjK53FM8SpJVwdD
+ twjg==
+X-Gm-Message-State: AB4q+uH+s4uAjR2cvI92phlHzbJ0mJnr+vCL4T5HtB9c/gOioLdw+PIk
+ N1YM0WPGOlcnuQ9f04EAfycwX/J8gab1+TE/6zqthI5jmJqgnREuu9IkmyL1/Szv
+X-Gm-Gg: AZFdTZfwEGxsbCSLP2umntWY9M+q9+NUb1GeKAzeIJD7myuJAYriVnFWJlNzaA7dMbQ
+ +SzsFRdKE6pS817PNuwqGCDSKB7sNOUZZ1TtjsbJMwZun/Fy+x3kbX7c/XWQql+ZAbS1huLUKE6
+ EljT40lFwYtHEK7Nj6uVZ398BlEgkRf2La8w92sHKbGJ+v09thpsZPNIIAL2sDBCFD+OlXnvW79
+ ZSNVMH3WkK2MvVtfFFwccNmI5lfWshK+1ZIQHUuGVKe7KtRVUbpQKcdku08xb5u5ffb9SmzIacx
+ mhmjm0duE2iHX7H0s9EgkJUOYQLZT3QBjNaerThr+yETokFSdjoacecwf7WVkP+wOpMRFmBTD5V
+ Ys9pXwbD+gR/+876RIrMJd6NyybEgyRwiEBoHF7aZg19M+NL4J7lV0JAAlAfq6AwEPmLXI+PUI6
+ 4Zlmf68cJXyqcyiKAU9UWHF7UEN5zqYx8QG1Kvr7RNBM5Sf05T61f3aOq4eIIQt41qX/7GY8M5R
+ yHcByZdPvKFSkw0tZK3DAaaHYh2SVp4ANb421RHSSZZDJtr9KUUIOHa6PoeMEGQ1tTA4bOlfv3Q
+ jDrqC4yZZo83mnMViQ9LuuL17AIcrfbFAJYURf6MTA==
+X-Received: by 2002:a17:90b:4c8e:b0:3b9:ba40:2815 with SMTP id
+ 98e67ed59e1d1-3b9ba402881mr2518848a91.53.1797744308043; 
+ Sat, 19 Dec 2026 21:25:08 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9c41db686sm3616504a91.10.2026.12.19.21.25.05
+ 98e67ed59e1d1-3b9c41db686sm3616504a91.10.2026.12.19.21.25.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 21:25:06 -0800 (PST)
+ Sat, 19 Dec 2026 21:25:07 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH 1/3] linux-user: reject an oversized address in bind,
- connect and sendto
-Date: Sun, 20 Dec 2026 14:24:59 +0900
-Message-ID: <20261220052502.92501-2-takano32@gmail.com>
+Subject: [PATCH 2/3] linux-user: limit msg_namelen to a sockaddr_storage in
+ sendmsg/recvmsg
+Date: Sun, 20 Dec 2026 14:25:00 +0900
+Message-ID: <20261220052502.92501-3-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220052502.92501-1-takano32@gmail.com>
 References: <20261220052502.92501-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
- envelope-from=takano32@gmail.com; helo=mail-pf1-x436.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
+ envelope-from=takano32@gmail.com; helo=mail-pf1-x431.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -110,112 +110,75 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-do_bind(), do_connect() and do_sendto() allocate the guest's addrlen
-bytes on the stack with alloca(), so a large addrlen overruns the
-stack and crashes QEMU.  The kernel rejects an address longer than
-struct sockaddr_storage with EINVAL in move_addr_to_kernel(); do the
-same before the allocation.
+do_sendrecvmsg_locked() allocates msg_namelen bytes on the stack, so
+a large msg_namelen crashes QEMU.  The kernel returns EINVAL for a
+negative length and otherwise cuts it down to the size of struct
+sockaddr_storage in __copy_msghdr(); do the same.
 
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                         |  8 +++-
- tests/tcg/multiarch/linux/linux-socket-len.c | 40 ++++++++++++++++++++
- tests/tcg/multiarch/meson.build              |  1 +
- 3 files changed, 47 insertions(+), 2 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-socket-len.c
+ linux-user/syscall.c                         |  7 +++++++
+ tests/tcg/multiarch/linux/linux-socket-len.c | 22 ++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index d2a6cfb4547..48af15e27c5 100644
+index 48af15e27c5..c6315f337aa 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -3303,7 +3303,7 @@ static abi_long do_bind(int sockfd, abi_ulong target_addr,
-     void *addr;
-     abi_long ret;
+@@ -3348,6 +3348,13 @@ static abi_long do_sendrecvmsg_locked(int fd, struct target_msghdr *msgp,
  
--    if ((int)addrlen < 0) {
-+    if (addrlen > sizeof(struct sockaddr_storage)) {
-         return -TARGET_EINVAL;
-     }
- 
-@@ -3323,7 +3323,7 @@ static abi_long do_connect(int sockfd, abi_ulong target_addr,
-     void *addr;
-     abi_long ret;
- 
--    if ((int)addrlen < 0) {
-+    if (addrlen > sizeof(struct sockaddr_storage)) {
-         return -TARGET_EINVAL;
-     }
- 
-@@ -3674,6 +3674,10 @@ static abi_long do_sendto(int fd, abi_ulong msg, size_t len, int flags,
-         }
-     }
-     if (target_addr) {
-+        if (addrlen > sizeof(struct sockaddr_storage)) {
+     if (msgp->msg_name) {
+         msg.msg_namelen = tswap32(msgp->msg_namelen);
++        if ((int)msg.msg_namelen < 0) {
 +            ret = -TARGET_EINVAL;
-+            goto fail;
++            goto out2;
 +        }
-         addr = alloca(addrlen+1);
-         ret = target_to_host_sockaddr(fd, addr, target_addr, addrlen);
-         if (ret) {
++        /* Like the kernel, ignore any bytes past a sockaddr_storage. */
++        msg.msg_namelen = MIN(msg.msg_namelen,
++                              sizeof(struct sockaddr_storage));
+         msg.msg_name = alloca(msg.msg_namelen+1);
+         ret = target_to_host_sockaddr(fd, msg.msg_name,
+                                       tswapal(msgp->msg_name),
 diff --git a/tests/tcg/multiarch/linux/linux-socket-len.c b/tests/tcg/multiarch/linux/linux-socket-len.c
-new file mode 100644
-index 00000000000..adf065bac6e
---- /dev/null
+index adf065bac6e..fac934ff4c4 100644
+--- a/tests/tcg/multiarch/linux/linux-socket-len.c
 +++ b/tests/tcg/multiarch/linux/linux-socket-len.c
-@@ -0,0 +1,40 @@
-+/*
-+ * Test socket calls with very large address and control lengths.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#include <assert.h>
-+#include <errno.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/socket.h>
-+#include <sys/un.h>
-+#include <unistd.h>
-+
-+#define BIG_LEN 0x7fffffff
-+
-+static void test_addr_len(int fd)
+@@ -28,12 +28,34 @@ static void test_addr_len(int fd)
+     assert(errno == EINVAL);
+ }
+ 
++static void test_msg_namelen(int fd)
 +{
 +    struct sockaddr_un addr;
++    struct iovec iov = { .iov_base = "x", .iov_len = 1 };
++    struct msghdr msg = {
++        .msg_name = &addr,
++        .msg_namelen = BIG_LEN,
++        .msg_iov = &iov,
++        .msg_iovlen = 1,
++    };
 +
++    /*
++     * The kernel cuts the length down to a sockaddr_storage, which is
++     * still too long for a sockaddr_un.
++     */
 +    memset(&addr, 0, sizeof(addr));
 +    addr.sun_family = AF_UNIX;
-+    assert(bind(fd, (struct sockaddr *)&addr, BIG_LEN) == -1);
-+    assert(errno == EINVAL);
-+    assert(connect(fd, (struct sockaddr *)&addr, BIG_LEN) == -1);
-+    assert(errno == EINVAL);
-+    assert(sendto(fd, "x", 1, MSG_DONTWAIT,
-+                  (struct sockaddr *)&addr, BIG_LEN) == -1);
++    assert(sendmsg(fd, &msg, MSG_DONTWAIT) == -1);
 +    assert(errno == EINVAL);
 +}
 +
-+int main(void)
-+{
-+    int sv[2];
-+
-+    assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) == 0);
-+    test_addr_len(sv[0]);
-+    close(sv[0]);
-+    close(sv[1]);
-+    return EXIT_SUCCESS;
-+}
-diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index 8f2f57d9ab4..030185f29c7 100644
---- a/tests/tcg/multiarch/meson.build
-+++ b/tests/tcg/multiarch/meson.build
-@@ -61,6 +61,7 @@ tests += {
-   multiarch/'linux/linux-shmat-maps.c': {},
-   multiarch/'linux/linux-shmat-null.c': {},
-   multiarch/'linux/linux-sigrtminmax.c': {},
-+  multiarch/'linux/linux-socket-len.c': {},
-   multiarch/'linux/linux-test.c': {},
-   multiarch/'linux/test-vma.c': {},
- }
+ int main(void)
+ {
+     int sv[2];
+ 
+     assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) == 0);
+     test_addr_len(sv[0]);
++    test_msg_namelen(sv[0]);
+     close(sv[0]);
+     close(sv[1]);
+     return EXIT_SUCCESS;
 -- 
 2.53.0
 
