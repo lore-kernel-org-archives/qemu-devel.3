@@ -1,51 +1,50 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2500D606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 03:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5AB606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 03:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1caNqa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6tl7LUM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf841-0000th-So; Sat, 19 Dec 2026 22:58:25 -0500
+	id 1xf84F-0001kv-JK; Sat, 19 Dec 2026 22:58:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xf83y-0000rr-GI
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:58:22 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xf84D-0001YK-Hz
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:58:37 -0500
 Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xf83w-0006W8-Qr
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:58:22 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xf84B-0007eL-Kt
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:58:37 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E9D1742D83;
- Sun, 20 Dec 2026 03:58:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5E91F000D9;
- Sun, 20 Dec 2026 03:58:18 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A234044666;
+ Sun, 20 Dec 2026 03:58:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4F6D1F000D9;
+ Sun, 20 Dec 2026 03:58:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797739099;
- bh=lLuksc4KJEYWWY4/xiWoeedd+1ekolFhlzG+LPnNyKs=;
+ s=k20260515; t=1797739114;
+ bh=wT/ESXGTLIbCyJJEr80ntrp1rlPzj4UG5NrzX7Xn6vk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Vy1caNqaKsr2mFNWBoFhu4aYSXopE/ucqeMVPxurb5Cah8w4sp4lI++CK908fFar+
- goYHxsbaeOanaC3cEsWldFiNfAybkVVtP1diAJI8e4GqYq6xEwJYxFHG+kpE4DF7kN
- m01aqhg0GNoxF5RjrHJLCIpBAyvfZek+ghZbl9KcPR6BIS1jgi3+xJFiuBxSCXQN3Q
- dcRIBQOI1LFpYOpRU8uZwZKXS4VPApJdLpbkUjqEsBO0OdaYLutbfIhXHjI7g3+Knw
- bitewIJ3qDr2GFQtTPX+h+f7yy9uJtt9DtX8EVkhjs7qzC/jDZ1TGrMr3tsXOOSjV+
- 9G1WbMShFkARg==
+ b=R6tl7LUMLBxqFBfGmQdpEfjYxassO36R/bw9hvobNk3+OtZS+hdVuQAjLeHZ3jTA4
+ dXVfVgEV9as8XYRe3apNay8v3vFn7JVn3UznGtk7+nmchptvhdfBFhkbyFdkbiAzFy
+ pCHKNS/mVY42LejJN7+n27kPqxiirBmzgoxtz/Dz3fz5+UV+vZy9+COmCjaKlIuMeK
+ cidjI3IhX/m19boN/8/wLWVOqtVZVf11nKCH5H5UEHkb3bb24aw022Q8Ty9y+8YoK5
+ /pd3MbygxwsGpVzvqOLUlY7AqPL3y8Vu0YbM7Mbkz4oM1M6xGccnVf6OKMqb8aRbAC
+ 5dhwZRe6A9qCg==
 From: Helge Deller <deller@kernel.org>
 To: qemu-devel@nongnu.org
 Cc: Richard Henderson <richard.henderson@linaro.org>,
  Helge Deller <deller@gmx.de>
-Subject: [PULL v2 06/18] linux-user/mmap: fix MAP_SHARED_VALIDATE for guest
- page size != host page size
-Date: Sun, 20 Dec 2026 04:57:56 +0100
-Message-ID: <20261220035808.3555-7-deller@kernel.org>
+Subject: [PULL v2 17/18] linux-user: convert si_signo in
+ target_to_host_siginfo()
+Date: Sun, 20 Dec 2026 04:58:07 +0100
+Message-ID: <20261220035808.3555-18-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220035808.3555-1-deller@kernel.org>
 References: <20261220035808.3555-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=172.234.252.31; envelope-from=deller@kernel.org;
  helo=sea.source.kernel.org
@@ -74,83 +73,151 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alex Rønne Petersen <alex@alexrp.com>
+From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-MAP_SHARED_VALIDATE | MAP_ANONYMOUS is a nonsensical combination and would
-result in the guest seeing EINVAL for a valid MAP_SHARED_VALIDATE mapping
-when the guest page size differs from the host page size.
+pidfd_send_signal() converts the signal argument but
+target_to_host_siginfo() copies the guest's si_signo as is.  On targets
+whose signal numbers differ from the host's (RT signals, MIPS) the
+kernel finds sig != si_signo and fails with EINVAL before delivering the
+signal.
 
-Signed-off-by: Alex Rønne Petersen <alex@alexrp.com>
-Reviewed-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
-Tested-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+Convert si_signo in target_to_host_siginfo().  rt_sigqueueinfo() and
+rt_tgsigqueueinfo() are unaffected: the kernel overwrites si_signo for
+them.
+
+Fixes: cc054c6f139c ("linux-user: Add pidfd_open(), pidfd_send_signal() and pidfd_getfd() syscalls")
+AI-used-for: code, tests
+Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- linux-user/mmap.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ linux-user/signal.c                           |  8 +-
+ .../tcg/multiarch/linux/linux-pidfd-siginfo.c | 80 +++++++++++++++++++
+ tests/tcg/multiarch/meson.build               |  1 +
+ 3 files changed, 87 insertions(+), 2 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
 
-diff --git a/linux-user/mmap.c b/linux-user/mmap.c
-index 058f7d4e8d..676964ed8e 100644
---- a/linux-user/mmap.c
-+++ b/linux-user/mmap.c
-@@ -293,6 +293,21 @@ static int do_munmap(void *addr, size_t len)
-     return munmap(addr, len);
- }
+diff --git a/linux-user/signal.c b/linux-user/signal.c
+index cabcc2bb28..247f5fd363 100644
+--- a/linux-user/signal.c
++++ b/linux-user/signal.c
+@@ -488,12 +488,16 @@ void host_to_target_siginfo(target_siginfo_t *tinfo, const siginfo_t *info)
+ /* XXX: find a solution for 64 bit (additional malloced data is needed) */
+ void target_to_host_siginfo(siginfo_t *info, const target_siginfo_t *tinfo)
+ {
+-    /* This conversion is used only for the rt_sigqueueinfo syscall,
+-     * and so we know that the _rt fields are the valid ones.
++    /*
++     * This conversion is used for the rt_sigqueueinfo, rt_tgsigqueueinfo
++     * and pidfd_send_signal syscalls, and so we know that the _rt fields
++     * are the valid ones.  The first two let the kernel overwrite si_signo,
++     * but pidfd_send_signal requires it to match the signal argument.
+      */
+     abi_ulong sival_ptr;
  
+     __get_user(info->si_signo, &tinfo->si_signo);
++    info->si_signo = target_to_host_signal(info->si_signo);
+     __get_user(info->si_errno, &tinfo->si_errno);
+     __get_user(info->si_code, &tinfo->si_code);
+     __get_user(info->si_pid, &tinfo->_sifields._rt._pid);
+diff --git a/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c b/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
+new file mode 100644
+index 0000000000..4a317f8c4d
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/linux-pidfd-siginfo.c
+@@ -0,0 +1,80 @@
 +/*
-+ * Modify @flags to be correct for an anonymous host mapping that
-+ * stands in for part of a guest file mapping when host and guest
-+ * page sizes differ.
++ * pidfd_send_signal() with a siginfo must accept the guest signal numbers.
++ *
++ * The kernel rejects the call with EINVAL unless si_signo matches the signal
++ * number, so the siginfo has to carry the host number of a signal that QEMU
++ * renumbers, such as SIGRTMIN, just like the signal argument does.  A
++ * si_signo that differs from the signal must still be rejected.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
 + */
-+static int file_anon_flags(int flags)
-+{
-+    /* Nothing to do for guest anonymous mappings */
-+    if (flags & MAP_ANONYMOUS) {
-+        return flags;
-+    }
++#define _GNU_SOURCE
++#include <assert.h>
++#include <errno.h>
++#include <signal.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/syscall.h>
++#include <time.h>
++#include <unistd.h>
 +
-+    return (flags & ~MAP_TYPE) | MAP_PRIVATE | MAP_ANONYMOUS;
++#if defined(SYS_pidfd_open) && defined(SYS_pidfd_send_signal)
++
++static int send_signal(int pidfd, int sig, int si_signo)
++{
++    siginfo_t si;
++
++    memset(&si, 0, sizeof(si));
++    si.si_signo = si_signo;
++    si.si_code = SI_QUEUE;
++    si.si_value.sival_int = 42;
++    return syscall(SYS_pidfd_send_signal, pidfd, sig, &si, 0);
 +}
 +
- /*
-  * Perform a pread on behalf of target_mmap.  We can reach EOF, we can be
-  * interrupted by signals, and in general there's no good error return path.
-@@ -377,7 +392,7 @@ static bool mmap_frag(abi_ulong real_start, abi_ulong start, abi_ulong last,
-          */
-         void *p = mmap(host_start, host_page_size,
-                        target_to_host_prot(prot),
--                       flags | MAP_ANONYMOUS, -1, 0);
-+                       file_anon_flags(flags), -1, 0);
-         if (p != host_start) {
-             if (p != MAP_FAILED) {
-                 do_munmap(p, host_page_size);
-@@ -680,7 +695,7 @@ static abi_long mmap_h_lt_g(abi_ulong start, abi_ulong len, int host_prot,
-              * The entire map is beyond the end of the file.
-              * Transform it to an anonymous mapping.
-              */
--            flags |= MAP_ANONYMOUS;
-+            flags = file_anon_flags(flags);
-             fd = -1;
-             offset = 0;
-         } else if (offset + len > sb.st_size) {
-@@ -694,7 +709,7 @@ static abi_long mmap_h_lt_g(abi_ulong start, abi_ulong len, int host_prot,
- 
-     if (flags & (MAP_FIXED | MAP_FIXED_NOREPLACE)) {
-         if (fileend_adj) {
--            p = mmap(want_p, len, host_prot, flags | MAP_ANONYMOUS, -1, 0);
-+            p = mmap(want_p, len, host_prot, file_anon_flags(flags), -1, 0);
-         } else {
-             p = mmap(want_p, len, host_prot, flags, fd, offset);
-         }
-@@ -743,7 +758,7 @@ static abi_long mmap_h_lt_g(abi_ulong start, abi_ulong len, int host_prot,
-          * top of that.
-          */
-         host_len = len + TARGET_PAGE_SIZE - host_page_size;
--        p = mmap(want_p, host_len, host_prot, flags | MAP_ANONYMOUS, -1, 0);
-+        p = mmap(want_p, host_len, host_prot, file_anon_flags(flags), -1, 0);
-         if (p == MAP_FAILED) {
-             return -1;
-         }
++static void check_delivery(int pidfd, int sig)
++{
++    sigset_t set;
++    siginfo_t si;
++    struct timespec none = { 0, 0 };
++
++    sigemptyset(&set);
++    sigaddset(&set, sig);
++    assert(sigprocmask(SIG_BLOCK, &set, NULL) == 0);
++
++    assert(send_signal(pidfd, sig, sig) == 0);
++
++    /* The signal is already pending, so no time needs to pass. */
++    memset(&si, 0, sizeof(si));
++    assert(sigtimedwait(&set, &si, &none) == sig);
++    assert(si.si_signo == sig);
++    assert(si.si_code == SI_QUEUE);
++    assert(si.si_value.sival_int == 42);
++}
++
++int main(void)
++{
++    int pidfd = syscall(SYS_pidfd_open, getpid(), 0);
++
++    if (pidfd < 0) {
++        /* Too old a kernel, or pidfds are not available. */
++        printf("pidfd_open: %s, skipping\n", strerror(errno));
++        return 0;
++    }
++
++    check_delivery(pidfd, SIGUSR1);
++    check_delivery(pidfd, SIGRTMIN);
++
++    /* A siginfo that names another signal is still an error. */
++    errno = 0;
++    assert(send_signal(pidfd, SIGUSR1, SIGUSR2) == -1 && errno == EINVAL);
++    return 0;
++}
++
++#else
++
++int main(void)
++{
++    return 0;
++}
++
++#endif
+diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
+index 8fbdb025b0..0f03a06273 100644
+--- a/tests/tcg/multiarch/meson.build
++++ b/tests/tcg/multiarch/meson.build
+@@ -61,6 +61,7 @@ tests += {
+   multiarch/'linux/linux-madvise.c': {},
+   multiarch/'linux/linux-msgsnd-range.c': {},
+   multiarch/'linux/linux-null-buffer.c': {},
++  multiarch/'linux/linux-pidfd-siginfo.c': {},
+   multiarch/'linux/linux-shmat-maps.c': {},
+   multiarch/'linux/linux-shmat-null.c': {},
+   multiarch/'linux/linux-sigrtminmax.c': {},
 -- 
 2.54.0
 
