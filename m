@@ -1,83 +1,81 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CC1606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:25:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEA1606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 05:31:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBkX6vHh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKj7/mCT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf9Q9-0002t3-0X; Sun, 20 Dec 2026 00:25:22 -0500
+	id 1xf9VO-0004dM-H8; Sun, 20 Dec 2026 00:30:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9Q1-0002rx-3r
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:25:14 -0500
+ id 1xf9VG-0004cw-Nj
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:30:40 -0500
 Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xf9Pz-0006mw-CN
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:25:12 -0500
+ id 1xf9VE-0000nz-Ni
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 00:30:38 -0500
 Received: by mail-pj1-x1030.google.com with SMTP id
- 98e67ed59e1d1-3bb70e0be6fso146894a91.2
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:25:10 -0800 (PST)
+ 98e67ed59e1d1-3b9c1371301so247099a91.3
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 21:30:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797744310; x=1798349110; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=W/tf1CLrrR6dSCH+KicxaNOi8gaA6GcVcNk2ypNcFXs=;
- b=kBkX6vHhWbMz9MsPdbiPxTGLon+7MVv93EwpA5tyryXywZpwRFseCFNz9hrt9jq16h
- nZmQ6UBG0YKbvRGPy52PVX8UUtJhijFUpC4bPh4J6SBZLg1DqZoguhsdVhRjV1uf65Bt
- FCkW35S2Nf2zydprZ1G0Qb3hUyoNCHGuV7D8HoMXK10iRStG9ASIApptJ9LfhWvmuTA+
- 4XjaThIq+i2e0tJ7gyHvo0h2PXlQFUN7qOXi+40BhrLrTca8uFHf1mbQInzRMTzV3SZi
- dF+9xKHDbYuwrjjMSDkSPEJGyloJITPl24+3g2A97GGnsz58q6nXlHEOBM20HNuih5Ad
- Va7A==
+ d=gmail.com; s=20260707; t=1797744635; x=1798349435; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Bso4EIj9Ly6rpV1zAJUSJM0heYK5W7Chi26Z0JwOi6E=;
+ b=WKj7/mCTKkiakZRRZhmwhDACU0VUGW3GFEpEdU0zlpwh88f8sU7592a3KuIWz26nG1
+ kLJI5yZ2+YWl+bNZwHvJqfrymBdb3P9jF5V+iGLDcZdStCdTEowckOYmahOweJEia6im
+ j83lCLY7frsjL/uPnVv3a3pgzmXz50jygs3YOGO4WC36Bl5tpB7DF+NLy11tlLEor0+C
+ e8aVTblwhhxs/oNZAmnDZ3LCu2PzX+qodrBeLMc4oMntINU3o61QOLS+1zhvwPWfxxtv
+ iWZ5Jpi1zn7pNEqkv9sEI09UADFZnzd8ZDlUab+jpyhL8HH24a1mU6MVaodBaDXq6E5O
+ Urgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797744310; x=1798349110;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=W/tf1CLrrR6dSCH+KicxaNOi8gaA6GcVcNk2ypNcFXs=;
- b=o1brd7khdPVL/IqJTjreOmpW4uEg9wjHXBRGCFlcfdpUDO/XXXfu6Tv4OhiuqBYioD
- AGWHFeYZM61nE1ycbD8JY9h46BbMN+wIsLfvU/C7rkHLZ9xFMOS1IoGbO+4ppGYxIjbA
- TP7sdiriFve2qSrqVWDPanriSz1Q27FmdyWM9QNxAXsVprUCWHEgXHhv3VyAO7m17Fpu
- wDLrZVPc3NstsHsY6vF4ndEVHVQiXe4XOJinlNe2T82Ynr1RW7C12YM9vr5CYxx6ucwZ
- PB4mqE6bRCUAbXhgZJKRVnM6dIj+oF/y1hGyXN6gHdF+v/oWlDOSdDJdkPe5KCW7I5Ao
- L+sQ==
-X-Gm-Message-State: AB4q+uFa3zToU2w01cuHvChURbNneCm7MJtO5XxlZaGPnwO9YxB1L4qj
- Yx6zWoXvKYv38K2pq9873Ak3caRN23ISc/biYOWj2Rnmv9JtCtzupU9SRVqJpKyJ
-X-Gm-Gg: AZFdTZfhCA+eI+RlJyCbyBjdprPFIcLVgfcZhqwlZnfqAYvGlByJyAVNthHhgexzZup
- PHngclRNREK0uLhDx/GIBXZqdx8FmSJtFlX6e1+J8/Lwga7w1m5fvtEtTK12suTVBwEqqIfz1NS
- Xx0JIslNsYkXLJNHXhSjsbPqN6YkNw+gtUlpSyRvXLG81wFAleZLEjDLJ89JPSLPe0Z/cIVIrSY
- v1rh2faRLEOjtrA6l+X+YTATsFAfB+Az3V8M9DcELMYtjnUF1FsEfJJEACIQMufZGXcw4v14aBP
- 3vHwUzuFSrJ9OD7aJV2mUi6lRU+DCPbLGSSY1EhA8SdeanPpHMbQU/dRAAGUB/fbT9B/Erzd547
- O647c9T1FvwTTJi5IwJBFMlSUnRruemJ0lm3duIBFm7hcoFUjUwadwtuJxNdztmEX+oPMdmrTR1
- kwS9/LFBvAYoOaiXQmNAZocEk5CTVEo8LXwsTQVzUfT/FJP1mZoFpknbUrhLmNmPBPD2uMvnXPd
- fwhogbmkM1LMm3a2XsjZXoajRSWovgCHLzNvwCIpOTJ/shgaHmtZbv9ph9a0WFRl6iYuCtvoYgw
- TqpQIoT0Wly8Tedd5VVyHFF8LU5VNX+KDHXRdyYEQw==
-X-Received: by 2002:a17:90b:278f:b0:3b3:bd07:6646 with SMTP id
- 98e67ed59e1d1-3b9b4364cbfmr2612168a91.52.1797744309633; 
- Sat, 19 Dec 2026 21:25:09 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797744635; x=1798349435;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Bso4EIj9Ly6rpV1zAJUSJM0heYK5W7Chi26Z0JwOi6E=;
+ b=O14gwZS/GwValp+LRu4wtK7XA0qG8juV3cnBdNnlwH95jJc+v/FrtjApz0h+AdnBA0
+ NSjXBeNTynfs+N1t8GeL0O0evD+2YTOTF1diKCamhZoJQUGN2NH3bgU46B/1wMrAy69T
+ wYqzPKc24vxQsLhapv3h+FpwXuDE+As891T6L8up5etU2mbNLu2USU/fBNZwoXsyJ0Sj
+ zoOtY6FSzVpXpKr8Laa9JN2m/hi0L5ppFObD8URz2BZ2HMAWNIJo6dOs0Su0K7p5x7t9
+ KvZfhOGHjFk8WhfAzo/rWSuDVr8q8SnIvHypS4QDEsZbfgVOMpLgJ3TPEQXf1nkfgef7
+ HPyg==
+X-Gm-Message-State: AB4q+uGBsKNLn0N0UM9LqSalkykxOsNrqPKGjxMxuiyuEVYj9F/Tb80i
+ tFOvN13UFm0Lkle/zpdm2TxFwZ2UbvnZXE1RD1E9XGOe24429EEjsujOenk+XVVY9a8=
+X-Gm-Gg: AZFdTZeIYEi29Zh1xwsSp2l6lPB9eDRMnJNcUDFudR9MdYbTLKMkk0c/+4rU/aY+iwZ
+ 6CljflgbczPAtdfTgErVIEhpsBCOax+eJ6mzHlcdgqVJkI6wRZyTdVEldQomqNLRVJfiZ+zX8+x
+ vJ4VS4c5kEXbTAyTPr8R3PrVu6vgNeyUAzR9ZVYoFfKgRE5WdFt+ae8n+xJPbOHXrLE9wEzfyUL
+ tnpK7AQ2bysUgbSiSvXTmfdwO6/exsX7Nokd+vHWg6GZvHb8ZrlIvb8ik8F3HEYiTv6U6+BmTh7
+ mQpfMUxBO00napWSc8OofMbMKwm3wrCY4VVpuC43JEqoE4ETsP/OOEx+6Ayu6qtNKUDDx7d4X6H
+ nKmLdMvCGm6QK3SK9cOX3ycJK7nRQ2V7kK2fAth4mgwEvhRxyt8jw6BOhKCWn7iT5ZiCy5m2HYo
+ zuEzlMrp3Kv0ysqW7PLh+TmSRwbRPQ3MTyR3O7TOUKESyEeT2zwt9IZrXrsGV9wRKW5m3mFNdTS
+ uq8IG63ZOSee/nOA080oiBeLpv4jwanUP1+FyD5LT+c/yJnCSXldKNXmuzW+ZBCUPDqcArjXtl3
+ UQlpDcmMBLzp20RkGz/LNQPZLCiAtvtComX7D2zUCsc=
+X-Received: by 2002:a17:90a:d2cf:b0:3b7:e55b:c579 with SMTP id
+ 98e67ed59e1d1-3b9b4211503mr2292085a91.63.1797744634968; 
+ Sat, 19 Dec 2026 21:30:34 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9c41db686sm3616504a91.10.2026.12.19.21.25.08
+ 98e67ed59e1d1-3b9a6b229c3sm6404925a91.7.2026.12.19.21.30.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 21:25:09 -0800 (PST)
+ Sat, 19 Dec 2026 21:30:34 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH 3/3] linux-user: allocate the control buffer of
- sendmsg/recvmsg on the heap
-Date: Sun, 20 Dec 2026 14:25:01 +0900
-Message-ID: <20261220052502.92501-4-takano32@gmail.com>
+ =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>
+Subject: [PATCH] linux-user/mips: convert SI_TIMER, SI_MESGQ and SI_ASYNCIO
+Date: Sun, 20 Dec 2026 14:30:31 +0900
+Message-ID: <20261220053031.97271-1-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220052502.92501-1-takano32@gmail.com>
-References: <20261220052502.92501-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -110,91 +108,194 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-do_sendrecvmsg_locked() allocates twice the guest's msg_controllen on
-the stack, so a large msg_controllen crashes QEMU even for recvmsg(),
-where the kernel never copies the buffer.  Allocate it with
-g_try_malloc0() instead, and fail with ENOMEM if that fails.
+MIPS numbers these si_codes differently from every other architecture:
+SI_ASYNCIO is -2, SI_TIMER -3 and SI_MESGQ -4, where the generic values
+are -4, -2 and -3.  QEMU passes si_code through unchanged, so a MIPS
+guest sees a POSIX timer signal as SI_ASYNCIO, and glibc's SIGEV_THREAD
+helper, which waits for SI_TIMER, never calls the callback.
+
+Give MIPS its own TARGET_SI_* values and convert these three codes by
+name when siginfo goes to the guest, to signalfd, and back to the host
+in rt_sigqueueinfo.
 
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
- linux-user/syscall.c                         |  9 +++++++--
- tests/tcg/multiarch/linux/linux-socket-len.c | 21 ++++++++++++++++++++
- 2 files changed, 28 insertions(+), 2 deletions(-)
+ linux-user/fd-trans.c         |  2 +-
+ linux-user/signal-common.h    |  1 +
+ linux-user/signal.c           | 33 ++++++++++++++++++++++++++++++++-
+ linux-user/syscall_defs.h     |  8 +++++++-
+ tests/tcg/multiarch/signals.c | 35 +++++++++++++++++++++++++++++++++++
+ 5 files changed, 76 insertions(+), 3 deletions(-)
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index c6315f337aa..b38211ec561 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -3345,6 +3345,7 @@ static abi_long do_sendrecvmsg_locked(int fd, struct target_msghdr *msgp,
-     abi_ulong count;
-     struct iovec *vec;
-     abi_ulong target_vec;
-+    g_autofree void *control = NULL;
+diff --git a/linux-user/fd-trans.c b/linux-user/fd-trans.c
+index 7f55a0690bc..bc80ab6d4e0 100644
+--- a/linux-user/fd-trans.c
++++ b/linux-user/fd-trans.c
+@@ -1802,7 +1802,7 @@ host_to_target_signalfd_siginfo(struct signalfd_siginfo *tinfo,
  
-     if (msgp->msg_name) {
-         msg.msg_namelen = tswap32(msgp->msg_namelen);
-@@ -3374,8 +3375,12 @@ static abi_long do_sendrecvmsg_locked(int fd, struct target_msghdr *msgp,
-         msg.msg_namelen = 0;
-     }
-     msg.msg_controllen = 2 * tswapal(msgp->msg_controllen);
--    msg.msg_control = alloca(msg.msg_controllen);
--    memset(msg.msg_control, 0, msg.msg_controllen);
-+    control = g_try_malloc0(msg.msg_controllen);
-+    if (msg.msg_controllen && !control) {
-+        ret = -TARGET_ENOMEM;
-+        goto out2;
-+    }
-+    msg.msg_control = control;
+     tinfo->ssi_signo = tswap32(sig);
+     tinfo->ssi_errno = tswap32(tinfo->ssi_errno);
+-    tinfo->ssi_code = tswap32(info->ssi_code);
++    tinfo->ssi_code = tswap32(host_to_target_si_code(info->ssi_code));
+     tinfo->ssi_pid = tswap32(info->ssi_pid);
+     tinfo->ssi_uid = tswap32(info->ssi_uid);
+     tinfo->ssi_fd = tswap32(info->ssi_fd);
+diff --git a/linux-user/signal-common.h b/linux-user/signal-common.h
+index 8a44714251a..19aee544d74 100644
+--- a/linux-user/signal-common.h
++++ b/linux-user/signal-common.h
+@@ -69,6 +69,7 @@ void queue_signal(CPUArchState *env, int sig, int si_type,
+ void host_to_target_siginfo(target_siginfo_t *tinfo, const siginfo_t *info);
+ void target_to_host_siginfo(siginfo_t *info, const target_siginfo_t *tinfo);
+ int host_to_target_signal(int sig);
++int host_to_target_si_code(int code);
+ long do_sigreturn(CPUArchState *env);
+ long do_rt_sigreturn(CPUArchState *env);
+ abi_long do_sigaltstack(abi_ulong uss_addr, abi_ulong uoss_addr,
+diff --git a/linux-user/signal.c b/linux-user/signal.c
+index cabcc2bb288..0cfed846650 100644
+--- a/linux-user/signal.c
++++ b/linux-user/signal.c
+@@ -338,6 +338,35 @@ abi_long target_restore_altstack(target_stack_t *uss, CPUArchState *env)
  
-     msg.msg_flags = tswap32(msgp->msg_flags);
+ /* siginfo conversion */
  
-diff --git a/tests/tcg/multiarch/linux/linux-socket-len.c b/tests/tcg/multiarch/linux/linux-socket-len.c
-index fac934ff4c4..208983b477c 100644
---- a/tests/tcg/multiarch/linux/linux-socket-len.c
-+++ b/tests/tcg/multiarch/linux/linux-socket-len.c
-@@ -3,6 +3,7 @@
-  *
-  * SPDX-License-Identifier: GPL-2.0-or-later
-  */
-+#define _GNU_SOURCE
- #include <assert.h>
- #include <errno.h>
- #include <stdlib.h>
-@@ -49,6 +50,25 @@ static void test_msg_namelen(int fd)
-     assert(errno == EINVAL);
- }
- 
-+static void test_msg_controllen(int fd)
++/* MIPS numbers SI_TIMER, SI_MESGQ and SI_ASYNCIO differently. */
++int host_to_target_si_code(int code)
 +{
-+    char buf[1];
-+    struct iovec iov = { .iov_base = buf, .iov_len = sizeof(buf) };
-+    struct msghdr msg = {
-+        .msg_iov = &iov,
-+        .msg_iovlen = 1,
-+        .msg_control = buf,
-+        .msg_controllen = 0x1000000,
-+    };
-+    struct mmsghdr mmsg[2] = { { .msg_hdr = msg }, { .msg_hdr = msg } };
-+
-+    /* Nothing is queued, and the kernel does not copy the control. */
-+    assert(recvmsg(fd, &msg, MSG_DONTWAIT) == -1);
-+    assert(errno == EAGAIN);
-+    assert(recvmmsg(fd, mmsg, 2, MSG_DONTWAIT, NULL) == -1);
-+    assert(errno == EAGAIN);
++    switch (code) {
++    case SI_TIMER:
++        return TARGET_SI_TIMER;
++    case SI_MESGQ:
++        return TARGET_SI_MESGQ;
++    case SI_ASYNCIO:
++        return TARGET_SI_ASYNCIO;
++    default:
++        return code;
++    }
 +}
 +
- int main(void)
++static int target_to_host_si_code(int code)
++{
++    switch (code) {
++    case TARGET_SI_TIMER:
++        return SI_TIMER;
++    case TARGET_SI_MESGQ:
++        return SI_MESGQ;
++    case TARGET_SI_ASYNCIO:
++        return SI_ASYNCIO;
++    default:
++        return code;
++    }
++}
++
+ static inline void host_to_target_siginfo_noswap(target_siginfo_t *tinfo,
+                                                  const siginfo_t *info)
  {
-     int sv[2];
-@@ -56,6 +76,7 @@ int main(void)
-     assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv) == 0);
-     test_addr_len(sv[0]);
-     test_msg_namelen(sv[0]);
-+    test_msg_controllen(sv[0]);
-     close(sv[0]);
-     close(sv[1]);
-     return EXIT_SUCCESS;
+@@ -416,7 +445,8 @@ static inline void host_to_target_siginfo_noswap(target_siginfo_t *tinfo,
+         break;
+     }
+ 
+-    tinfo->si_code = deposit32(si_code, 16, 16, si_type);
++    tinfo->si_code = deposit32(host_to_target_si_code(si_code),
++                               16, 16, si_type);
+ }
+ 
+ static void tswap_siginfo(target_siginfo_t *tinfo,
+@@ -496,6 +526,7 @@ void target_to_host_siginfo(siginfo_t *info, const target_siginfo_t *tinfo)
+     __get_user(info->si_signo, &tinfo->si_signo);
+     __get_user(info->si_errno, &tinfo->si_errno);
+     __get_user(info->si_code, &tinfo->si_code);
++    info->si_code = target_to_host_si_code(info->si_code);
+     __get_user(info->si_pid, &tinfo->_sifields._rt._pid);
+     __get_user(info->si_uid, &tinfo->_sifields._rt._uid);
+     __get_user(sival_ptr, &tinfo->_sifields._rt._sigval.sival_ptr);
+diff --git a/linux-user/syscall_defs.h b/linux-user/syscall_defs.h
+index f5831a6badd..ad47b9e8683 100644
+--- a/linux-user/syscall_defs.h
++++ b/linux-user/syscall_defs.h
+@@ -631,9 +631,15 @@ typedef struct target_siginfo {
+ #define TARGET_SI_USER          0       /* sent by kill, sigsend, raise */
+ #define TARGET_SI_KERNEL        0x80    /* sent by the kernel from somewhere */
+ #define TARGET_SI_QUEUE -1              /* sent by sigqueue */
++#if defined(TARGET_MIPS)
++#define TARGET_SI_ASYNCIO       -2      /* sent by AIO completion */
++#define TARGET_SI_TIMER -3              /* sent by timer expiration */
++#define TARGET_SI_MESGQ -4 /* sent by real time mesq state change */
++#else
+ #define TARGET_SI_TIMER -2              /* sent by timer expiration */
+-#define TARGET_SI_MESGQ -3              /* sent by real time mesq state change */
++#define TARGET_SI_MESGQ -3 /* sent by real time mesq state change */
+ #define TARGET_SI_ASYNCIO       -4      /* sent by AIO completion */
++#endif
+ #define TARGET_SI_SIGIO -5              /* sent by queued SIGIO */
+ 
+ /*
+diff --git a/tests/tcg/multiarch/signals.c b/tests/tcg/multiarch/signals.c
+index 998c8fdefd6..229caa7951d 100644
+--- a/tests/tcg/multiarch/signals.c
++++ b/tests/tcg/multiarch/signals.c
+@@ -16,6 +16,7 @@
+ #include <string.h>
+ #include <signal.h>
+ #include <time.h>
++#include <sys/syscall.h>
+ #include <sys/time.h>
+ 
+ static void error1(const char *filename, int line, const char *fmt, ...)
+@@ -100,6 +101,9 @@ static void sig_alarm(int sig, siginfo_t *info, void *puc)
+     if (sig != SIGRTMIN) {
+         error("unexpected signal");
+     }
++    if (info->si_code != SI_TIMER) {
++        error("unexpected si_code %d", info->si_code);
++    }
+     signal_count++;
+     __atomic_fetch_add(&total_signal_count, 1, __ATOMIC_SEQ_CST);
+ }
+@@ -142,8 +146,39 @@ static void test_signals(void)
+     chk_error(timer_delete(tid));
+ }
+ 
++/* Written by the signal handler. */
++static volatile int queued_si_code;
++
++static void sig_queued(int sig, siginfo_t *info, void *puc)
++{
++    queued_si_code = info->si_code;
++}
++
++/* A si_code queued by the guest must come back unchanged. */
++static void test_queued_si_code(void)
++{
++    struct sigaction act;
++    siginfo_t info;
++
++    act.sa_sigaction = sig_queued;
++    sigemptyset(&act.sa_mask);
++    act.sa_flags = SA_SIGINFO;
++    chk_error(sigaction(SIGRTMIN + 1, &act, NULL));
++
++    memset(&info, 0, sizeof(info));
++    info.si_signo = SIGRTMIN + 1;
++    info.si_code = SI_ASYNCIO;
++    info.si_pid = getpid();
++    info.si_uid = getuid();
++    chk_error(syscall(SYS_rt_sigqueueinfo, getpid(), SIGRTMIN + 1, &info));
++    if (queued_si_code != SI_ASYNCIO) {
++        error("unexpected si_code %d", queued_si_code);
++    }
++}
++
+ int main(int argc, char **argv)
+ {
++    test_queued_si_code();
+     test_signals();
+     return 0;
+ }
+
+base-commit: e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49
 -- 
 2.53.0
 
