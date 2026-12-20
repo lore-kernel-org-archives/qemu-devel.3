@@ -1,45 +1,45 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FDF606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAEE606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KR5IXSvN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loSvJCYw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfL5O-0004Oh-NT; Sun, 20 Dec 2026 12:52:42 -0500
+	id 1xfL5L-0004Mp-WB; Sun, 20 Dec 2026 12:52:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5M-0004NJ-FF
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:40 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL59-0004IA-To
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:29 -0500
 Received: from sea.source.kernel.org ([172.234.252.31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5K-0004T8-85
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:40 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL58-0003QK-4f
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:27 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2D91244DEB;
- Sun, 20 Dec 2026 17:52:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C62D1F000D9;
- Sun, 20 Dec 2026 17:52:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 16E2443BD7;
+ Sun, 20 Dec 2026 17:52:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D13961F000DA;
+ Sun, 20 Dec 2026 17:52:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797789157;
- bh=2PjBRDFV7xupJgBiQneIUfeqOzscVLWiG+jxsCJRx50=;
+ s=k20260515; t=1797789145;
+ bh=9jNTyZtIG9CxmujjdiCFT2fcS657V0rQk6fFMQxLOaE=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=KR5IXSvNylsNP5CjXesHvAlk+KdNKa1oURaPt8JU4P2+9tdaHVWM/jov7xaUk9axp
- ZasEKE0HTbyl+ycN2jgU76cH3lbIyptOSXabC0T+G3VZFf8cZsEWEj6Zr3MzBgOT34
- YV/EqzGYIA87Xa4Be8FvSwwSS0vmCGSaen7PQI8yCZZ/Ak++V8FcbJbhn7o6pyV6Jv
- SGrTP/tugt2H7zhE4Ehp+AY/2a7Yc00XCGTkV1O8RR2Y4M31VK7zfGIJFIIPv4Iko3
- AaanG7/C6CanwOU4U7YGpAHCxF6WpnAX/S7BsFLdgI3UyhJNZhHrXq7GIteGtTj0fh
- fzzjNy1zrHang==
+ b=loSvJCYwvfSz6ki2QUD4wW7tXS5GkReDa198AT1q7S0WGlt71wuFI48907fGn3ruJ
+ juSJwmFjhoZaSj2U16jTAcNpqBiGC32bF0QaAaHWNuBebuhWZHf3nptA31K9oDbrJD
+ cLr7uCZn4Vq3jni0fwAyVKNt9RRxb/lronXU2lgcfrPl+o4gYWWoekLOya1Q0Y/g7w
+ uTvtlFIw8QllVnRKcF7vC8ySKR2bnO7HXlOOD4EmxCt17xa2ntKlglhKIIZ4Mw10N+
+ ksZgfxOZecewli7eRdOBI3RY0PhHmTj9P+5CaRTAaiNzh0FRuKvimz3euqid6hGRg/
+ Rx/TrwOxorarQ==
 From: Helge Deller <deller@kernel.org>
 To: Richard Henderson <richard.henderson@linaro.org>,
 	qemu-devel@nongnu.org
-Cc: Helge Deller <deller@gmx.de>,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PULL v3 11/18] linux-user: check the ifc_buf pointer in SIOCGIFCONF
-Date: Sun, 20 Dec 2026 18:52:10 +0100
-Message-ID: <20261220175217.13751-12-deller@kernel.org>
+Cc: Helge Deller <deller@gmx.de>, TAKANO Mitsuhiro <takano32@gmail.com>,
+ Matt Turner <mattst88@gmail.com>
+Subject: [PULL v3 03/18] linux-user/hppa: export the vdso's clock functions
+Date: Sun, 20 Dec 2026 18:52:02 +0100
+Message-ID: <20261220175217.13751-4-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220175217.13751-1-deller@kernel.org>
 References: <20261220175217.13751-1-deller@kernel.org>
@@ -73,126 +73,116 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+From: Matt Turner <mattst88@gmail.com>
 
-do_ioctl_ifconf() hands the result of lock_user() for target_ifc_buf to
-thunk_convert() without looking at it.  An ifc_buf that cannot be locked,
-NULL or a length that reaches past the mapping, leaves argptr NULL and
-QEMU writes the first ifreq[] through it.
+Since Linux 6.11 the parisc vdso exports __vdso_gettimeofday,
+__vdso_clock_gettime and __vdso_clock_gettime64 under LINUX_6.11,
+each a plain syscall. Export the same.
 
-Report EFAULT when the buffer cannot be locked and there is at least one
-ifreq to copy.
+glibc looks up __vdso_clock_gettime64 at startup. On hppa, taking a
+function's address makes a function descriptor, and glibc maps a page
+to hold them, so a guest now gets the same mappings as on a real
+machine.
 
-Fixes: 059c2f2cd773 ("linux-user: convert ioctl(SIOCGIFCONF, ...) result.")
-AI-used-for: code, tests
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- linux-user/syscall.c                     |  4 ++
- tests/tcg/multiarch/linux/linux-ifconf.c | 65 ++++++++++++++++++++++++
- tests/tcg/multiarch/meson.build          |  1 +
- 3 files changed, 70 insertions(+)
- create mode 100644 tests/tcg/multiarch/linux/linux-ifconf.c
+ linux-user/hppa/vdso.S  |  20 ++++++++++++++++++++
+ linux-user/hppa/vdso.ld |  17 +++++++++--------
+ linux-user/hppa/vdso.so | Bin 2224 -> 2592 bytes
+ 3 files changed, 29 insertions(+), 8 deletions(-)
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 0ad6662515..d2adedbe7d 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -4909,6 +4909,10 @@ static abi_long do_ioctl_ifconf(const IOCTLEntry *ie, uint8_t *buf_temp,
-         if (target_ifc_buf != 0) {
-             /* copy ifreq[] to target user */
-             argptr = lock_user(VERIFY_WRITE, target_ifc_buf, target_ifc_len, 0);
-+            if (!argptr && nb_ifreq > 0) {
-+                ret = -TARGET_EFAULT;
-+                nb_ifreq = 0;
-+            }
-             for (i = 0; i < nb_ifreq ; i++) {
-                 thunk_convert(argptr + i * target_ifreq_size,
-                               host_ifc_buf + i * sizeof(struct ifreq),
-diff --git a/tests/tcg/multiarch/linux/linux-ifconf.c b/tests/tcg/multiarch/linux/linux-ifconf.c
-new file mode 100644
-index 0000000000..d4b3281db4
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-ifconf.c
-@@ -0,0 +1,65 @@
+diff --git a/linux-user/hppa/vdso.S b/linux-user/hppa/vdso.S
+index a6f8da2981..cd7f9c5cdb 100644
+--- a/linux-user/hppa/vdso.S
++++ b/linux-user/hppa/vdso.S
+@@ -165,3 +165,23 @@ sigreturn_region_end:
+ 	.size	__kernel_sigtramp_rt, . - __kernel_sigtramp_rt
+ 	.type	__kernel_sigtramp_rt, @function
+ 	.globl	__kernel_sigtramp_rt
++
 +/*
-+ * SIOCGIFCONF must report EFAULT, not crash, when there is something to
-+ * write and the guest buffer is unusable.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
++ * arch/parisc/kernel/vdso32/vdso32_generic.c: the kernel's own
++ * implementations are plain syscalls too.
 + */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <errno.h>
-+#include <net/if.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+#include <sys/socket.h>
-+#include <unistd.h>
++.macro vdso_syscall name, nr
++\name:
++	.cfi_startproc
++	be,l	0x100(%sr2, %r0), %sr0, %r31
++	ldi	\nr, %r20
++	bv,n	%r0(%rp)
++	.cfi_endproc
++	.size	\name, . - \name
++	.type	\name, @function
++	.globl	\name
++.endm
 +
-+int main(void)
-+{
-+    struct ifconf ifc;
-+    struct ifreq req[64];
-+    void *bad;
-+    int s;
-+
-+    s = socket(AF_INET, SOCK_DGRAM, 0);
-+    if (s < 0) {
-+        return EXIT_SUCCESS; /* no IPv4 sockets here */
-+    }
-+
-+    /* A NULL buffer asks for the size needed. */
-+    memset(&ifc, 0, sizeof(ifc));
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+    if (ifc.ifc_len == 0) {
-+        return EXIT_SUCCESS; /* no IPv4 addresses, nothing to write */
-+    }
-+
-+    /* A buffer that can hold the result works. */
-+    memset(&ifc, 0, sizeof(ifc));
-+    ifc.ifc_len = sizeof(req);
-+    ifc.ifc_req = req;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+    assert(ifc.ifc_len > 0);
-+
-+    /* An unusable buffer is reported, not followed. */
-+    bad = mmap(NULL, 65536, PROT_NONE,
-+               MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    assert(bad != MAP_FAILED);
-+    memset(&ifc, 0, sizeof(ifc));
-+    ifc.ifc_len = sizeof(struct ifreq);
-+    ifc.ifc_buf = bad;
-+    errno = 0;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
-+
-+    ifc.ifc_len = sizeof(struct ifreq);
-+    ifc.ifc_buf = (char *)1;
-+    errno = 0;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == -1 && errno == EFAULT);
-+
-+    /* Nothing to write needs no buffer. */
-+    ifc.ifc_len = 0;
-+    ifc.ifc_buf = bad;
-+    assert(ioctl(s, SIOCGIFCONF, &ifc) == 0);
-+
-+    return EXIT_SUCCESS;
-+}
-diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index bb2079dc0f..150c4d44e2 100644
---- a/tests/tcg/multiarch/meson.build
-+++ b/tests/tcg/multiarch/meson.build
-@@ -56,6 +56,7 @@ tests += {
++vdso_syscall __vdso_gettimeofday, __NR_gettimeofday
++vdso_syscall __vdso_clock_gettime, __NR_clock_gettime
++vdso_syscall __vdso_clock_gettime64, __NR_clock_gettime64
+diff --git a/linux-user/hppa/vdso.ld b/linux-user/hppa/vdso.ld
+index b17ad974f3..e203162ce2 100644
+--- a/linux-user/hppa/vdso.ld
++++ b/linux-user/hppa/vdso.ld
+@@ -17,17 +17,18 @@
  
- # Linux tests
- tests += {
-+  multiarch/'linux/linux-ifconf.c': {},
-   multiarch/'linux/linux-madvise.c': {},
-   multiarch/'linux/linux-msgsnd-range.c': {},
-   multiarch/'linux/linux-null-buffer.c': {},
+ VERSION {
+         /*
+-         * The kernel's vdso32.lds.S attempts to export
+-         *     __kernel_sigtramp_rt32
+-         *     __kernel_restart_syscall32
+-         * except that those symbols don't exist.  The actual symbols are
+-         *     __kernel_sigtramp_rt
+-         *     __kernel_restart_syscall
+-         * which means that nothing is exported at all.
++         * The kernel's vdso32.lds.S also lists __kernel_sigtramp_rt32
++         * and __kernel_restart_syscall32, but those symbols don't exist.
++         * The actual symbols are __kernel_sigtramp_rt and
++         * __kernel_restart_syscall, so neither is exported.
+          * QEMU handles syscall restart internally, so we don't
+          * need to implement __kernel_restart_syscall at all.
+          */
+-        LINUX_5.18 {
++        LINUX_6.11 {
++        global:
++                __vdso_gettimeofday;
++                __vdso_clock_gettime;
++                __vdso_clock_gettime64;
+         local: *;
+         };
+ }
+diff --git a/linux-user/hppa/vdso.so b/linux-user/hppa/vdso.so
+index 68baf80fd3943cc2d847744f13637810788fafc1..d4be99cbc569f389e5b70c1bb14a498cd2d8ec9f 100755
+GIT binary patch
+delta 1216
+zcma)+O-L0{6vuye-pqT?mz6K9G(|<FBE%F-gchlNP+_H|;L2yInSJ<5Ev(Ix2y$Vd
+zUIK|wAr}@d+$C*t(I#o(E}<4iLT>t61d-LmnYph-Ty%!Z-2XXu?mhQ^{%5A6<LQI>
+zR%m>vu-dU_!5+Gl?Ti2;Lj!xGi(r{S5l}SrDkG8i<3aYb#)YxAmmlA~KeVqh{r<`k
+zU=vUU*r1l<?(c74r2!6Dl|T^GAP@nXfDM4e1O9sVCs>nl*Zl=pKn@U&yY330;;#Dz
+ztWiMMs{;uX*pg=I7Dxs5fIYnmpTSrZ_bad!?1@$J?<O4ZGxXkKw(*N8lZlwD6D-4V
+zVv55Ccppq>&9QN2zS_Mv^``USqfBD48?D{(SbJMfPsf$E`1#heH<P}W%kh>=$;i6S
+z@-qEaWo|AnE-jU#E&my|wx1AwlX<Dghp}rwy63~cvC0bU2X>n}On^!QH3O;w)C*8G
+zpyoj}>l*8G!@#N?q#CGOr?G8IWu;01JYNRTE8LlrWSywt>KdO^`GWX#ohs3NfsDc>
+zZc~=d!{y3Z%b#2Pn+JBvT-T{A{W_4B5OE04LbW8aXs{`XS~l46!oIj<anN8nUU0}@
+z5sTok!IK837@XW+1PMd~-u(i;GKD~W*UpXFURvg+1>${bmn6JzjhO4f?iZ>opQ4Ur
+z?#h>5VvSVw8mT^6BhBZsv6v^_mX@kh=c+H37RTxCXzyz4x!%<o)8$Ub@&DCWdD*%u
+zqvqJjhQ^qvOh0x$sS!OA%uN|IU0SPWgSpP4TtzPh3sRP)OGQ~aEtC_H#`c=KL{|u`
+zG(Fy=n+1-VR*mTXP_8p6jjg9b1u1`jC3+#06A`{;sH4N-9LMexZVSS@g7O<ugSs}H
+X9}Lz4bGkR2zb&)_xMP?RlTPFh;-}OK
+
+delta 798
+zcmX|<KZ_Gl6vcmUCU15oM%iGHT?|P`1Pei<un-VYVx#V2wPLI^W<f+DR$?PN3xZ)$
+z+;G1@unJaoB3SGPu&@xc*j^j|6-o%|$enrP8wTEa_r81YIqys=FUvbkFKCaCbgjP&
+z{`gMSj)2kl$%%3YJoi%pD&x0HcOQDamG{2}x4x9jsgKV$ddIc~uYm)A0SaKI!{qNz
+zFmC`0W)BF!#6S_K0sDYOz|ZoN-{3J!l0SeqOp@<l=F&IaOB}?lGRY5M=AgFoT-$u*
+zSYs9_=kereV@qOh`RdB?lO4^@GL3%wx6f!@rC81LU3F9Z^z4C)=}KoYhyBxTd;?}p
+zXOfct&FZcqeREFY!jkmOS@}?CY$|Q#>8BMi6Nd{9PaW2IwY|!w$$`TvpW+3F=MIM%
+zRw8LUayX^uXHu&Ko{psls=4muv8|W=oeWU|T6+4*w!7(F_e|^Hs}~l%Ea`SWyUE^R
+z(-p|xWiVJh-?_QEA=iTY#kGr<uk@~~)Uv$r)r=$z>rw11(2#amw-c=<>tQRJss&Qz
+z;;>d!`l$pBnJV0K2CB(Bg>&_V`b=hFT@~|?YSfDU`&2GOwW3l^Y0u<dRI`4p{3JRW
+csL9O@*^QckZ2;TyIcgrVFMvlmo!kQd024=aUH||9
+
 -- 
 2.54.0
 
