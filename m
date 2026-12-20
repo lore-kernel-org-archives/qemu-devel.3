@@ -1,60 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D25606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBAF606A333
 	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGeHCkhr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkAUSc+7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfL5P-0004Ot-DG; Sun, 20 Dec 2026 12:52:43 -0500
+	id 1xfL5N-0004Nz-GK; Sun, 20 Dec 2026 12:52:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5N-0004O0-Hz
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:41 -0500
-Received: from sea.source.kernel.org ([172.234.252.31])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5H-0004KZ-Ul
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:36 -0500
+Received: from tor.source.kernel.org ([172.105.4.254])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5L-0004aP-Ea
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:41 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5G-00047s-3U
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:35 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 88D4A436F1;
- Sun, 20 Dec 2026 17:52:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AF6C1F000DA;
- Sun, 20 Dec 2026 17:52:37 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3184D60DDF;
+ Sun, 20 Dec 2026 17:52:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9F9B1F000DA;
+ Sun, 20 Dec 2026 17:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797789158;
- bh=DNuBRHqywiCON1+kV23gcq07uQanP4d5Q9rVNeg5Swg=;
+ s=k20260515; t=1797789152;
+ bh=nUlUPcTh1bPI8kn2xDRRd601O7l+CI12qcX5Jc3ReBA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=OGeHCkhr8ulzc25kVX2aUN41iqhv3V7rObu/htcDceoQEGJeoHzYMg7az5uvEngnk
- YmAQFlAIOrriIqBU4lxtvK5O1TbpmitmhIBfL+3JhpAaQNg4w2ixeOlOVpZsNLBUvt
- JbYQcUNDfyig0BUNnQsRNVE32lVIYi2SFdTVWQgtGoo9oMktg7mK+qUQOwyf9qrox2
- tGj7OsMp94uljs3x26JZJz7Mvoz+sQj/Tzj1OSFI0IN2V7uNmrvECKN4W2dlnn0fT3
- 5EaDILjQaOVnbV6lO69SnLUdB2aKjsksv9/ftD0lSlwRre8iKDnCRtqEJgpqzwPlHz
- ERcEC2PXYfKyg==
+ b=MkAUSc+7hh/34mu2LI4XeKkHK/Sp2M7CUgiArozaID6q1bov8ZagA4IgRYXok2/KS
+ tKZh3SLTzIoEWNXEd70KuZwL9suVaJ5Xb8LGZ8w2G9rIOEgXrRBT16djSNFd1q62Rz
+ 7GJWPaFkfTbJLNhuUrk0oZYh8bYynR/iBqHLOokHAin+OYNmC6OrId0xs9ghMBSOGG
+ pNT936G98rts78V+5zvoZM8rX6Xa3YKAmTrf3kYhwFZKEAImE5duY/3KSNf0odB/Ej
+ P4hSFJQuQ2iiS/QyNrh4hMBaDyAbtdcuiACE9ZR+9fSs4tb1RlVfo+7iVtcdH5CKzM
+ 2D1zQTTYKdCNA==
 From: Helge Deller <deller@kernel.org>
 To: Richard Henderson <richard.henderson@linaro.org>,
 	qemu-devel@nongnu.org
 Cc: Helge Deller <deller@gmx.de>,
 	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PULL v3 12/18] linux-user: reject a zero length after page rounding
- in mprotect
-Date: Sun, 20 Dec 2026 18:52:11 +0100
-Message-ID: <20261220175217.13751-13-deller@kernel.org>
+Subject: [PULL v3 08/18] linux-user: lock the whole filter in
+ setsockopt(SO_ATTACH_FILTER)
+Date: Sun, 20 Dec 2026 18:52:07 +0100
+Message-ID: <20261220175217.13751-9-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220175217.13751-1-deller@kernel.org>
 References: <20261220175217.13751-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.234.252.31; envelope-from=deller@kernel.org;
- helo=sea.source.kernel.org
-X-Spam_score_int: -34
-X-Spam_score: -3.5
-X-Spam_bar: ---
-X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
+Received-SPF: pass client-ip=172.105.4.254; envelope-from=deller@kernel.org;
+ helo=tor.source.kernel.org
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -76,65 +76,156 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-target_mprotect() aligns len to the guest page size and then only asks
-guest_range_valid_untagged() whether the range is usable.  For a 64-bit
-guest a length that rounds to 0 passes that test -- start + 0 does not
-overflow -- and page_set_flags() marks the whole address space from 0 to
--1 as allocated.
+do_setsockopt() locks the target struct sock_fprog with lock_user_struct(),
+which covers a single struct sock_filter, and then copies fprog.len
+instructions out of that address.  A filter that reaches the end of a
+mapped page makes the following instructions unreadable and QEMU dies
+with an internal SIGSEGV in do_setsockopt().
 
-Treat a rounded length of 0 as an invalid range, as munmap and madvise
-already do; the kernel returns ENOMEM for it.
+Lock fprog.len instructions with lock_user() and unlock the same range.
 
-Fixes: 7bdc1acc249b ("linux-user: Rewrite target_mprotect")
+Fixes: f57d419241e7 ("linux-user: Add setsockopt(SO_ATTACH_FILTER)")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- linux-user/mmap.c               | 2 +-
- tests/tcg/multiarch/test-mmap.c | 9 +++++++++
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ linux-user/syscall.c                          | 12 +--
+ .../multiarch/linux/linux-sockopt-filter.c    | 76 +++++++++++++++++++
+ tests/tcg/multiarch/meson.build               |  1 +
+ 3 files changed, 84 insertions(+), 5 deletions(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-sockopt-filter.c
 
-diff --git a/linux-user/mmap.c b/linux-user/mmap.c
-index 676964ed8e..273f931e75 100644
---- a/linux-user/mmap.c
-+++ b/linux-user/mmap.c
-@@ -196,7 +196,7 @@ int target_mprotect(abi_ulong start, abi_ulong len, int target_prot)
-         return 0;
-     }
-     len = TARGET_PAGE_ALIGN(len);
--    if (!guest_range_valid_untagged(start, len)) {
-+    if (len == 0 || !guest_range_valid_untagged(start, len)) {
-         return -TARGET_ENOMEM;
-     }
- 
-diff --git a/tests/tcg/multiarch/test-mmap.c b/tests/tcg/multiarch/test-mmap.c
-index 2bfa529127..848c197029 100644
---- a/tests/tcg/multiarch/test-mmap.c
-+++ b/tests/tcg/multiarch/test-mmap.c
-@@ -30,6 +30,7 @@
- #include <unistd.h>
- #include <errno.h>
- #include <sys/mman.h>
-+#include <sys/syscall.h>
- 
- #define D(x)
- 
-@@ -452,6 +453,14 @@ void check_invalid_mmaps(void)
-     fail_unless(addr == MAP_FAILED);
-     fail_unless(errno == ENOMEM);
- 
-+    /*
-+     * Attempt to protect a length that wraps to zero when rounded up.
-+     * Use the raw syscall: musl's mprotect() rounds the length itself,
-+     * so the wrapped length of 0 would never reach QEMU.
-+     */
-+    fail_unless(syscall(SYS_mprotect, NULL, SIZE_MAX, PROT_NONE) == -1);
-+    fail_unless(errno == ENOMEM);
+diff --git a/linux-user/syscall.c b/linux-user/syscall.c
+index 25ab832117..e44e41a412 100644
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -2440,16 +2440,18 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                 if (!lock_user_struct(VERIFY_READ, tfprog, optval_addr, 0)) {
+                     return -TARGET_EFAULT;
+                 }
+-                if (!lock_user_struct(VERIFY_READ, tfilter,
+-                                      tswapal(tfprog->filter), 0)) {
 +
-     /* Attempt to remap a region which exceeds the bounds of memory. */
-     addr = mremap((void *)((uintptr_t)pagesize * 10), SIZE_MAX & ~(size_t)pagemask, pagesize, 0);
-     fprintf(stdout, "%s mremap addr=%p errno=%d\n", __func__, (void *)addr, errno);
++                fprog.len = tswap16(tfprog->len);
++                tfilter = lock_user(VERIFY_READ, tswapal(tfprog->filter),
++                                    fprog.len * sizeof(*tfilter), 1);
++                if (!tfilter) {
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_EFAULT;
+                 }
+ 
+-                fprog.len = tswap16(tfprog->len);
+                 filter = g_try_new(struct sock_filter, fprog.len);
+                 if (filter == NULL) {
+-                    unlock_user_struct(tfilter, tfprog->filter, 1);
++                    unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                     unlock_user_struct(tfprog, optval_addr, 1);
+                     return -TARGET_ENOMEM;
+                 }
+@@ -2465,7 +2467,7 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
+                                 SO_ATTACH_FILTER, &fprog, sizeof(fprog)));
+                 g_free(filter);
+ 
+-                unlock_user_struct(tfilter, tfprog->filter, 1);
++                unlock_user(tfilter, tswapal(tfprog->filter), 0);
+                 unlock_user_struct(tfprog, optval_addr, 1);
+                 return ret;
+         }
+diff --git a/tests/tcg/multiarch/linux/linux-sockopt-filter.c b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
+new file mode 100644
+index 0000000000..41fb1c5512
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
+@@ -0,0 +1,76 @@
++/*
++ * setsockopt(SO_ATTACH_FILTER) must check the whole filter array.
++ *
++ * The array holds sock_fprog.len instructions.  When it ends before that,
++ * at an unmapped page, the kernel fails with EFAULT.  Before looking at the
++ * array, it also rejects an empty one, a NULL one and one longer than
++ * BPF_MAXINSNS with EINVAL.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#define _GNU_SOURCE
++#include <assert.h>
++#include <errno.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <sys/auxv.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++/*
++ * The kernel's <linux/filter.h> is not available to every cross toolchain,
++ * so define what the test needs.
++ */
++#define BPF_RET        0x06
++#define BPF_K          0x00
++#define BPF_MAXINSNS   4096
++
++struct sock_filter {
++    uint16_t code;
++    uint8_t jt;
++    uint8_t jf;
++    uint32_t k;
++};
++
++struct sock_fprog {
++    unsigned short len;
++    struct sock_filter *filter;
++};
++
++static int attach(int fd, struct sock_filter *insn, unsigned short len)
++{
++    struct sock_fprog prog = { .len = len, .filter = insn };
++
++    return syscall(SYS_setsockopt, fd, SOL_SOCKET, SO_ATTACH_FILTER,
++                   &prog, sizeof(prog));
++}
++
++int main(void)
++{
++    long pagesize = getauxval(AT_PAGESZ);
++    char *map = mmap(NULL, 2 * pagesize, PROT_READ | PROT_WRITE,
++                     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++    struct sock_filter *insn;
++    int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
++
++    assert(map != MAP_FAILED);
++    assert(fd >= 0);
++    assert(mprotect(map + pagesize, pagesize, PROT_NONE) == 0);
++
++    /* The array has room for a single instruction. */
++    insn = (struct sock_filter *)(map + pagesize - sizeof(*insn));
++    *insn = (struct sock_filter){ .code = BPF_RET | BPF_K, .k = 0xffff };
++
++    errno = 0;
++    assert(attach(fd, insn, 1) == 0);
++
++    /* Claiming more instructions than the array holds fails. */
++    errno = 0;
++    assert(attach(fd, insn, 2) == -1 && errno == EFAULT);
++    errno = 0;
++    assert(attach(fd, insn, 64) == -1 && errno == EFAULT);
++
++    return EXIT_SUCCESS;
++}
+diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
+index 57857f0c7f..ed542e4866 100644
+--- a/tests/tcg/multiarch/meson.build
++++ b/tests/tcg/multiarch/meson.build
+@@ -61,6 +61,7 @@ tests += {
+   multiarch/'linux/linux-shmat-maps.c': {},
+   multiarch/'linux/linux-shmat-null.c': {},
+   multiarch/'linux/linux-sigrtminmax.c': {},
++  multiarch/'linux/linux-sockopt-filter.c': {},
+   multiarch/'linux/linux-test.c': {},
+   multiarch/'linux/proc-openat.c': {},
+   multiarch/'linux/proc-openat2.c': {},
 -- 
 2.54.0
 
