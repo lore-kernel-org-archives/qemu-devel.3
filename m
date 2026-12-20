@@ -1,60 +1,60 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBAF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F49606A31A
 	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkAUSc+7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMXWafjr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfL5N-0004Nz-GK; Sun, 20 Dec 2026 12:52:41 -0500
+	id 1xfL5S-0004Q7-Qe; Sun, 20 Dec 2026 12:52:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5H-0004KZ-Ul
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:36 -0500
-Received: from tor.source.kernel.org ([172.105.4.254])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5O-0004ON-Ce
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:42 -0500
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5G-00047s-3U
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:35 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5M-0004i9-Nx
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:42 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3184D60DDF;
- Sun, 20 Dec 2026 17:52:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9F9B1F000DA;
- Sun, 20 Dec 2026 17:52:31 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 221A9605EE;
+ Sun, 20 Dec 2026 17:52:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94371F000D9;
+ Sun, 20 Dec 2026 17:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797789152;
- bh=nUlUPcTh1bPI8kn2xDRRd601O7l+CI12qcX5Jc3ReBA=;
+ s=k20260515; t=1797789159;
+ bh=svkvVrJZyhzkkt1i+5Hdx795qwM6MEotbm9NJZtDoq4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=MkAUSc+7hh/34mu2LI4XeKkHK/Sp2M7CUgiArozaID6q1bov8ZagA4IgRYXok2/KS
- tKZh3SLTzIoEWNXEd70KuZwL9suVaJ5Xb8LGZ8w2G9rIOEgXrRBT16djSNFd1q62Rz
- 7GJWPaFkfTbJLNhuUrk0oZYh8bYynR/iBqHLOokHAin+OYNmC6OrId0xs9ghMBSOGG
- pNT936G98rts78V+5zvoZM8rX6Xa3YKAmTrf3kYhwFZKEAImE5duY/3KSNf0odB/Ej
- P4hSFJQuQ2iiS/QyNrh4hMBaDyAbtdcuiACE9ZR+9fSs4tb1RlVfo+7iVtcdH5CKzM
- 2D1zQTTYKdCNA==
+ b=IMXWafjr2TIA5ehNQXw+95jh3i8L6GkBWu1SkWx/A5ywUyr00nBIRYGZyJpzat3n1
+ WCw7t+RT2ACzn+vuubB2jNQzYjZjj52BXVUXwguT9gLYnIu9sDj/YdjqPHaUKNRoSB
+ iKtZ7Dz+NRP1ngA1p/ApzrWCUVBS0ffEqq1TTw+DCMwt8Neb6ptMPk70VIUAUsKHQL
+ DX2W0Fe3UGObuKZcI5UVhnqK5yixSLFTIbcodk9ZnA6uMJ4Hgby6KbtgL/QfpUMJqm
+ 5azRGyypNQjSaAhRqujQEsjpxkVLg1388jMc1fd3eH6rBJ8u+mHaDJeAPXjlOxdC1P
+ qZ5prn5c/IUTQ==
 From: Helge Deller <deller@kernel.org>
 To: Richard Henderson <richard.henderson@linaro.org>,
 	qemu-devel@nongnu.org
 Cc: Helge Deller <deller@gmx.de>,
 	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PULL v3 08/18] linux-user: lock the whole filter in
- setsockopt(SO_ATTACH_FILTER)
-Date: Sun, 20 Dec 2026 18:52:07 +0100
-Message-ID: <20261220175217.13751-9-deller@kernel.org>
+Subject: [PULL v3 13/18] linux-user: return EINVAL when mremap's new_size
+ rounds to zero
+Date: Sun, 20 Dec 2026 18:52:12 +0100
+Message-ID: <20261220175217.13751-14-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220175217.13751-1-deller@kernel.org>
 References: <20261220175217.13751-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.105.4.254; envelope-from=deller@kernel.org;
- helo=tor.source.kernel.org
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
+Received-SPF: pass client-ip=2600:3c04:e001:324:0:1991:8:25;
+ envelope-from=deller@kernel.org; helo=tor.source.kernel.org
+X-Spam_score_int: -57
+X-Spam_score: -5.8
+X-Spam_bar: -----
+X-Spam_report: (-5.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -76,156 +76,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-do_setsockopt() locks the target struct sock_fprog with lock_user_struct(),
-which covers a single struct sock_filter, and then copies fprog.len
-instructions out of that address.  A filter that reaches the end of a
-mapped page makes the following instructions unreadable and QEMU dies
-with an internal SIGSEGV in do_setsockopt().
+target_mremap() does not check that new_size survives page alignment.  A
+new_size that rounds to 0 reaches mmap_find_vma() as a length of zero: a
+32-bit guest hits the assert in page_find_range_empty(), and a 64-bit
+guest gets ENOMEM where the kernel reports EINVAL.
 
-Lock fprog.len instructions with lock_user() and unlock the same range.
+Return EINVAL when the aligned new_size is 0, before any mapping is
+touched.
 
-Fixes: f57d419241e7 ("linux-user: Add setsockopt(SO_ATTACH_FILTER)")
+Fixes: 4c13048e02d9 ("linux-user: Use page_find_range_empty for mmap_find_vma_reserved")
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- linux-user/syscall.c                          | 12 +--
- .../multiarch/linux/linux-sockopt-filter.c    | 76 +++++++++++++++++++
- tests/tcg/multiarch/meson.build               |  1 +
- 3 files changed, 84 insertions(+), 5 deletions(-)
- create mode 100644 tests/tcg/multiarch/linux/linux-sockopt-filter.c
+ linux-user/mmap.c               |  5 +++++
+ tests/tcg/multiarch/test-mmap.c | 21 +++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 25ab832117..e44e41a412 100644
---- a/linux-user/syscall.c
-+++ b/linux-user/syscall.c
-@@ -2440,16 +2440,18 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
-                 if (!lock_user_struct(VERIFY_READ, tfprog, optval_addr, 0)) {
-                     return -TARGET_EFAULT;
-                 }
--                if (!lock_user_struct(VERIFY_READ, tfilter,
--                                      tswapal(tfprog->filter), 0)) {
-+
-+                fprog.len = tswap16(tfprog->len);
-+                tfilter = lock_user(VERIFY_READ, tswapal(tfprog->filter),
-+                                    fprog.len * sizeof(*tfilter), 1);
-+                if (!tfilter) {
-                     unlock_user_struct(tfprog, optval_addr, 1);
-                     return -TARGET_EFAULT;
-                 }
+diff --git a/linux-user/mmap.c b/linux-user/mmap.c
+index 273f931e75..3106b09d0a 100644
+--- a/linux-user/mmap.c
++++ b/linux-user/mmap.c
+@@ -1129,6 +1129,11 @@ abi_long target_mremap(abi_ulong old_addr, abi_ulong old_size,
+     int prot;
+     void *host_addr;
  
--                fprog.len = tswap16(tfprog->len);
-                 filter = g_try_new(struct sock_filter, fprog.len);
-                 if (filter == NULL) {
--                    unlock_user_struct(tfilter, tfprog->filter, 1);
-+                    unlock_user(tfilter, tswapal(tfprog->filter), 0);
-                     unlock_user_struct(tfprog, optval_addr, 1);
-                     return -TARGET_ENOMEM;
-                 }
-@@ -2465,7 +2467,7 @@ static abi_long do_setsockopt(int sockfd, int level, int optname,
-                                 SO_ATTACH_FILTER, &fprog, sizeof(fprog)));
-                 g_free(filter);
++    if (TARGET_PAGE_ALIGN(new_size) == 0) {
++        errno = EINVAL;
++        return -1;
++    }
++
+     if (((flags & MREMAP_FIXED) &&
+          !guest_range_valid_untagged(new_addr, new_size)) ||
+         ((flags & MREMAP_MAYMOVE) == 0 &&
+diff --git a/tests/tcg/multiarch/test-mmap.c b/tests/tcg/multiarch/test-mmap.c
+index 848c197029..6e719dc276 100644
+--- a/tests/tcg/multiarch/test-mmap.c
++++ b/tests/tcg/multiarch/test-mmap.c
+@@ -467,6 +467,27 @@ void check_invalid_mmaps(void)
+     fail_unless(addr == MAP_FAILED);
+     fail_unless(errno == EFAULT);
  
--                unlock_user_struct(tfilter, tfprog->filter, 1);
-+                unlock_user(tfilter, tswapal(tfprog->filter), 0);
-                 unlock_user_struct(tfprog, optval_addr, 1);
-                 return ret;
-         }
-diff --git a/tests/tcg/multiarch/linux/linux-sockopt-filter.c b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-new file mode 100644
-index 0000000000..41fb1c5512
---- /dev/null
-+++ b/tests/tcg/multiarch/linux/linux-sockopt-filter.c
-@@ -0,0 +1,76 @@
-+/*
-+ * setsockopt(SO_ATTACH_FILTER) must check the whole filter array.
-+ *
-+ * The array holds sock_fprog.len instructions.  When it ends before that,
-+ * at an unmapped page, the kernel fails with EFAULT.  Before looking at the
-+ * array, it also rejects an empty one, a NULL one and one longer than
-+ * BPF_MAXINSNS with EINVAL.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+#define _GNU_SOURCE
-+#include <assert.h>
-+#include <errno.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include <sys/auxv.h>
-+#include <sys/mman.h>
-+#include <sys/socket.h>
-+#include <sys/syscall.h>
-+#include <unistd.h>
-+
-+/*
-+ * The kernel's <linux/filter.h> is not available to every cross toolchain,
-+ * so define what the test needs.
-+ */
-+#define BPF_RET        0x06
-+#define BPF_K          0x00
-+#define BPF_MAXINSNS   4096
-+
-+struct sock_filter {
-+    uint16_t code;
-+    uint8_t jt;
-+    uint8_t jf;
-+    uint32_t k;
-+};
-+
-+struct sock_fprog {
-+    unsigned short len;
-+    struct sock_filter *filter;
-+};
-+
-+static int attach(int fd, struct sock_filter *insn, unsigned short len)
-+{
-+    struct sock_fprog prog = { .len = len, .filter = insn };
-+
-+    return syscall(SYS_setsockopt, fd, SOL_SOCKET, SO_ATTACH_FILTER,
-+                   &prog, sizeof(prog));
-+}
-+
-+int main(void)
-+{
-+    long pagesize = getauxval(AT_PAGESZ);
-+    char *map = mmap(NULL, 2 * pagesize, PROT_READ | PROT_WRITE,
-+                     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+    struct sock_filter *insn;
-+    int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
-+
-+    assert(map != MAP_FAILED);
-+    assert(fd >= 0);
-+    assert(mprotect(map + pagesize, pagesize, PROT_NONE) == 0);
-+
-+    /* The array has room for a single instruction. */
-+    insn = (struct sock_filter *)(map + pagesize - sizeof(*insn));
-+    *insn = (struct sock_filter){ .code = BPF_RET | BPF_K, .k = 0xffff };
-+
++    /*
++     * A new size which is, or rounds up to, zero is invalid.  Use the raw
++     * syscall: musl's mremap() fails a new size of SIZE_MAX with ENOMEM
++     * before entering the kernel.
++     */
++    addr = mmap(NULL, pagesize, PROT_READ, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++    fail_unless(addr != MAP_FAILED);
 +    errno = 0;
-+    assert(attach(fd, insn, 1) == 0);
-+
-+    /* Claiming more instructions than the array holds fails. */
++    fail_unless(syscall(SYS_mremap, addr, (size_t)pagesize, (size_t)0,
++                        MREMAP_MAYMOVE) == -1);
++    fail_unless(errno == EINVAL);
 +    errno = 0;
-+    assert(attach(fd, insn, 2) == -1 && errno == EFAULT);
++    fail_unless(syscall(SYS_mremap, addr, (size_t)0, (size_t)0,
++                        MREMAP_MAYMOVE) == -1);
++    fail_unless(errno == EINVAL);
 +    errno = 0;
-+    assert(attach(fd, insn, 64) == -1 && errno == EFAULT);
++    fail_unless(syscall(SYS_mremap, addr, (size_t)pagesize, SIZE_MAX,
++                        MREMAP_MAYMOVE) == -1);
++    fail_unless(errno == EINVAL);
++    munmap(addr, pagesize);
 +
-+    return EXIT_SUCCESS;
-+}
-diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
-index 57857f0c7f..ed542e4866 100644
---- a/tests/tcg/multiarch/meson.build
-+++ b/tests/tcg/multiarch/meson.build
-@@ -61,6 +61,7 @@ tests += {
-   multiarch/'linux/linux-shmat-maps.c': {},
-   multiarch/'linux/linux-shmat-null.c': {},
-   multiarch/'linux/linux-sigrtminmax.c': {},
-+  multiarch/'linux/linux-sockopt-filter.c': {},
-   multiarch/'linux/linux-test.c': {},
-   multiarch/'linux/proc-openat.c': {},
-   multiarch/'linux/proc-openat2.c': {},
+     fprintf(stdout, " passed\n");
+ }
+ 
 -- 
 2.54.0
 
