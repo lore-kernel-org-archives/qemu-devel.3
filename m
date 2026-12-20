@@ -1,96 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6611606A325
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 02:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A12606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 03:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzKeNSOv
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTvOGxdO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xf6p3-0005Xx-IF; Sat, 19 Dec 2026 21:38:53 -0500
+	id 1xf7UC-0003FR-M8; Sat, 19 Dec 2026 22:21:24 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf6p1-0005XJ-Rs
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 21:38:51 -0500
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf7U9-0003ER-TK
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:21:22 -0500
+Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf6oz-0006fU-HC
- for qemu-devel@nongnu.org; Sat, 19 Dec 2026 21:38:51 -0500
-Received: by mail-dy1-x1334.google.com with SMTP id
- 5a478bee46e88-38a456f1491so9786776eec.1
- for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 18:38:49 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <boxzxd@gmail.com>) id 1xf7U8-0002Ls-2e
+ for qemu-devel@nongnu.org; Sat, 19 Dec 2026 22:21:21 -0500
+Received: by mail-dl1-x122c.google.com with SMTP id
+ a92af1059eb24-1b5d60183f9so2737364c88.1
+ for <qemu-devel@nongnu.org>; Sat, 19 Dec 2026 19:21:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797734328; x=1798339128; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=vTRchO2Fiy9U5G8oaEvVRupXmWYt3Iqh+ROGanX6k70=;
- b=AzKeNSOvtehEVwejYC1upalTINrHDmBENv6YyzHN0EY+Fw3oHIL+0rnkF86hfN9nUn
- QR1GglGJ+YCoN2XoloQ4uMe7ma+XngTlYoHdGEosrjjJDe1NNZg41afhwzajcFVQwgP7
- hOVPBvRp8nFQu35LgHaE4U5dKiwSmJ0AJ+PsniUxF78I8ZcLKpFF7NRgOkHaA5k5ihfP
- l3rDhQWtPxvUS+A9yZuHaOsyWqxDHJWQmjTYmK6DNhGwxc02EM9IRrJysiL+wPS+ZbeT
- 3F7815SnTXYv6u2MT74byeXdv6huYXpJlnhC4ZuzCIQKxjYVbdSg2lmyIrBSocwbsUwi
- jwCw==
+ d=gmail.com; s=20260707; t=1797736879; x=1798341679; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=EtwVq8THXUm9ADtsVDLs+/e/1eqanfLGzReI2ps4AyY=;
+ b=wTvOGxdOQCXg4HOzAW0WiRxZLd467V2H6arnU2mfieYYai9jb1QfC8yNmtc1qXxF//
+ nwAYAcABGocmtisUJg9DSCoGEvHtZfJ5xvXwPL47Sp194WKls7lEXMMXbMXCC8ol1YLr
+ ygCmzoSHYEwkv/WUA7NCdFeXxk3WeseoQ8QzDlFrtqmhSDkj8dsTxjqNuzwAdJQh9e9W
+ 1kKMptyqLKMA9oY48dHpEsupczg4LUInrIbz/3mnbCaPiLA7hMyUB4rqP1MUUk/uU+r7
+ ASoMvlDRHcIZ5qQ0uIiA1reCRe9ZA1uUBZveCgObUjV7N4LeSqW8BZ7iwte0RyL/6v6L
+ UfGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797734328; x=1798339128;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=vTRchO2Fiy9U5G8oaEvVRupXmWYt3Iqh+ROGanX6k70=;
- b=V3nn8U8Nr6bjhujj6+b4yvaxUVqJ1OcbUpyoWuqAQvIXbX2M5fxH9uVzINej2uanBo
- o0fn0y8DUZ/paJShWJ4yUKBukoNwTyO5/MWAkOtq04kU64RZQL6iFZSdCtSKVMlG9K1c
- mhIoxrKAfx6VqFN7GwsJ1igSR6nWABe4IXirbgJJMBryYNZ3f9S/gaUBmbL8mHP7PgGU
- uPwJkFG3mSMl0HpiMSEHbHcjZN9tc8XP5VLkxxVV5RhirzXqUc6SejV7Qu5nqhU+pliO
- ZRFP9Sdx8445E6OljYxp8VMUT/ITciMzIpT8URLDgTsLEaPkUnOipSg+fNoqlVxhPOlt
- SY/w==
-X-Forwarded-Encrypted: i=1;
- AL+hErHBravILBUNZd+TLqnzZRX0RwYpyMxelkwjUycIRU9cNkxOCfJOa/seElu9cjr2N3i3R3zaa6cnV7tl@nongnu.org
-X-Gm-Message-State: AB4q+uEbaJjpNXIQBh3Mzwl750G8cFBfdyKJ/4rrBLfXA+fXVFMKxkNf
- rxvJa3F4pI1HgB4XrqeYZSk9AU2dsEYIKiFV9WrJpc7+r5G6+ZJWRu1w
-X-Gm-Gg: AZFdTZfe1N3PowZwTkzDxNjWLG6w+T1+A9y8sLuAqse+XOZ3pt3vXVIC0RghkOX7Dwp
- UpPUxNfFLdfDbimLnO7r2BXeSwMckKbFefGCu1xYrUsZ1dvWuTYBHnQwYbmp0qkVJcCy0TkUTeQ
- 1xBSnqYilkZOwT25fR/gn4qhq3sT69QP0w3D1hU3nJS5tTKoLJCd875mPhdS2VD8gldZZeOJgy2
- 9uK50E1FFrTOGX01a46tXN2EZFRH4NerxnU4RI7CnhnXJ6a+UpLgrJ3Dg6cFevdgaBFFCSsLoI4
- Led9V+3NJz2HK6slJyCOCjHy3w/hgY6djVHOnuIOk40cswgN/BXqNWq26OCedOWtFb4+dlJ6frh
- fW11k9kMGxSZZDZ7B+XVU8w6OaZzGLTy6FsxczdYq0dKC03/TpmMGt33YLjbyAIsUs4ZQRQY/zg
- DAgku459esiqe13xwAHsnp3mSPKvxBrPvFbvfpI+EuFpXL31fUWKAOQ3A/PdGTbzNxw0W4LEnTe
- cn7B/tgpocMv0yXK0aZVMj5xcEf2zDvB8Ku1HIGUDw7ONC/xjB8MBdGa0ZpbgtG0D/FT/Oz1K6R
- +2218TWiOvWcSNNl6cRfK9HLhhbOYaq29Tkk9h2tdx4rO0+Xx0ml2dW+usiLIOnmb1UQn8MPC5b
- PFkflS8M=
-X-Received: by 2002:a05:7300:4310:b0:38a:5951:97b7 with SMTP id
- 5a478bee46e88-38a99cf62ffmr4702027eec.2.1797734327376; 
- Sat, 19 Dec 2026 18:38:47 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797736879; x=1798341679;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=EtwVq8THXUm9ADtsVDLs+/e/1eqanfLGzReI2ps4AyY=;
+ b=o3hJN55ngP0pxl2Wl2OEtBPAWdQeCCvLdo0olp/np0KDGQTWbnvadmuqReqbH8MSfk
+ WYuxApzGSEZjeGgWVh7j01nvXFz+Zb9uJ4foBnUekqvIduo9mANXPxH7GqMVptHW1U02
+ 5VprKsMpEy6qqGtR16ugni5NOwXWXJlZW95tdr3ALREuiChsol4dXFcRs9B7PRWn8yra
+ bFA5OXUJQkAUPSwXCmfLYkRd00ve9Zcff/GDgjmazQK1vARaOV+Peyd9ma3N6Z4lOXWe
+ 0dDHlTwaasYIIjblzrl9vDNcb/Z9bVKBxLz/p5+62M4XvZ6M2//kdk3HVsi4RqMb1KBV
+ MUXQ==
+X-Gm-Message-State: AB4q+uFfA23pi7PEwJqctNHh9fjsLWPeZvLm5QJWnHlvonMoks3JZHPH
+ oyhh4ZMK4RklqCqX/CNgkDnE6UaGBdUmJEj9/xEu9dQZns9ayCAEpZUTynt1X2s5I5A=
+X-Gm-Gg: AZFdTZdBLoBZg69KrB+Kzr3V7mFC7+iL/F4yeVDOzbxebor6SWgzdHEFJuGCzzSlugp
+ ipf028AO2bPMAxCf1z08IlFOBX9+tu7Qj4MMzL4w7QAG0v95uuyMA7dsm3pTR5tlgV4I8T6mmgR
+ PYL3E0oxx0s4dnwkEzhYKK6HwqtJq1iBJZhfReiJwcDrnzdTUojZiTnQTtgyHr/p0n7lPyItL83
+ rOw0mC7cYeyTgxbml3ITONEbLpTxLFUxgBTLepdzLXOHlx7t0fin3cCWLDi77BP702Z0m4FJtn0
+ h3OFbcmR/N1BobkalRfnE5PNty9n4CvdqPXfjBj05bMB2zwQraAubQuWqM2FlodR4rPdLxv5vAB
+ dCdFQMfqbObkNP7T2Q4mUZMSA3ivwiXsP7aBaxlo9xpY3CwJlPzMgTnPIbIENW1CmbuwBSFUPau
+ vTSDVgkVxDHuVcq1se56WzeLafMnsPzBXPI/v/iAhxXmyPaEltiHLM6vc+upyesf8wtVbyv+Qly
+ SPFj2WgV3TW7biL8bIQA2TPcy+4Wi1uH1FpsyLR7cGDCadhF9iVv3u6J3BAH7I50ko+CyAx5yB0
+ lIC3FEWFLRH9FuCamiCBYi0KBUWsktE5gMM+GbtgVpdaMTXVwYSSeiA/qBiKJY2x7kpre/A4E9U
+ jrmNGkps=
+X-Received: by 2002:a05:7022:b052:20b0:1b6:2c3a:ad13 with SMTP id
+ a92af1059eb24-1c1c2a74b79mr3217796c88.12.1797736878505; 
+ Sat, 19 Dec 2026 19:21:18 -0800 (PST)
 Received: from canxin-Standard-PC-i440FX-PIIX-1996.lan ([144.225.124.35])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a394451sm11439092eec.26.2026.12.19.18.38.45
+ a92af1059eb24-1c49572fea9sm498822c88.4.2026.12.19.19.21.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 18:38:47 -0800 (PST)
+ Sat, 19 Dec 2026 19:21:18 -0800 (PST)
 From: Xudong Zhang <boxzxd@gmail.com>
-To: Michael Tokarev <mjt@tls.msk.ru>,
-	qemu-devel@nongnu.org
-Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-arm@nongnu.org,
- qemu-stable@nongnu.org
-Subject: Re: [PATCH] hw/intc/arm_gicv3: Enforce RAZ/WI on Non-secure
- GICR_WAKER accesses when DS=0
-Date: Sun, 20 Dec 2026 10:38:43 +0800
-Message-ID: <20261220023843.2911649-1-boxzxd@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, peter.maydell@linaro.org, richard.henderson@linaro.org
+Subject: [PATCH] target/arm: Read MDCR_EL2.{HPMN,
+ HPME} directly in pmu_counter_enabled()
+Date: Sun, 20 Dec 2026 11:21:14 +0800
+Message-ID: <20261220032114.3591870-1-boxzxd@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <3fe2e1c9&#45; a0e4&#45; 4336&#45; 834f&#45;
- 8590255f518d@tls.msk.ru>
-References: <3fe2e1c9&#45;a0e4&#45;4336&#45;834f&#45;8590255f518d@tls.msk.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1334;
- envelope-from=boxzxd@gmail.com; helo=mail-dy1-x1334.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::122c;
+ envelope-from=boxzxd@gmail.com; helo=mail-dl1-x122c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -102,20 +94,64 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Michael,
+pmu_counter_enabled() reads MDCR_EL2.HPMN and MDCR_EL2.HPME via
+arm_mdcr_el2_eff(env), which returns 0 whenever EL2 is disabled in the
+current Security state (for example Secure EL3 with SCR_EL3.NS == 0 and
+SCR_EL3.EEL2 == 0). Because arm_feature(env, ARM_FEATURE_EL2) is still
+true, hpmn becomes 0 and all programmable event counters fall into the
+else branch checking 0 & MDCR_HPME, freezing all 31 programmable PMU
+counters.
 
-Yes, it is suitable for qemu-stable -- it is a small, self-contained fix
-for a Security Extensions isolation bug where Non-secure software can
-access GICR_WAKER (including toggling ProcessorSleep) when
-GICD_CTLR.DS == 0, with low regression risk.
+Per Arm DDI 0487, MDCR_EL2.HPMN and MDCR_EL2.HPME still apply when EL2
+is implemented even if EL2 is disabled in the current Security state
+(matching pmevcntr_is_64_bit() in the same file). Read MDCR_HPMN and
+MDCR_HPME directly from env->cp15.mdcr_el2 when ARM_FEATURE_EL2 is
+present.
 
-Thanks for picking it up,
-Xudong
+Fixes: 59dd089cf9e4 ("target/arm: factor MDCR_EL2 common handling")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/5229
+Signed-off-by: Xudong Zhang <boxzxd@gmail.com>
+---
+ target/arm/cpregs-pmu.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/target/arm/cpregs-pmu.c b/target/arm/cpregs-pmu.c
+index 46df659..5f25c99 100644
+--- a/target/arm/cpregs-pmu.c
++++ b/target/arm/cpregs-pmu.c
+@@ -353,13 +353,20 @@ static bool pmu_counter_enabled(CPUARMState *env, uint8_t counter)
+     }
+ 
+     mdcr_el2 = arm_mdcr_el2_eff(env);
+-    hpmn = mdcr_el2 & MDCR_HPMN;
++
++    /*
++     * MDCR_EL2.HPMN and MDCR_EL2.HPME still apply even when EL2 is disabled
++     * in the current security state (Arm DDI 0487, cf. pmevcntr_is_64_bit()),
++     * so read them directly from env->cp15.mdcr_el2 when EL2 is implemented.
++     */
++    hpmn = arm_feature(env, ARM_FEATURE_EL2) ?
++        (env->cp15.mdcr_el2 & MDCR_HPMN) : 0;
+ 
+     if (!arm_feature(env, ARM_FEATURE_EL2) ||
+             (counter < hpmn || counter == 31)) {
+         e = env->cp15.c9_pmcr & PMCRE;
+     } else {
+-        e = mdcr_el2 & MDCR_HPME;
++        e = env->cp15.mdcr_el2 & MDCR_HPME;
+     }
+     enabled = e && (env->cp15.c9_pmcnten & (1 << counter));
+ 
+-- 
+2.43.0
+
 
