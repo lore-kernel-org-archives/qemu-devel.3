@@ -1,89 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776FD606A32F
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 16:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7B1606A32F
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 16:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VEAgJkuG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wrJCP4p7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfK19-00034c-QF; Sun, 20 Dec 2026 11:44:15 -0500
+	id 1xfK17-00032g-2q; Sun, 20 Dec 2026 11:44:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xfK17-00032p-QV
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 11:44:13 -0500
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+ id 1xfK16-00032X-1M
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 11:44:12 -0500
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <takano32@gmail.com>)
- id 1xfK15-0006Ib-VI
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 11:44:13 -0500
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso8723002eec.0
- for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 08:44:11 -0800 (PST)
+ id 1xfK14-0006AI-8a
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 11:44:11 -0500
+Received: by mail-dy1-x1329.google.com with SMTP id
+ 5a478bee46e88-38a456f1491so10955087eec.1
+ for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 08:44:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797785050; x=1798389850; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797785049; x=1798389849; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qcPXAadt11FVKTPEetE5fA5LGfnkNZM+DAut1D9lFpQ=;
- b=VEAgJkuG1DfqWa6KR8DQQDS6qVuAFjvEifp/nSbTnzTyRpen9bRfDsvcNJna9vUkM9
- pDmIn3IchXGIGiAJKCyWsIDr5ma7qwY28YeSUzY8sV6rioXMg95taEAHmMQ6lT6xHP+M
- IDvwIVvLofj9rKKFb452cOJcIEY2fEXC5+Er4HDGtixpz6ZsrfGJ4idZl9s0/t0m4g23
- dK07EXtQjUeQtruSEl9DtS6v2N0EoYJ1NWu4tdkfdn8QomiIxGpvAx9tyEyVF+ySWp64
- E4ztImjTpqfuz3DnJXrJf7zfGG76LjEYy3WZzeWIV5lvYM7LKLDyFx5DuJORDqJH2c5X
- p4Dw==
+ bh=qOs8s02Prx4LuUHA+yO4Vi2kf08m1fROFeNr0T8yzeI=;
+ b=wrJCP4p7PtEUPOtWNk+4ShN+YrHOOJQv5/hll/n5+EOloZHFN5bSreevIR2YK60P0H
+ LOmDhB/xCcS+YlFWYmwlHXBAEc8MNrpEpaAWxy4bjALqsALTgfkonbrk2IUoRgcIKuLj
+ 0nyooS2B22sZqtfi+DKefOamiVjN7aDDcDL3KOxbZq53J7rf3ZEmwDUC9PXSOrrq7keo
+ UcnAU/EHIvA0qqyygG4Sc2IKV0rqtYSeAeKQyzCaqeFG/atPQIJLtqsWLrSaFrjCbQQ5
+ 14wJmsEF1FzCLro9kbOO5f7t5PbgLVQEPyCVcHKXizZGlyX1yiCQBdWQyTjKgw89u1f0
+ utcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797785050; x=1798389850;
+ d=1e100.net; s=20260707; t=1797785049; x=1798389849;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qcPXAadt11FVKTPEetE5fA5LGfnkNZM+DAut1D9lFpQ=;
- b=nZRnDBkkpgPj+23ySlC7LpxY96xDFaDzJQkaBYMY/pKOFY9VTIx8XWd3ZOsGsMKdXL
- sFHM5RUgLaZtYh/C2y3JWyQXB8VI3OThx4oh3NdW0W5CzfIm3JgI9sEC3ypwgF11JkjA
- lwOu/FQ003V2IjdFi1iJCFO0/E/azBht90rZfE3+3IAitQTNdS/dL0jZfSEi5FDuSvYl
- x3nD/TqBqNACZh5/JZPnMUBn1MXSIfIkJUDN+9jURbHTyxZ6ZZcNv1U7ccYvymuXEPWH
- YJLd85TyFtksj8Yb9kGRXESTtWdcMekrlIDwdn3lqtRhvrlGxV9EewF7H+nclKLC2sRw
- jzPA==
-X-Gm-Message-State: AB4q+uE8OurweJl4asPbx0ZnLvqvpXPvG8YtFg1s/HPecr1G/2TiVHdz
- TL34FeXxRXLegurG6vW5N3hD2Xduj21F7V2D/MlVMcmOU3D3cyk29iRXk+2X1IuY/pI=
-X-Gm-Gg: AZFdTZcJTXvFSH66TK+nobgQ8MByJiMklK8OW2WUsNh3mw7f4L2cqaO4eLx8FG6Tq5Z
- oLFQ438F2n2Wk/uJYsblYNKzoM1cMu+haYmXjdE5c16Np0MGUSsu4CaQUgD9YHTz7GQHJfMu0J6
- TZeQ6Az7jTl/AcNPFnOR7jFDErmMaZvT8INq71cCu9ZwCJeQ9s7dVmRTaGGlHHp38qEWUMs+jmn
- atL5o23IT2xfqJ9TLxO0xtwcm9A6TLCZOPR5VFuzhNK0ftTONOJvcD53d8ioe+enLPV/gbWg59p
- GFh67nkzsGq07vjXn+bIWW8ToYEZKhylDpMexS+x8/D7glqM1BU+QR4n5v2/2Q2v6ymExJtSdpn
- VgKXWiLoBGYht0aEOCVyWLP49jaNpfZP1sOcRZBkRdjmYJFJpKEldvpIx6rNEMYUWuVBvHP0Cog
- uiHRZ1FAdLZHkYzUsNthLzitXAgbttRq/dQiSaq4nuwPPhl7exmGFi+DKm8kKkkRBdsgG4jcnWZ
- WpM/gXZs4u/WXF0ygvg6UwuXeH1GAkvcaxhLlfdJhtCcbs9rHuk2cdXq2cGfAehNBOTHGo6DVze
- uEi5dEJdN1mXVEK8OhTX89KmGItWPYx93X6htCmJMw==
-X-Received: by 2002:a05:7300:220b:b0:386:bb1a:bd09 with SMTP id
- 5a478bee46e88-38a9cf769fcmr6967523eec.12.1797785050146; 
- Sun, 20 Dec 2026 08:44:10 -0800 (PST)
+ bh=qOs8s02Prx4LuUHA+yO4Vi2kf08m1fROFeNr0T8yzeI=;
+ b=oHbOnvdmT/tCvb5nqL8+CK1283Q20q4JHUr+msborJo1DsPld8O6FwcReQRYrh7NBd
+ sJ9rJ8iq4wEDKVbK7UDksMt43nNXidyRjDIXF1v+491sBNc0NILbZvgTEdgYvqenQ5Vx
+ woQG3P21nuzt9ndoFJ9c+5vkTWnvoS21cYN8cK6H8R1857bdGY0oAGc2MM/VbqAjaLJM
+ aYiYErXugFM8hNfJyzLoKykbVcAXVTlA2wGlicehLyKd0wzAWVZFo2Fb8ypjL1fggOjj
+ Gt+MnVE9squQdYRO5+PmLxkgW7C+BHAh2rdOlbYjDQhzSE8HMFlOxSViMwmqrNXeqTtX
+ RyYw==
+X-Gm-Message-State: AB4q+uFx3YfGl5AyMhc7GRIshKuAk39asrL13/nT+FEoyeWNOseqEKh1
+ STA3NPafNhGRUndil7mnu74eo3Xd8TaJ+JRfBz6FRCgloe6DsG2yiSBX/odruEfNXvs=
+X-Gm-Gg: AZFdTZcDQclMYxDxhbpWy+J4K0rTLZvAkNNQpnqbf0KmZkx1M0cr5KJjyTfsSvsN8mi
+ qrhkIDpw4Sf2IOowZJNEMR/IOXSumggrYU90XuLQVaPNL69TsuJkrZ4YfP4q10jRXvMMVAIePs+
+ 1xdpA3n6NFWkjXJqyOIQKtLSFuzHVa3h7Gj1A9IWtJSsV88+pcUnsNIoIDQX8tj7rbrOd1s2NvV
+ Fhzvs0weJLDNbv9Z4oUIWC79iwsbSsrj0AwuCYw275q0j8zmPuribN1yBft++2h7OAOjR7gIySl
+ i//y4jVcJoo+O9jInfWZLurGZ26u7hUfsuZhO/zEmgB+6GJ0cHs71oyxj1HP7JOgl8gEcAFXWMh
+ nQrdsFPS2uS2n70mo0zv19PHg1lX2URNxzp+Uv9MvJIR2YEVITJmRQ/cm5XSR4G2tarIqJOpZjy
+ uS0guMQuGKWY765ljJ1CW34nfF3Rf9IM4QwbOhKNvM6Hrkd+ON6nHLJSzHRjkQ1Nzh1APHX46UE
+ 9D1FF3ukA4qqJLbuFuw8KFDsnV+y3LU0UXjHv33+Dr/hE9I+0hJOoaeicAvY6S+B3tUZvP9JUTd
+ GUxYrdWwrIwOWFurjV550kleZTMzVEkpBRaNYWPS8g==
+X-Received: by 2002:a05:7300:50a:b0:389:ade8:b005 with SMTP id
+ 5a478bee46e88-38a9a01993cmr7667980eec.9.1797785048414; 
+ Sun, 20 Dec 2026 08:44:08 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a366873sm16573400eec.18.2026.12.20.08.44.08
+ 5a478bee46e88-38a9a366873sm16573400eec.18.2026.12.20.08.44.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 08:44:09 -0800 (PST)
+ Sun, 20 Dec 2026 08:44:08 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: qemu-devel@nongnu.org
 Cc: TAKANO Mitsuhiro <takano32@gmail.com>, Laurent Vivier <laurent@vivier.eu>,
  Helge Deller <deller@gmx.de>,
  Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
  =?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>
-Subject: [PATCH v2 1/4] linux-user: reject a zero length after page rounding
- in mprotect
-Date: Mon, 21 Dec 2026 01:44:02 +0900
-Message-ID: <20261220164405.472904-2-takano32@gmail.com>
+Subject: [PATCH v2 0/4] linux-user: zero-length checks in mprotect and mremap,
+ and *_STAT_ANY
+Date: Mon, 21 Dec 2026 01:44:01 +0900
+Message-ID: <20261220164405.472904-1-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220164405.472904-1-takano32@gmail.com>
+In-Reply-To: <20261215145511.1169613-2-takano32@gmail.com>
 References: <20261215145511.1169613-2-takano32@gmail.com>
- <20261220164405.472904-1-takano32@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
- envelope-from=takano32@gmail.com; helo=mail-dy1-x132b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1329;
+ envelope-from=takano32@gmail.com; helo=mail-dy1-x1329.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -105,72 +104,75 @@ List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-target_mprotect() aligns len to the guest page size and then only asks
-guest_range_valid_untagged() whether the range is usable.  For a 64-bit
-guest a length that rounds to 0 passes that test -- start + 0 does not
-overflow -- and page_set_flags() marks the whole address space from 0 to
--1 as allocated.
+Helge reported that the staging merge of the linux-user pull failed the
+tcg tests on or1k and hexagon:
 
-Treat a rounded length of 0 as an invalid range, as munmap and madvise
-already do; the kernel returns ENOMEM for it.
+  https://gitlab.com/qemu-project/qemu/-/jobs/19154845951
+  https://gitlab.com/qemu-project/qemu/-/jobs/19154800009
+  https://gitlab.com/qemu-project/qemu/-/jobs/19154797352
+  https://gitlab.com/qemu-project/qemu/-/jobs/19154640750
 
-Fixes: 7bdc1acc249b ("linux-user: Rewrite target_mprotect")
-AI-used-for: code, tests
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
----
-v2: only the tests changed in this series (see the cover letter);
-rebased onto master.
+The UBSan job (19154845951) also failed linux-sysv-stat-any on ppc64,
+ppc64le and s390x.  All of these failures are in the tests that these
+patches add; the linux-user changes are the same as in v1.
 
- linux-user/mmap.c               | 2 +-
- tests/tcg/multiarch/test-mmap.c | 9 +++++++++
- 2 files changed, 10 insertions(+), 1 deletion(-)
+test-mmap on or1k and hexagon: both targets build their tests against
+musl.  musl's mprotect() rounds the length up to the page size itself,
+so mprotect(NULL, SIZE_MAX, PROT_NONE) reaches QEMU with a length of 0
+and succeeds.  musl's mremap() also fails a new_size of SIZE_MAX with
+ENOMEM before entering the kernel, so the mremap check would have failed
+next.  The tests now call syscall(SYS_mprotect, ...) and
+syscall(SYS_mremap, ...) so that the arguments reach QEMU unchanged with
+either libc.
 
-diff --git a/linux-user/mmap.c b/linux-user/mmap.c
-index dd957db55ab..4969a479f9c 100644
---- a/linux-user/mmap.c
-+++ b/linux-user/mmap.c
-@@ -196,7 +196,7 @@ int target_mprotect(abi_ulong start, abi_ulong len, int target_prot)
-         return 0;
-     }
-     len = TARGET_PAGE_ALIGN(len);
--    if (!guest_range_valid_untagged(start, len)) {
-+    if (len == 0 || !guest_range_valid_untagged(start, len)) {
-         return -TARGET_ENOMEM;
-     }
- 
-diff --git a/tests/tcg/multiarch/test-mmap.c b/tests/tcg/multiarch/test-mmap.c
-index 2bfa5291270..848c1970294 100644
---- a/tests/tcg/multiarch/test-mmap.c
-+++ b/tests/tcg/multiarch/test-mmap.c
-@@ -30,6 +30,7 @@
- #include <unistd.h>
- #include <errno.h>
- #include <sys/mman.h>
-+#include <sys/syscall.h>
- 
- #define D(x)
- 
-@@ -452,6 +453,14 @@ void check_invalid_mmaps(void)
-     fail_unless(addr == MAP_FAILED);
-     fail_unless(errno == ENOMEM);
- 
-+    /*
-+     * Attempt to protect a length that wraps to zero when rounded up.
-+     * Use the raw syscall: musl's mprotect() rounds the length itself,
-+     * so the wrapped length of 0 would never reach QEMU.
-+     */
-+    fail_unless(syscall(SYS_mprotect, NULL, SIZE_MAX, PROT_NONE) == -1);
-+    fail_unless(errno == ENOMEM);
-+
-     /* Attempt to remap a region which exceeds the bounds of memory. */
-     addr = mremap((void *)((uintptr_t)pagesize * 10), SIZE_MAX & ~(size_t)pagemask, pagesize, 0);
-     fprintf(stdout, "%s mremap addr=%p errno=%d\n", __func__, (void *)addr, errno);
+linux-sysv-stat-any under UBSan: the test passed char arrays as the IPC
+buffers, so they could be only 4-byte aligned, and QEMU reads them
+through struct target_semid64_ds.  The buffers are now a union of
+semid_ds, msqid_ds and shmid_ds, padded to the same 512 bytes.
+
+Testing: QEMU built with --enable-ubsan from this series, and the two
+tests built with the cross compilers of the debian-all-test-cross image:
+or1k with musl, and ppc64, ppc64le, s390x, aarch64, x86_64, arm and
+riscv64 with glibc.  Without the test changes, or1k fails at the same
+line as in CI, and the stat-any test shows the same UBSan report once
+its buffer is moved off by 4 bytes.  With this series test-mmap passes
+on all of them, and linux-sysv-stat-any passes on all but arm.  On arm,
+UBSan reports a misaligned struct target_msqid_ds in msgctl(); that is
+what "linux-user: align target_time64_t like a pair of longs" fixes, and
+with that patch from the same pull applied, arm passes too.  I could not
+run hexagon here because I do not have its toolchain; it uses musl like
+or1k, so the same change should fix it.
+
+v1:
+  <20261215145333.1166838-1-takano32@gmail.com> (mprotect)
+  <20261215145511.1169613-1-takano32@gmail.com> (mremap, 2 patches)
+  <20261215145713.1171595-1-takano32@gmail.com> (*_STAT_ANY)
+
+The series is based on master (e3245deb0de) and replaces the four
+patches with the same subjects in the linux-user pull.
+
+TAKANO Mitsuhiro (4):
+  linux-user: reject a zero length after page rounding in mprotect
+  linux-user: return EINVAL when mremap's new_size rounds to zero
+  linux-user: check mremap's new_size against the host page size too
+  linux-user: add SEM_STAT_ANY, MSG_STAT_ANY and SHM_STAT_ANY
+
+ linux-user/mmap.c                             |   8 +-
+ linux-user/syscall.c                          |   3 +
+ .../tcg/multiarch/linux/linux-sysv-stat-any.c | 124 ++++++++++++++++++
+ tests/tcg/multiarch/meson.build               |   1 +
+ tests/tcg/multiarch/test-mmap.c               |  30 +++++
+ 5 files changed, 165 insertions(+), 1 deletion(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-sysv-stat-any.c
+
+
+base-commit: e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49
 -- 
 2.53.0
 
