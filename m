@@ -1,53 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC057606A31A
-	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9421606A31A
+	for <qemu-devel@archiver.kernel.org>; Sun, 20 Dec 2026 17:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArmUJxwx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTO45x6P
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfL5v-0004j6-It; Sun, 20 Dec 2026 12:53:15 -0500
+	id 1xfL5u-0004e8-5O; Sun, 20 Dec 2026 12:53:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>)
- id 1xfL5V-0004R7-Vm; Sun, 20 Dec 2026 12:52:50 -0500
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5R-0004Pp-Bj
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:46 -0500
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <deller@kernel.org>)
- id 1xfL5U-0005Gw-8S; Sun, 20 Dec 2026 12:52:49 -0500
+ (Exim 4.90_1) (envelope-from <deller@kernel.org>) id 1xfL5P-0004w6-JO
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 12:52:45 -0500
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 10D1141753;
- Sun, 20 Dec 2026 17:52:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA33A1F000E7;
- Sun, 20 Dec 2026 17:52:45 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DE9CD605EE;
+ Sun, 20 Dec 2026 17:52:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A35741F000D9;
+ Sun, 20 Dec 2026 17:52:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797789166;
- bh=2wmBCe9ieDFWECrbqKYvpW+Rp/4Zswr3TPYOgtN6F0Y=;
+ s=k20260515; t=1797789162;
+ bh=pj5t+0ZYpVtHJM/pgTi/dw1YBiVHUTPTQfQKdLOFYl4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ArmUJxwxkAbmMmaXcL817VQjL39DEPUdOjUYYjm5ELUQu7dluF3AV0FBk9YWK18eW
- scBFN+0/Km0PdMphl4f1N/qIkXysBi9dnvi0zGlUbSX+D4U7duoMoFkPGMrDynjZnE
- KO9WrOBebogz0yuQFjP0gAKgair57MZ4Zlj+hDY84Jc/6UNMdBn7+yNIuV/O4Q2B/n
- G5cFOaIJX2N8I0uPBcXV9TDVsTZVAJrSzB+McqaCHso0U5iMqG9zIPv9ezF1qLgN2H
- y3mWsgffaJzNe74jrXqAhrKibX0U8ifvqHUOEMXrJMekOxz5WFhaUVfv3kLmEG5e1g
- 2xNLHSgiO2MHg==
+ b=LTO45x6PpPn99rYAAzmW8cU0I0hqnNze5NeG1P+6MK2cuZDNAJEXdpShCrFMbGGFg
+ oaBud4WxzaVl4QYjm1QdxOIzGygZV1qb3qeE/f+nG3IHqovj0P2qFtscHFr/Qe37EH
+ +YPcUtfcUkJNWcZaitu2ijXJ5mN/m2SMxHvsr6NBbLtuxcdN/1rTLxJ+eLgiaJ3X8p
+ Kmt6dT6mSFM2F9oiEeRxR/KZrgR399HQ5X9zPWVMuE+WeUmTskc5d+x3zFyL2J7MRi
+ R7mQyZs0fsg5502inrJkiyyN7OcXVxviETRf3d5k7cZoWrNcN2gLYD03ZcLrm3Q/W+
+ 4voh8A6YN9BHw==
 From: Helge Deller <deller@kernel.org>
 To: Richard Henderson <richard.henderson@linaro.org>,
 	qemu-devel@nongnu.org
-Cc: Helge Deller <deller@gmx.de>, TAKANO Mitsuhiro <takano32@gmail.com>,
- qemu-stable@nongnu.org
-Subject: [PULL v3 18/18] linux-user: align target_time64_t like a pair of longs
-Date: Sun, 20 Dec 2026 18:52:17 +0100
-Message-ID: <20261220175217.13751-19-deller@kernel.org>
+Cc: Helge Deller <deller@gmx.de>,
+	TAKANO Mitsuhiro <takano32@gmail.com>
+Subject: [PULL v3 15/18] linux-user: do not write mtype when msgrcv fails
+Date: Sun, 20 Dec 2026 18:52:14 +0100
+Message-ID: <20261220175217.13751-16-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220175217.13751-1-deller@kernel.org>
 References: <20261220175217.13751-1-deller@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2600:3c0a:e001:78e:0:1991:8:25;
- envelope-from=deller@kernel.org; helo=sea.source.kernel.org
+Received-SPF: pass client-ip=2600:3c04:e001:324:0:1991:8:25;
+ envelope-from=deller@kernel.org; helo=tor.source.kernel.org
 X-Spam_score_int: -57
 X-Spam_score: -5.8
 X-Spam_bar: -----
@@ -75,108 +75,137 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-target_time64_t is abi_ullong, so it is 8-byte aligned on every target.
-The kernel's 32-bit msqid_ds lays the timestamps out as pairs of 32-bit
-longs, aligned like abi_ulong.  On arm, mips and mipsel the two views
-differ by four bytes, so everything after target_ipc_perm -- qnum,
-cbytes, lspid -- shifts: IPC_STAT reports the wrong fields and IPC_SET
-silently drops msg_qbytes.
+do_msgrcv() stores host_mb->mtype into the guest's buffer unconditionally,
+so a failed call (EINVAL, E2BIG, ENOMSG, ...) still overwrites the mtype
+field the caller set up, with whatever the uninitialised host buffer
+holds.
 
-Give target_time64_t the alignment of abi_ulong.  Where the long is
-64-bit nothing changes.
+Write the mtype only when the host call returned a message, as bsd-user
+already does.
 
-Fixes: 9e3df3019d21 ("linux-user: Fix msqid_ds struct wrt 32-bit big endian architectures")
-Cc: qemu-stable@nongnu.org
 AI-used-for: code, tests
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 Reviewed-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
 ---
- linux-user/syscall.c                   |  7 ++++-
- tests/tcg/multiarch/linux/linux-test.c | 39 ++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+), 1 deletion(-)
+ linux-user/syscall.c                     |  4 +-
+ tests/tcg/multiarch/linux/linux-msgrcv.c | 79 ++++++++++++++++++++++++
+ tests/tcg/multiarch/meson.build          |  1 +
+ 3 files changed, 83 insertions(+), 1 deletion(-)
+ create mode 100644 tests/tcg/multiarch/linux/linux-msgrcv.c
 
 diff --git a/linux-user/syscall.c b/linux-user/syscall.c
-index 2008c626c8..2308163d78 100644
+index d2adedbe7d..37e1e3ad0e 100644
 --- a/linux-user/syscall.c
 +++ b/linux-user/syscall.c
-@@ -4234,7 +4234,12 @@ static inline abi_long do_semtimedop(int semid,
- }
- #endif
+@@ -4459,7 +4459,9 @@ static inline abi_long do_msgrcv(int msqid, abi_long msgp,
+         unlock_user(target_mtext, target_mtext_addr, ret);
+     }
  
--#define target_time64_t         abi_ullong
+-    target_mb->mtype = tswapal(host_mb->mtype);
++    if (!is_error(ret)) {
++        target_mb->mtype = tswapal(host_mb->mtype);
++    }
+ 
+ end:
+     if (target_mb)
+diff --git a/tests/tcg/multiarch/linux/linux-msgrcv.c b/tests/tcg/multiarch/linux/linux-msgrcv.c
+new file mode 100644
+index 0000000000..73ccbe23c0
+--- /dev/null
++++ b/tests/tcg/multiarch/linux/linux-msgrcv.c
+@@ -0,0 +1,79 @@
 +/*
-+ * On a 32-bit target the kernel's msqid64_ds stores each timestamp as
-+ * a pair of unsigned longs, so it is aligned like abi_ulong, not like
-+ * abi_ullong.
++ * A failed msgrcv() must leave the message type in the guest buffer alone,
++ * and a successful one must fill it in.
++ *
++ * The buffer starts with a marker in mtype.  If msgrcv() fails, the kernel
++ * never touches the user buffer, so the marker has to survive; copying
++ * back whatever the emulator's host-side buffer holds would show up here.
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
 + */
-+typedef uint64_t target_time64_t __attribute__((aligned(ABI_LONG_ALIGNMENT)));
- #define target_swap_time64(x)   tswap64(x)
- 
- struct target_msqid_ds
-diff --git a/tests/tcg/multiarch/linux/linux-test.c b/tests/tcg/multiarch/linux/linux-test.c
-index 5eec3111a3..7588ba8819 100644
---- a/tests/tcg/multiarch/linux/linux-test.c
-+++ b/tests/tcg/multiarch/linux/linux-test.c
-@@ -41,6 +41,7 @@
- #include <dirent.h>
- #include <setjmp.h>
- #include <sys/shm.h>
++#include <assert.h>
++#include <errno.h>
++#include <string.h>
++#include <sys/ipc.h>
 +#include <sys/msg.h>
- #include <assert.h>
- 
- #define STACK_SIZE 16384
-@@ -555,6 +556,43 @@ static void test_shm(void)
-     chk_error(shmdt(ptr));
- }
- 
-+static void test_msg(void)
++
++#define MARKER 0x1234
++
++struct msg {
++    long mtype;
++    char mtext[16];
++};
++
++static void init(struct msg *m)
 +{
-+    struct {
-+        long mtype;
-+        char mtext[4];
-+    } buf = { 1, "abc" };
-+    struct msqid_ds ds;
-+    unsigned long qbytes;
-+    int msqid;
-+
-+    msqid = chk_error(msgget(IPC_PRIVATE, IPC_CREAT | 0600));
-+
-+    chk_error(msgsnd(msqid, &buf, 3, 0));
-+
-+    /* Every field after the times must be at the offset the kernel uses. */
-+    memset(&ds, 0, sizeof(ds));
-+    chk_error(msgctl(msqid, IPC_STAT, &ds));
-+    if (ds.msg_qnum != 1 || ds.msg_cbytes != 3 || ds.msg_lspid != getpid()) {
-+        error("msgctl(IPC_STAT) qnum=%lu cbytes=%lu lspid=%d",
-+              (unsigned long)ds.msg_qnum, (unsigned long)ds.msg_cbytes,
-+              (int)ds.msg_lspid);
-+    }
-+
-+    /* msg_qbytes must reach the kernel in IPC_SET. */
-+    qbytes = ds.msg_qbytes;
-+    ds.msg_qbytes = qbytes / 2;
-+    chk_error(msgctl(msqid, IPC_SET, &ds));
-+    memset(&ds, 0, sizeof(ds));
-+    chk_error(msgctl(msqid, IPC_STAT, &ds));
-+    if (ds.msg_qbytes != qbytes / 2) {
-+        error("msgctl(IPC_SET) msg_qbytes=%lu, expected %lu",
-+              (unsigned long)ds.msg_qbytes, qbytes / 2);
-+    }
-+
-+    chk_error(msgctl(msqid, IPC_RMID, NULL));
++    memset(m, 0, sizeof(*m));
++    m->mtype = MARKER;
 +}
 +
- int main(int argc, char **argv)
- {
-     test_file();
-@@ -570,5 +608,6 @@ int main(int argc, char **argv)
- 
-     test_signal();
-     test_shm();
-+    test_msg();
-     return 0;
++int main(void)
++{
++    struct msg m;
++    int id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
++
++    assert(id >= 0);
++
++    /* Empty queue. */
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
++    assert(errno == ENOMSG);
++    assert(m.mtype == MARKER);
++
++    /* Message too long for the buffer, without MSG_NOERROR. */
++    m.mtype = 7;
++    strcpy(m.mtext, "hello");
++    assert(msgsnd(id, &m, sizeof("hello"), 0) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT) == -1);
++    assert(errno == E2BIG);
++    assert(m.mtype == MARKER);
++
++    /* No message of the requested type. */
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 8, IPC_NOWAIT) == -1);
++    assert(errno == ENOMSG);
++    assert(m.mtype == MARKER);
++
++    /* A truncated message succeeds and reports its type. */
++    init(&m);
++    assert(msgrcv(id, &m, 2, 0, IPC_NOWAIT | MSG_NOERROR) == 2);
++    assert(m.mtype == 7);
++    assert(memcmp(m.mtext, "he", 2) == 0);
++
++    /* So does an empty one. */
++    m.mtype = 9;
++    assert(msgsnd(id, &m, 0, 0) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == 0);
++    assert(m.mtype == 9);
++
++    /* Removed queue. */
++    assert(msgctl(id, IPC_RMID, NULL) == 0);
++    init(&m);
++    assert(msgrcv(id, &m, sizeof(m.mtext), 0, IPC_NOWAIT) == -1);
++    assert(errno == EIDRM || errno == EINVAL);
++    assert(m.mtype == MARKER);
++
++    return 0;
++}
+diff --git a/tests/tcg/multiarch/meson.build b/tests/tcg/multiarch/meson.build
+index 150c4d44e2..556f99a20a 100644
+--- a/tests/tcg/multiarch/meson.build
++++ b/tests/tcg/multiarch/meson.build
+@@ -51,6 +51,7 @@ tests += {
+   multiarch/'test-xpage-chain.c': {'cflags': ['-lpthread']},
+   multiarch/'testthread.c': {'cflags': ['-lpthread']},
+   multiarch/'threadcount.c': {'cflags': ['-lpthread']},
++  multiarch/'linux/linux-msgrcv.c': {},
+   multiarch/'vma-pthread.c': {'cflags': ['-lpthread']},
  }
+ 
 -- 
 2.54.0
 
