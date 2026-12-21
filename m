@@ -1,114 +1,96 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48FE606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B120606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:32:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RIW1cKDz;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gPNTEjZT
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M/lWaDUr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfgIG-0007GN-Sm; Mon, 21 Dec 2026 11:31:29 -0500
+	id 1xfgJ4-0007Yb-7R; Mon, 21 Dec 2026 11:32:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xfgHe-0007Bh-Op
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 11:30:52 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xfgHb-0007Oa-Kr
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 11:30:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797870641;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=IHwgpCzT+x4HR7NNZrlVemZzBMYkcDrY+tWCajunQug=;
- b=RIW1cKDzw1HvEWARF5lcP3CeXjY+G493Y0VitTRLK1/p2QeWN1LH52DW3i7G/wmSwfaJ64
- bwmBVHfBo2RqpXUXF+srbgMvY3d8nRMhKSSOhk1lkH2fsQvbm1qeOrbpyEAE63i3DqRK+d
- 3FuQml7fuskIXqVWft06ojSsJT2AUJM=
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-130-XUsHiYCCMqiA6uiFJ53FtQ-1; Mon, 21 Dec 2026 16:30:39 +0000
-X-MC-Unique: XUsHiYCCMqiA6uiFJ53FtQ-1
-X-Mimecast-MFC-AGG-ID: XUsHiYCCMqiA6uiFJ53FtQ_1797870639
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-92135a58c91so118337316d6.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 08:30:39 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dovankhai97@gmail.com>)
+ id 1xfgIr-0007V4-Qz
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 11:32:03 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dovankhai97@gmail.com>)
+ id 1xfgIn-00032N-KP
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 11:32:00 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8e1cd45e26dso3190827b3a.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 08:31:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797870639; x=1798475439; darn=nongnu.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=IHwgpCzT+x4HR7NNZrlVemZzBMYkcDrY+tWCajunQug=;
- b=gPNTEjZT94MD3n1JECKLQaDjhjvXH+7ocv0NJ9pyCwyepB+UOAJJKauNJihMiHshkq
- OfbSoYQnij8Fnk9zzgIHWCcpuZJXmX31uqYzBeJpRFugG/e5l2/lHvWn5+EY9VouzZ7d
- wy9n4blKGzp6aJKYJS8N5aqjhvVlYDNrWeBzg8o0BE70Ojf6C+4aeACRq4ESjOHyk2A+
- FcH8uNZdbts5fq/koik7Y3/Y5fj/bTL1F5xXm48XkL6fNrYXnsoubrTRh9pbwbm9CvT3
- oYMQ+/Xnpa3p4WxxQ0bE9IGQYSb07STHMr0BUMqkReYpLJO6bXYhoQK2yVG6yvKbQedJ
- 4L6g==
+ d=gmail.com; s=20260707; t=1797870714; x=1798475514; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rTRqC31dCWrbyE4HmoE3catg8DcsN8usPHjNbFbpMiQ=;
+ b=M/lWaDUr2SJcmZd0X7Bks5bSawluzq8BwaCN/KHyih5vt5ydpgJLRCIwGbpLV3+uga
+ Vo5J0ONE4tvdWq6zGNXvtpuyqDBkWBLiytpGnGTafq1V2YnovIWKq3xA3SWDaHIO3Bru
+ o5MvPh169UFN+j5trN3m0wNtuxz6e4FvTNy9Q9/RSM+lW2VocPCX2HNJvAn//wP2hFev
+ hrbij7b8uJmqYzCVEl2XqHhPkjkla3bDMxCK32v/Fskcu/OKuK5dJXnNIzfRyjl5cUSJ
+ UPG1JtCMGXLnCouO3c5X9EZqO8m5djk4FL9LU24A3Ea5vSb2lrPzUHUdO9yGZym1iP1M
+ qOpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797870639; x=1798475439;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=IHwgpCzT+x4HR7NNZrlVemZzBMYkcDrY+tWCajunQug=;
- b=bBfF/Bnw/dHfZ7HAJRD9UV4yrB2hnoAtfRrbd+22zhKRVorwsUag3SdROgaPcekrGB
- vE2iPVN58lDQMRqA+SX7eZyMC/T0afbVlN2QLqBuoX0CF04nFfJVHrVMBxaIKCVrXjCM
- WCdnERe5nM006vWBWTGjqLPztxw9BKyEMEVvCsZOZ5dpp8hnl32cPZCMgsSw/bBblfva
- B5j43W5AEgH0ehR4Rie1hSy46gyGXORw0/Aw0XIa6Gvp+aLCaRs+8glkTP4EC47y3Nxy
- +AAXvEzQHuELD3dEyfS8PDZFLmelPTvX6WPtD8gWJ4btsko8a6/Utno3i3uDnzEUX2/R
- KXYA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHguUySMadXve8xiv++LMABM0T1hJ954KnHF1DcuRRvYo6Chg6iCVom0XF0/8Io6RABuVLMgsP484Rk@nongnu.org
-X-Gm-Message-State: AB4q+uEmQ0ezoTecux3yB7BNeD3Q6kQZtBqfZOI7209JXSpDT8ekwDOq
- 2Xhuoas8HYqsuDtqI8DqB0x5sdtDhPgblo9zP0Zh1YZeKKp4s1xOqDs4oOJMkkZdswtolZIRBpl
- b1+oO7L9+Ck8OJhjKOIWg4cmV8E7/NucA4P5H7oahswS7nE/6uMGtIbVautE6fOLa
-X-Gm-Gg: AZFdTZdmeGPTbdvRsCj3KeHVEwl5wlRDkzw11unvR+jifNQxyghC5ClP85t/ZJC6huD
- 5WNJVRkFYz4HjNiVXwAkTElMAsLTnCF3eQqDq9xdeFV86XAnqD0CboN4sboymEKoqPME0zC5ali
- qfDanLqRONgi4B0DHs6on/77H0SYugGoTn68MlodD96yQCbmRhRWy93gub72e97v2oPEE3r5kGV
- H6PMkKvta9COW557MNYtf3xMGRD+9I73nTSl7v9klgHEuxCPHoKvaXGWIakdCf3ZlIoJjFcEfXJ
- 4XLGUbcWz4+kiZZeyxwukEUJSCehIPvNMjpFEC2BKnpcZlbRt9F+4d9HbTvZY+eUDn9KOxi6FgQ
- j9wK6bhC8IYccxr6YMkQv5H5+mZGert2Z9vHxOgmfe3YsiNfx3iytTEo=
-X-Received: by 2002:a05:6214:3197:b0:924:9a11:5e1a with SMTP id
- 6a1803df08f44-9249a115ecbmr24915546d6.5.1797870638860; 
- Mon, 21 Dec 2026 08:30:38 -0800 (PST)
-X-Received: by 2002:a05:622a:40d:b0:536:691f:b7a7 with SMTP id
- d75a77b69052e-5606c4685damr138811621cf.29.1797870627680; 
- Mon, 21 Dec 2026 08:30:27 -0800 (PST)
-Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9247dfd3d7fsm47572176d6.2.2026.12.21.08.30.26
+ d=1e100.net; s=20260707; t=1797870714; x=1798475514;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=rTRqC31dCWrbyE4HmoE3catg8DcsN8usPHjNbFbpMiQ=;
+ b=WIApO42JhMK85Af66ifFwtET+nUZK7g6OkyMuaHv2P3Vt/sfrZYf9JihpRHF+chKu0
+ U17BpYyV5nUWuiSJQOdJkW+T4CKkhJGN0TPBRhFuppDweMAXozKfvAiDT3BXHO/8/EQ1
+ blc3tJrqJvvmZjtymqC5SrE36fQghMlgbVRGVN6OFX2onhOSeY6qWArorHzs6DAEegu7
+ t7ECaWYNVLnCxHAd0aQxtinud+IOSeKTA7ZrelfhJDf/K80DCF3EkB9KYNTXoEpmz9Qv
+ 6ZGVUY93KTK63lQHOgcFtBzzDPbnAmm49gvfyqhRTv5kf3+1xeiaXsbRAuGrOFQx2cSZ
+ Lkjg==
+X-Gm-Message-State: AB4q+uGrvd7iU9QuzEfaJRZ3kWaQ4AbSp6n2vLKphilgorjHRHdHbhGi
+ EzFxj5P76eC4rTkJBzKo1kY5E+A0G/Jm1G/w6wIH7vrAUe8NBeXmM1do5sv3q/5AfcM=
+X-Gm-Gg: AZFdTZeVv628zdAtLKyqz2pzzg8xCh6GRu/nGL4ocEJceB95pGHCkXOIpjRTZEvHj4E
+ eLYVYb7EMPJd0HGE/w+yjWlim2kFzuMVhSKX9Dg1gSb2qydtbg9kwYx9DvTKD853cUfhwXe4QP6
+ oGPc7tiPObEFakTbKUI1GF+v3Lp8m7oXwCELItB4iiaXCZYFcWN+QZuqCVYtYU23Ynha/hAgLi4
+ ooo+TQHx+x6lRgzKQLNHksHZriDAvm4uB0gREcdawCn7QuPuwzoO9hTmH9IrvuqcORSffxyPi9Y
+ lTLcX1h327aHAcmoGceLhgJZPr3OQAZxcvDtGwcQpS8D5uJ+OMwLEKByfy5X/8Bt1xrD0AkCaRu
+ xN++CYd27GhzqbojeutNVaGTHMiXF3m5Wz27BWmrY5AEXkm6Eg8V3H21eYr9xPxU3X5wC9Yh58l
+ abqqIP0Koup5vWdfX+msm59sUhHHNPP3D6UVshTSjd4M+LSGdA5kLmUKt0L8RSibcCSR1SGURjq
+ rPEDZ8Bq8gG71mhoWEacKaXCfTQqJ6R0KmLsbnQBkSyIjkP5GPShtOxvruoZzapeY5114HKhKQw
+ G7mSgALH0ICM60RL7cHxLmOCH/Q4TsvBSLSZ+YLgKfp7VHrIGScZEzBbwQ7Orf6/YzanvQ==
+X-Received: by 2002:a05:6a00:22cc:b0:8c9:4ad:abec with SMTP id
+ d2e1a72fcca58-8f246da3384mr5631671b3a.29.1797870713840; 
+ Mon, 21 Dec 2026 08:31:53 -0800 (PST)
+Received: from ubuntu.tailb4b152.ts.net
+ ([2405:4802:3f:6240:39f0:d9a8:7c25:35e2])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f24626bad5sm6047067b3a.33.2026.12.21.08.31.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 08:30:27 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:30:25 -0500
-From: Peter Xu <peterx@redhat.com>
-To: "Zhijian Li (Fujitsu)" <lizhijian@fujitsu.com>
-Cc: Dmitrii Omelchenko <dmitrii.omelchenko@cloud.ionos.com>,
- "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
- "farosas@suse.de" <farosas@suse.de>,
- "jinpu.wang@cloud.ionos.com" <jinpu.wang@cloud.ionos.com>,
- "yanfei.xu@bytedance.com" <yanfei.xu@bytedance.com>
-Subject: Re: [RFC PATCH RESEND 00/13] migration/rdma: producer/consumer send
- path
-Message-ID: <aylUIeyedL964wh6@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261110150247.193208-1-dmitrii.omelchenko@cloud.ionos.com>
- <b4a682c3-ba7b-4c6e-83d1-a72f49d6168a@fujitsu.com>
+ Mon, 21 Dec 2026 08:31:53 -0800 (PST)
+From: Khai Do <dovankhai97@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: peter.maydell@linaro.org, pbonzini@redhat.com,
+ strahinja.p.jankovic@gmail.com, qemu-arm@nongnu.org,
+ Khai Do <dovankhai97@gmail.com>
+Subject: Re: [PATCH v2 0/8] hw/arm: Add Allwinner H618 SoC and Orange Pi Zero
+ 2W machine
+Date: Mon, 21 Dec 2026 23:31:34 +0700
+Message-ID: <20261221163139.2521315-1-dovankhai97@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261109113545.18561-1-dovankhai97@gmail.com>
+References: <20261109113545.18561-1-dovankhai97@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <b4a682c3-ba7b-4c6e-83d1-a72f49d6168a@fujitsu.com>
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -36
-X-Spam_score: -3.7
-X-Spam_bar: ---
-X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=dovankhai97@gmail.com; helo=mail-pf1-x42a.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -120,79 +102,19 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 11, 2026 at 03:46:45AM +0000, Zhijian Li (Fujitsu) wrote:
-> Dmitrii,
-> 
-> 
-> With the help of GPT-5.6 Luna, I have reviewed this series.
-> 
-> 
-> Overall, this is a well-motivated and useful series.
-> 
-> The producer/consumer split addresses a real limitation in the current RDMA
-> migration path: dirty-page scanning, RDMA posting, registration, and
-> completion polling are currently serialized in the migration thread. Moving
-> QP ownership and CQ processing to a dedicated consumer thread should allow
-> dirty-page scanning and RDMA transmission to overlap.
-> 
-> The wire protocol compatibility is also handled appropriately. In
-> particular, batched registration is capability-negotiated, and the source
-> falls back to one registration request per chunk when communicating with an
-> older destination. The ring barriers preserve ordering for RAM-round flushes,
-> control-channel messages, registration stops, and final cleanup.
-> 
-> I tested the complete series on its declared base. The QEMU build and
-> git diff --check passed, and both existing RDMA precopy tests passed:
-> 
->    /x86_64/migration/precopy/rdma/plain
->    /x86_64/migration/precopy/rdma/plain/ipv6
-> 
-> I also locally exercised injected errors during the migration.
-> The source QEMU remained QMP-responsive after injected migration failures,
-> and the migration failure and cancellation paths completed as expected.
-> 
-> - consumer write failure;
-> - registration failure;
-> - producer backpressure with a full ring;
-> - cancellation while a barrier was delayed;
-> - repeated error/cleanup iterations;
-> - ring and barrier sequence counters crossing UINT_MAX.
-> 
-> The overall design and performance motivation look good to me.
-> 
-> For the whole series
-> 
-> Acked-by: Li Zhijian <lizhijian@fujitsu.com>
-> 
-> However, with the help of GPT-5.6 Luna, I found one concurrency issue in
-> patch 4/13 that should be addressed before the series is merged. Other than
-> that, the series is definitely moving in the right direction.
+Ping?
 
-Thanks for taking a look, Zhijian. Two very high level questions I have.
+Could someone please take a look at this series when you have a chance?
 
-Firstly, RDMA migration is odd fixes only, this one isn't fix and obviously
-not odd either.  I want to understand if we should update this entry at
-some point.
-
-Second question, especially if answer to previous question is yes: what is
-the relationship between this work and multifd?  AFAIU, it solves similar
-problem that multifd solves.  I apologize if my understanding isn't
-accurate; I didn't really read into it.
-
-RDMA migration already splits some code path out of the migration core many
-ways; we kept those hooks only for RDMA.  Are we going to do more in the
-future, so that RDMA forks more things, and QEMU maintains two pieces of
-more things?
+Patchwork: https://patchwork.ozlabs.org/project/qemu-devel/list/?series=532668
 
 Thanks,
-
--- 
-Peter Xu
+Khai Do
 
