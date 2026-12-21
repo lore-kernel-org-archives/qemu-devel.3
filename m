@@ -1,80 +1,82 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9585606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 22:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B79606A330
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 22:11:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=P8TQRQjQ
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=GyY1tOSA
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xflZz-0000fZ-7R; Mon, 21 Dec 2026 17:10:03 -0500
+	id 1xfla5-0000mm-Ok; Mon, 21 Dec 2026 17:10:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xflZx-0000cw-4V
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 17:10:01 -0500
-Received: from mail-yw1-x1129.google.com ([2607:f8b0:4864:20::1129])
+ id 1xfla3-0000ku-V8
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 17:10:07 -0500
+Received: from mail-yw1-x1135.google.com ([2607:f8b0:4864:20::1135])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <asrinivasan@tenstorrent.com>)
- id 1xflZu-0000Fl-C5
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 17:10:00 -0500
-Received: by mail-yw1-x1129.google.com with SMTP id
- 00721157ae682-8b7e7436bbeso1818617b3.2
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 14:09:57 -0800 (PST)
+ id 1xflZz-0000ie-DP
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 17:10:07 -0500
+Received: by mail-yw1-x1135.google.com with SMTP id
+ 00721157ae682-8b8ef564b45so1805337b3.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 14:10:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797890996; x=1798495796; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797891002; x=1798495802; darn=nongnu.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=FKEBYvwPVqoxsDrK/JJfmFbUCWGu0/+DKoHm3rd3GVw=;
- b=P8TQRQjQuHbJBMG61qL2L/0sDFpAT9AbiiSc1egJWd5diM8EFp1YmhE616/nHxZn5K
- VJYr8sXd1mGr3KFvXRbb2GaW7ma2Pjz6G7rWZHydO9+LPS6lhnBfnGepkfJjN59EU3n7
- DIVxwrWlrPk2HqQ1ggeUk4K1PtXtMdAh3nIdlUuoVEAUdo5KRV5ugZrmKTAwDy1j9woD
- lXZH4kcvsCw45AfNMLza4VBY5H9PA//WK6gt5hrhpK7calAV3sVfVMxcvPyPmIbHR7rf
- o8lRZ0RD80Q8SKI1aioESA/p661K4RDI8fzO5UGG3mtplh9ZC6+UFpo8827GD90KreUx
- N+7Q==
+ bh=j1penzz9RjazHeSOReJi5Eh67doNsCIfBGDMt5sK1c4=;
+ b=GyY1tOSAXZiOYxbtVnhAu6zqHtn5rOk7n27O7y2dL5Sq/hRKqmpHVdd5hwPwoaOm7w
+ oFWy0GMiMntpjb4vOZ1f3tyTfoj3DGwUCwyg3emrOLwAXxsZfiFcKUd1TGOp9GZ40/wZ
+ mKsIEdbECXTYWjH1xQwAncdnNYHnFLE5fkSfi2Fi+wOn3llSjnnTz670dqNq6dCAqeEh
+ c0MWgMCrfKSirG9VeGvpfCrF2Kr34sSAkqN/o7OHPPOTRA6mBZffvPYyapI9vOi3ww7j
+ Oy8sJc9rz30wZFoJAF7kx9VKOLoWH2DBsoK/PCdIfed16rqAJcGSS0q713w5+41WXlMS
+ MTZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797890996; x=1798495796;
+ d=1e100.net; s=20260707; t=1797891002; x=1798495802;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=FKEBYvwPVqoxsDrK/JJfmFbUCWGu0/+DKoHm3rd3GVw=;
- b=l0wSAOkRJMO8Ba4d0Y6ZgSeFjMlml3Nl4Y7jyK2Q4n+7P+YLH5ZcsnkYuPChOagOd6
- 8S7+oh/zuZGkfxVVUTCEb759NffALW8m2CaLRnN/FaGmt1hspp5JVAKRUKEibCcfT/el
- oddXZPA4RCsqkvmtZAcoza2XlcAjYhi7KaX+L2fZus2YFrF6kFmVOOcw0Jb/OW5P/Hv0
- dMJjUVA5j/SdcnI+52TOwpuDGOM0sf6O6dKdZBooj1jZntM4Fb4geIPpFXlROa9GRvN1
- S7j9ySmDtiBB6w+vO2kRziRclnk80VclLJqAI+jsrtsW5c85ApqAOtZ9STu/nZFFWJ6E
- Pakg==
-X-Gm-Message-State: AB4q+uHlSb4Uh5KHocRHjXz68JPL3K+yTCgdXDRSPxSAAQ7CxvUKb5pA
- VBg6SYJtZK4dYqtCbNH6LE3svWeijGnfuPCq/jX+y66obQlBGOp4uFCGm8xUVX/00Mw=
-X-Gm-Gg: AZFdTZfkb4daylNiVk8rEHE3ehj1RolInHzyHFQwTh6u3G0iqFi6uHhT8h6vAKp4C93
- EA0FIg8AOjlxykRtVNzE78apZsbuOkSigfXgJmS0WGBZjaY3KS11Cof0hkGF1++Ydoux8nvoz9W
- uW0I3dUN+CN83MffOWILh3dPrgQ35vk6OOj1hOFxSlqC9NtLR3ZcBQ2A/K3g6IhH4YjqbiEeEU4
- KturQe0ZbaPHX4w5cHIKjd9YS1XGke8O75WXRwM6OnrFXZz7/DV/99lzslw052qTjSQal3DU/5r
- mrgRC7uN2QqTtjpFuoyJhAb3V8jALouMvaoGI1WuUs/4e107164b/AivSvbV5eVzlJEn2Va19Bf
- w5oMiaRZW81Pcl1P1/qrdQHcBxvTMH3VQ9KuGVznWb6j28TZzCCme2kxNRXxNvAcX9TvkgMx386
- kiNi91RUovLVRHTjEXvDtdV9R5O9d2DrAzhPGrRyAv6eJINH4b9tqxeFPjfH1C5VCarvFJraTOI
- fKb8uXsv8PSHsbKpVbnETa5G353Rb4RZjT5VA642Ega5aImNHo6Atdk30TR+Rk2GxMlSIKxGug/
- pqTMnBSijoXrVlGvX7x/doc2ryRm2cPQIm0ry4xPBrgKET/1R5DXzy7LB4Uve7euHQZ7S2Ullxg
- 54jnQ+HSx0pLvxsdIi5ucE8B145RySw==
-X-Received: by 2002:a05:690c:6808:b0:8b8:f6eb:4f6d with SMTP id
- 00721157ae682-8b8f6eb51f2mr17588927b3.74.1797890996435; 
- Mon, 21 Dec 2026 14:09:56 -0800 (PST)
+ bh=j1penzz9RjazHeSOReJi5Eh67doNsCIfBGDMt5sK1c4=;
+ b=t7dLDcNgQN8fdmzwVOX0yywSqT7QQHWV37tiH8R2bGvhxOrF18t4iQqSWXux85euTp
+ l8dAtrlnwFP68zQ+311vqkk7ah82Pz6RCP0tpi6hI2eoOHCk6UaYhxv8bxOfa8VilAyi
+ 0Ud0SlxAtqaD/qXqMWLEz0xlrCGxvlTAWTRuRrww76AsOX8dn43CpNnv2kDT0JK/bI42
+ WMYLOrzyryOlgZjD/evSS49M4IwSJA3Xax9Ncmp06Smej9g0lpSgnc8J5o1J9UqAoWA/
+ tGkO4ARYV9ZMj9//q+G+qn/SZqFKBanf9xTyiem8zpVtFEkftHxlP8zMCendyr8Yc8Cu
+ Ki1A==
+X-Gm-Message-State: AB4q+uEZkjz6QdgoOjHmp3AjZwIaCjdFyZwoymXCHLFGKG+oPVfSmNnd
+ B0KWtJVnIiqQWQwa+kRNdvXTdAvi+RpiBMDegZKGFwmyXYvlLwgnfECofDLKq7Rrrd2buFMDCAS
+ eEs4dlkY=
+X-Gm-Gg: AZFdTZc/cpbt2G+12Yekh7fUZllqE4MJj2Mz55hDuBMKcDmwecJ+ba6SgreNA0zQzQf
+ V9kM6NqfybyBxYzM3K1oms77WQp9seZO/jBG851mWb2z6I8EK0eM41IGsPXCf4tJ2777oDRP0VZ
+ 9sN7E74lDIo7LFROvm7lRkzSsxIUv5IezGlQrIRa9sHZDepjQnpqpIsniDW9weJuo6eFDMbG3Gn
+ 04hvw5GQdvtVRLIUbr1IKBqt6vOP8azkS0EyFMuu0G7s2+NjVtgyIpkreEKyMue9stQfy2cqsev
+ KW+eUYxmgOTS1DgskshAYcnQZoKCtbuZgh2IkTvq8fuoP5iquiYlB9gkFFgFxWckXhpYePDEBMA
+ 9BbKdIBCGz5J5iwO4inGT1aMqkInOvtVKUHFnClSfjn6ytTO1LMwwwM/2iqXX2GBF0qNK67GR5g
+ zElIS0Hcr3TodtjIrAlbp//tjpPJMh6fveIGYVdUHaelNm7btd0508TbNffoSEs+oAl1ZZsUDDm
+ NiyhX01tVLWhQsJ4qn6wcaiqJ+ftyBEpy4B3SKlBB0PIHoMJHkBPt5Tz2arNNMBik8v67lgH6EV
+ LXjfpuO2uow9F4z8IattzqHm7pPLw2v7MJ4nW0EsIuL3sI2fy9vh/OdEuee8r+ADes9+4tsQxpX
+ zzLG87dc6TAc/OPZFaNsWDM44shJVRTo=
+X-Received: by 2002:a05:690e:458a:20b0:67d:b3b0:e040 with SMTP id
+ 956f58d0204a3-6820eb1ef94mr19808d50.28.1797891002240; 
+ Mon, 21 Dec 2026 14:10:02 -0800 (PST)
 Received: from [192.168.2.129] ([2600:1700:220:59e0:ab11:99cd:85e4:d8b2])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8f6cbab58sm26919177b3.8.2026.12.21.14.09.55
+ 00721157ae682-8b8f6cbab58sm26919177b3.8.2026.12.21.14.10.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 14:09:56 -0800 (PST)
+ Mon, 21 Dec 2026 14:10:01 -0800 (PST)
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Mon, 21 Dec 2026 16:09:33 -0600
-Subject: [PATCH v3 1/9] target/riscv: Add Spacemit X100 CPU type
+Date: Mon, 21 Dec 2026 16:09:39 -0600
+Subject: [PATCH v3 7/9] hw/riscv/spacemit-k3: SMP support for Spacemit K3
+ machine
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-spacemit_k3-v3-1-aa515cbd887b@oss.tenstorrent.com>
+Message-Id: <20261221-spacemit_k3-v3-7-aa515cbd887b@oss.tenstorrent.com>
 References: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
 In-Reply-To: <20261221-spacemit_k3-v3-0-aa515cbd887b@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
@@ -93,14 +95,14 @@ Cc: Palmer Dabbelt <palmer@dabbelt.com>,
  Junhui Liu <junhui.liu@pigmoral.tech>, 
  =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 X-Mailer: b4 0.15.1
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1129;
- envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1129.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1135;
+ envelope-from=asrinivasan@tenstorrent.com; helo=mail-yw1-x1135.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -112,295 +114,464 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds a CPU definition for the X100 cores present in the Spacemit K3 SoC.
-The CPU definition is based on information from datasheet[1] and Linux
-device tree. The custom CSRs are based on what the Spacemit K3 bootrom,
-U-Boot SPL and OpenSBI write to during the boot process.
+In the Spacemit K3 SoC, a single X100 hart is released at reset and
+executes the bootrom. This HART configures the resetvectors for the
+non-boot harts by writing to registers in the CPU Config Unit. The
+non-boot harts can be released from reset either via an IPI (vendor
+OpenSBI does this) or writing to a register in the Syscon APMU (upstream
+OpenSBI does this).
 
-[1] https://github.com/spacemit-com/docs-chip/tree/main/en/key_stone/k3
+SMP support for the spacemit-k3 machine is implemented in 2 ways:
+writes to specific registers in Syscon APMU can release the non-boot
+harts from reset, and an overlay region is applied over the M-IMSIC to
+intercept IPI writes and release the non-boot harts from reset.
 
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
+The spacemit-k3 machine is updated to support 8 X100 harts. Both
+min_harts and max_harts are set to 8, so the -smp value has no effect.
+The 8 A100 harts are not implemented in this machine.
+
 Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
 Tested-by: Zixin Wang <w1355457260@gmail.com>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 ---
- MAINTAINERS                     |  6 +++
- target/riscv/cpu-qom.h          |  1 +
- target/riscv/cpu.c              | 92 +++++++++++++++++++++++++++++++++++++++++
- target/riscv/cpu_vendorid.h     |  4 ++
- target/riscv/tcg/csr.h          |  3 ++
- target/riscv/tcg/meson.build    |  1 +
- target/riscv/tcg/spacemit_csr.c | 83 +++++++++++++++++++++++++++++++++++++
- 7 files changed, 190 insertions(+)
+ hw/misc/spacemit_k3_syscon.c         | 183 ++++++++++++++++++++++++++++++++++-
+ hw/misc/trace-events                 |   3 +
+ hw/riscv/spacemit_k3.c               |  41 ++++++--
+ include/hw/misc/spacemit_k3_syscon.h |  13 +++
+ 4 files changed, 233 insertions(+), 7 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1a9248e4ed..49e03f9e2e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1863,6 +1863,12 @@ F: hw/*/*sifive*.c
- F: include/hw/*/*sifive*.h
- F: tests/functional/riscv64/test_sifive_u.py
+diff --git a/hw/misc/spacemit_k3_syscon.c b/hw/misc/spacemit_k3_syscon.c
+index 93add0e737..ce2f46c147 100644
+--- a/hw/misc/spacemit_k3_syscon.c
++++ b/hw/misc/spacemit_k3_syscon.c
+@@ -20,6 +20,7 @@
+ #include "crypto/hash.h"
+ #include "hw/core/cpu.h"
+ #include "hw/misc/spacemit_k3_syscon.h"
++#include "target/riscv/cpu.h"
+ #include "trace.h"
  
-+Spacemit Machines
-+M: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-+L: qemu-riscv@nongnu.org
-+S: Supported
-+F: target/riscv/tcg/spacemit_csr.c
-+
- Tenstorrent Machines
- M: Joel Stanley <joel@jms.id.au>
- M: Nicholas Piggin <npiggin@gmail.com>
-diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
-index 61234842e3..d88a56f514 100644
---- a/target/riscv/cpu-qom.h
-+++ b/target/riscv/cpu-qom.h
-@@ -56,6 +56,7 @@
- #define TYPE_RISCV_CPU_THEAD_C908       RISCV_CPU_TYPE_NAME("thead-c908")
- #define TYPE_RISCV_CPU_THEAD_C908V      RISCV_CPU_TYPE_NAME("thead-c908v")
- #define TYPE_RISCV_CPU_VEYRON_V1        RISCV_CPU_TYPE_NAME("veyron-v1")
-+#define TYPE_RISCV_CPU_SPACEMIT_X100    RISCV_CPU_TYPE_NAME("spacemit-x100")
- #define TYPE_RISCV_CPU_TT_ASCALON       RISCV_CPU_TYPE_NAME("tt-ascalon")
- #define TYPE_RISCV_CPU_XIANGSHAN_NANHU  RISCV_CPU_TYPE_NAME("xiangshan-nanhu")
- #define TYPE_RISCV_CPU_XIANGSHAN_KMH    RISCV_CPU_TYPE_NAME("xiangshan-kunminghu")
-diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 15c27f4ce4..fa6cdfc79b 100644
---- a/target/riscv/cpu.c
-+++ b/target/riscv/cpu.c
-@@ -3616,6 +3616,98 @@ static const TypeInfo riscv_cpu_type_infos[] = {
-         .misa_mxl_max = MXL_RV64,
-     ),
+ #define TO_REG(offset) (offset >> 2)
+@@ -27,13 +28,38 @@
+ /* CPU Config register offsets */
+ #define BOOT_PIN_SELECT 0x20
+ #define BOOT_DEV_FLAG_REG 0x110
++#define C0_RVBADDR_LO_ADDR 0x1b0
++#define C0_RVBADDR_HI_ADDR 0x1b4
++#define C1_RVBADDR_LO_ADDR 0x2b0
++#define C1_RVBADDR_HI_ADDR 0x2b4
  
-+    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SPACEMIT_X100, TYPE_RISCV_VENDOR_CPU,
-+        .misa_mxl_max = MXL_RV64,
-+        .misa_ext = RVG | RVB | RVC | RVS | RVU | RVH | RVV,
-+        .priv_spec = PRIV_VERSION_1_13_0,
-+        .vext_spec = VEXT_VERSION_1_00_0,
-+#if !defined(CONFIG_USER_ONLY)
-+        .cfg.pmp_granularity = 1 << 12,
-+        /*
-+         * QEMU doesn't allow setting this yet
-+         * .cfg.pmp_addr_bits = 38,
-+         */
-+        .custom_csrs = spacemit_csr_list,
-+        .num_triggers = 4,
-+        .cfg.ext_sdtrig = true,
-+#endif
-+
-+        /* ISA extensions */
-+        .cfg.mmu = true,
-+        .cfg.vlenb = 256 >> 3,
-+        .cfg.elen = 64,
-+        .cfg.pmp = true,
-+        .cfg.pmp_regions = 16,
-+        .cfg.cbom_blocksize = 64,
-+        .cfg.cbop_blocksize = 64,
-+        .cfg.cboz_blocksize = 64,
-+        .cfg.ext_zic64b = true,
-+        .cfg.ext_zicbom = true,
-+        .cfg.ext_zicbop = true,
-+        .cfg.ext_zicboz = true,
-+        .cfg.ext_zicclsm = true,
-+        .cfg.ext_zicntr = true,
-+        .cfg.ext_zicond = true,
-+        .cfg.ext_zicsr = true,
-+        .cfg.ext_zifencei = true,
-+        .cfg.ext_zihintntl = true,
-+        .cfg.ext_zihintpause = true,
-+        .cfg.ext_zihpm = true,
-+        .cfg.ext_zimop = true,
-+        .cfg.ext_zawrs = true,
-+        .cfg.ext_zfa = true,
-+        .cfg.ext_zfbfmin = true,
-+        .cfg.ext_zfh = true,
-+        .cfg.ext_zfhmin = true,
-+        .cfg.ext_zcb = true,
-+        .cfg.ext_zcmop = true,
-+        .cfg.ext_zba = true,
-+        .cfg.ext_zbb = true,
-+        .cfg.ext_zbc = true,
-+        .cfg.ext_zbs = true,
-+        .cfg.ext_zcd = true,
-+        .cfg.ext_zkt = true,
-+        .cfg.ext_zvbb = true,
-+        .cfg.ext_zvbc = true,
-+        .cfg.ext_zvfbfmin = true,
-+        .cfg.ext_zvfbfwma = true,
-+        .cfg.ext_zvfh = true,
-+        .cfg.ext_zvfhmin = true,
-+        .cfg.ext_zvkb = true,
-+        .cfg.ext_zvkg = true,
-+        .cfg.ext_zvkn = true,
-+        .cfg.ext_zvknc = true,
-+        .cfg.ext_zvkned = true,
-+        .cfg.ext_zvkng = true,
-+        .cfg.ext_zvknha = true,
-+        .cfg.ext_zvknhb = true,
-+        .cfg.ext_zvks = true,
-+        .cfg.ext_zvksc = true,
-+        .cfg.ext_zvksed = true,
-+        .cfg.ext_zvksg = true,
-+        .cfg.ext_zvksh = true,
-+        .cfg.ext_zvkt = true,
-+        .cfg.ext_smaia = true,
-+        .cfg.ext_smcntrpmf = true,
-+        .cfg.ext_smstateen = true,
-+        .cfg.ext_ssaia = true,
-+        .cfg.ext_sscofpmf = true,
-+        .cfg.ext_ssnpm = true,
-+        .cfg.ext_sstc = true,
-+        .cfg.ext_svade = true,
-+        .cfg.ext_svinval = true,
-+        .cfg.ext_svnapot = true,
-+        .cfg.ext_svpbmt = true,
-+
-+        .cfg.mvendorid = SPACEMIT_VENDOR_ID,
-+        .cfg.marchid = SPACEMIT_X100_MARCHID,
-+        .cfg.mimpid = SPACEMIT_X100_MIMPID,
-+
-+        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 16),
-+
-+        .cfg.max_satp_mode = VM_1_10_SV39,
-+    ),
-+
-     DEFINE_RISCV_CPU(TYPE_RISCV_CPU_THEAD_C906, TYPE_RISCV_VENDOR_CPU,
-         .misa_mxl_max = MXL_RV64,
-         .misa_ext = RVG | RVC | RVS | RVU,
-diff --git a/target/riscv/cpu_vendorid.h b/target/riscv/cpu_vendorid.h
-index 751a13aace..885604604d 100644
---- a/target/riscv/cpu_vendorid.h
-+++ b/target/riscv/cpu_vendorid.h
-@@ -10,4 +10,8 @@
+ /* Syscon APMU register offsets */
++#define PMU_AP_CORE0_WAKEUP 0x12c
++#define PMU_AP_CORE1_WAKEUP 0x130
++#define PMU_AP_CORE2_WAKEUP 0x134
++#define PMU_AP_CORE3_WAKEUP 0x138
+ #define APMU_RCPU_CLK_RES_CTRL 0x14c
++#define PMU_AP_CORE4_WAKEUP 0x324
++#define PMU_AP_CORE5_WAKEUP 0x328
++#define PMU_AP_CORE6_WAKEUP 0x32c
++#define PMU_AP_CORE7_WAKEUP 0x330
  
- #define TENSTORRENT_VENDOR_ID   0x7a1
+ /* Syscon MPMU register offsets */
+ #define MPMU_POSR 0x10
  
-+#define SPACEMIT_VENDOR_ID      0x710
-+#define SPACEMIT_X100_MARCHID   0x8000000058000002
-+#define SPACEMIT_X100_MIMPID    0x33d8a600
++#define SPACEMIT_K3_IMSIC_MSTRIDE 0x1000
 +
- #endif /*  TARGET_RISCV_CPU_VENDORID_H */
-diff --git a/target/riscv/tcg/csr.h b/target/riscv/tcg/csr.h
-index 53ba3b4a4d..e2515a9e4c 100644
---- a/target/riscv/tcg/csr.h
-+++ b/target/riscv/tcg/csr.h
-@@ -81,6 +81,9 @@ bool riscv_csr_is_vpu(int csrno);
- void riscv_get_csr_ops(int csrno, riscv_csr_operations *ops);
- void riscv_set_csr_ops(int csrno, const riscv_csr_operations *ops);
- 
-+/* In spacemit_csr.c */
-+extern const RISCVCSR spacemit_csr_list[];
++#define RVBA_LO(cpu_idx) TO_REG((C0_RVBADDR_LO_ADDR + ((cpu_idx >> 2) * 0x100)))
++#define RVBA_HI(cpu_idx) TO_REG((C0_RVBADDR_HI_ADDR + ((cpu_idx >> 2) * 0x100)))
 +
- /* In th_csr.c */
- extern const RISCVCSR th_csr_list[];
- 
-diff --git a/target/riscv/tcg/meson.build b/target/riscv/tcg/meson.build
-index 86805b30cb..3d7fc5fcc7 100644
---- a/target/riscv/tcg/meson.build
-+++ b/target/riscv/tcg/meson.build
-@@ -24,6 +24,7 @@ riscv_system_ss.add(files(
-   'mips_csr.c',
-   'pmp.c',
-   'pmu.c',
-+  'spacemit_csr.c',
-   'th_csr.c',
- ))
- 
-diff --git a/target/riscv/tcg/spacemit_csr.c b/target/riscv/tcg/spacemit_csr.c
-new file mode 100644
-index 0000000000..1813d9f669
---- /dev/null
-+++ b/target/riscv/tcg/spacemit_csr.c
-@@ -0,0 +1,83 @@
-+/*
-+ * Spacemit X100 CSRs
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
-+ * Copyright 2026 Tenstorrent
-+ * Authors: Anirudh Srinivasan
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "cpu.h"
-+#include "cpu_vendorid.h"
-+#include "csr.h"
-+
-+#define CSR_SPACEMIT_TCMCFG   0x5db
-+#define CSR_SPACEMIT_MSETUP   0x7c0
-+#define CSR_SPACEMIT_MHCR     0x7c1
-+#define CSR_SPACEMIT_MHCOR    0x7c2
-+#define CSR_SPACEMIT_PMACFG0  0x7de
-+#define CSR_SPACEMIT_PMAADDR8 0x7e8
-+#define CSR_SPACEMIT_ML2SETUP 0x7f0
-+#define CSR_SPACEMIT_ML2HINT  0x7f7
-+#define CSR_SPACEMIT_MVMD1    0xbf9
-+
-+static RISCVException read_zero(CPURISCVState *env, int csrno,
-+                                target_ulong *val)
++static void spacemit_k3_syscon_apmu_release_hart(CPUState *cs,
++                                               run_on_cpu_data data)
 +{
-+    *val = 0;
-+
-+    return RISCV_EXCP_NONE;
++    cpu_reset(cs);
++    cs->halted = 0;
++    qemu_cpu_kick(cs);
 +}
 +
-+static RISCVException write_none(CPURISCVState *env, int csrno,
-+                                 target_ulong val, uintptr_t ra)
-+{
-+    return RISCV_EXCP_NONE;
-+}
+ static uint64_t spacemit_k3_syscon_mpmu_read(void *opaque, hwaddr offset,
+                                              unsigned size)
+ {
+@@ -86,7 +112,95 @@ static uint64_t spacemit_k3_syscon_apmu_read(void *opaque, hwaddr offset,
+ static void spacemit_k3_syscon_apmu_write(void *opaque, hwaddr offset,
+                                   uint64_t value, unsigned size)
+ {
++    SpacemitK3SysconAPMUState *s = SPACEMIT_K3_SYSCON_APMU_UNIT(opaque);
++    int cpu_idx = -1;
 +
-+static RISCVException any_x100(CPURISCVState *env, int csrno)
-+{
-+    if (env_archcpu(env)->cfg.mimpid != SPACEMIT_X100_MIMPID ||
-+      env_archcpu(env)->cfg.marchid != SPACEMIT_X100_MARCHID) {
-+        return RISCV_EXCP_ILLEGAL_INST;
++    switch (offset) {
++    case PMU_AP_CORE1_WAKEUP:
++    case PMU_AP_CORE2_WAKEUP:
++    case PMU_AP_CORE3_WAKEUP:
++        cpu_idx = (offset - PMU_AP_CORE0_WAKEUP) >> 2;
++        break;
++    case PMU_AP_CORE4_WAKEUP:
++    case PMU_AP_CORE5_WAKEUP:
++    case PMU_AP_CORE6_WAKEUP:
++    case PMU_AP_CORE7_WAKEUP:
++        cpu_idx = 4 + ((offset - PMU_AP_CORE4_WAKEUP) >> 2);
++        break;
++    default:
++      qemu_log_mask(LOG_UNIMP,
++                    "%s: unimplemented write (size %u, offset 0x%" HWADDR_PRIx
++                    ", value 0x%" PRIx64 ")\n",
++                    TYPE_SPACEMIT_K3_SYSCON_APMU_UNIT, size, offset, value);
++      return;
 +    }
 +
-+    return RISCV_EXCP_NONE;
+     trace_spacemit_k3_syscon_apmu_write(offset, size, value);
++
++    /* Release non-boot HART from reset */
++    if (cpu_idx != -1 && !s->released[cpu_idx]) {
++        CPUState *cs = s->cpus[cpu_idx];
++        s->released[cpu_idx] = true;
++
++        trace_spacemit_k3_syscon_apmu_cpu_release(cpu_idx);
++        async_safe_run_on_cpu(cs, spacemit_k3_syscon_apmu_release_hart,
++                              RUN_ON_CPU_NULL);
++    }
 +}
 +
-+static bool test_spacemit_mvendorid(RISCVCPU *cpu)
++static uint64_t spacemit_k3_syscon_apmu_overlay_read(void *opaque,
++                                                     hwaddr offset,
++                                                     unsigned size)
 +{
-+    return cpu->cfg.mvendorid == SPACEMIT_VENDOR_ID;
++    SpacemitK3SysconAPMUState *s = SPACEMIT_K3_SYSCON_APMU_UNIT(opaque);
++    unsigned int hart = offset / SPACEMIT_K3_IMSIC_MSTRIDE;
++    hwaddr page_offset = offset % SPACEMIT_K3_IMSIC_MSTRIDE;
++    uint64_t val = 0UL;
++
++    if (hart >= SPACEMIT_K3_MAX_NUM_HARTS ||
++        s->mimsic_regions[hart] == NULL) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "%s: invalid overlay read (hart %u, offset 0x%"
++                      HWADDR_PRIx ", value 0x%" PRIx64 ")\n",
++                      TYPE_SPACEMIT_K3_SYSCON_APMU_UNIT, hart, offset, val);
++        return 0;
++    }
++
++    memory_region_dispatch_read(s->mimsic_regions[hart], page_offset, &val,
++                                MO_32, MEMTXATTRS_UNSPECIFIED);
++    trace_spacemit_k3_syscon_apmu_overlay_read(hart, offset, val);
++
++    return val;
 +}
 +
-+const RISCVCSR spacemit_csr_list[] = {
-+    { .csrno = CSR_SPACEMIT_TCMCFG,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "tcmcfg", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MSETUP,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "msetup", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MHCR,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mhcr", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MHCOR,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mhcor", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_PMACFG0,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "pmacfg0", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_PMAADDR8,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "pmaaddr8", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_ML2SETUP,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "ml2setup", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_ML2HINT,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "ml2hint", any_x100, read_zero, write_none } },
-+    { .csrno = CSR_SPACEMIT_MVMD1,
-+      .insertion_test = test_spacemit_mvendorid,
-+      .csr_ops = { "mvmd1", any_x100, read_zero, write_none } },
-+    { }
++static void spacemit_k3_syscon_apmu_overlay_write(void *opaque, hwaddr offset,
++                                                  uint64_t value, unsigned size)
++{
++    SpacemitK3SysconAPMUState *s = SPACEMIT_K3_SYSCON_APMU_UNIT(opaque);
++    unsigned int hart = offset / SPACEMIT_K3_IMSIC_MSTRIDE;
++    hwaddr page_offset = offset % SPACEMIT_K3_IMSIC_MSTRIDE;
++
++    if (hart >= SPACEMIT_K3_MAX_NUM_HARTS ||
++        s->mimsic_regions[hart] == NULL) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "%s: invalid overlay write (hart %u, offset 0x%"
++                      HWADDR_PRIx ", value 0x%" PRIx64 ")\n",
++                      TYPE_SPACEMIT_K3_SYSCON_APMU_UNIT, hart, offset, value);
++        return;
++    }
++
++    memory_region_dispatch_write(s->mimsic_regions[hart], page_offset, value,
++                                 MO_32, MEMTXATTRS_UNSPECIFIED);
++    trace_spacemit_k3_syscon_apmu_overlay_write(hart, offset, value);
++
++    if (!s->released[hart]) {
++        CPUState *cs = s->cpus[hart];
++        s->released[hart] = true;
++
++        trace_spacemit_k3_syscon_apmu_cpu_release(hart);
++        async_safe_run_on_cpu(cs, spacemit_k3_syscon_apmu_release_hart,
++                              RUN_ON_CPU_NULL);
++    }
+ }
+ 
+ static uint64_t spacemit_k3_ddrc_read(void *opaque, hwaddr offset,
+@@ -154,10 +268,31 @@ static void spacemit_k3_cpu_config_write(void *opaque, hwaddr offset,
+                                   uint64_t value, unsigned size)
+ {
+     SpacemitK3CPUConfigState *s = SPACEMIT_K3_CPU_CONFIG(opaque);
++    int cluster_idx = -1;
+ 
+     trace_spacemit_k3_cpu_config_write(offset, size, value);
+ 
+     s->regs[TO_REG(offset)] = value;
++
++    switch (offset) {
++    case C0_RVBADDR_LO_ADDR:
++    case C0_RVBADDR_HI_ADDR:
++        cluster_idx = 0;
++        break;
++    case C1_RVBADDR_LO_ADDR:
++    case C1_RVBADDR_HI_ADDR:
++        cluster_idx = 1;
++        break;
++    }
++
++    if (cluster_idx != -1) {
++        for (int cpu_idx = cluster_idx * 4; cpu_idx < cluster_idx * 4 + 4;
++           cpu_idx++) {
++            cpu_set_exception_base(cpu_idx,
++                                   s->regs[RVBA_LO(cpu_idx)] |
++                                   ((uint64_t)s->regs[RVBA_HI(cpu_idx)]) << 32);
++        }
++    }
+ }
+ 
+ static const MemoryRegionOps spacemit_k3_syscon_mpmu_ops = {
+@@ -180,6 +315,16 @@ static const MemoryRegionOps spacemit_k3_syscon_apmu_ops = {
+     },
+ };
+ 
++static const MemoryRegionOps spacemit_k3_syscon_apmu_overlay_ops = {
++    .read = spacemit_k3_syscon_apmu_overlay_read,
++    .write = spacemit_k3_syscon_apmu_overlay_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = {
++        .min_access_size = 4,
++        .max_access_size = 4,
++    },
 +};
++
+ static const MemoryRegionOps spacemit_k3_ddrc_ops = {
+     .read = spacemit_k3_ddrc_read,
+     .write = spacemit_k3_ddrc_write,
+@@ -220,6 +365,11 @@ static void spacemit_k3_syscon_apmu_init(Object *obj)
+                           TYPE_SPACEMIT_K3_SYSCON_APMU_UNIT,
+                           SPACEMIT_K3_SYSCON_APMU_SIZE);
+     sysbus_init_mmio(dev, &s->mmio);
++
++    memory_region_init_io(&s->mimsic_overlay, obj,
++                          &spacemit_k3_syscon_apmu_overlay_ops,
++                          s, "k3.apmu.imsic-overlay",
++                          0x10000);
+ }
+ 
+ static void spacemit_k3_ddrc_init(Object *obj)
+@@ -260,6 +410,34 @@ static void spacemit_k3_ddrc_class_init(ObjectClass *oc,
+     rc->phases.hold = spacemit_k3_ddrc_reset_hold;
+ }
+ 
++static void spacemit_k3_syscon_apmu_reset_hold(Object *obj, ResetType type)
++{
++    SpacemitK3SysconAPMUState *s = SPACEMIT_K3_SYSCON_APMU_UNIT(obj);
++
++    memset(s->released, 0, sizeof(s->released));
++
++    /* Mark boot hart as released from reset */
++    s->released[0] = true;
++}
++
++static const Property spacemit_k3_syscon_apmu_properties[] = {
++    DEFINE_PROP_LINK_ARRAY("cpus", SpacemitK3SysconAPMUState, num_cpus, cpus,
++                           TYPE_CPU),
++    DEFINE_PROP_LINK_ARRAY("mimsic-regions", SpacemitK3SysconAPMUState,
++                              num_imsics, mimsic_regions,
++                              TYPE_MEMORY_REGION),
++};
++
++static void spacemit_k3_syscon_apmu_class_init(ObjectClass *oc,
++                                               const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
++
++    device_class_set_props(dc, spacemit_k3_syscon_apmu_properties);
++    rc->phases.hold = spacemit_k3_syscon_apmu_reset_hold;
++}
++
+ static void spacemit_k3_cpu_config_reset_hold(Object *obj, ResetType type)
+ {
+     SpacemitK3CPUConfigState *s = SPACEMIT_K3_CPU_CONFIG(obj);
+@@ -275,6 +453,8 @@ static void spacemit_k3_cpu_config_reset_hold(Object *obj, ResetType type)
+ static const Property spacemit_k3_cpu_config_properties[] = {
+     DEFINE_PROP_UINT32("boot-mode", SpacemitK3CPUConfigState, boot_mode,
+                        0x10000200),
++    DEFINE_PROP_LINK_ARRAY("cpus", SpacemitK3CPUConfigState, num_cpus, cpus,
++                           TYPE_CPU),
+ };
+ 
+ static void spacemit_k3_cpu_config_class_init(ObjectClass *klass,
+@@ -285,7 +465,7 @@ static void spacemit_k3_cpu_config_class_init(ObjectClass *klass,
+ 
+     device_class_set_props(dc, spacemit_k3_cpu_config_properties);
+     rc->phases.hold = spacemit_k3_cpu_config_reset_hold;
+-}
++};
+ 
+ static const TypeInfo spacemit_k3_syscon_types[] = {
+     {
+@@ -299,6 +479,7 @@ static const TypeInfo spacemit_k3_syscon_types[] = {
+         .parent = TYPE_SYS_BUS_DEVICE,
+         .instance_size = sizeof(SpacemitK3SysconAPMUState),
+         .instance_init = spacemit_k3_syscon_apmu_init,
++        .class_init = spacemit_k3_syscon_apmu_class_init,
+     },
+     {
+         .name = TYPE_SPACEMIT_K3_DDRC,
+diff --git a/hw/misc/trace-events b/hw/misc/trace-events
+index ec7072f309..cc9e2a9293 100644
+--- a/hw/misc/trace-events
++++ b/hw/misc/trace-events
+@@ -478,6 +478,9 @@ tt_atlantis_prcm_write(uint32_t domain, uint64_t offset, uint64_t data) "domain
+ # spacemit_k3_syscon.c
+ spacemit_k3_syscon_apmu_read(uint64_t offset, unsigned size, uint64_t value) "offset 0x%04" PRIx64 " size %u value 0x%08" PRIx64
+ spacemit_k3_syscon_apmu_write(uint64_t offset, unsigned size, uint64_t value) "offset 0x%04" PRIx64 " size %u value 0x%08" PRIx64
++spacemit_k3_syscon_apmu_cpu_release(int cpu) "release cpu %d from reset"
++spacemit_k3_syscon_apmu_overlay_read(int hart, uint64_t offset, uint64_t value) "hart %d offset 0x%04" PRIx64 " value 0x%08" PRIx64
++spacemit_k3_syscon_apmu_overlay_write(int hart, uint64_t offset, uint64_t value) "hart %d offset 0x%04" PRIx64 " value 0x%08" PRIx64
+ spacemit_k3_syscon_mpmu_read(uint64_t offset, unsigned size, uint64_t value) "offset 0x%04" PRIx64 " size %u value 0x%08" PRIx64
+ spacemit_k3_syscon_mpmu_write(uint64_t offset, unsigned size, uint64_t value) "offset 0x%04" PRIx64 " size %u value 0x%08" PRIx64
+ spacemit_k3_cpu_config_read(uint64_t offset, unsigned size, uint64_t value) "offset 0x%04" PRIx64 " size %u value 0x%08" PRIx64
+diff --git a/hw/riscv/spacemit_k3.c b/hw/riscv/spacemit_k3.c
+index a03a45622c..cd383e036a 100644
+--- a/hw/riscv/spacemit_k3.c
++++ b/hw/riscv/spacemit_k3.c
+@@ -38,6 +38,7 @@
+ #include "qemu/cutils.h"
+ 
+ #include "system/qtest.h"
++#include "qobject/qlist.h"
+ 
+ #define SPACEMIT_K3_IRQCHIP_NUM_MSIS       511
+ #define SPACEMIT_K3_IRQCHIP_NUM_SOURCES    512
+@@ -368,6 +369,9 @@ static void spacemit_k3_machine_init(MachineState *machine)
+     DeviceState *dstate;
+     int hart_count = machine->smp.cpus;
+     int i;
++    DeviceState *imsic_m[SPACEMIT_K3_MAX_NUM_HARTS];
++    QList *cpulist = qlist_new();
++    QList *mimsiclist = qlist_new();
+ 
+     /*
+      * Firmware reads DDR model number/size from I2C EEPROM, which isn't
+@@ -401,10 +405,10 @@ static void spacemit_k3_machine_init(MachineState *machine)
+      * so that we get handles to misic memory regions.
+      */
+     for (i = 0; i < hart_count; i++) {
+-        riscv_imsic_create(get_system_memory(),
+-                         s->memmap[SPACEMIT_K3_MIMSIC].base +
+-                             i * SPACEMIT_K3_IMSIC_MSTRIDE,
+-                         i, true, 1, SPACEMIT_K3_IRQCHIP_NUM_MSIS);
++        imsic_m[i] = riscv_imsic_create(get_system_memory(),
++                                      s->memmap[SPACEMIT_K3_MIMSIC].base +
++                                          i * SPACEMIT_K3_IMSIC_MSTRIDE,
++                                      i, true, 1, SPACEMIT_K3_IRQCHIP_NUM_MSIS);
+     }
+ 
+     for (i = 0; i < hart_count; i++) {
+@@ -563,12 +567,20 @@ static void spacemit_k3_machine_init(MachineState *machine)
+                                 s->memmap[SPACEMIT_K3_THERMAL].base,
+                                 s->memmap[SPACEMIT_K3_THERMAL].size);
+ 
++    for (int cpu_idx = 0; cpu_idx < hart_count; cpu_idx++) {
++        qlist_append_link(cpulist, OBJECT(&s->soc.harts[cpu_idx]));
++        qlist_append_link(mimsiclist,
++                          OBJECT(sysbus_mmio_get_region(
++                              SYS_BUS_DEVICE(imsic_m[cpu_idx]), 0)));
++    }
++
+     object_initialize_child(OBJECT(machine), "spacemit-k3.cpu_config",
+                             &s->cpu_config, TYPE_SPACEMIT_K3_CPU_CONFIG);
+     object_property_set_int(OBJECT(&s->cpu_config),
+                                 "boot-mode",
+                                 spacemit_k3_boot_mode_value(s->boot_mode),
+                                 &error_fatal);
++    qdev_prop_set_array(DEVICE(&s->cpu_config), "cpus", qobject_ref(cpulist));
+     sysbus_realize(SYS_BUS_DEVICE(&s->cpu_config), &error_fatal);
+     sysbus_mmio_map(SYS_BUS_DEVICE(&s->cpu_config), 0,
+                     s->memmap[SPACEMIT_K3_CPU_CONFIG_UNIT].base);
+@@ -587,10 +599,19 @@ static void spacemit_k3_machine_init(MachineState *machine)
+ 
+     object_initialize_child(OBJECT(machine), "spacemit-k3.syscon_apmu",
+                             &s->syscon_apmu, TYPE_SPACEMIT_K3_SYSCON_APMU_UNIT);
++    qdev_prop_set_array(DEVICE(&s->syscon_apmu), "cpus", cpulist);
++    qdev_prop_set_array(DEVICE(&s->syscon_apmu), "mimsic-regions",
++                      mimsiclist);
++
+     sysbus_realize(SYS_BUS_DEVICE(&s->syscon_apmu), &error_fatal);
+     sysbus_mmio_map(SYS_BUS_DEVICE(&s->syscon_apmu), 0,
+                     s->memmap[SPACEMIT_K3_SYSCON_APMU].base);
+ 
++    /* Map IMSIC Overlay Region of Syscon APMU over MIMSIC range */
++    memory_region_add_subregion_overlap(
++        get_system_memory(), s->memmap[SPACEMIT_K3_MIMSIC].base,
++        &SPACEMIT_K3_SYSCON_APMU_UNIT(&s->syscon_apmu)->mimsic_overlay, 2);
++
+     object_initialize_child(OBJECT(machine), "spacemit-k3.syscon_mpmu",
+                             &s->syscon_mpmu, TYPE_SPACEMIT_K3_SYSCON_MPMU_UNIT);
+     sysbus_realize(SYS_BUS_DEVICE(&s->syscon_mpmu), &error_fatal);
+@@ -701,6 +722,13 @@ static void spacemit_k3_machine_init(MachineState *machine)
+                    qdev_get_gpio_in(s->irqchip, SPACEMIT_K3_UART0_IRQ), 115200,
+                    serial_hd(0), DEVICE_LITTLE_ENDIAN);
+ 
++    /* Hold all harts but the boot hart in reset */
++    for (int cpu_idx = 1; cpu_idx < hart_count; cpu_idx++) {
++        CPUState *cs = CPU(&s->soc.harts[cpu_idx]);
++        cs->start_powered_off = true;
++        cs->halted = 1;
++    }
++
+     s->machine_done.notify = spacemit_k3_machine_done;
+     qemu_add_machine_init_done_notifier(&s->machine_done);
+ }
+@@ -756,8 +784,9 @@ static void spacemit_k3_machine_class_init(ObjectClass *oc, const void *data)
+ 
+     mc->desc = "Spacemit K3 board";
+     mc->init = spacemit_k3_machine_init;
+-    mc->max_cpus = 1;
+-    mc->default_cpus = 1;
++    mc->min_cpus = SPACEMIT_K3_MAX_NUM_HARTS;
++    mc->max_cpus = SPACEMIT_K3_MAX_NUM_HARTS;
++    mc->default_cpus = SPACEMIT_K3_MAX_NUM_HARTS;
+     mc->default_ram_id = "spacemit-k3.dram";
+     mc->default_ram_size = 16 * GiB;
+     mc->default_cpu_type = TYPE_RISCV_CPU_SPACEMIT_X100;
+diff --git a/include/hw/misc/spacemit_k3_syscon.h b/include/hw/misc/spacemit_k3_syscon.h
+index dafe6a7010..ef6c7d41a7 100644
+--- a/include/hw/misc/spacemit_k3_syscon.h
++++ b/include/hw/misc/spacemit_k3_syscon.h
+@@ -20,6 +20,8 @@
+ #define SPACEMIT_K3_SYSCON_APMU_SIZE 0x400
+ #define SPACEMIT_K3_DDRC_SIZE 0x1000000
+ 
++#define SPACEMIT_K3_MAX_NUM_HARTS 8
++
+ #define TYPE_SPACEMIT_K3_SYSCON_MPMU_UNIT "spacemit-k3-syscon-mpmu"
+ OBJECT_DECLARE_SIMPLE_TYPE(SpacemitK3SysconMPMUState,
+                            SPACEMIT_K3_SYSCON_MPMU_UNIT)
+@@ -46,6 +48,14 @@ struct SpacemitK3SysconAPMUState {
+     /*< public >*/
+ 
+     MemoryRegion mmio;
++
++    MemoryRegion mimsic_overlay;
++    MemoryRegion **mimsic_regions;
++    uint32_t num_imsics;
++
++    CPUState **cpus;
++    uint32_t num_cpus;
++    bool released[SPACEMIT_K3_MAX_NUM_HARTS];
+ };
+ 
+ struct SpacemitK3DDRCState {
+@@ -68,6 +78,9 @@ struct SpacemitK3CPUConfigState {
+     uint32_t regs[SPACEMIT_K3_CPU_CONFIG_SIZE >> 2];
+     uint32_t boot_mode;
+     int selected_boot_dev;
++
++    CPUState **cpus;
++    uint32_t num_cpus;
+ };
+ 
+ #endif /* HW_MISC_SPACEMIT_K3_SYSCON_H */
 
 -- 
 2.43.0
