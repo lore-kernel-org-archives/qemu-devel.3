@@ -1,33 +1,33 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65E5606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:09:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94014606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:10:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=aLXboARa
+	dkim=pass (1024-bit key) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=bMHd/5Tt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfe4W-0001OL-En; Mon, 21 Dec 2026 09:09:08 -0500
+	id 1xfe5M-0001lM-Vc; Mon, 21 Dec 2026 09:10:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfe2b-00015V-64
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:07:09 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfe2u-00017k-S8
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:07:34 -0500
 Received: from msg-1.mailo.com ([213.182.54.11] helo=mailo.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfe2V-0001L7-NK
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:07:03 -0500
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xfe2r-0003we-T8
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:07:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
- t=1797862017; bh=FZpTWdLHGFQb5X8VUKDcUKgkGqUWn/a1498zNiD/uLQ=;
+ t=1797862036; bh=8CeYq18XrSs0hNeL3my8J4aDmCvkslSFwoaIP94Fqak=;
  h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
  References:MIME-Version:Content-Type:Content-Transfer-Encoding;
- b=aLXboARa0UnLRpjn2f1BRr1PVZ3w1505hOUoQ38NcOtUnFRqe0EkcAyge+dmtHK9j
- tsjP6nAyIkAHsU6K3w0GqMj8MF09ue5KNpwXV+8xkE65+bkN7oT0Zz02Epsl8UHuBm
- rEXfmsKtkDVydnb/XjZgvseh/kszYjV46lVHkJ4w=
-Received: by be1-8.in.mailobj.net [192.168.91.18] with ESMTP
+ b=bMHd/5Ttr1ExlN+FC0AgN9yjoWCOk4Rb40nvTdH1sXE+O9xeKBsP7vchkLR4m4M0a
+ v8djAkBNjKDCquPB3G8L2/d9yzaFbQgjKopfffVs1Dr/0CPWUCpCJRAxnZ89a62+4L
+ zMAtR96xacCy8/jlxGIPN9XGovLvG3uqXdAQw6BY=
+Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Mon, 21 Dec 2026 15:06:56 +0100 (CET)
-X-EA-Auth: AVCd/5OP5Gq8tAGspWAmCi3RcDlQ+/0mFMVnV6dU2A1+gMdBpXEfpaLc/8ylAhCtulWfVQiura7r/DlBozTb5mg3osKGk621
+ Mon, 21 Dec 2026 15:07:16 +0100 (CET)
+X-EA-Auth: 5rd0hEO5mnpAqrCoMGd1ezkJngrhLwN/9Q1NFYUvNlBbDjWXbgechNKXf+mytiWsZfAlL7EDPFC9pLbW2sS1H8wDQ12hUEVX
 From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
 To: qemu-devel@nongnu.org
 Cc: Laurent Vivier <lvivier@redhat.com>, Fam Zheng <fam@euphon.net>,
@@ -37,9 +37,10 @@ Cc: Laurent Vivier <lvivier@redhat.com>, Fam Zheng <fam@euphon.net>,
  Jens von Bulow <jens@tnt.co.za>, Helge Deller <deller@gmx.de>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
  =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-Subject: [PATCH v2 3/7] hw/scsi/lsi53c895a: Keep DFIFO in sync with DBC
-Date: Mon, 21 Dec 2026 15:06:34 +0100
-Message-ID: <20261221140639.16586-4-philmd@mailo.com>
+Subject: [PATCH v2 7/7] tests/qtest/lsi53c895a: Test SFBR,
+ STIME1 and ISTAT0.SRST
+Date: Mon, 21 Dec 2026 15:06:38 +0100
+Message-ID: <20261221140639.16586-8-philmd@mailo.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261221140639.16586-1-philmd@mailo.com>
 References: <20261221140639.16586-1-philmd@mailo.com>
@@ -76,74 +77,104 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Craig Lalley <mr_lalley@yahoo.com>
 
-Drivers compute (DFIFO - DBC) & 0x3ff to get the number of bytes
-left in the DMA FIFO, which this model does not have. DFIFO and
-CTEST5[1:0] were only updated after the phase check, so a phase
-mismatch left them stale. Update them on each DBC load and in
-lsi_do_dma().
+Check SFBR readback, STIME1 readback, expiry and cancellation,
+and that ISTAT0.SRST resets the operating registers but keeps
+DCNTL.COM and the PCI configuration.
 
-Fixes: 7d8406be69ce ("PCI SCSI HBA emulation.")
 Reported-by: Jens von Bulow <jens@tnt.co.za>
 Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
-Message-ID: <20261216214817.24679-3-deller@kernel.org>
 [PMD: Split patch, reworded description]
 Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Philippe Mathieu-Daudé <philmd@mailo.com>
 ---
- hw/scsi/lsi53c895a.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ tests/qtest/fuzz-lsi53c895a-test.c | 66 ++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
-diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
-index a61703b34638..dc72e7ab31df 100644
---- a/hw/scsi/lsi53c895a.c
-+++ b/hw/scsi/lsi53c895a.c
-@@ -555,6 +555,19 @@ static void lsi_bad_selection(LSIState *s, uint32_t id)
-     lsi_disconnect(s);
+diff --git a/tests/qtest/fuzz-lsi53c895a-test.c b/tests/qtest/fuzz-lsi53c895a-test.c
+index da44bf7e2be8..a1199cc6fa3a 100644
+--- a/tests/qtest/fuzz-lsi53c895a-test.c
++++ b/tests/qtest/fuzz-lsi53c895a-test.c
+@@ -148,6 +148,69 @@ static void lsi_write_dsp(QTestState *s, uint64_t mmio, uint32_t dsp)
+     qtest_writeb(s, mmio + 0x2f, (dsp >> 24) & 0xff);
  }
  
 +/*
-+ * This model has no DMA FIFO, so keep DFIFO and CTEST5[1:0] equal to the
-+ * low 10 bits of DBC whenever a guest can observe them. Per the LSI53C895A
-+ * Technical Manual (DFIFO 0x20), "(DFIFO - DBC) & 0x3ff" reports residual
-+ * bytes remaining in the DMA FIFO; keeping them synchronized ensures a
-+ * phase-mismatch handler never reads stale bytes from an earlier transfer.
++ * Verify register 0x08 (SFBR) readback, STIME1 general-purpose timer
++ * readback/expiry/cancel (80 MHz 100 us base), and ISTAT0.SRST resetting
++ * operating registers while preserving DCNTL.COM and PCI configuration
++ * space.
 + */
-+static void lsi_sync_dfifo(LSIState *s)
++static void test_lsi_reg_srst_sfbr_stime1(void)
 +{
-+    s->dfifo = s->dbc & 0xff;
-+    s->ctest5 = (s->ctest5 & 0xfc) | ((s->dbc >> 8) & 3);
++    QTestState *s;
++    const uint64_t mmio = 0xff100000;
++
++    s = qtest_init("-M q35 -m 64M -nodefaults "
++                   "-device lsi53c895a,addr=0x1");
++
++    qtest_outl(s, 0xcf8, 0x80000814); /* PCI BAR1 (MMIO) */
++    qtest_outl(s, 0xcfc, mmio);
++    qtest_outl(s, 0xcf8, 0x80000804); /* PCI Command Register */
++    qtest_outw(s, 0xcfc, 0x0007);     /* Enable I/O, Memory, Bus Master */
++
++    /* SFBR (0x08) reads back written value rather than 0x00 */
++    qtest_writeb(s, mmio + 0x08, 0x5a);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x08), ==, 0x5a);
++
++    /*
++     * STIME1 (0x49) stores value and fires SIST1.GEN after the 80 MHz
++     * period elapses: GENSF | GEN=4 -> 800 us * 16 = 12.8 ms (discriminates
++     * from 16.0 ms under the older 40 MHz 125 us base).
++     */
++    qtest_writeb(s, mmio + 0x49, 0x24);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x49), ==, 0x24);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x00);
++    qtest_clock_step(s, 10000000); /* 10 ms: must not have expired yet */
++    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x00);
++    qtest_clock_step(s, 4000000);  /* 14 ms total (< 16 ms): expired */
++    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x02);
++
++    /* Clearing STIME1 disarms timer and reads back 0x00 */
++    qtest_writeb(s, mmio + 0x49, 0x00);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x49), ==, 0x00);
++
++    /* ISTAT0.SRST resets operating registers, keeps DCNTL.COM and PCI BARs */
++    qtest_writeb(s, mmio + 0x38, 0x12); /* DMODE */
++    qtest_writeb(s, mmio + 0x3b, 0x11); /* DCNTL: SSM | COM */
++    qtest_writeb(s, mmio + 0x49, 0x25); /* STIME1: GENSF | GEN=5 -> 25.6 ms */
++    qtest_writeb(s, mmio + 0x14, 0x40); /* ISTAT0.SRST */
++
++    qtest_outl(s, 0xcf8, 0x80000814);
++    g_assert_cmphex(qtest_inl(s, 0xcfc), ==, mmio);
++    qtest_outl(s, 0xcf8, 0x80000804);
++    g_assert_cmphex(qtest_inw(s, 0xcfc) & 0x0007, ==, 0x0007);
++
++    g_assert_cmphex(qtest_readb(s, mmio + 0x14), ==, 0x00);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x38), ==, 0x00);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x3b), ==, 0x01);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x49), ==, 0x00);
++
++    /* SRST stopped gp_timer, so advancing virtual time must not raise GEN */
++    qtest_clock_step(s, 60000000);
++    g_assert_cmphex(qtest_readb(s, mmio + 0x43) & 0x02, ==, 0x00);
++
++    qtest_quit(s);
 +}
 +
- /* Initiate a SCSI layer data transfer.  */
- static void lsi_do_dma(LSIState *s, int out)
- {
-@@ -592,6 +605,7 @@ static void lsi_do_dma(LSIState *s, int out)
-     s->csbc += count;
-     s->dnad += count;
-     s->dbc -= count;
-+    lsi_sync_dfifo(s);
-     if (p->dma_buf == NULL) {
-         p->dma_buf = scsi_req_get_buf(req);
-     }
-@@ -1222,6 +1236,7 @@ again:
-             s->dsp += 4;
-             s->ia = s->dsp - 12;
-         }
-+        lsi_sync_dfifo(s);
-         if ((s->sstat1 & PHASE_MASK) != ((insn >> 24) & 7)) {
-             trace_lsi_execute_script_blockmove_badphase(
-                     scsi_phase_name(s->sstat1),
-@@ -1260,8 +1275,7 @@ again:
-             qemu_log_mask(LOG_UNIMP, "lsi_scsi: Unimplemented phase %s\n",
-                           scsi_phase_name(s->sstat1));
-         }
--        s->dfifo = s->dbc & 0xff;
--        s->ctest5 = (s->ctest5 & 0xfc) | ((s->dbc >> 8) & 3);
-+        lsi_sync_dfifo(s);
-         s->sbc = s->dbc;
-         s->rbc -= s->dbc;
-         s->ua = addr + s->dbc;
+ /*
+  * Verify that Select stops SCRIPTS immediately while SIST1.STO is already
+  * latched (with SIEN1.STO masked), and that SCRIPTS resumes normally once
+@@ -221,6 +284,9 @@ int main(int argc, char **argv)
+     qtest_add_func("fuzz/lsi53c895a/lsi_dma_reentrancy",
+                    test_lsi_dma_reentrancy);
+ 
++    qtest_add_func("fuzz/lsi53c895a/reg_srst_sfbr_stime1",
++                   test_lsi_reg_srst_sfbr_stime1);
++
+     qtest_add_func("fuzz/lsi53c895a/select_latched_sto",
+                    test_lsi_select_latched_sto);
+ 
 -- 
 2.55.0
 
