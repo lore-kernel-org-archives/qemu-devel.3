@@ -1,88 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C3E606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 23:27:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A69606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 23:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=J0pBQgcg
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TD0slF2D
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfmmW-0006op-Mz; Mon, 21 Dec 2026 18:27:04 -0500
+	id 1xfmnA-0006vQ-5a; Mon, 21 Dec 2026 18:27:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfmmT-0006oI-RM
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 18:27:02 -0500
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+ id 1xfmn6-0006uy-Rb
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 18:27:40 -0500
+Received: from mail-dl1-x1232.google.com ([2607:f8b0:4864:20::1232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfmmS-00005b-0T
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 18:27:01 -0500
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-387486ad5abso500467eec.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 15:26:59 -0800 (PST)
+ id 1xfmn4-00067f-UI
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 18:27:40 -0500
+Received: by mail-dl1-x1232.google.com with SMTP id
+ a92af1059eb24-1b5d60183f9so204082c88.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 15:27:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797895618; x=1798500418; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797895657; x=1798500457; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=VdDLk1tbwhY5W8UVc+pHT2MtQ7NSgHQFZDoDqy3eUE4=;
- b=J0pBQgcgXR46KN1rhNvIJLn/abhyItQCdNnoZ+HmGvjr6rJ9ISnXGKOs+nEnDrz2GX
- psU4PCB+apJKljFDDchF+UH6l1JwvnnDcaTyZKnXtY+cF4clFHArj1PKE/xlUP+iHV7D
- JksQ6cqvDiAYeUya8oP4ucaSjaqpIUMOhBfVhVEf2aZctiidEczbwd2Vx1qmDvsrpR/B
- 0XFEykQhUV5g7+s7tseJMLJBI2TCILlJgBJeEVxpAKYk1YXE4oWLX7Ll98oZq0UN3oRZ
- vIHMv+UIQS6guPIT32HeJwIL1KhpElM50ONs5jTmYKt5ru31Hb4KftXiet0oZ8rmOkJK
- +hKw==
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=sCLCD7zjHl21+eeyIM3EBDDatfUkyErKo2ntElh0EzE=;
+ b=TD0slF2D2ORQJZ8hlzRhF/9mMmJy+2wglRzx0PxjPt/C7jJT06gMHOGgOFdgin2u6X
+ 1PtZjIUhEkRvb1iieZ8afLkKQU62CSmI5Pjnwju5E0K4ByX4oqZFbFbb+zSVMJUT9bwj
+ TvHKC436b4XdnjKHHDGk3CRvLPMLakayCp3f8DveBj3Nq7thowWr12y8+JhgCdmd78X6
+ hjnwCyEU1S1TaP73DBTeWldjabAUglGU2d8pwPtaUj0RuIUVDwAhNiDqxgTrefuFijV7
+ 6tGKOr2yWU26e1vUtR5I5PUZSfi98oXDeJ9mPmxufP8b6dabnhqsiej3kMRLxkHlvNig
+ id2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797895618; x=1798500418;
+ d=1e100.net; s=20260707; t=1797895657; x=1798500457;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=VdDLk1tbwhY5W8UVc+pHT2MtQ7NSgHQFZDoDqy3eUE4=;
- b=n25vbf3YV1cNu9WWe7no+UU6eCxQUtvNL++XmCGTn9PU6Ljf+QCDfGnYGTASEjF1hu
- JLDX6Y6ybf8pF4Oy1xI/iCvmaZUV4uAKSg1BfvFS4spTqqvLGRc76GQcXv2eqOsUy/Wy
- Tbvs/9MQh2TCOC4GC6IVXsqRYRBAqD7autV5+xAIKZeTwA0piV1cfT2mFA1xLNASq7Yu
- 7gBdC3kHXFSmGJOtU+2sZgSZEhIXb4umHCnCxtFQ3yLVNdxDiq2xM0GAWMkyae/3ntv5
- rKCVAnGhrJ6FO/gPYYVj76G3+xQ2LnukLyKA8946F6qoD3kxUDxLcqGvnBCdO9HTGfdm
- 3U/w==
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=sCLCD7zjHl21+eeyIM3EBDDatfUkyErKo2ntElh0EzE=;
+ b=qON6oa/d/4qXnauZDcI+ce9tOHhUcXy2HZw26Y/3V9AGIqFPH4eDZZfAi5eGElvXMe
+ i2rA6bJ1QuTS3r1D3MD1Iq6QEFhujFXRp/1QWJHmayzJsTflnwoJcYx8OejxBv+KLdbh
+ H5YxePHSpuRfgU2cFPgMTJ0fkRQhpTTHV2jdz0dndV7XmSEgNxQ5Kej8KyzPJAwjxwWo
+ kqepDDnG4hPFlsMzaveN6iFQ/UuvwEIVn3yV9lSQmzDojnYBIQAwCCy/NMSfsrJ/nhAE
+ IlM/eorU8d26iZGlfhFa3nkqqvO9+H3LKep9NJ/2rfY+YHibFQQJZfAiQRHfMY0Vk/RQ
+ +qdQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGFJL39T5uyHez3Mgz5m7+6KW2bAT1h3ZbNWpDy86Nir1y9PPnAfK57oisrfWiZ8JFEnVBK+zS20V1H@nongnu.org
-X-Gm-Message-State: AB4q+uEdFGOfFNHLvCH12byKuw2t6nrQf3g/4QA7aJxSOh+KtXKzHkvI
- 4YZdkLuR8y1FqzpH1EhtRw+6oGKc6lIL1WLPP0n2yJMPOXp+evn/QRplE23/7VUXuu8=
-X-Gm-Gg: AZFdTZedkL7Aunbo8435WqCxhfQiyCxzF4s4282A7Wl9/xtuxgfpW/MDxS1PQfp8SUL
- 5IaA6THStkXsaL1A/br4E1Opf257x/WJiTxmUb/UK2YrCLNkw1fDPOl4bTw7DBTMjv+OTpphuHZ
- QR6ufmPdaM2o3fCO3NVjjoPSxVIlhZeHcMsO7zufzL6h9+TiAweeATiXNj3PBmqE7dO4k0wqBxS
- YvF3mWTMe2WZAZZHErlPVM7OleiF4HLD4LWRVIaV0E6GzcTuwL8VXloAdeJPu7u4jinO/hNd6+M
- VQeQFC9e8puVfTA7h4k7PSia0yPndLJmYcizyHd9fbOzWR+oV6S31BPfNmmMEqeO3orUuI/HztV
- xw9Xog9tqdg0yDuGpiy7FbyQgQa9Tgjw+6qcod/lfSOSyzPvcLsvloiIcWmf0xTkDzFeJzConf4
- gNg+l9/Fh9AugKi5TKjt+gmBc/bCUjbYCPJKWdhxnWDdvVdlWkBcf3T4QHDL/ulErpw26+Mjh1b
- kTRztvEFm+K3/gOxhyJHrW8k8/G6SxJP9UjmN82yY7kJNRoymN79GMi8cw5spgVlrmBQSN5viRx
- D4tUY/t7vCQfoGBY/+PUWy9/hrwsnBXtfQe7qu+wuQaPpHCsWoCPecbSgtqEyMwrJy/7mw==
-X-Received: by 2002:a05:7300:6917:b0:38a:c571:98e0 with SMTP id
- 5a478bee46e88-38b27877a58mr127509eec.25.1797895618179; 
- Mon, 21 Dec 2026 15:26:58 -0800 (PST)
+ AL+hErGxjW+htvfxp6UAr6MRIZp9Pei+LMw7edvrqAjg9sb8E/iGVUAGs68QPmQNp6US5Rj8h3E04GQVblFE@nongnu.org
+X-Gm-Message-State: AB4q+uFJG6pInlS8y0B3/Jfqu31E0Ieijnssi0l4WxeLCc7/sAWkgBEx
+ 1fOdd8tmr7GmUDBFfffyhpx1nyJ8JXEAqHKkecsRU3m2o9lL55fpstjIDeG03MtmrwE=
+X-Gm-Gg: AZFdTZccF7Vq1/yiFvTLI77kmsv9uTdd6zHonOsA4IIPloUlqcVYq7f/i3WBL21hNZc
+ 9Hy2a33NGOwLdd2gLV3HoYLii6tl/+QPUzrl4S8NJGbYs8wNb66z2XBiCuTSxE1+PJbAYLz8ug7
+ 5nRRgRXZEuTOGD0Q5uzB5GFU2uLj46zbt31DLyW9X9MaKfkRQ8ohhYuBEpYwfK0iImahnEsHzXw
+ KJ2FUNTRXQq3+Kn8Qg4FVQ+ulU7VcPcRbqZgzq/VYzvzOFjttZrTdbshwuCfl90BUMMF4zb2Ig6
+ +GKKSBodDMvr/0yrIjH7sM8ebGO3tcKKx+ofOCTnsdP3r4isX5e+Y11Hp6/3EnMEUlnHWLqcctK
+ YJgqXONEY6nRi8B2cncncUG06+ZZhkIb2afogDVr3GeflJBXmOtrNYMPmvZYQ2UlJZvkuwVCwsO
+ VOsRAvMwea5EdW2m1WtdxsBbAQa+Rn+8BbGg0KIxY9sQj5D8MMm8j60DmvWEo5xvfvYigodTA8x
+ LnaVYpBc3oAd83C24GFTQU5j+JbjequbmHmCOnIrethbRzGN0jqNmCOc7m4W9eih2Hc8CjgSajw
+ MbyXDw/ztXPFf1HyAItl04HPKzLhK+q5qkJJhE+ITGrivekazSlsgE35XUZdh9KJxm0uKQ==
+X-Received: by 2002:a05:701a:694e:20b0:1b5:25e:958d with SMTP id
+ a92af1059eb24-1c9b76f902dmr152244c88.5.1797895656941; 
+ Mon, 21 Dec 2026 15:27:36 -0800 (PST)
 Received: from [192.168.10.140] ([180.233.125.199])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a36374fsm27582727eec.16.2026.12.21.15.26.56
+ a92af1059eb24-1c1601896besm26790139c88.12.2026.12.21.15.27.34
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 15:26:57 -0800 (PST)
-Message-ID: <e95eced7-124f-4354-9bbf-3b37bf771cae@linaro.org>
-Date: Tue, 22 Dec 2026 10:26:53 +1100
+ Mon, 21 Dec 2026 15:27:36 -0800 (PST)
+Message-ID: <4e5ffaf7-efa1-406d-9c1b-a40acb913dc1@linaro.org>
+Date: Tue, 22 Dec 2026 10:27:31 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 0/5] NBD patches for 2026-12-21
-To: Eric Blake <eblake@redhat.com>, qemu-devel@nongnu.org
-References: <20261221190223.3230085-7-eblake@redhat.com>
+Subject: Re: [PATCH 1/1] tests/unit: exclude test-9p-internals from
+ --disable-system builds
+To: Christian Schoenebeck <qemu_oss@crudebyte.com>, qemu-devel@nongnu.org
+Cc: Greg Kurz <groug@kaod.org>, Peter Maydell <peter.maydell@linaro.org>
+References: <E1xebYb-000000007rg-3yHd@kylie.crudebyte.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261221190223.3230085-7-eblake@redhat.com>
+In-Reply-To: <E1xebYb-000000007rg-3yHd@kylie.crudebyte.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132b;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1232;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dl1-x1232.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -101,35 +103,61 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/22/26 06:01, Eric Blake wrote:
-> The following changes since commit efd08ac5564fe63c1ad0a0362dcd3633e6261e0b:
+On 12/19/26 04:10, Christian Schoenebeck wrote:
+> Only build test-9p-internals if system targets were enabled, which fixes
+> the following compiler error:
 > 
->    Merge tag 'pull-tcg-20261221' ofhttps://gitlab.com/rth7680/qemu into staging (2026-12-21 16:01:46 +1100)
+>    Compiling C object tests/unit/test-9p-internals.p/.._.._hw_9pfs_9p.c.o
+>    ...
+>    In file included from ../hw/9pfs/9p.c:35:
+>    ../hw/9pfs/trace.h:1:10: fatal error: trace/trace-hw_9pfs.h: No such file or directory
+>        1 | #include "trace/trace-hw_9pfs.h"
+>          |          ^~~~~~~~~~~~~~~~~~~~~~~
 > 
-> are available in the Git repository at:
+> test-9p-internals are testing specific 9p server-internal functions by
+> calling them directly, and therefore this test suite compiles 9p server's
+> hw/9pfs source files on its own. Those 9p server source files include the
+> auto generated trace/trace-hw_9pfs.h header though, which is not auto
+> generated by this test suite target; only by the 9pfs server target, and
+> the latter only happens for system builds (have_system).
 > 
->    https://gitlab.com/ebblake/qemu.git tags/pull-nbd-2026-12-21
+> So let's just disable these 9p unit tests for --disable-system builds,
+> which is consistent with how it is already done for other unit tests.
 > 
-> for you to fetch changes up to 8ca8640507e7ac8772f14a002c54ea92271fc084:
+> This fixes the following 'build-tools-and-docs-debian' CI job error:
+> https://gitlab.com/qemu-project/qemu/-/jobs/19106408934#L1624
 > 
->    iotests/041: add test for duplicate job-complete with throttled target (2026-12-21 12:40:31 -0600)
-> 
-> ----------------------------------------------------------------
-> NBD patches through 2026-12-21
-> 
-> - Guillaume Vincke - add x-debug-query-nbd-client QMP command
-> - Eric Blake - reject tls-authz without tls-creds
-> - Fiona Ebner - improve iotest 041
+> Fixes: 02ef1ea11190 ("tests/unit: add test-9p-internals.c")
+> Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
+> ---
+>   tests/unit/meson.build | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 
-Applied, thanks.
+Applied directly to master.
 
 r~
+
+> 
+> diff --git a/tests/unit/meson.build b/tests/unit/meson.build
+> index 6e7dd2829a..185765e44f 100644
+> --- a/tests/unit/meson.build
+> +++ b/tests/unit/meson.build
+> @@ -52,7 +52,7 @@ tests = {
+>     'test-envlist': [],
+>   }
+>   
+> -if have_virtfs
+> +if have_virtfs and have_system
+>     tests += {
+>       'test-9p-internals': [files('../../hw/9pfs/9p.c',
+>                                   '../../hw/9pfs/9p-local.c',
+
 
