@@ -1,108 +1,97 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57202606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56242606A31A
 	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tanTRnql
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dPOfNrNn
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xff31-0004Fy-KP; Mon, 21 Dec 2026 10:11:36 -0500
+	id 1xff3B-0004GM-P2; Mon, 21 Dec 2026 10:11:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shubhamach777@gmail.com>)
- id 1xfYEq-0002gG-LC
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 02:55:21 -0500
-Received: from mail-lj1-x236.google.com ([2a00:1450:4864:20::236])
+ (Exim 4.90_1) (envelope-from <iush.wrk@gmail.com>)
+ id 1xfa1F-0001Qy-Er
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 04:49:25 -0500
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <shubhamach777@gmail.com>)
- id 1xfYEo-0007Bf-Nb
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 02:55:20 -0500
-Received: by mail-lj1-x236.google.com with SMTP id
- 38308e7fff4ca-3b0310a1be0so41659981fa.0
- for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 23:55:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797839714; cv=none;
- d=google.com; s=arc-20260327;
- b=RfyPZ+vSBTwyY36pM/b1oyagt5q3BoC2fE5gPbUkXZwgQFrCsPok6O1sw3jEPHOJwv
- gqM4Mb8dEpStrVTRrfu9Hb7YMtlQa3Q9KCNOl26nYfubedNmre2PlE2SoeeAYWa2T/Vf
- nDNNFAx8oiCbg/n6Sf1vS2eAJZxJIgczWb8uUCIANxVBmheS8pWat4DaB2C2/SmSFCb2
- nhok6Qt+QXgiebJHTD+iCcLYSrfy/aqIiTw/pDPkKC7SBv4CkFydoKt8OEDc3sgURMYM
- MBrUxeSAnwuvbn4wX50tYIyPoL2l+uXcrSavt5jRBL/cEThGeERZPTSc69wgJ5Ye4FPR
- dbPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=ehyEJoj0/AcHcs2+MTTThLIrpu8SZGR7UGnL6mVthvo=;
- fh=kaw2L4sHZvDPseqVdaN6Q7uejyTgUs0egLM0FoE7CYs=;
- b=rZtgGJOX6MQXo95u9Zvmsw4qKxkmHqU2YCfsPc9N9JxS1Sc5gg239gfMZzMTaBPtHb
- mHn7TKBUJrAv0dN9quk7ox2FnZlrJgQAWgidWwyg7frLAdOMJA4/wQbCeav9JBJMXzxJ
- U3Ke1q2GrqfiE/RbrGb3U4vBuabBFvJ7SiXFpYFtWALKGlUedgY0gdBY/AxYpNtLQfoA
- qzfbtPy+xXTML3GzYOR0eS41+a4H/l5LkdRtMfGbq7+ayf0MDZOVmKARq1cA/AwT+4B/
- i7+FYqXV7MHTSOA3uDIGFE+J704oaAhH9gktCUVrQQ4TM6UGVG4ODq7UYF6zb3E3hwII
- +t0g==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ (Exim 4.90_1) (envelope-from <iush.wrk@gmail.com>)
+ id 1xfa1D-0007ow-6W
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 04:49:24 -0500
+Received: by mail-dy1-x1335.google.com with SMTP id
+ 5a478bee46e88-38ab585c86aso1129049eec.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 01:49:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797839714; x=1798444514; darn=nongnu.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ehyEJoj0/AcHcs2+MTTThLIrpu8SZGR7UGnL6mVthvo=;
- b=tanTRnqlfeKehdc6yFE1zY8LbrbDEPeU/dmVb/e8vFX/HlkF2q+PDEdwa+KZooB5Qm
- lEiOfW6qANTbyxmOTJ7pWS8tecI2qB4SuIYT+p2ePmCGSVgfQszsELRIvSSP6O8zEbd7
- vTgrhewix79cVxNliPUlJYITTlUXhWRPY7nJQb1vIR0tJeba63Sto9CLCieEzjVhXbdC
- RRT3vdoaoxv5IFVq+fQuu0FGw3KL3jqtpA5aICriq7O6GBad9uriRXN1fi1w+hKprHbA
- Cmt1Qeo3J0yp7PGHTprry/dAMtZ387PpWgtiqO3csylWrln1o4IgmSS4TmuunF/riKnT
- ytrw==
+ d=gmail.com; s=20260707; t=1797846561; x=1798451361; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=oEU7APKEiVmEsAT28xSsU9J/ep0j3HzUAL2NRlxXrmc=;
+ b=dPOfNrNnxosK96Ah4+SzMDh/8SHKDLgzsLTbY1J8l2tDDEAWhYuhZktL6ve0um1kJq
+ ZqgaY5mQ34f+WauZJV1m4EjlmAIxp1jWqUeqsBwNV1rKO7SV5iEITBWScBlmeN54SUsm
+ hLNVKN+v2EzWRl9XOrxVu4t9EZKskyGz5uFDuCYSEooti2Nylnqcd0COyGrT3uNHIGJC
+ gEGCBVPS7WtD2Jipi17zBwdCqUNirYF+1L8fkNPwbxykApNQzY3SO5ONqR1offYBdCGP
+ l59gW2l9eHCzPdp15/ZCZxw4LZTb6OF6LV6hvwDWCUgGvC7fK9VImcpTNNz2I38ZOHnR
+ UmYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797839714; x=1798444514;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=ehyEJoj0/AcHcs2+MTTThLIrpu8SZGR7UGnL6mVthvo=;
- b=nm2ha2Hluo/D5triXkxEtElYDp6An9/y2dqp6lQmug9QzLvX9fOa6Q5otmC+Idmlj8
- /vkxONYZvUOvt0NUclHv6zDEN5sn1BMGEw+0gsKk6ujzDLZJr70R8/YB69wyppTCTxIQ
- +fxDRBQ5A3jVk5FEX7yTS4xax1uftKSoM9UrUI788Gt5o+pr0PO+4CJ0oPqlmo+H7soU
- +4UsafqOgUq9pVajGvgbSpzJTazaX/qHrypu3YN/5FuXkj6H9jFvfdiQtNkTCX3BITu8
- bF4T9a3kTU9vzY0hzq9s7nbelUSCm2xfjy9Rgu9ioFbIdYDfz+QqaH7sKHDgwEKg2TLo
- Q5WA==
-X-Gm-Message-State: AB4q+uGqt31JtxwFYQgh412r2T92g4Dy9D/3OrrWp9pIhPfjnwcdtFYK
- ELJvOD1kPaV7nV0hTnZeygSrDQf8zX/KhNYiDFbXPcZKbzjyL8EK2g3C5O2iOIjnTkiJ3IpICAW
- Vz587p/1lngVsR9V/tYEAJxmAkqpr0WpJgK3lEIM=
-X-Gm-Gg: AZFdTZd2+torwAe+Hp3OcPYUHwefHpsA+9LbHKNfHL10A87zEJuwDezIVRpacRbBa5s
- FKv7+AINd/cm/B+qzq85H83BbgeBOViM8AMVZD7IgdxC9eBzjBbWuIeiwK7twCDMGW8QONasILb
- xJ7sdeLPBIneJY7+VuKUdMyKoNA/60VXFYsEB90qwaXC9clQThFPfKnkJOHEwVaMQPAih1HEMr9
- ZRErBGHkgyjZGY7w3T6nWx4iVECm2iRx9pOYTaKsx43Dr7yG23949bRz4nqFKhsOUmqRXn8Ogqc
- S2llBiNLnVBZoPP+M6lf33XbTYxnEIAnQ1B8zltPOvykz05iHnwJUH31u87NVW4VZXeAz194vxK
- bYGefdpoGNZuAtuPK7L+DRM9n7CTvDWM/PX+ZylPWJgYjurx4FaIDjBLaoFudvsOmB/jGUUV+ee
- mY0AI8xguDHUsa83sF
-X-Received: by 2002:a2e:ac12:0:b0:3b0:205e:f42e with SMTP id
- 38308e7fff4ca-3be72715219mr14941321fa.4.1797839713811; Sun, 20 Dec 2026
- 23:55:13 -0800 (PST)
-Received: from unknown named unknown by gmailapi.google.com with HTTPREST;
- Mon, 21 Dec 2026 02:55:13 -0500
+ d=1e100.net; s=20260707; t=1797846561; x=1798451361;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=oEU7APKEiVmEsAT28xSsU9J/ep0j3HzUAL2NRlxXrmc=;
+ b=YBtbdB+dJI5AbOZauUXhOoihl5ZEkc3gDrc2v201IyN53IyYbVRu15F+JQ5VhHCL9a
+ JojqJeLebQ/KobAz3+hrRqcVATwZXp6BaBFi+YR+hS74VyPQvIX7MhNSi1jqaB/0cxNI
+ Eqli/5wIscmJwgB8K7QGnz2RikaFnNevfNdOOKChaIqP5dG27+TffTLAkZXNJxkOU5ie
+ AXmGhHTT6jFYFk+aPGr++jVAC8sQ+2WKhrZ763dYIhPbMcrl9+Aq+hG1CqYpHYegtrdh
+ f+rNM/wso8ZNauPpNltETa3ASOVLRpS9+3Qo/rFBcIy+QNbJfFRRqI7XdUWT3yfTYRAQ
+ AmCg==
+X-Gm-Message-State: AB4q+uGy6wPSan16mfU2exIgFzcU1O3Es+wsxY+dUBg1NopVoI4fM1BQ
+ eaTKrOb3jrnyvPmxFa9inZKYrc7X7PG6zLaUcbrqadA+ryaISuK+Rde78sqWJg==
+X-Gm-Gg: AZFdTZf6scitRzuBYk84ScdJsj8qMYZ/6fEOpUwPpTgBpQzqFbLYvExmvhQEjKOxRuG
+ M3uGO5T//SbvdPPrIsi7PgXVXCUJx13mHZTgLmQ8GjWd82qVknc8Ou2K2k9dpITgMrByOc6oal8
+ MKeadyUntSsFoqKCfDRJeOLFlyjTUd7zHSyBn0Yzz7Yy3kc0m+KC0HSPnNVdm95vaP3ECISIOVt
+ xeZ+PF6zO49GXGPytHmCsih9iNIoSKePVehoVdS9mHlbs8rE3kNBhidI5d9elaBQzDbcrT/mx0e
+ Q8suIaXFEdzIesBydNfK1aEyO7Ryp3MIQaZWBcQ8ATCcq4fFhEGq32OAydc7D1KKsPw2P2Hd7d6
+ tUJTBqX/evAZclOuVSm+USxhooSFQ8SbpnHsFkS6I7kzfBwDYCi5sPUXHgWdqPVIYPsA2bfGxWI
+ Me3W4lja3u2W2TYcBFSbX5JEoIUZ0kjjas/oibGVlzi89YwZX8x5TrNkNV234EzQdevE9lK0MhA
+ D4wVoB1pZA9yFbrCye1uP+UOQWSEypFl40cemMU9oOE7Giv0IgPcxtSt7gDCf3kzzuQ0YdlsIsS
+ JE51Cur490QrpQXHfYirgvq20jgnj/XPapwSxnOfApSB9+tZlY1mYnb99WtEdWKf2OUyHDuXiOO
+ wlz91xBI4ibmA2+MfLXn5fca8/13KlzQPlQUwu1EeQd6EJ010aq7Q2aN/jFRbtHekpbdx8g==
+X-Received: by 2002:a05:7300:50a:b0:379:f7aa:1013 with SMTP id
+ 5a478bee46e88-38a9a36253dmr9572423eec.15.1797846561588; 
+ Mon, 21 Dec 2026 01:49:21 -0800 (PST)
+Received: from t14.dsi.edu.net ([14.99.167.142])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a9a338226sm23279855eec.14.2026.12.21.01.49.17
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 01:49:21 -0800 (PST)
+From: ahhyoushh <iush.wrk@gmail.com>
+To: qemu-devel@nongnu.org
+Cc: mark.cave-ayland@ilande.co.uk, atar4qemu@gmail.com, pbonzini@redhat.com,
+ marcandre.lureau@redhat.com, berrange@redhat.com,
+ pierrick.bouvier@oss.qualcomm.com, alex.bennee@linaro.org,
+ ahhyoushh <iush.wrk@gmail.com>
+Subject: [PATCH 1/2] target/sparc: Fix directed rounding in FNADD and FNHADD
+Date: Mon, 21 Dec 2026 15:18:15 +0530
+Message-ID: <20261221094816.2005534-2-iush.wrk@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221094816.2005534-1-iush.wrk@gmail.com>
+References: <20261221094816.2005534-1-iush.wrk@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: M Shubham Achary <shubhamach777@gmail.com>
-Date: Mon, 21 Dec 2026 02:55:13 -0500
-X-Gm-Features: Aa3M54qmESwoDte0-14OPzZ9qHnzvFLX-Eo5autzNtP1JDyRHtV_MR5ZAiwtzY0
-Message-ID: <CAKL1OXx+6OzrR8x7L6whfULT+BPR2zOAyzZt_EG7oFagfo41Mw@mail.gmail.com>
-Subject: [Intro] Prospective GSoC 2027 contributor - C/ARM/qtest baseline &
- starter tasks
-To: qemu-devel@nongnu.org
-Cc: stefanha@redhat.com
-Content-Type: multipart/alternative; boundary="0000000000008141c00663202df3"
-Received-SPF: pass client-ip=2a00:1450:4864:20::236;
- envelope-from=shubhamach777@gmail.com; helo=mail-lj1-x236.google.com
-X-Spam_score_int: 21
-X-Spam_score: 2.1
-X-Spam_bar: ++
-X-Spam_report: (2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- URI_FIREBASEAPP=2.996 autolearn=no autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1335;
+ envelope-from=iush.wrk@gmail.com; helo=mail-dy1-x1335.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 21 Dec 2026 10:11:32 -0500
+X-Mailman-Approved-At: Mon, 21 Dec 2026 10:11:31 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,91 +102,122 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	URI_FIREBASEAPP autolearn=no autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000008141c00663202df3
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+FNADD negates the result after addition and rounding. FNHADD
+exhibits the same behaviour following a change to SoftFloat's
+float_muladd_negate_result semantics.
 
-Hi QEMU team,
+Negate both operands before addition in FNADD, preserving NaN
+propagation. For FNHADD, negate the product and addend before
+the final rounding step.
 
-I'm M Shubham Achary, a pre-final-year B.Tech CSE (Embedded System Design)
-student at Centurion University of Technology and Management, Bhubaneswar,
-India (with a prior Diploma in Electronics & Telecommunication). My
-background
-is primarily in C, Embedded C, Linux, and hardware/simulation bring-up
-(including ARM, ESP32, Raspberry Pi 4, and building an RTEMS 7 SPARC
-toolchain and running samples on SIS).
+This follows section 8.5.2, Table 8-3 of the Oracle SPARC
+Architecture 2015 specification:
+https://www.oracle.com/technetwork/server-storage/sun-sparc-enterprise/documentation/sparc-architecture-2015-2868130.pdf#page=412
 
-I've been preparing ahead of GSoC 2027 using the 2026 ideas list as a
-baseline, focusing on C-based device emulation and testing rather than Rust=
-.
-I've built QEMU locally from source (commit v11.2.0-181-ge3245deb0d on
-Linux) and verified the test suites:
+The issue was discovered when i was testing SPARC instruction in Rizin:
+https://github.com/rizinorg/rizin/pull/7507
 
-- qtest-x86_64: 71 passed, 0 failed, 1 skipped
-- qtest-arm: 47 passed, 0 failed, 2 skipped (aspeed-acry-test and
-aspeed-sbc-test skipped with 0 subtests executed)
+Fixes: 3d50b7287e3c ("target/sparc: Implement FHADD, FHSUB, FNHADD, FNADD, FNMUL")
+Fixes: abbeb42c1762 ("fpu: Process float_muladd_negate_result after rounding")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5232
 
-Next, I'm looking for a small C-based BiteSizedTasks issue=E2=80=94ideally =
-in
-hw/arm/, hw/scsi/, or tests/qtest/=E2=80=94to reproduce locally and submit =
-my
-first patch. If anyone has a recommended starter task or relevant mailing
-list thread to read before the 2027 ideas list is published, I'd appreciate
-the pointer.
+Signed-off-by: ahhyoushh <iush.wrk@gmail.com>
+---
+ target/sparc/fop_helper.c | 28 ++++++++++++++++++----------
+ target/sparc/translate.c  |  6 +++---
+ 2 files changed, 21 insertions(+), 13 deletions(-)
 
-(For transparency, I am also contributing to RTEMS while preparing for
-GSoC 2027.)
+diff --git a/target/sparc/fop_helper.c b/target/sparc/fop_helper.c
+index 90aa93f2..f2e54da0 100644
+--- a/target/sparc/fop_helper.c
++++ b/target/sparc/fop_helper.c
+@@ -360,15 +360,19 @@ float64 HELPER(fmaddd)(CPUSPARCState *env, float64 s1,
+ 
+ float32 HELPER(fnadds)(CPUSPARCState *env, float32 src1, float32 src2)
+ {
+-    float32 ret = float32_add(src1, src2, &env->fp_status);
++    float32 ret;
+ 
+     /*
+-     * NaN inputs or result do not get a sign change.
+-     * Nor, apparently, does zero: on hardware, -(x + -x) yields +0.
++     * Negate both operands before addition so rounding uses the final
++     * result sign. Preserve NaN operands for normal propagation.
++     * Exact cancellation produces +0, except when rounding toward
++     * negative infinity.
+      */
+-    if (!float32_is_any_nan(ret) && !float32_is_zero(ret)) {
+-        ret = float32_chs(ret);
++    if (!float32_is_any_nan(src1) && !float32_is_any_nan(src2)) {
++        src1 = float32_chs(src1);
++        src2 = float32_chs(src2);
+     }
++    ret = float32_add(src1, src2, &env->fp_status);
+     check_ieee_exceptions(env, GETPC());
+     return ret;
+ }
+@@ -387,15 +391,19 @@ float32 HELPER(fnmuls)(CPUSPARCState *env, float32 src1, float32 src2)
+ 
+ float64 HELPER(fnaddd)(CPUSPARCState *env, float64 src1, float64 src2)
+ {
+-    float64 ret = float64_add(src1, src2, &env->fp_status);
++    float64 ret;
+ 
+     /*
+-     * NaN inputs or result do not get a sign change.
+-     * Nor, apparently, does zero: on hardware, -(x + -x) yields +0.
++     * Negate both operands before addition so rounding uses the final
++     * result sign. Preserve NaN operands for normal propagation.
++     * Exact cancellation produces +0, except when rounding toward
++     * negative infinity.
+      */
+-    if (!float64_is_any_nan(ret) && !float64_is_zero(ret)) {
+-        ret = float64_chs(ret);
++    if (!float64_is_any_nan(src1) && !float64_is_any_nan(src2)) {
++        src1 = float64_chs(src1);
++        src2 = float64_chs(src2);
+     }
++    ret = float64_add(src1, src2, &env->fp_status);
+     check_ieee_exceptions(env, GETPC());
+     return ret;
+ }
+diff --git a/target/sparc/translate.c b/target/sparc/translate.c
+index 416625c6..a5ac8822 100644
+--- a/target/sparc/translate.c
++++ b/target/sparc/translate.c
+@@ -1460,12 +1460,12 @@ static void gen_op_fhsubd(TCGv_i64 d, TCGv_i64 s1, TCGv_i64 s2)
+     gen_helper_fmaddd(d, tcg_env, fone, s1, s2, mone, op);
+ }
+ 
+-/* Use muladd to compute -((1 * src1) + src2 / 2) with one rounding. */
++/* Use muladd to compute -((1 * src1) + src2) / 2 with one rounding. */
+ static void gen_op_fnhadds(TCGv_i32 d, TCGv_i32 s1, TCGv_i32 s2)
+ {
+     TCGv_i32 fone = tcg_constant_i32(float32_one);
+     TCGv_i32 mone = tcg_constant_i32(-1);
+-    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_result);
++    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_product | float_muladd_negate_c);
+     gen_helper_fmadds(d, tcg_env, fone, s1, s2, mone, op);
+ }
+ 
+@@ -1473,7 +1473,7 @@ static void gen_op_fnhaddd(TCGv_i64 d, TCGv_i64 s1, TCGv_i64 s2)
+ {
+     TCGv_i64 fone = tcg_constant_i64(float64_one);
+     TCGv_i32 mone = tcg_constant_i32(-1);
+-    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_result);
++    TCGv_i32 op = tcg_constant_i32(float_muladd_negate_product | float_muladd_negate_c);
+     gen_helper_fmaddd(d, tcg_env, fone, s1, s2, mone, op);
+ }
+ 
+-- 
+2.56.1
 
-GitHub:
-https://www.google.com/url?q=3Dhttps://github.com/shubhamachary56821&source=
-=3Dgmail&ust=3D1797926113119000&sa=3DE
-Notes/Log:
-https://www.google.com/url?q=3Dhttps://shubhamcodesincoolway.web.app/blog.h=
-tml&source=3Dgmail&ust=3D1797926113119000&sa=3DE
-
-Thanks,
-Shubham Achary
-
---0000000000008141c00663202df3
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<html><body><div dir=3D"auto">Hi QEMU team,<br><br>I&#39;m M Shubham Achary=
-, a pre-final-year B.Tech CSE (Embedded System Design)<br>student at Centur=
-ion University of Technology and Management, Bhubaneswar,<br>India (with a =
-prior Diploma in Electronics &amp; Telecommunication). My background<br>is =
-primarily in C, Embedded C, Linux, and hardware/simulation bring-up<br>(inc=
-luding ARM, ESP32, Raspberry Pi 4, and building an RTEMS 7 SPARC<br>toolcha=
-in and running samples on SIS).<br><br>I&#39;ve been preparing ahead of GSo=
-C 2027 using the 2026 ideas list as a<br>baseline, focusing on C-based devi=
-ce emulation and testing rather than Rust.<br>I&#39;ve built QEMU locally f=
-rom source (commit v11.2.0-181-ge3245deb0d on<br>Linux) and verified the te=
-st suites:<br><br>  - qtest-x86_64: 71 passed, 0 failed, 1 skipped<br>  - q=
-test-arm:    47 passed, 0 failed, 2 skipped (aspeed-acry-test and<br>      =
-            aspeed-sbc-test skipped with 0 subtests executed)<br><br>Next, =
-I&#39;m looking for a small C-based BiteSizedTasks issue=E2=80=94ideally in=
-<br>hw/arm/, hw/scsi/, or tests/qtest/=E2=80=94to reproduce locally and sub=
-mit my<br>first patch. If anyone has a recommended starter task or relevant=
- mailing<br>list thread to read before the 2027 ideas list is published, I&=
-#39;d appreciate<br>the pointer.<br><br>(For transparency, I am also contri=
-buting to RTEMS while preparing for<br>GSoC 2027.)<br><br>GitHub: <a href=
-=3D"https://www.google.com/url?q=3Dhttps://github.com/shubhamachary56821&am=
-p;source=3Dgmail&amp;ust=3D1797926113119000&amp;sa=3DE">https://www.google.=
-com/url?q=3Dhttps://github.com/shubhamachary56821&amp;source=3Dgmail&amp;us=
-t=3D1797926113119000&amp;sa=3DE</a><br>Notes/Log: <a href=3D"https://www.go=
-ogle.com/url?q=3Dhttps://shubhamcodesincoolway.web.app/blog.html&amp;source=
-=3Dgmail&amp;ust=3D1797926113119000&amp;sa=3DE">https://www.google.com/url?=
-q=3Dhttps://shubhamcodesincoolway.web.app/blog.html&amp;source=3Dgmail&amp;=
-ust=3D1797926113119000&amp;sa=3DE</a><br><br>Thanks,<br>Shubham Achary</div=
-></body></html>
-
---0000000000008141c00663202df3--
 
