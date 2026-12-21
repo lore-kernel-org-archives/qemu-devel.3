@@ -1,145 +1,72 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8E16151E30
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CC0608FD15
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g8BEIlo+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dyBQnhY3
+	dkim=pass (2048-bit key, unprotected) header.d=eik.bme.hu header.i=@eik.bme.hu header.a=rsa-sha256 header.s=eik.bme.hu header.b=MkIPRUW1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfhMk-00012s-CG; Mon, 21 Dec 2026 12:40:06 -0500
+	id 1xfhX0-00041p-4u; Mon, 21 Dec 2026 12:50:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xfhMh-00012i-W6
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 12:40:04 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xfhWa-0003yb-Le; Mon, 21 Dec 2026 12:50:22 -0500
+Received: from zero.eik.bme.hu ([2001:738:2001:2001::2001])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jonathan.cameron@oss.qualcomm.com>)
- id 1xfhMf-0006wR-PU
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 12:40:03 -0500
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLFQMTt3775779
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:39:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- wVkpaq6vs/sSUiR8fMPiT3d/TtlWQJoEIXsXW4tjERg=; b=g8BEIlo+tJaIZHpK
- sQ53v7syAAPp+MiXyWytSGGyY1VBP9vYj1V9X1nbgH90TsO8vxFrjSp6ecd8No7W
- AooSBKofzIAGGxMdphMuskR8Xt3Dd6RcRJk4iYRWuJ6QbLVKlNqA2NU7AMfMh57r
- N48X28qxeyubF81x5usZHKwl6RnnkMRLn1+v/txCLRTn0eEs/dbvzge5nJEWu5mw
- SiHW7HTmGEdHaH1tiACi5/E8zMmtNtODbCsJmBI19T29wrlAlKCmdMEpnTM/jo1f
- twPQQoyCqhQNdoD23xInM+YQbsgOlX736czKAxM4nR/cI0yswtcvBUG6GuWdR8nu
- 9cNihg==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq64s0nfv-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:39:58 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id
- a92af1059eb24-1b6202bd000so9704199c88.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 09:39:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797874797; x=1798479597; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:organization
- :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=wVkpaq6vs/sSUiR8fMPiT3d/TtlWQJoEIXsXW4tjERg=;
- b=dyBQnhY3vd/Pe0HAYL+TWTUgJD2jvoTN8ZMDx1izwy35h6hpdY2lVarMjJcwwB4tc1
- X2jDx23JGR2kdodvUT7aHehaopEzeJqazKr/5zR2zx8FjWB/0CkOQLLPmRrVoC7kVFk9
- wr5XNObKOqKSbSKVdXiBeuwjghZp2NkX73sqJDxOtJ8D00c3y/HDsp/pHO6cFiS0SS9I
- lg+aWPv2Kks69YgxMkf7H3lyqaL3uDgyt1gkLdhI+ynadqAF8cjuPtXNMxTt0q99nQpG
- BA7IdPGLIwsHTx6uU9kzgkeTThOyqv9/u7xmOQwNpoqE11p69NpFvICtuDpoArz1UbkG
- KCOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797874797; x=1798479597;
- h=content-transfer-encoding:content-type:mime-version:organization
- :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=wVkpaq6vs/sSUiR8fMPiT3d/TtlWQJoEIXsXW4tjERg=;
- b=pJkZNzyfaGrBojoIeI/5miRAEyt+eLJAL/b4jA+uEY1+Hg+onRyeT2KEoY8BjVJKHk
- Ge+5PO01+8X+Qk5BCGdgmTo5zuHmSGPDvgAjnoeejJ7CHpv7Wrw/WlETVc7uvPQVYi/y
- n98QWNfS6kMJQAU+/QRPjdkThvnARyYYyEorimDVcPD7AHpcszwI1kdrKpUqv6hxuh7J
- jJC19bnv2C9csvktlZ3sKjtJ6ryqCnD0oaK4lvhNJ5ScjHDvHNOj8iz02jeEl+gyNLtT
- RtPQo5dhHcI68jtXi1lqJ5WQfHRYtovHDaeDkrk8t8KsMwqbBmeAr3XSu2hF2b8L9dnp
- wLSw==
-X-Gm-Message-State: AB4q+uEWHJY+9URNXPWuYuEIcKC30MVvRsOuZ/5ilpCx1sTRig2Gk5GO
- yH8IOLlZY5CeBiCs3YP8RZe2kx2tOS6padMF6PUQBVi7Um+l3818BykigcAggyAWPCXMEJJCj5S
- poD1xP4kPtIuzIuPzI+4TDix4Dpv02MGmXN5cxNRNJt8dTQqOznzh4Wu2Yw==
-X-Gm-Gg: AZFdTZf/cpT/Db7OAAoyB9A1YE2LnAQNLwF9ziCZInY8L3r+7gfvx3qsDdY8gJk8dbs
- hVkhxmje/VcnnKGor+k4s7fUWWzaNfS2Vdh8jf8O4jAQuvvsVoJcJp4VtR08zXAHuP5YQVHmGhY
- gBbOm8YadJbpAgPGXr6ygux733vR5vd8MgzdzdgXUIIHE4ZU2H1H6azx8fHqP4kWD60phmH6uE0
- OUsazVAeKEoZrr86q9pnXU/4iDRc9fIJwOOfqBdS+5+k0gb3brt97OPeESM0IWEVVI1hfCKPSnB
- Z0X08CS8ka5BxJjCcamaL/Wr739qZw6UjhfaXyT3H8+bFkCSOr1AAgwrInvDj728DTu938Y1eFK
- Qj0kGH/dskoMZB7XzLEwq4DfMhobO1UhL3DcDSnZNUyECdfJ/+xker1iYWq/W2F/TdK98Ps5tn+
- zoJMxNEHjo1SM=
-X-Received: by 2002:a05:7022:b156:10b0:1b7:89dd:56fb with SMTP id
- a92af1059eb24-1c14fd130d8mr7595814c88.26.1797874797284; 
- Mon, 21 Dec 2026 09:39:57 -0800 (PST)
-X-Received: by 2002:a05:7022:b156:10b0:1b7:89dd:56fb with SMTP id
- a92af1059eb24-1c14fd130d8mr7595780c88.26.1797874796693; 
- Mon, 21 Dec 2026 09:39:56 -0800 (PST)
-Received: from localhost ([84.67.163.104]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f8c8a84sm30663933c88.11.2026.12.21.09.39.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 09:39:56 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:39:49 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Kevin Huang <kevinhuan@nvidia.com>
-Cc: qemu-devel@nongnu.org, jic23@kernel.org, junjie.cao@linux.dev,
- anisa.su@samsung.com, linux-cxl@vger.kernel.org, farosas@suse.de,
- lvivier@redhat.com, pbonzini@redhat.com
-Subject: Re: [PATCH 1/2] hw/cxl: Handle DWORD writes to the mailbox Command
- Register
-Message-ID: <20261221093949.00004247@oss.qualcomm.com>
-In-Reply-To: <20261210120940.89231-2-kevinhuan@nvidia.com>
-References: <20261210120940.89231-1-kevinhuan@nvidia.com>
- <20261210120940.89231-2-kevinhuan@nvidia.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+ (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
+ id 1xfhWW-0007NL-7I; Mon, 21 Dec 2026 12:50:14 -0500
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id B7D6F60C09B;
+ Mon, 21 Dec 2026 18:50:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eik.bme.hu;
+ s=eik.bme.hu; t=1797875406;
+ bh=g6+VaO8ByWeqsm6IIh8GNHYU8ynmD+DK8+EjVYFabZA=;
+ h=Date:From:To:cc:Subject:In-Reply-To:References;
+ b=MkIPRUW1pWYu5uRxvtze4U1lAuADb3esMqc8onJLlCOqlas38QOHxA18XUavwQPlS
+ qVKVOZXHLtY55ca8j+IN04CVomIEWW1S/wA0b70/A0FLkpJ/hjUTUbKYqGROMvBjvr
+ gIFjfE66tXNecnglUI/yyXRH80Iv+7fHs3DP5JmfnqflQy9Vr9hC/YKS+ZokEUZrHM
+ DNiAa7ApfQpIBU9PV4zjTI6gsLE/6QE0froaAq5FjpTWGwnCloQy0crVR/ZM5d5F1O
+ g/PEloOCqRVgF8GMQzjPyN4atGIcNjM2Qz38c5m6mW8lOttN4uRDl69wzYqdemuVh7
+ Uys+tA/q6+DJw==
+X-Virus-Scanned: amavis at eik.bme.hu
+Received: from zero.eik.bme.hu ([127.0.0.1])
+ by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
+ id 5EHs08FyrevT; Mon, 21 Dec 2026 18:50:04 +0100 (CET)
+Received: by zero.eik.bme.hu (Postfix, from userid 432)
+ id A838060C099; Mon, 21 Dec 2026 18:50:04 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+ by zero.eik.bme.hu (Postfix) with ESMTP id A6969139C0A;
+ Mon, 21 Dec 2026 18:50:04 +0100 (CET)
+Date: Mon, 21 Dec 2026 18:50:04 +0100 (CET)
+From: BALATON Zoltan <balaton@eik.bme.hu>
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+cc: qemu-ppc@nongnu.org, qemu-devel@nongnu.org, 
+ Nicholas Piggin <npiggin@gmail.com>, 
+ Harsh Prateek Bora <harshpb@linux.ibm.com>, 
+ Chinmay Rath <rathc@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>, 
+ Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
+Subject: Re: [PATCH 05/10] hw/ppc/mac_newworld: Run the 970 in hypervisor
+ state as Apple's do
+In-Reply-To: <reply05.1797872935.a96aa6c5@snowrabbit.org>
+Message-ID: <ebb2d749-ebf0-8508-1fdb-2897a4c787d5@eik.bme.hu>
+References: <cover.1797010849.git.zakinko@snowrabbit.org>
+ <db4b486c045c45e8e045c82f499233bc9082373c.1797010849.git.zakinko@snowrabbit.org>
+ <6a0bdcd1-12c4-d8d9-df82-01042abd15af@eik.bme.hu>
+ <reply05.1797872935.a96aa6c5@snowrabbit.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXzfrNHFqQQVDo
- cZf0IpGFNkvstZZuFDNS1731HIQfmbrQg80JL71WSOcg2rHWPRJYkclS+JnN+b+w+bm9qwmnUv7
- XJCMPWhvy3Tgo6n+iW06Truxc0mzBmcHOtP66awXGnjiYRLb6N4o2zpjv/cC1zuwneMQGHYoTll
- zT0N+QhKaZZlIkcibTNMN+eHIFl8ClM5vxmrgXk0feViEhL/SSz6Gk6zrtMgbaVEbnLGo6aSj4A
- TxJDhst5mfOzSS6X+PZwezZpa+PbTeCOypRQP8dRtb/ZbjNz7ol0aie/jaZi+DTa7a1SUiCNCVr
- 5l0u9IcwdKmTFVrp2eEBi5Vifkmid6TksPD+9WZIL9zZwkLezxRoB2lOG3prJqEEPsaElCk74ZZ
- YYAtwQJUw+Ymlq6xGyz5KKOIrXOIuM4HVNHtOPods7eQoBqeqSu1ytXZ8D4lmnJA4rcqxmnEka4
- iie33sRBLC8SpOHuTJg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX05Rj6Ezq0Bk9
- ddJXm07w9L9nDiT2Bu77XLtAmzPd8W/LXCSd73OQyZE3+rseeOoYi6jRvhm8bMK6fdEb0VrVN/r
- kKBevbvx7KgcinjMDgOOx2jQrkwgoGo=
-X-Proofpoint-ORIG-GUID: qYjeTdLVNg_mQKMn_aZTZeAlLnmitvl9
-X-Proofpoint-GUID: qYjeTdLVNg_mQKMn_aZTZeAlLnmitvl9
-X-Authority-Analysis: v=2.4 cv=Yb8odARf c=1 sm=1 tr=0 ts=6b29646e cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=dUrjJ/DJsSuunfmKqw4J+A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=p0WdMEafAAAA:8 a=Ikd4Dj_1AAAA:8 a=IkvaASizWoTkptNUBl8A:9 a=CjuIK1q_8ugA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 clxscore=1015 impostorscore=0 phishscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=jonathan.cameron@oss.qualcomm.com;
- helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Received-SPF: pass client-ip=2001:738:2001:2001::2001;
+ envelope-from=balaton@eik.bme.hu; helo=zero.eik.bme.hu
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -152,70 +79,68 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 20:09:39 +0800
-Kevin Huang <kevinhuan@nvidia.com> wrote:
+On Tue, 22 Dec 2026, Showta Ishizaki wrote:
+> On Sat, 12 Dec 2026, BALATON Zoltan wrote:
+>> On Sat, 12 Dec 2026, Showta Ishizaki wrote:
+>>> @@ -127,6 +128,11 @@ static void ppc_core99_reset(void *opaque)
+>>>     cpu_reset(CPU(cpu));
+>>>     /* 970 CPUs want to get their initial IP as part of their boot protocol */
+>>>     cpu->env.nip = PROM_BASE + 0x100;
+>>> +    /* A system reset puts a CPU with hypervisor state into it */
+>>> +    if (!kvm_enabled() && (cpu->env.msr_mask & MSR_HVB)) {
+>>> +        cpu->env.msr |= MSR_HVB;
+>>> +        hreg_compute_hflags(&cpu->env);
+>>> +    }
+>>> }
+> [...]
+>>> +        cpu->lpes_read_only = !kvm_enabled();
+>>
+>> Is this the best place to patch CPU behaviour? If this is a behaviour of
+>> the 970 CPU and not specific to Apple these should probably go somewhere
+>> in target/ppc/ as part of the CPU emulation not here in machine emulation.
+>> Or is it something only Apple does?
+>
+> Thank you for looking at this. It is a bit of both.
+>
+> Entering hypervisor state on reset belongs to the CPU: a System Reset
+> sets MSR[HV] (Power ISA 2.02 Book III 5.5, Figure 35), and Apple has
+> nothing to do with it. ppc_cpu_reset_hold() already builds its MSR with
+> HV set, but hreg_store_msr() keeps HV clear when the old MSR has it
+> clear, so a CPU only came out of reset in hypervisor state if it had
+> been in it before. pnv_core_cpu_reset() sets it again afterwards, and I
+> had followed that for mac99. For v2 I have moved it into
+> ppc_cpu_reset_hold(), for TCG, and dropped the mac99 hunk. pseries is
+> unchanged, as the virtual hypervisor takes HV out of msr_mask before
+> the first reset.
 
-> Per the CXL specification, the 64-bit Command Register accepts aligned
-> 32-bit (DWORD) writes while the doorbell is clear. Currently,
-> mailbox_mem_writel() ignores writes to both the lower and upper DWORD
-> offsets, leaving the previous command staged. Consequently, if a guest
-> stages Get Supported Logs and tries to replace it with Identify Memory
-> Device via two DWORD writes, ringing the doorbell executes the
-> previously staged Get Supported Logs command.
-> 
-> Update mailbox_reg_write() to handle both Command Register offsets,
-> using deposit64() to modify the addressed DWORD while preserving the
-> other half of the stored command.
-> 
-> Fixes: 464e14ac438e ("hw/cxl/device: Implement basic mailbox (8.2.8.4)")
-> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5145
-> AI-used-for: code
-> Signed-off-by: Kevin Huang <kevinhuan@nvidia.com>
+Thanks, at least this avoids needing to include helper_regs.h and having 
+to poke into the CPU emulation from machine code.
 
-Nice catch.
+> LPES0 and LPES1 staying 0 is Apple's. On their machines the 970 always
+> runs with MSR[HV] set, and Linux tells it apart from a 970 that can run
+> partitions by whether LPES1 can be set (969391c58a4e). So I would keep
+> lpes_read_only on mac99, unless you would rather see it elsewhere.
 
-Why not fix it in maibox_mem_writel()?
+This would still need adding the lpes_read_only field to the CPU and tweak 
+it here so I wonder if that could be avoided too. Does the 970 actually 
+implement these bits or how does the Mac make them read only? The 970FX 
+documentation I could find did not explain it. The LPES bits are 
+documented in the HID4 register but not much is said about how they work. 
+Maybe it's documented somewhere else? Since we do not emulate any other 
+machine currently which uses 970 that could use LPES I'd say we could just 
+make this unconditionally read only for 970 for now matching the Mac with 
+a comment about it in HELPER(store_970_hid4) and only think about making 
+it configurable if we ever add another machine that needs different 
+behaviour. Or is there a use for non-read only LPES on 970 now? If not IMO 
+just keep it simple.
 
-The reg_state32 and reg_state64 arrays are in a union.
-Ends up much simpler than the solution here as just means adding
-a pair of address offsets as accepted places to write.
-
-Jonathan
-
-
-> ---
->  hw/cxl/cxl-device-utils.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/hw/cxl/cxl-device-utils.c b/hw/cxl/cxl-device-utils.c
-> index e150d74..88fbfa7 100644
-> --- a/hw/cxl/cxl-device-utils.c
-> +++ b/hw/cxl/cxl-device-utils.c
-> @@ -174,7 +174,16 @@ static void mailbox_reg_write(void *opaque, hwaddr offset, uint64_t value,
->  
->      switch (size) {
->      case 4:
-> -        mailbox_mem_writel(cxl_dstate->mbox_reg_state32, offset, value);
-> +        if (offset == A_CXL_DEV_MAILBOX_CMD ||
-> +            offset == A_CXL_DEV_MAILBOX_CMD + 4) {
-> +            uint64_t *cmd =
-> +                &cxl_dstate->mbox_reg_state64[R_CXL_DEV_MAILBOX_CMD];
-> +
-> +            *cmd = deposit64(*cmd, (offset - A_CXL_DEV_MAILBOX_CMD) * 8,
-> +                             32, value);
-> +        } else {
-> +            mailbox_mem_writel(cxl_dstate->mbox_reg_state32, offset, value);
-> +        }
->          break;
->      case 8:
->          mailbox_mem_writeq(cxl_dstate->mbox_reg_state64, offset, value);
-
+Regards,
+BALATON Zoltan
 
