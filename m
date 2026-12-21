@@ -1,86 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEEB606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4645606A333
 	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dvgCP3oZ
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pwI+P7EI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfVV0-0002yU-3F; Sun, 20 Dec 2026 23:59:50 -0500
+	id 1xfVUK-0001xP-8m; Sun, 20 Dec 2026 23:59:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfVUN-00029f-5R
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:59:11 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ id 1xfVU4-0001iZ-7n
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:52 -0500
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfVUL-0003xt-7X
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:59:10 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-38a456f1491so11993239eec.1
- for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 20:59:08 -0800 (PST)
+ id 1xfVU2-0002G0-FP
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:51 -0500
+Received: by mail-dy1-x1333.google.com with SMTP id
+ 5a478bee46e88-33bf40b0c8bso9506190eec.0
+ for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 20:58:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797829147; x=1798433947; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=bPbWPdG5YYjDZXQK9CXflzag+mFrvzdp72osSRsB1kU=;
- b=dvgCP3oZM/URyHTdOeBvXmfgdgui1/9RPK4BpOLJg2pXHMaInpOdwQKjE1HMIGh8ff
- Wvq2wYOASkKF/SYbMboshbZUxpvuLwMyVDuY82U7JpEq0zBzk2nI7/E8NugVVfOHL3Np
- zMV4/8PhPPKmkIW7ZKT5DAqIkiKDKJWAO5CM3A8bUAdQpgB1U26eTPxEANYAm2gyKMi5
- 9bnA90ZS0uV4BgH64HOPE9ATQznPDPRWQ18MsGi98vFkV+Cu/i6SBaxDqztc8ATyjmTu
- fcJ+iM1BtM3HkWGr5JAsIQ4eRPoHOf6YOyTPlEvaLuxRumXFX+wn7Z7RIXE0tqb7zFs5
- lYag==
+ d=linaro.org; s=google; t=1797829126; x=1798433926; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=lG5bsoeMJkG2sh+zd1t89vmgc4a/gQtEnKislbJBdoI=;
+ b=pwI+P7EIk2AUHg/bjoMfuOnMI7yzeSekBb50wr5vC87u7ATwCHerszNq+61ymbcA4v
+ XTkjnYGASXPD8IMtsQfw4dy4foV3c6ODlsTX4oekWU906n9URgNJLVwEb92C51Wjv1/a
+ RIaI7bZMc7+BAhEiO8EFEWZgfQeGb+gue+qKvLWhXTCYck/PIDTVEi8IJn3MqNAx1KF4
+ GhhZWV00AJ6x1QGt0dg1Z5v7V+JzAzmc7gHSt4/Kj2BIVdQzjQPrqWkw8Bm2an9egpq2
+ GtRSLJQP87tYdwWbjfZYI0/jwztbuR+VBAF3D8/WBt5oFYWs5716qS15G+WYTpcx5K44
+ Kkvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797829147; x=1798433947;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=bPbWPdG5YYjDZXQK9CXflzag+mFrvzdp72osSRsB1kU=;
- b=pP5UlltT0NJaX77KF6xS7p4m8AaYJqaaWlF2L0HhVJlUTiU/51JB6smkWSbMXXzckH
- APSmz+vrFXwqTZDq6AxyMSjL4nO7We74J25yhYQUX74NZ1NGNZJ912FkqRJgp1QtUWja
- Mc4YvSMG5MZKPC9mLSY464Y3ZmWNfPXN0anoBq7kvhEBBvzR0DEy+5+2JaEUp4qtks76
- sRGBRSId7YM1V4Jc4NOE+V7GG/E6EMUTM79LoaYK0SpiKK3g3EkWTu1wWSclETsyeHfJ
- JkVNI81C5X4FwelsqwY6tg2xMgPf3n/ISimgmsblgLk7sVXPH6W3TVJa4CmABy9LiABk
- DMlw==
-X-Gm-Message-State: AB4q+uH9bBquwQIFQ98DIZ7wg/BKm6AqFiaK+G0+MqNLAypDdkd70bXR
- IuKRGckcia162H+LtKhC4DGpUaWAU+LrTr3FRUGLvIqjeCP7og8OBbsKANI5hnfsiaA3DPAEKEM
- +DECnsaI=
-X-Gm-Gg: AZFdTZc8MfEcaWwEnf5fCdkEcJ2OjLF/mfwjoLw8OaPgEHply/Wdos0i6O6lzWU73zZ
- BgNwY34MPTeATe8GZSkTtC0QaYwMNE8wLfb77GCqKPo72ytFpHdFHrqbdqU31msrpr91XJtGNy/
- 9IpYk82Ia6b6yIWhImftGgo7mbfyjKX48i0+ZzDDshlK++hc4vlVCO1h8STKLgvcHtf2O9NWrIA
- HZzCkAFYMreI+DyQGQaboqedrutLsFJ9AVlsHZ6nlu0cJxlN/d3WF1YqQHqAG4k/a82mTryEQlr
- ZXbwDxRHkpRE4tZgdqi0TPeMlroav5GDXBhMC5R9phqfVO+S4EG/luKNLVWgT14o6YcNclPQfP2
- aGBwIuhWpbMmBFn3uyTrdshJ0sgeeE14ZyjojxHIJclj0+sFCwn7mJ0ipGpbCOxyeWY8+iqK8d9
- bE6GcPNXeEzP/FoRj7yACFCQRfrPctKTzMueCN1uxuj+E48uzyFO9cRk5wFOEBYyhXcniLR3s9W
- 58AK0q7ni8Wt4ldmyRoTz9bQaRZJSNIvOLKs+6qrXCunWgHTmURUGIUWKWXKp547XfKKNyL1jSP
- y/4b4h70OhqB1pyke9knNfPcJidSadl77TL6J6coNeWfHa15W/iLPUgimd45ys7Hc9j/rjBO
-X-Received: by 2002:a05:693c:238c:10b0:38a:b255:3ca6 with SMTP id
- 5a478bee46e88-38ab25542d6mr2909793eec.10.1797829147128; 
- Sun, 20 Dec 2026 20:59:07 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797829126; x=1798433926;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lG5bsoeMJkG2sh+zd1t89vmgc4a/gQtEnKislbJBdoI=;
+ b=WCMp9kCa2TWt5BpdyqUdyJgpnAQPjXSs4ayhdYH/c+7W2cKjHzjvteMh5gKIhGEWtH
+ u8j11DN/SNq0PHxiCiNR3CC/JJlagshUPI/jeZCzs5mTYF3KHtoIyvjiJdqsbUenHscD
+ AcXECsVyXfEMgqG/rbOhe962gX844nIkKWQj/AlE6C2yZxt99bJUWOSOo1aCI08BDSGT
+ DMUv52Z31idifR1mKI1uF6zYRpAEGG23Q/5FA5LjGD4YRsc3nwImmuuOqMDtFmIWlJP4
+ iBsXWiNey9FLoBIzITaPPYwllfg+VZ0uCLqU1SW8zj/40tZ9kLfPO+0LAcOnpgCuDceY
+ TIHg==
+X-Gm-Message-State: AB4q+uHJ2LJN7BuOHdklrJwI8hWiP/y87CB2Lq+VRTqi9X+cY/JS7V+t
+ 4shdPOu3Qm4aoLR1oORHBJMmTyTLdiPVPgDZe6DUdeMUpGYtINht+iPnYeYbK6mCN1kJwCNt5Fm
+ 8A+aKpwo=
+X-Gm-Gg: AZFdTZfd+RuMZqwEVm02DqOUcdBPlx/nOAjfyiid4+7EHL5EIUIl57SO2Jc5DBnzfaS
+ vBh2dSNJvK6VwKQZFPlszLzvWie06ovAjbnuNp1qRROl8b9G6zPETc+7D2JDZUxebF/WeuHjpVS
+ NDKWPCQ+OqTNIxtwbx0ONMKiEVZEV2XNVLgp9WmYM/hpm2uMFSgOAIp9ylFpfVotizY6xO2y2dW
+ R2qI7dNxV3ylTImHYbmHTdlwvEABm6iuEa42SC5HrE1EWwGKoxgu8tjbqXgwrjFnaVX7chzOUH/
+ bADwOfdXwgTBzQYb602jOdqLrzw2rSrRsW6axH0WipCa3yQQyAzJobCbr9Msdg60kVhycA1WwLU
+ 0vQZxKiUX4q1KwbhbmU7fsBXNGISrvwj5HbJvVtXLkRAtQrQ6pvtqMMATeYK1qSWrVEmVEnuOYq
+ 3hPCmDLCnoVFt1q7bpnlVe9mP8QT7qp4QS1arM8wA9V2b2f8SHepHqUKTf1CnJLml5hlG0BoRHU
+ ibNA9TNIDMWhnZgmR6LCy0uFf9GaTdtJreW4n4f5cBALAMVHCFt8CO5mPutt27iNhVj74/F4F8b
+ 0+H/52Ikmbt33/byHk2mYy4cUHB4kZdXKi0yRFdXoWqmnxck5oOZyELSBI1rMM141ri1Zft+
+X-Received: by 2002:a05:7300:578d:b0:38a:3dcd:159e with SMTP id
+ 5a478bee46e88-38a9cfd8ff9mr8973965eec.31.1797829126227; 
+ Sun, 20 Dec 2026 20:58:46 -0800 (PST)
 Received: from stoup (61-68-80-90.tpgi.com.au. [61.68.80.90])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a30030bsm22248288eec.9.2026.12.20.20.59.05
+ 5a478bee46e88-38a9a30030bsm22248288eec.9.2026.12.20.20.58.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 20:59:06 -0800 (PST)
+ Sun, 20 Dec 2026 20:58:45 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Cc: Matt Turner <mattst88@gmail.com>
-Subject: [PULL 16/16] target/alpha: Match the kernel's tininess for denormal
- operands
-Date: Mon, 21 Dec 2026 15:58:17 +1100
-Message-ID: <20261221045817.3069207-17-richard.henderson@linaro.org>
+Cc: Matt Turner <mattst88@gmail.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: [PULL 08/16] fpu: Make the tininess detection mode an enum
+Date: Mon, 21 Dec 2026 15:58:09 +1100
+Message-ID: <20261221045817.3069207-9-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221045817.3069207-1-richard.henderson@linaro.org>
 References: <20261221045817.3069207-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1332.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1333;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1333.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,156 +110,95 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Matt Turner <mattst88@gmail.com>
 
-Under Linux, an instruction with a denormal operand traps for software
-completion unless DNZ is set, and the kernel's FP emulation delivers the
-result. It detects tininess after rounding (Linux commit b74843b38da8,
-"alpha: determine tininess after rounding in the FP emulation"), so
+Turn float_tininess_after_rounding and float_tininess_before_rounding
+into a FloatTininess enum, and the tininess_before_rounding flag in
+float_status into a field of that type. After rounding stays the zero
+value, so a target that never sets the mode keeps getting it.
 
-  0x0.fffffffffffffp-1022 / 0x1.fffffffffffffp-1 in FE_UPWARD = 0x1p-1022
+No functional change.
 
-raises underflow there, but not under qemu, which decides tininess from
-the delivered result.
-
-In linux-user, detect tininess after rounding when an operand of a
-multiply, divide or CVTTS is denormal, and from the delivered result
-otherwise. A tiny sum or difference is exact, so add and subtract are
-not affected.
-
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261215-alpha-fpcr-status-s-v7-11-9724d5f78f6c@gmail.com>
+Message-ID: <20261215-alpha-fpcr-status-s-v7-3-9724d5f78f6c@gmail.com>
 ---
- target/alpha/fpu_helper.c        | 26 +++++++++++++++++++++++++
- tests/tcg/alpha/test-underflow.c | 33 ++++++++++++++++++++++++++++++++
- 2 files changed, 59 insertions(+)
+ include/fpu/softfloat-helpers.h |  5 +++--
+ include/fpu/softfloat-types.h   | 13 +++++++------
+ fpu/softfloat-specialize.c.inc  |  2 +-
+ 3 files changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/target/alpha/fpu_helper.c b/target/alpha/fpu_helper.c
-index 27e4268d08..06f13307be 100644
---- a/target/alpha/fpu_helper.c
-+++ b/target/alpha/fpu_helper.c
-@@ -83,6 +83,23 @@ static float64 t_result(CPUAlphaState *env, float64 r)
-     return r;
+diff --git a/include/fpu/softfloat-helpers.h b/include/fpu/softfloat-helpers.h
+index 8df0273132..af3be94680 100644
+--- a/include/fpu/softfloat-helpers.h
++++ b/include/fpu/softfloat-helpers.h
+@@ -53,9 +53,10 @@ this code that are retained.
+ 
+ #include "fpu/softfloat-types.h"
+ 
+-static inline void set_float_detect_tininess(bool val, float_status *status)
++static inline void set_float_detect_tininess(FloatTininess val,
++                                             float_status *status)
+ {
+-    status->tininess_before_rounding = val;
++    status->tininess = val;
  }
  
-+/*
-+ * Under Linux, a denormal operand traps for software completion unless
-+ * DNZ is set, and the kernel's emulation detects tininess after rounding.
-+ * A tiny sum or difference is exact, so add and subtract need not set it.
-+ */
-+static void set_operand_tininess(CPUAlphaState *env, bool denormal)
-+{
-+#ifdef CONFIG_USER_ONLY
-+    FloatTininess t = float_tininess_after_formatting;
-+
-+    if (unlikely(denormal) && !get_flush_inputs_to_zero(&FP_STATUS)) {
-+        t = float_tininess_after_rounding;
-+    }
-+    set_float_detect_tininess(t, &FP_STATUS);
-+#endif
-+}
-+
- static void fp_exc_raise1(CPUAlphaState *env, uintptr_t retaddr,
-                           uint32_t exc, uint32_t regno, uint32_t hw_exc)
+ static inline void set_float_rounding_mode(FloatRoundMode val,
+diff --git a/include/fpu/softfloat-types.h b/include/fpu/softfloat-types.h
+index d7f5303a6b..9805f263e5 100644
+--- a/include/fpu/softfloat-types.h
++++ b/include/fpu/softfloat-types.h
+@@ -129,9 +129,10 @@ typedef uint8_t float8_e5m2;
+ /*
+  * Software IEC/IEEE floating-point underflow tininess-detection mode.
+  */
+-
+-#define float_tininess_after_rounding  false
+-#define float_tininess_before_rounding true
++typedef enum __attribute__((__packed__)) {
++    float_tininess_after_rounding,
++    float_tininess_before_rounding,
++} FloatTininess;
+ 
+ /*
+  *Software IEC/IEEE floating-point rounding mode.
+@@ -333,12 +334,12 @@ typedef enum __attribute__((__packed__)) {
+ /*
+  * When flush_to_zero is set, should we detect denormal results to
+  * be flushed before or after rounding? For most architectures this
+- * should be set to match the tininess_before_rounding setting,
++ * should be set to match the tininess setting,
+  * but a few architectures, e.g. MIPS MSA, detect FTZ before
+  * rounding but tininess after rounding.
+  *
+  * This enum is arranged so that the default if the target doesn't
+- * configure it matches the default for tininess_before_rounding
++ * configure it matches the default tininess setting
+  * (i.e. "after rounding").
+  */
+ #define float_ftz_after_rounding   false
+@@ -427,7 +428,7 @@ typedef struct float_status {
+      * Items that, in general, will be set at cpu realization because
+      * the behaviour is baked into the specific hardware implementation.
+      */
+-    bool tininess_before_rounding : 1;
++    FloatTininess tininess : 1;
+     /* do we detect and flush denormal results before or after rounding? */
+     bool ftz_before_rounding : 1;
+     FloatSNaNRule float_snan_rule : 2;
+diff --git a/fpu/softfloat-specialize.c.inc b/fpu/softfloat-specialize.c.inc
+index 8b765ef623..916a390f21 100644
+--- a/fpu/softfloat-specialize.c.inc
++++ b/fpu/softfloat-specialize.c.inc
+@@ -81,7 +81,7 @@ this code that are retained.
+ 
+ static inline bool get_tininess_before_rounding(const float_status *status)
  {
-@@ -284,6 +301,8 @@ uint64_t HELPER(muls)(CPUAlphaState *env, uint64_t a, uint64_t b)
+-    return status->tininess_before_rounding;
++    return status->tininess == float_tininess_before_rounding;
+ }
  
-     fa = s_to_float32(a);
-     fb = s_to_float32(b);
-+    set_operand_tininess(env, float32_is_denormal(fa) ||
-+                              float32_is_denormal(fb));
-     fr = float32_mul(fa, fb, &FP_STATUS);
-     fr = s_result(env, fr);
- 
-@@ -296,6 +315,8 @@ uint64_t HELPER(divs)(CPUAlphaState *env, uint64_t a, uint64_t b)
- 
-     fa = s_to_float32(a);
-     fb = s_to_float32(b);
-+    set_operand_tininess(env, float32_is_denormal(fa) ||
-+                              float32_is_denormal(fb));
-     fr = float32_div(fa, fb, &FP_STATUS);
-     fr = s_result(env, fr);
- 
-@@ -361,6 +382,8 @@ uint64_t HELPER(mult)(CPUAlphaState *env, uint64_t a, uint64_t b)
- 
-     fa = t_to_float64(a);
-     fb = t_to_float64(b);
-+    set_operand_tininess(env, float64_is_denormal(fa) ||
-+                              float64_is_denormal(fb));
-     fr = float64_mul(fa, fb, &FP_STATUS);
-     fr = t_result(env, fr);
- 
-@@ -373,6 +396,8 @@ uint64_t HELPER(divt)(CPUAlphaState *env, uint64_t a, uint64_t b)
- 
-     fa = t_to_float64(a);
-     fb = t_to_float64(b);
-+    set_operand_tininess(env, float64_is_denormal(fa) ||
-+                              float64_is_denormal(fb));
-     fr = float64_div(fa, fb, &FP_STATUS);
-     fr = t_result(env, fr);
- 
-@@ -462,6 +487,7 @@ uint64_t HELPER(cvtts)(CPUAlphaState *env, uint64_t a)
-     float32 fr;
- 
-     fa = t_to_float64(a);
-+    set_operand_tininess(env, float64_is_denormal(fa));
-     fr = float64_to_float32(fa, &FP_STATUS);
-     fr = s_result(env, fr);
- 
-diff --git a/tests/tcg/alpha/test-underflow.c b/tests/tcg/alpha/test-underflow.c
-index a65f615117..df96ba5efd 100644
---- a/tests/tcg/alpha/test-underflow.c
-+++ b/tests/tcg/alpha/test-underflow.c
-@@ -60,10 +60,19 @@ static uint64_t name(uint64_t a, uint64_t b)                            \
- 
- OP(mult, "mult")
- OP(divt_d, "divt/d")
-+OP(divt_sud, "divt/sud")
- OP(mulg, "mulg")
- OP(addt, "addt")
- OP(addt_sui, "addt/sui")
- 
-+static uint64_t cvtts_sud(uint64_t a)
-+{
-+    double r;
-+
-+    asm volatile("cvtts/sud %1,%0\n\ttrapb" : "=&f"(r) : "f"(from_bits(a)));
-+    return to_bits(r);
-+}
-+
- static void check(const char *name, uint64_t r, uint64_t want_r,
-                   uint64_t want_exc)
- {
-@@ -87,6 +96,30 @@ int main(void)
-     r = divt_d(D_MIN, 0x3ff0000000000001ULL);
-     check("divt/d up", r, D_MIN, FPCR_INE);
- 
-+    /*
-+     * A denormal operand traps to the kernel, which detects tininess
-+     * after rounding. The quotient is delivered as the smallest normal
-+     * but is tiny with an unbounded exponent.
-+     */
-+    set_fpcr(FPCR_DYN_PLUS);
-+    r = divt_sud(0x000fffffffffffffULL, 0x3fefffffffffffffULL);
-+    check("divt/sud denormal up", r, D_MIN, FPCR_UNF | FPCR_INE);
-+
-+    /* Normal operands go back to the hardware's tininess. */
-+    set_fpcr(FPCR_DYN_PLUS);
-+    r = divt_sud(D_MIN, 0x3ff0000000000001ULL);
-+    check("divt/sud up", r, D_MIN, FPCR_INE);
-+
-+    /*
-+     * A conversion after a divide with a denormal operand uses the
-+     * hardware's tininess too. It rounds up to FLT_MIN.
-+     */
-+    set_fpcr(FPCR_DYN_PLUS);
-+    divt_sud(0x000fffffffffffffULL, 0x3fefffffffffffffULL);
-+    set_fpcr(FPCR_DYN_PLUS);
-+    r = cvtts_sud(0x380fffffc0080000ULL);
-+    check("cvtts/sud up", r, 0x3810000000000000ULL, FPCR_INE);
-+
-     /* Rounds to the smallest normal, which is delivered, not flushed. */
-     set_fpcr(FPCR_DYN_NORMAL);
-     r = mult(D_MIN, 0x3fefffffffffffffULL);
+ static inline bool get_ftz_before_rounding(const float_status *status)
 -- 
 2.53.0
 
