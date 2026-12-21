@@ -1,85 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AD5606A332
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 04:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14929606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 04:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=K8Ip5JGa
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w75SaZWH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfVTr-0001gV-Kx; Sun, 20 Dec 2026 23:58:39 -0500
+	id 1xfVTm-0001eg-6j; Sun, 20 Dec 2026 23:58:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfVTp-0001fi-KE
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:37 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ id 1xfVTk-0001e1-Mh
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:32 -0500
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfVTo-0000e0-27
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:37 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-38ab8092b33so1116708eec.1
- for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 20:58:35 -0800 (PST)
+ id 1xfVTi-0008Ga-Vl
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:32 -0500
+Received: by mail-dy1-x132f.google.com with SMTP id
+ 5a478bee46e88-38431138772so4527325eec.1
+ for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 20:58:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797829115; x=1798433915; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=QuLMNVZqnld+FvwduE7rgP/c34Qt5qx3b2XamEFMVf8=;
- b=K8Ip5JGafx7NhwoZyQ94QiZFk85UYIvHsmgpBAA7l0BCiIFR/UtpceNQ1zhRNpOF7w
- ohmtoByw3abZ2XTicPB3N1Icull6faFEwwXXYeCQUn6Q1ylmkjJ7IStYFN9Hkf8n9Z4g
- AeWOvv3PH1Q2U6PAV9COEMASOs2Inc6QBfRkaxMQnEZIx3dFt0jbMmUlcW8RmUh7j7Bs
- oWPuRVhOpwSvz7kzQfOQXyJp0fUWF8MIkAjNGnESfalrCIQwD6wP5jncd/wKGWVxwzI/
- ZXyR0oikGAEqLtNwKn6vIzzaT9OHiQEYfClecahdp5gP3mABhWKkopj3RJ13h2aEMlww
- EQQA==
+ d=linaro.org; s=google; t=1797829109; x=1798433909; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=iuPIJjWTVfaB7ElMlLcjpjW2eD5cBePrBME3VLxu3ZA=;
+ b=w75SaZWH4Nrdon0WgGTxcujw6iPsqQIDVfBitqxaovZYdDPXfvc/St+gokvUSapTVQ
+ tHZ4QYYeUAauAnU0MF1Clox5RiIKNxTga2yyQsx/AwI92AIkRTgg6vol6MkiW7lOHj9j
+ iM8cHemGKTuEBmCixmtuLnxwX4NFc8MXvNnuSWn3N+jiZdP97tfRsttS4nrhTnsKn2Ct
+ WMvazBGwYPzLMu8w9ohdav+hxTDM+EgDgMQ/6AqSZjmsKk27b1f+gxJXYs/3mqoK1DHB
+ ncuhyt7diXtqhMTDVK5KYFLu3Hl1OhJqsaOTFWXSDpOBwZIZR/LdIe/mQUgzpbFPCunb
+ Gy0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797829115; x=1798433915;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QuLMNVZqnld+FvwduE7rgP/c34Qt5qx3b2XamEFMVf8=;
- b=jo6MqZr0DM3z5/WzqF84Rx/krIzKPf27mDxS2Fse7r9I7DzAWUVRqeN2iWfgek97i+
- 0T0SbXIc4QRr7Gt/AsVpaHBrDRhFgSTVfnfhOehVLAK/kBXiExCOn4olU5PIAwcNCzLO
- JB4NDQiUkr9lUIloHQAvknp5WxIIH/A7NP5KiKyIZ0r3ItUipnlGKu6UeLUqWh8rlycM
- ANtVmEec3SpKMp7O48dXnPb9PpmI2yogQ1hj6oWAa+DQ8bfsyTAjHZoMxc1SKY56QcbR
- 631jmkUmRKXUZ0BXwbjkqIEdB4UMe6UVjNJBwqKRKvJx+BN9IB0wFaxIk3tm51+jwf++
- s/0g==
-X-Gm-Message-State: AB4q+uEg6vDgcLESHMMNxEvN05yea8gkMkYWtS/aQvgDLWT+n/7oPLFG
- 6VUoGvN4pP6ozS5Cte9+4V2DNk6D1j8uhZMhWzi5Z3jM+nywBgKOne/uGmelEEXJW/Tm1JF+fUf
- IuznWmcs=
-X-Gm-Gg: AZFdTZfsjZvcODZ2T7JgJLeR+ZIL/Ze8URPc9V76FINbpzv9097kxK8fIwNjdmaY5d5
- vTaxCsQTyMpxpDsnqrD8zs8+TRwgdOcWOcleXjHt9uRbet9PQjFmT1D9uJh7GMmob1BLEqkI/+G
- 2YhqOK1i8dPq3xH7ASWkNyoMuzF8wdW8gijOxCUpdpdPcizq+YKvL8xma+1Fzhxhippg/5Giqa8
- UjoQ4Ilbdlq0I9JFYHKP7vcObQDvnHMdMPULIKLPsS0HpelPEvfd+mgRouIh3Exa0sspE10mZH2
- RNOJhBUVLXeE4PoYMEyHuBn0KCHqRzq23rSxeZtmG+jDk87DIs4YPL2GTiQgqV0NfoU6ec+7pD6
- XPYbxYMknutK4nACngnCK9NSOeDhdt7VVJbeZc9nKy+GAPc8AvF/Yb65GCKumPALyRXZYuNzRZT
- ndXr6+sU+FO5J4bHCfiMUk18jLnwqmD653aTxak/jZCeagn/kts5wFkGdDlslIodBz9bMyToZhf
- SRDD+3/UzjqeE10pVVmqwC+7e6i89lyf7WRtgNvKHGetzkDOGIKkhmS5+n1CEDYhNnr3CoMChVX
- t5IyFT6crmpmdF8RBITIbNfbMr6RcUDA1e4+fpZQxEshKsCf9fo5BbN3Mo6H6PRofQOiXbZ3
-X-Received: by 2002:a05:7300:508:b0:386:ab5a:d3f6 with SMTP id
- 5a478bee46e88-38a9cfbda0cmr8423688eec.19.1797829114521; 
- Sun, 20 Dec 2026 20:58:34 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797829109; x=1798433909;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=iuPIJjWTVfaB7ElMlLcjpjW2eD5cBePrBME3VLxu3ZA=;
+ b=uCvCxOeclECzJ6918QFRr7YSMj2/mUi4rpfOkoNpbIv4rhkqPjHfz+ohus7V7aPLRv
+ 2qzrtKPNBGuX6neZEAjX17UMND5uso4+KfXvtwaKICxElJD32v7GvtWflRK3ZMfQOKUa
+ pWxD7HEm+Byf3olQ6euLzxOcJjdG5s6Ed06dYac+7Zi5KqLSXbaTDEX3oVfQMuFCVSAr
+ WiLVmYwCr8N/InVHUOOQDTVyFQj6y/jUf78c79by9oHVDdIPGGfKIQMTCnE9cO6baILY
+ nuhddUG9tQszxu3OCAj4mBWdoFjnmyE2nTd9yuN5tAkwyx8cbpe8hX10b23Wtbqm/25Z
+ x8Kg==
+X-Gm-Message-State: AB4q+uHYi2Xo/xaPr5Assr8Cei2DfRKFGKNyRS031VXziLhacGurjpGx
+ ZhzQOfNWWPYpTJsU7YfCk6IfKye+TIwm0pgQNxi387GdJ0endMSi4jP9w4u45yje9NQxQUlrKEr
+ esM/gCCg=
+X-Gm-Gg: AZFdTZfig5FdVgHwqjczkH1ssbmhT4B8pGes16eruqlc0nufHWfuPd1leg8apifSpM8
+ A5ilSmECK5uF+PJv4Pkw03lbll1ueqTMnmvM2UzuPYTmoB13rIGgh/VidONmgq3b9Y/JqnSW2WC
+ gZU53zFpFFeBC0TzNS1eVNoNoZvqxx5MDVhtChvoEf3yBmBxdCF/e9uNlaLEglwu8RlMw2AnTSt
+ UdPoTYNiB6XWA2M+E31UQZDexkzf0VPQnspx7NxeIXIv+NUAXK7vxMKq1UbmLevUVLx3wGTAr07
+ r9RrNA1l2VmbAUGA7+Ihqv4pQxZBD9wZMKuoYbYhADH9x78/KVkyNhYMtfu2bO1PrCBnpaZDrx/
+ upKtPmk1gijU4Nbe1aGB8kwrgjEcBMz6tiGTynLb2i5KzMJvvIB0EYc5ycRxcNGugz/x2Fa7sq2
+ A50SHKRdSaNVjjn9i4BN1ifnI/708QCDooYs+QJYRnc+pm3sbRFpmAhy+q9HGglK9hyWcRIgEuU
+ PoVDVLbnMRHyLohflHvCknjgUQlLYc5ksba/VHHh6rrTrfF3y0kLE9vsdLz2CgqVUywPXlg67Ve
+ 9Ldy5N0hzovNGgfqKPtiQuGecaP+AkF5rPQPRhiJBSBZ7OJXmIyn2fNI4zIDA/dPuWzJcjPn3oR
+ Z6t4HyARn7h7KVA7Rhw==
+X-Received: by 2002:a05:693c:2385:20b0:38a:b822:b671 with SMTP id
+ 5a478bee46e88-38ab822b8bfmr2078772eec.26.1797829109444; 
+ Sun, 20 Dec 2026 20:58:29 -0800 (PST)
 Received: from stoup (61-68-80-90.tpgi.com.au. [61.68.80.90])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a30030bsm22248288eec.9.2026.12.20.20.58.32
+ 5a478bee46e88-38a9a30030bsm22248288eec.9.2026.12.20.20.58.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 20:58:34 -0800 (PST)
+ Sun, 20 Dec 2026 20:58:29 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Cc: Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PULL 04/16] target/alpha: Check FEN for FTOIT and FTOIS
-Date: Mon, 21 Dec 2026 15:58:05 +1100
-Message-ID: <20261221045817.3069207-5-richard.henderson@linaro.org>
+Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ qemu-stable@nongnu.org
+Subject: [PULL 02/16] accel/tcg: Swap victim TLB full entries under the TLB
+ lock
+Date: Mon, 21 Dec 2026 15:58:03 +1100
+Message-ID: <20261221045817.3069207-3-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221045817.3069207-1-richard.henderson@linaro.org>
 References: <20261221045817.3069207-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1332.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132f;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -105,46 +110,49 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Showta Ishizaki <zakinko@snowrabbit.org>
+From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 
-FTOIT and FTOIS read a floating-point register, and with FEN clear any
-floating-point instruction raises a floating disabled fault (Alpha
-Architecture Reference Manual, 4th ed., 4.7.2).  These two were the
-only ones left without REQUIRE_FEN, as ITOFT and ITOFS already have it.
+victim_tlb_hit() swaps the CPUTLBEntry pair under tlb_c.lock,
+but swaps the matching CPUTLBEntryFull pair after dropping it.
 
-On an OS that loads the FPU state lazily, a process whose first
-floating-point instruction is FTOIT read the register of the last
-process that used the FPU.
+tlb_reset_dirty() reads full->slow_flags under that lock,
+so it can see a mismatched or half-copied entry and miss
+TLB_NOTDIRTY, letting writes escape dirty tracking.
 
-Fixes: 9d14a0428012 ("target/alpha: Honor the FEN bit")
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+Swap both pairs inside the critical section.
+
+Found with ThreadSanitizer.
+
+Cc: qemu-stable@nongnu.org
+AI-used-for: code (race analysis)
+Fixes: f05d251906a3 ("accel/tcg: Rebuild full flags in tlb_reset_dirty_range_locked")
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261211062733.680CFC92FE@bambi.snowrabbit.org>
+Message-ID: <20261211182028.80979-1-philmd@oss.qualcomm.com>
 ---
- target/alpha/translate.c | 2 ++
- 1 file changed, 2 insertions(+)
+ accel/tcg/cputlb.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/target/alpha/translate.c b/target/alpha/translate.c
-index 6b014ebf8e..605f9a2b79 100644
---- a/target/alpha/translate.c
-+++ b/target/alpha/translate.c
-@@ -2434,6 +2434,7 @@ static DisasJumpType translate_one(DisasContext *ctx, uint32_t insn)
-             /* FTOIT */
-             REQUIRE_AMASK(FIX);
-             REQUIRE_REG_31(rb);
-+            REQUIRE_FEN;
-             va = load_fpr(ctx, ra);
-             tcg_gen_mov_i64(vc, va);
-             break;
-@@ -2441,6 +2442,7 @@ static DisasJumpType translate_one(DisasContext *ctx, uint32_t insn)
-             /* FTOIS */
-             REQUIRE_AMASK(FIX);
-             REQUIRE_REG_31(rb);
-+            REQUIRE_FEN;
-             t32 = tcg_temp_new_i32();
-             va = load_fpr(ctx, ra);
-             gen_helper_s_to_memory(t32, va);
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index d79eae58df..8f5f834a87 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -1283,12 +1283,13 @@ static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
+             copy_tlb_helper_locked(&tmptlb, tlb);
+             copy_tlb_helper_locked(tlb, vtlb);
+             copy_tlb_helper_locked(vtlb, &tmptlb);
+-            qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ 
+             CPUTLBEntryFull *f1 = &cpu->neg.tlb.d[mmu_idx].fulltlb[index];
+             CPUTLBEntryFull *f2 = &cpu->neg.tlb.d[mmu_idx].vfulltlb[vidx];
+             CPUTLBEntryFull tmpf;
+             tmpf = *f1; *f1 = *f2; *f2 = tmpf;
++            qemu_spin_unlock(&cpu->neg.tlb.c.lock);
++
+             return true;
+         }
+     }
 -- 
 2.53.0
 
