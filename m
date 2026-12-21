@@ -1,68 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F0A606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16CA606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 08:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=c3aAX55f
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HOeMvW3z
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfYx4-0003Gj-Da; Mon, 21 Dec 2026 03:41:02 -0500
+	id 1xfZ8C-0005Kc-2z; Mon, 21 Dec 2026 03:52:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xfYx0-0003GV-Ae; Mon, 21 Dec 2026 03:40:58 -0500
-Received: from isrv.corpit.ru ([212.248.84.144])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mjt@tls.msk.ru>)
- id 1xfYwx-0007Vt-AF; Mon, 21 Dec 2026 03:40:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
- t=1797842442; bh=duhrMnWAnWT9Nss0Ls7A+uhaEnJ1Dt7yv0ANMYFQ3Zg=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=c3aAX55fGlC2mdAAs5fGkWb7xnPk3dMi7hhnKcbK/hHYikudRpVdBQYPXEc9B8Byb
- opuCY4SVO1s0SehdNq4bErg4A3LuNUD7EgC40GintkPVQXxywiD+v8BV1ddLZ/R/z2
- LJ2pjYPv0Nn3I0Drf7NJ+pAezT9uf8AXBvanHLXS3DHsUfKaNzs+yp9Y7ecVgWbDrK
- YOsf+XqEtV1fS2T72uMhXgahqgI9sQyzBEaLbxBprTEbvvoS2qd8ISGmjzQ3vMykdO
- N9cvkf3NePWlHW+2ds9bgByGN4O7ikE5eLbnBOQRoHLxJkNTnh/CTosElre/kOMU0/
- 3BP4ENR21S0rg==
-Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
- by isrv.corpit.ru (Postfix) with ESMTP id 4359B1F1FB1;
- Mon, 21 Dec 2026 11:40:42 +0300 (MSK)
-Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
- by tsrv.corpit.ru (Postfix) with ESMTP id 2AB9647D9A4;
- Mon, 21 Dec 2026 11:40:42 +0300 (MSK)
-Message-ID: <f9900fa2-df8e-4fc9-92fc-4701be5019ee@tls.msk.ru>
-Date: Mon, 21 Dec 2026 11:40:42 +0300
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfZ8A-0005KM-S3
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 03:52:30 -0500
+Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfZ89-0000XH-63
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 03:52:30 -0500
+Received: by mail-pg1-x536.google.com with SMTP id
+ 41be03b00d2f7-ce3ea79807fso3226009a12.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 00:52:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797843147; x=1798447947; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=96mahTUNTH1JdpcXf4rHVLSGkzmq2i+90o/9Qupy9z0=;
+ b=HOeMvW3zUCnGmcOrVVp64ypIdY6baMNrvsY9sAsQrqJMIosrNG6O4fzHxDo2Ncw1tL
+ uE19Wq1XHyzJioS/jfHFwHrFKo2O5N8gfsSH5ZRsyzs67529xdUStmGabX+xaeHnlD2C
+ 8xZeHJaN5MoE/37i9lWuB+cMABYbs93OG4C3KkFTNJwSsRW3Rbnos+Le7kNOcZQ1RlpV
+ hv7/QrG+zgu95w+/iVnS0M9rWVChQx1FQWG8/iiXTxZTjIu5fkVs4L6bwXGbEDFm3DJk
+ cfWnLwZBSAd8BnknTh9xTz2OseUuEO475g9kVOBW1c2AoYuQ6oSEZOwWpNnBHMgMF5G8
+ MQaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797843147; x=1798447947;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=96mahTUNTH1JdpcXf4rHVLSGkzmq2i+90o/9Qupy9z0=;
+ b=aLy/EbpWPFPcDUSFwf4QJzwH1s68ECGex0O75MZzkRTfBinTYiPfOTzV+gLZNf0pVq
+ zzbQ8tzFLfds31ytHVx8zP79YSqQ1wHLjd3t8Sqeg2HpuHMm8L/NneGW68DOqCMKiqTy
+ ajiG+j8bDWc3f+EBQR4bfyUtTkaZi1vMaLDRGaa5X3VVgIS8aFzjHlk+YxUXPOJPHMca
+ SuptqwoI9l6bPwNuGGpAn7F2XToFb2Y9dT5Yj2OJJwYUabEp+lhg47dPiRZveUHSdZo8
+ hOoEe0syaXISPyvev9bE9aRRBhaxiAA7YNIuMog1LFTfSvvfMk8rWD7msrNNTPBHc73x
+ bd9Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFznMYuhpZDC/anXgKxtHESAstZMbyBM8ogc3enbUy7khOtzqEh4/ZFokZeF/VMTKipvP9dqBVBmyI8@nongnu.org
+X-Gm-Message-State: AB4q+uF/V9chcOuVKBRGuch6LtNwv62CnocXvU4sfhvfUEeU2VbdX2nF
+ iNt6zAYcN5c/6tKtYgVjMAmsudFl2+5i6c7NjKZlCakMHcUcgr9/UHGEyX5h5PUF2VU=
+X-Gm-Gg: AZFdTZcgU1u9OIeuTAWauRxzsa9fJixt8hE0kRH9bX4NoXR4ILxLDifmyRbFOXfDObI
+ ZwC1wuZ+lG0kWj/wqDiKLOQj6/INOyRhSWziIucMwJeBcbMFCJdySJ+9aAwwPd7sQb+Jz9+M7t2
+ hgCR42V7YjsNWpcE02Pkzhl3hErzcJd4DXEEnelAFwDVUt9nFOzBbE/SUEzI2+EDRn4oAzO9TR0
+ X1f4mX/BmQ5wfopU1bVKb0wXOZTzCMV7un9UrYK3JadFzix9J3A/PMw7SzKcH1a6v5qEyL93rrI
+ 4PEQenq/CoN3klEoHrn1vnM2SZyQO6py+7QWnLZpsKvvbsxbdfge0UYc77aa6w3IuJheJI9y80j
+ ln2+jD4LsMGkM4ZTm7+V5TzXitTQxC1UKMVZpnBWinUU0bx1GDA0IEcL0/DPfxiGirgaLJHr7sl
+ vf34Rf+e8NPckX2NL9NvPMiPko2NpHRscHC+0PY7HGKz42ynVVwENO61uPeqmX3fcW2Q4UlqcOf
+ KnFCpH3B8BLlfsyLiihZHjOjfNnOgbK7yEw2CkCyuUKxfIM+YIuCImxqCqKOhU+JrEz4DOEX2gm
+ JFqriBFs2KXcuzdG0L3jc12XcW201+BWoXIWY8uG0HgI1XL1aoUN788bLSusxVPDwe1aGA==
+X-Received: by 2002:a05:6a20:10c6:b0:423:c74:7f0 with SMTP id
+ adf61e73a8af0-42cb389e637mr6405050637.6.1797843147215; 
+ Mon, 21 Dec 2026 00:52:27 -0800 (PST)
+Received: from [192.168.10.140] ([180.233.125.199])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce41d12a258sm5199353a12.8.2026.12.21.00.52.25
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 00:52:26 -0800 (PST)
+Message-ID: <74cadb91-1e1c-4ecb-b9e7-aa9a6daf392c@linaro.org>
+Date: Mon, 21 Dec 2026 19:52:16 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/15] util/qemu-timer: Add optional reentrancy guard to
- the timer API
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org,
- Ilya Leoshkevich <iii@linux.ibm.com>
-Cc: qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Huth <thuth@redhat.com>, =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?=
- <berrange@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- Peter Xu <peterx@redhat.com>,
- =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
- =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
- Pavel Dovgalyuk <pavel.dovgalyuk@ispras.ru>
-References: <20261215190627.3850482-1-peter.maydell@linaro.org>
- <20261215190627.3850482-3-peter.maydell@linaro.org>
-Content-Language: en-US, ru-RU
-From: Michael Tokarev <mjt@tls.msk.ru>
-In-Reply-To: <20261215190627.3850482-3-peter.maydell@linaro.org>
+Subject: Re: [PULL 0/1] Harmony fix
+To: Helge Deller <deller@kernel.org>, qemu-devel@nongnu.org
+Cc: Helge Deller <deller@gmx.de>
+References: <20261220042304.5127-1-deller@kernel.org>
+From: Richard Henderson <richard.henderson@linaro.org>
+Content-Language: en-US
+In-Reply-To: <20261220042304.5127-1-deller@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=212.248.84.144; envelope-from=mjt@tls.msk.ru;
- helo=isrv.corpit.ru
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::536;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pg1-x536.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -75,84 +102,40 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 22:06, Peter Maydell wrote:
-> It's common for devices that use QEMU timers to do things in their
-> timer callbacks that may either directly be a DMA operation, or to
-> call out to other device models (e.g.  by setting an interrupt) that
-> might indirectly trigger a DMA operation.  If the guest can arrange
-> for that DMA operation to be to an address which is in the device's
-> own memory-mapped registers, the device code will be re-entered in a
-> way it doesn't expect.
+On 12/20/26 15:23, Helge Deller wrote:
+> From: Helge Deller<deller@gmx.de>
 > 
-> Our mechanism for avoiding that is the MemReentrancyGuard.  We
-> automatically set that when calling into a device's memory operation
-> read and write functions, and if the device directly uses the QEMUBH
-> API they can ask for the BH callbacks to be guarded (via e.g.
-> aio_bh_new_guarded() or qemu_bh_new_guarded()), but for a timer
-> callback the device has to manually enable its guard.  We did that
-> for the USB XHCI device in commit f91b0544fe1f ("hw/usb/hcd-xhci: Set
-> reentrancy guard in timer functions").
+> The following changes since commit e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49:
 > 
-> To make it less awkward for devices to enable a reentrancy guard for
-> their timer callbacks, add support for the guard to the QEMU timer
-> API, in the same way that we did for the BH API in commit 9c86c97f12
-> ("async: Add an optional reentrancy guard to the BH API").
+>    Merge tag 'mkulke-pull-20261218' ofhttps://github.com/mkulke/qemu into staging (2026-12-20 13:22:04 +1100)
 > 
-> In this commit, we add the MemReentrancyGuard pointer to the QEMU
-> timer struct, and if it is set we engage it across the callback.
-> This will do nothing yet because we don't expose any API changes to
-> allow it to be set up when the timer is initialized.
+> are available in the Git repository at:
 > 
-> Note that it is OK to write to reentrancy_guard->engaged_in_io even
-> after the callback has returned and potentially might have e.g.
-> deleted a timer, because we are going to require that the guard
-> structure itself remains valid.  The expected guard is the one in the
-> DeviceState struct, and devices shouldn't be deleting themselves in
-> timer callbacks, so this should be OK.  (It's also an implicit
-> requirement for other uses of the reentrancy guard mechanism.)
+>    https://github.com/hdeller/qemu-hppa.git tags/harmony-fix-pull-request
 > 
-> Cc: qemu-stable@nongnu.org
+> for you to fetch changes up to af5b7419dc4dddfa826159edc3b50a6ffe48709b:
+> 
+>    hw/audio/harmony: don't fail without a sound card (2026-12-20 05:12:14 +0100)
+> 
+> ----------------------------------------------------------------
+> harmony regression fix
+> 
+> The new harmony driver introduced a regression in the CI for s390x.
+> Warn if the voice can not be connected instead of erroring out.
 
-This patch were tagged for-stable, for obvious reasons.
-However, it does not apply to 10.0.x stable series directly,
-because it lacks this commit:
+Didn't work:
 
-f098c32db48 target/s390x: Fix infinite loop during replay
-https://lore.kernel.org/qemu-devel/20251201215514.1751994-1-iii@linux.ibm.com/
+> 1/9 func-quick+func-hppa - qemu:func-hppa-seabios                      TIMEOUT        90.02s   killed by signal 15 SIGTERM
+> 9/9 func-thorough+func-hppa-thorough+thorough - qemu:func-hppa-openbsd TIMEOUT        90.01s   killed by signal 15 SIGTERM
 
-which introduced timer_fire() function.
 
-> diff --git a/util/qemu-timer.c b/util/qemu-timer.c
-> index f7920130854..6658e5e623d 100644
-> --- a/util/qemu-timer.c
-> +++ b/util/qemu-timer.c
-...
-> +    if (reentrancy_guard) {
-> +        reentrancy_guard->engaged_in_io = last_engaged_in_io;
-> +    }
-> +}
-> +
->   static void timer_fire(CPUState *cpu, run_on_cpu_data data)
->   {
->       QEMUTimer *t = data.host_ptr;
->   
-> -    t->cb(t->opaque);
-> +    timer_run_callback(t->cb, t->opaque, t->reentrancy_guard);
->   }
-Now, should I drop this change in timer_fire(), or pick f098c32db48
-(Fix infinite loop) to 10.0.x?
-
-It's trivial to drop this hunk, but is f098c32db48 not needed in 10.0.x?
-Ilya, Alex, Pavel?
-
-Thankks,
-
-/mjt
+r~
 
