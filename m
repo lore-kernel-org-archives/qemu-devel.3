@@ -1,110 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C017D606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 04:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D9A606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 04:58:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nZadRUzO
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EA/SHXKj
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfVQJ-0000oO-95; Sun, 20 Dec 2026 23:54:59 -0500
+	id 1xfVTj-0001dY-Ns; Sun, 20 Dec 2026 23:58:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
- id 1xfVPx-0000lW-2E; Sun, 20 Dec 2026 23:54:45 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
- id 1xfVPv-0005Ss-E9; Sun, 20 Dec 2026 23:54:36 -0500
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL10LTi4188442; Mon, 21 Dec 2026 04:54:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:date:from:message-id:mime-version
- :subject:to; s=pp1; bh=fyYNGClxjko6ohvSR2ThFFIoF89IatCn07g7SI1j3
- mE=; b=nZadRUzOR5RL6e8v/ym0GwE8Fqtsm4dqd/rtKjQSjzJwyLxRkKIjYHDIw
- a4yFUNTdYRZ2f0V8CWyzmD6lELVPN0mqwwY4lddC5bZYDVOMfGLq14ok0/Syu71p
- 3qzz9kPMrgm4QPANs3J7ddEZ4MSWzpvCzgHfqm+t9wUU78lsq4BPm0VZlP1q97kc
- vUS3jRXIYSsVWpaQh3KweKuHWh4q4/TyVY2UjEqaTk3tJJWrataHEojXHKiQEDyi
- QQl2X9TpY78BS7rQT04BSFMggpjoWgNt5ZiaI6T34lJ94xccqLEgiiMKiyiu+9aA
- yrWliukrZtRnXZUMLiJAyP4GEWjvA==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk71wj-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 04:54:31 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL4aeIc2159717; Mon, 21 Dec 2026 04:54:31 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvbhte-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 04:54:31 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
- [10.241.53.100])
- by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BL4sT9224773212
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 21 Dec 2026 04:54:29 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A96FA58059;
- Mon, 21 Dec 2026 04:54:29 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 22D3158058;
- Mon, 21 Dec 2026 04:54:27 +0000 (GMT)
-Received: from Narayanas-MacBook-Pro.bl1-in.ibm.com (unknown [9.123.0.66])
- by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 21 Dec 2026 04:54:26 +0000 (GMT)
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-To: Nicholas Piggin <npiggin@gmail.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Glenn Miles <milesg@linux.ibm.com>, Gautam Menghani <gautam@linux.ibm.com>
-Cc: Amit Machhiwal <amachhiw@linux.ibm.com>, qemu-ppc@nongnu.org,
- qemu-devel@nongnu.org
-Subject: [PATCH v1] hw/intc/spapr_xive: Reject TIMA accesses without a vCPU
-Date: Mon, 21 Dec 2026 10:24:22 +0530
-Message-ID: <20261221045422.2688-1-nnmlinux@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfVTf-0001dB-Ub
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:28 -0500
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
+ id 1xfVTd-0007XU-Tk
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:27 -0500
+Received: by mail-dy1-x1335.google.com with SMTP id
+ 5a478bee46e88-38a3a7cb097so7045522eec.0
+ for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 20:58:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797829104; x=1798433904; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=mM5E846+Ou5YTrm7vkDiqXL51FWd4trXSclf/tnxJn8=;
+ b=EA/SHXKjRf2OBDz1+GYw/XxwOosM5MTCUhv2UAGNo75s/MYxEomDwnbQnnzQQZv4HD
+ TZ9bMVmOVC/mVRZv8DBjRhLbDnYYzIowfsV6sHjVrRDIHEL1EGqiWe8nkqgI4z8YyhV0
+ /3/BV6RUm6aj3zOlYWcqXbUAEoqXNQG4yu/5XY5U7JjR5vgNhNRNtHX0lJG7VlWkWVo3
+ pi5GY5y7CcZQlGgntse1czwLLKruwBqAIowLgM0MI7k4wMZgl/Wt6CIXEcdHhyRXdgFq
+ Qm6EOXEZ+86uqpodSZnvdVNV4fw/Y1/YRVl5e1TwssfMgpwEIXGlLisr6RP/Y3qBlY+c
+ Z1xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797829104; x=1798433904;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=mM5E846+Ou5YTrm7vkDiqXL51FWd4trXSclf/tnxJn8=;
+ b=qVsfTbR9BPPiw30iDyh7OgSJ3G/gsU/iFCa8sHBvz2cvjv4LriAg4KB6EL1oyEoo8m
+ jLFrIxTpraJnjtlwJonJXEF0exC+TFPD5zNmwFtLDzZB+2MsWHdRiI9DWUWaIeoJeIoW
+ ybQd58Q5klTxl4p9c+AxAqgHCBWLaJS6Al2dCTNBjGezAIjynoXwrixypIyiTS+UrQY1
+ nDkXFTOf+/k4pWQlYkgjP8jeAA9h04qpPCkU45nHITPGFDDAhyMqZJmKrztpLM/NCIn8
+ uAAt/nr87jMPkKYmHarW6FaLqyNc+G8vcX/zoVUdslcgxL2Jvi3Q8ZaNK0GcYMcmrKgM
+ r8vw==
+X-Gm-Message-State: AB4q+uE0A416oBpI49FBbyNmStOIkkgRd/P7BFBRXQIJAMPfdkzmys0V
+ JWHWqyclCs3QvgHMYsPov1olcp5J3SEA/paslzFSNp8IPjKJ72l1SPYIVP4OrVrqTZs+JGoQLz1
+ qNdf2+UY=
+X-Gm-Gg: AZFdTZfQBbWXPh2Ymvb2EbrosKQVwEmIhqGNQX6Bp/Gh1XDxGy4e84l+pznl2fr/4Qm
+ jqfVoyhpVcsQLAXow2SJq/z+YH/WJNV5zGffx97392bOo5IubDkG1fjog+m5T4My7HiW2rxczlj
+ DPIPJd/ChdjO2FYOh7eX+Ls9SVDbVN3/D0nwwaSHe4GbQuOZ+MjYaImyCjX72v1Kx32vCLkl/+W
+ 7bUiUZhq9hdah8YY5aN0kkKoN8Irs6Cp2/lc2yewav+4wxrXaR3z5pErZbKMY/0oxqbs6RCN2W1
+ LM9Q0VYknHCB/f5RQRQUfIjERPzGuTVTtuSnAMFcNwMp1gdMhvKu7bJ1ZNP96URT6XQQ4kt0DQf
+ ZwdlZXKrP+xukMso+tZ/OfewaZwd+2naNksaeFKZn28jfmz2+qd4rAYS89/OoN9xa0GEUSxlcTw
+ pOiQs95SuQXLcGUaDdD5th1F4WeznGSN+rLGy9uehN3q0ukxmyeTfMHVie1MY1fJj2GhkavMdtq
+ GEjlNCDKs3GsiNJCrsUDsUYZsVx7KvFYoUTS8tN1tuhXNf8n73Xcv3fEiyShCGNA9wVoJHmVAtw
+ iCLBtlCx5e62WtK1xxuFpvRiqEt5nnWPw9aONdxL7o0Bf+QwRmmNZROFohx3qHoE61MrlZWqYkW
+ LRwsw9Dv0AlIHwxjsyA==
+X-Received: by 2002:a05:7300:1155:10b0:387:3dd4:e79 with SMTP id
+ 5a478bee46e88-38a9cfe677bmr5577547eec.26.1797829103634; 
+ Sun, 20 Dec 2026 20:58:23 -0800 (PST)
+Received: from stoup (61-68-80-90.tpgi.com.au. [61.68.80.90])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38a9a30030bsm22248288eec.9.2026.12.20.20.58.22
+ for <qemu-devel@nongnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 20:58:23 -0800 (PST)
+From: Richard Henderson <richard.henderson@linaro.org>
+To: qemu-devel@nongnu.org
+Subject: [PULL 00/16] tcg and alpha queue 20261221
+Date: Mon, 21 Dec 2026 15:58:01 +1100
+Message-ID: <20261221045817.3069207-1-richard.henderson@linaro.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: KYmeXu9hUUMXgB1koLRPElMrxC0ljtTw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMiBTYWx0ZWRfX2A1J6CBgBltA
- yKSGI3RpmkD/00naumslU/XZUnndsdRcGdhdyycqpnoJ5rpdLvSz5rRyLf2sYpcekYNFRQwW8bu
- jYgbfgBXaScyH2SKA3keps3AgbeHJHc=
-X-Proofpoint-ORIG-GUID: 3cnBZzNLzJ_n0a_TFucaAZdoUosoRZjz
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b28b107 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=p0WdMEafAAAA:8 a=VnNF1IyMAAAA:8
- a=6cYZVSrQHKaOvmxmNeQA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMiBTYWx0ZWRfX674SHMiGFcxx
- FlfhobI17qQvib1o23eERKDt5XW5dmF8hboZr68/uIuiNg/mAXJn6EaotlPGn0lY7/iMoLOtJ1f
- Sl0cDxFE3iuAFzmhwNgZTzDNytleanYWpZjoOEAO7PxtSc0xJbN1YpS9xsOgfd1hARJ7saH3Ett
- 8xNqDFkMd3XFXKsnbHr3R2Dyea6mQNgXdL+HFKucYUGY70VlezxSy0AO9Vd6yKEPrI25i0xzOnh
- 2sViKuwgBvQTy8VvzeUrsR8JzVJ5JR9JwvkL1Lzn+zYWjKY1GGC/0a7gquCOumuN3s/pCIX1I0K
- TqlbwTs66jwzWL0EYixR33shkiSqxMJq0LvOZZb4snmksufWk7FuEvLQt1TKuKnu1qeXuNtcBtw
- 4WlD/Agje64MvpGABkKO2Z17j0CW7lAWahZOLS9s4O86d+kxz1I/n6+fOY+VOVrkyMdubsZGCUy
- i2zJv2wGLT6OHOsUiKw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210012
-Received-SPF: pass client-ip=148.163.158.5;
- envelope-from=nnmlinux@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -36
-X-Spam_score: -3.7
-X-Spam_bar: ---
-X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=-1, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1335;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x1335.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -117,63 +97,75 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The XIVE TIMA is banked per CPU thread. Its MMIO read and write
-handlers use current_cpu to obtain the corresponding thread context.
+The following changes since commit e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49:
 
-When accessed outside a vCPU context, such as through qtest,
-current_cpu is NULL, causing a NULL pointer dereference in
-spapr_cpu_state() and crashing QEMU.
+  Merge tag 'mkulke-pull-20261218' of https://github.com/mkulke/qemu into staging (2026-12-20 13:22:04 +1100)
 
-Add a MemoryRegionOps.valid.accepts callback to reject accesses
-without a vCPU before reaching the TIMA handlers, while leaving
-normal vCPU accesses unchanged.
+are available in the Git repository at:
 
-Verified with a UBSan-enabled build using a qtest TIMA read:
+  https://gitlab.com/rth7680/qemu.git tags/pull-tcg-20261221
 
-  Before: NULL pointer dereference in spapr_cpu_state(), abort (134).
-  After:  Read completes without UBSan errors; QEMU remains running
-          until terminated by timeout (124).
+for you to fetch changes up to 4fd6cc28d62eaeec207710213bc310d573b65801:
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5021
-Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
----
- hw/intc/spapr_xive.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+  target/alpha: Match the kernel's tininess for denormal operands (2026-12-21 14:34:27 +1100)
 
-diff --git a/hw/intc/spapr_xive.c b/hw/intc/spapr_xive.c
-index c30dace4e2..ccfe06617a 100644
---- a/hw/intc/spapr_xive.c
-+++ b/hw/intc/spapr_xive.c
-@@ -227,6 +227,13 @@ static uint64_t spapr_xive_tm_read(void *opaque, hwaddr offset, unsigned size)
-     return xive_tctx_tm_read(XIVE_PRESENTER(opaque), tctx, offset, size);
- }
- 
-+static bool spapr_xive_tm_accepts(void *opaque, hwaddr addr, unsigned size,
-+                                  bool is_write, MemTxAttrs attrs)
-+{
-+    /* The TIMA is banked per thread: it requires a vCPU */
-+    return current_cpu != NULL;
-+}
-+
- const MemoryRegionOps spapr_xive_tm_ops = {
-     .read = spapr_xive_tm_read,
-     .write = spapr_xive_tm_write,
-@@ -234,6 +241,7 @@ const MemoryRegionOps spapr_xive_tm_ops = {
-     .valid = {
-         .min_access_size = 1,
-         .max_access_size = 8,
-+        .accepts = spapr_xive_tm_accepts,
-     },
-     .impl = {
-         .min_access_size = 1,
--- 
-2.54.0
+----------------------------------------------------------------
+docs/devel/tcg-icount: Describe translator_io_start()
+accel/tcg: Swap victim TLB full entries under the TLB lock
+target/alpha: honor the page table entry granularity hint
+fpu: Add float_tininess_after_formatting
+target/alpha: Determine tininess from the delivered result
+target/alpha: Prefer the NaN in Fb when both operands are NaNs
 
+----------------------------------------------------------------
+Matt Turner (12):
+      target/alpha: honor the page table entry granularity hint
+      target/alpha: Record masked exceptions in FPCR for /S insns
+      target/alpha: Report integer overflow as invalid in linux-user
+      fpu: Make the tininess detection mode an enum
+      fpu: Add float_tininess_after_formatting
+      target/alpha: Determine tininess from the delivered result
+      target/alpha: Do not leak softfloat flags from the VAX helpers
+      target/alpha: Flush tiny results to zero after rounding
+      tests/tcg/alpha: Add a test for underflow and flush to zero
+      target/alpha: Keep SWCR trap disables after a direct FPCR write
+      target/alpha: Prefer the NaN in Fb when both operands are NaNs
+      target/alpha: Match the kernel's tininess for denormal operands
+
+Philippe Mathieu-Daudé (2):
+      docs/devel/tcg-icount: Describe translator_io_start()
+      accel/tcg: Swap victim TLB full entries under the TLB lock
+
+Showta Ishizaki (2):
+      target/alpha: Report the FEN fault at the faulting instruction
+      target/alpha: Check FEN for FTOIT and FTOIS
+
+ include/fpu/softfloat-helpers.h  |   5 +-
+ include/fpu/softfloat-types.h    |  23 +-
+ target/alpha/cpu.h               |   1 +
+ accel/tcg/cputlb.c               |   3 +-
+ target/alpha/cpu.c               |  20 +-
+ target/alpha/fpu_helper.c        |  90 ++++-
+ target/alpha/helper.c            |  25 +-
+ target/alpha/translate.c         |  10 +-
+ target/alpha/vax_helper.c        |  60 +--
+ tests/tcg/alpha/test-cvttq.c     |   6 +-
+ tests/tcg/alpha/test-underflow.c | 161 ++++++++
+ docs/devel/tcg-icount.rst        |  16 +-
+ fpu/softfloat-parts.c.inc        |   7 +-
+ fpu/softfloat-specialize.c.inc   |   2 +-
+ tests/tcg/alpha/float_convd.ref  | 792 +++++++++++++++++++--------------------
+ tests/tcg/alpha/float_convs.ref  | 512 ++++++++++++-------------
+ tests/tcg/alpha/float_madds.ref  |  56 +--
+ tests/tcg/alpha/meson.build      |   1 +
+ 18 files changed, 1031 insertions(+), 759 deletions(-)
+ create mode 100644 tests/tcg/alpha/test-underflow.c
 
