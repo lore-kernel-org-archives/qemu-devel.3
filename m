@@ -1,108 +1,105 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94414606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC830606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 07:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mo6VUyrr
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UPDjb6af
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfXPu-0005j2-9R; Mon, 21 Dec 2026 02:02:42 -0500
+	id 1xfXS3-0006Ep-RE; Mon, 21 Dec 2026 02:04:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <borntraeger@linux.ibm.com>)
- id 1xfXPq-0005iQ-41
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 02:02:38 -0500
+ id 1xfXRr-0006Dv-Rp; Mon, 21 Dec 2026 02:04:44 -0500
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <borntraeger@linux.ibm.com>)
- id 1xfXPn-0001s5-Ir
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 02:02:37 -0500
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+ id 1xfXRo-00054G-VL; Mon, 21 Dec 2026 02:04:42 -0500
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL50Ybe3096601; Mon, 21 Dec 2026 07:02:31 GMT
+ 6BL50Fa4653832; Mon, 21 Dec 2026 07:04:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
  content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=Fb90ZG
- tlwxrnG8pQcj81QWc5fypZUYT4jhO8a7d1jbU=; b=mo6VUyrrVDG172lYs4NQYY
- 5wTD7SdWZsJhVchLa1dFDxvkYqaEDlzAx28m67a4nLy77cZeSduAO+0VtbQnEmzl
- rr3X6Br7vkJ2xrhIMWBmbYKkSN05TYXpFZmlhZGuOz/5hhhJ7iFaNGHlUzqAQ3By
- Kae+iR/F+jdigN8szoa7kg6veyEGmyPUi3/O7U+rAP2WV1v6xmMy5Cn1Z0UoOMqw
- L9AKPU5HTndbr2ThWsqM9zQAR/vp2n66Er+xVGuJarsM92auOS/tVSdytxrkCed2
- 74CKdjCdzQjV9JgXHaL/A8035/+ufSWPMp4+ve3AiJWQgzubMZs2JUu15222eYpg
+ :message-id:mime-version:references:subject:to; s=pp1; bh=WHBxHw
+ Oq4EYZAflZVB4nOXjB7NKgcE9yG+oTqTmkMno=; b=UPDjb6afiGRxOiiznzvP9d
+ ZwPiiyTtPd96FM3JYYXQkldKsx96puVelt2qQjqEoOFdmvjdUX9WiuTZDYLIpeZP
+ BQtQSld6j/+nPRPxm8tn+yURxFjOacsAayGjd4lQqkgffgeo+SLjSKlblrUw8rsa
+ ucu8oaZP2jsJljhqZyXYbzNzJmB8pVJXtBhO4iON9nyXh7Re7Pqf7lBjvnfK4a7i
+ RvKKUw3et8wgHrSwSwWXDL9pM0Rl5zPQnWBSIDQylGz78Fd162kYXlXIIiyjpQb2
+ B3pO962N7SgH+6x/3+KwI6oQ1kW4jjMxSXjPk9wDDgj2Gn5/UjoHxb4svqalN8+Q
  ==
-Received: from ppma21.wdc07v.mail.ibm.com
- (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpkyfxd-1
+Received: from ppma13.dal12v.mail.ibm.com
+ (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4yfv1-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 07:02:30 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BL4amZu193126; Mon, 21 Dec 2026 07:02:30 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
- by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jusst-1
+ Mon, 21 Dec 2026 07:04:39 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BL4acWp1774504; Mon, 21 Dec 2026 07:04:38 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+ by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffum35-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 07:02:29 +0000 (GMT)
+ Mon, 21 Dec 2026 07:04:38 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
  [10.39.53.230])
- by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BL72SeZ21955296
+ by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BL74bIO12845716
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 21 Dec 2026 07:02:29 GMT
+ Mon, 21 Dec 2026 07:04:38 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id AF3B05806A;
- Mon, 21 Dec 2026 07:02:28 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 8BDB858066;
+ Mon, 21 Dec 2026 07:04:37 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id F273A5805F;
- Mon, 21 Dec 2026 07:02:27 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id AE15358054;
+ Mon, 21 Dec 2026 07:04:36 +0000 (GMT)
 Received: from [9.111.40.169] (unknown [9.111.40.169])
  by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 21 Dec 2026 07:02:27 +0000 (GMT)
-Message-ID: <437a572f-be4c-41f2-a4ae-29b4ac30b753@linux.ibm.com>
-Date: Mon, 21 Dec 2026 08:02:26 +0100
+ Mon, 21 Dec 2026 07:04:36 +0000 (GMT)
+Message-ID: <5112439c-f1f6-4d57-a00e-50ea1cf7f854@linux.ibm.com>
+Date: Mon, 21 Dec 2026 08:04:35 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/27] hw: add 'secure' marker to built-in devices for
+Subject: Re: [PATCH 24/27] hw: mark interfaces secure if used from secure
  s390x machines
 To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>,
- qemu-devel@nongnu.org
+ qemu-devel@nongnu.org, qemu-s390x <qemu-s390x@nongnu.org>
 References: <20261218111704.1516266-1-berrange@redhat.com>
- <20261218111704.1516266-12-berrange@redhat.com>
+ <20261218111704.1516266-25-berrange@redhat.com>
 Content-Language: en-US
 From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261218111704.1516266-12-berrange@redhat.com>
+In-Reply-To: <20261218111704.1516266-25-berrange@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXyl8M99/xp43Y
- N2Kl3jdJeSTjOS9dZaseZ4ZD+RHH8EUd77LAQnuv7c6A69UFxaZynQc7eJV+XU8sMNI/mVdornV
- ShPag3f4CTLjIvbHpVE1MtJEs4zszF/AX/+fbcFJod55kUVknLyE/tTHxopk4NuKZF0AdHemAD+
- SUKAEtvT+nVoi8ZQ+PMltJJUDvYkgeHTF+5YTXvLHISu+FJ46z6irDKIsTGx2diuMiw1Mb+G9FZ
- pP36erZsZX1plSUqNjlXjQAJ68bsIMoqPeiOQ15njpn6KqFW0LcYJCAAeWK7TF7EySBjAxYB9dA
- hEXMl5XBXBG7lXl58EcFgkXWDZ4Ycp041yFV5epxZDCEZ4Su7swnVQaXwwAJbm9vjqw3L0nZfAQ
- sOXhn3t1/e9ATsi1iTL2DNjGmE1P5sNmNqVBZefLoGJOuRtEyDm7UC0A1vF5gk0D+fIt0gaFGKP
- nL6PRoxk8CwDplZqTaw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXzE64fD30jm37
- 539Lkvbb0g3pyILCa5u9bBgWhW07GF9RPlTDhrvuj0sekCXdP5dqFVJQNdDt296O8aiN9/LaBEG
- yjPwF/ZHnCD/XdFRAA5fvCu/CHG1+ak=
-X-Proofpoint-GUID: 1_LpQNAfrZfabn-jSJh25PxGvOcJKA1z
-X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b28cf06 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX4+w/DwtfIWGC
+ IyTjjZ7OE3mAbrGMqY06wcNPw458uXaHdcCTPp+SPtkqcICQLNI3DjsSfnrOGTEZmUrQF2viEIy
+ yBOu91tE1opaIc+7vRYF4oQqBdnQKOU=
+X-Proofpoint-GUID: 8O6XXvsSQv6fwE62OYZKqyFmxRvoaayo
+X-Proofpoint-ORIG-GUID: 8O6XXvsSQv6fwE62OYZKqyFmxRvoaayo
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b28cf87 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=20KFwNOVAAAA:8
- a=1Zb6N-VRWIsGhH5SLFEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 1_LpQNAfrZfabn-jSJh25PxGvOcJKA1z
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=20KFwNOVAAAA:8
+ a=ZRCic50bW4zRc4GoPYMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXzst35cJ2eJY/
+ D9iyAtNlQgd7Wy6QEb9YeIps8sb869ruPSZrpeIyTXF9WVZPdIewfAL7ddjIXeIGlmZCTrufiGg
+ FA4ql18WtlX1pG/X42arY84LAOGLAZS/EErfosyFZMhg5Y3Z9piZ5LAYrlA/TeCKscR7jCwQMcs
+ EmgLpzh8Uv1M/gQzi27ExQodMy9x6l8xsJqMIxIOuVdYS1ORUTqkuIGrl16qJcqwFL2U3OdqWGR
+ FRwk5kDV0rbWGmCHZ8Qkj9uVc5p/I0Yod17qB3k8gn2b5BA5kNZ2dvdHfz5dQkVTBLnUNCiyhCs
+ AH2PFoXX35jIgT3KHDP1cxmBdtQ6+aZk5OdjL17GvqDXlTpudK0qh0zlV+s6DDAx7Nckcl7+09g
+ 5QiK0Gfd4CdoUdGP5KiwWEJF0rsgYueqaN1HX+MUTtoLVdn0ZHZsSuFufGOtu08rpw3p5/C6QnP
+ 9XXHW0TC5ogw2h7I5XA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210019
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
 Received-SPF: pass client-ip=148.163.156.1;
  envelope-from=borntraeger@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
@@ -130,49 +127,46 @@ X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 18.12.26 um 12:16 schrieb Daniel P. Berrangé:
-> Mark the devices built-in to the various secure s390x machine
-> types as secure.
+
+Am 18.12.26 um 12:17 schrieb Daniel P. Berrangé:
+> If a device is declared as secure and it implements an interface
+> that interface type should be considered secure too.
 > 
 > Signed-off-by: Daniel P. Berrangé <berrange@redhat.com>
 > ---
->   hw/intc/s390_flic.c       | 2 ++
->   hw/s390x/css-bridge.c     | 1 +
->   hw/s390x/event-facility.c | 1 +
->   hw/s390x/ipl.c            | 1 +
->   hw/s390x/s390-skeys.c     | 2 ++
->   hw/s390x/s390-stattrib.c  | 2 ++
->   hw/s390x/sclp.c           | 1 +
->   hw/s390x/sclpcpi.c        | 1 +
->   hw/s390x/sclpcpu.c        | 1 +
->   hw/s390x/sclpquiesce.c    | 1 +
->   10 files changed, 13 insertions(+)
+>   hw/s390x/s390-skeys.c | 1 +
+>   hw/s390x/tod-kvm.c    | 1 +
+>   hw/s390x/tod.c        | 1 +
+>   3 files changed, 3 insertions(+)
 
-can you cc qemu-s390x?
+please cc qemu-s390x.
 
-> 
-> diff --git a/hw/intc/s390_flic.c b/hw/intc/s390_flic.c
-> index b5256b3ba88..97ef18a6f7b 100644
-> --- a/hw/intc/s390_flic.c
-> +++ b/hw/intc/s390_flic.c
-> @@ -493,6 +493,7 @@ static const TypeInfo qemu_s390_flic_info = {
->       .instance_size = sizeof(QEMUS390FLICState),
->       .instance_init = qemu_s390_flic_instance_init,
->       .class_init    = qemu_s390_flic_class_init,
-> +    .secure        = true,
+[..]
+
+> diff --git a/hw/s390x/tod-kvm.c b/hw/s390x/tod-kvm.c
+> index c9b8896b638..93d3188e4ed 100644
+> --- a/hw/s390x/tod-kvm.c
+> +++ b/hw/s390x/tod-kvm.c
+> @@ -163,6 +163,7 @@ static const TypeInfo kvm_s390_tod_info = {
+>       .instance_init = kvm_s390_tod_init,
+>       .class_init = kvm_s390_tod_class_init,
+>       .class_size = sizeof(S390TODClass),
+> +    .secure = true,
 >   };
 >   
->   
-> @@ -502,6 +503,7 @@ static const TypeInfo s390_flic_common_info = {
->       .instance_size = sizeof(S390FLICState),
->       .class_init    = s390_flic_class_init,
->       .class_size    = sizeof(S390FLICStateClass),
-> +    .secure        = true,
+>   static void register_types(void)
+> diff --git a/hw/s390x/tod.c b/hw/s390x/tod.c
+> index 81bce90c030..f72373fc303 100644
+> --- a/hw/s390x/tod.c
+> +++ b/hw/s390x/tod.c
+> @@ -135,6 +135,7 @@ static const TypeInfo s390_tod_info = {
+>       .class_init = s390_tod_class_init,
+>       .class_size = sizeof(S390TODClass),
+>       .abstract = true,
+> +    .secure = true,
 >   };
+>   
+>   static void register_types(void)
 
-You should also mark
-kvm-s390-flic, kvm-s390-skeys, kvm-s390-stattrib and ap-bridge. The qtest does
-not use KVM so it missed that we have some devices for kvm/tcg split.
-
-[...]
+these 2 are devices and should rather go into patch11.
 
