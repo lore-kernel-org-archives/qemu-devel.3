@@ -1,89 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDB9606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 04:59:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2CAB606A332
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 04:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s90zfEY7
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yPcSxZU3
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfVTl-0001eC-0A; Sun, 20 Dec 2026 23:58:33 -0500
+	id 1xfVUR-0002G9-0w; Sun, 20 Dec 2026 23:59:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfVTi-0001dZ-8p
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:31 -0500
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
+ id 1xfVU8-0001m0-RO
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:58 -0500
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfVTg-0007s3-Ea
- for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:30 -0500
-Received: by mail-dy1-x132e.google.com with SMTP id
- 5a478bee46e88-387486ad5abso6853813eec.0
- for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 20:58:28 -0800 (PST)
+ id 1xfVU6-0002hp-F8
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 23:58:56 -0500
+Received: by mail-dy1-x132d.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so8178210eec.1
+ for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 20:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797829107; x=1798433907; darn=nongnu.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=GTMC0q+Gt22SBoyBaHEFEhuLUAaXLDtPiBrrHR8wB18=;
- b=s90zfEY7QUZeSJ2LWJMgJ8yGpBP/qmdSLl2SNGEopQoNyYzY9iYPeuNCaN3gy24Cc4
- I55akL9zU9MUlCquY5dKm5u6OCpeDE+VQowZbHuYm5l9a8nISuiKSgjnfK+eZhu2imuY
- eIgH4ZEODe748NUV3Ay6YU1JiPedwmin6hHka4I9yMGf4yQwz80u3/dFQF3VmM8fKOY0
- Pf3S/vuWZkW0Klep4n278n5eF7oWUsXoYm19G9P8AhaT3HaPz36wGh53X/8w3tyAmCdi
- f/hvzpRGAE5WKncR0jPvUL5tPtQ7yUKl785AallLawEKtfv3WAhVLqsWynCbKbrPBHVM
- xiRA==
+ d=linaro.org; s=google; t=1797829132; x=1798433932; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=fDEF25yqnMSG6lCl1ED0YqM4h2a6LKSIXCba6u3fy84=;
+ b=yPcSxZU3Zi+tISMiDhllW/F2WaXY30JJvM/lDTw71J+iIJwN4TkP3drHFOG+mRWM+b
+ E5JXITrISYdVk8qybffvid7s2dxrq/OlkFFDVBGpTi4yp/YWYFeMuimwB5kVrDJA+LOl
+ DeF06F6IzbyRpiVzmtWdrYqGIu4HE3C7rnNJB1xG4kJ7FETwkE3z5uu3NAvlwVsc0Sqt
+ FvBas4bu1nEOprHQmIpbDOdS5iPPuvnxycUw36ht8+Tai2ZNC2QcctKRpceYI13FFk98
+ dRyxgEoL1jCWFo8qGbXovDo2I1rtr5CGCy7z5GgXn5nJWhP09MCnn6EZlX9JNztBeFOd
+ N7yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797829107; x=1798433907;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=GTMC0q+Gt22SBoyBaHEFEhuLUAaXLDtPiBrrHR8wB18=;
- b=HdMds0Vtpou/cI5t1jIQjNtEOuKvRKatPyJnkvlp8aKSPWo8cWfahK2WH3JyhwXw1d
- qvVrLxzFBn4FnqBLZjRPaiBGLLVwfTETcrVKdoLVAtWh/o1lwB/oPxsPbqhFLUtGxjXi
- gt5E/5DfA6lfgbkoSdx5RlzCDpeQUmealllZ23Ydah7JvuXpV18tIA+z2MDyIbQrRNTY
- cmaHdhVyhx69JyVhYW/w0SD4+L3rfGh3QzEJC9xkAwL9lSnCFBOpUsrLUKw9LuCZ7u/C
- qBhXmn/zOv+P4v/hwtp8VwildmOfwfkMA0n+cqWKq1PJGMIjEcIQvFmshURCNJ7TRLc0
- GA9w==
-X-Gm-Message-State: AB4q+uFZj+kBhSqgFo00EO000EybZg6/Kz3YTUdpchFdlOy1YW6a1DFo
- pnzFut6wlZYms3VSPUJ0FtEZkRZ9BDQr6wZJAcZFUMlArTOGT5rQYgK5WOaIL/Dd6WllmgCzDHh
- ywGJZoQ4=
-X-Gm-Gg: AZFdTZei900WDNAr+iKTqF6w86rfI3WtRlNO3LAPgOLV1UNNbZDIEP2ouoSeEk9Tagf
- EWabLI6WAYuHuxSflcI/mBOjrvenXN27OnACnVr7DyBVpnm2/Azwh8gYPEson4lEHrV+mXjgpbk
- qayJM+h+/XwPwfFL9oPS1Bz6F8MAMzCUCZwNcSiieKTzb3SJjVBYcD71WwrZAJMAYmMQKtwOayD
- 3p3pp1R+1/NR48LivcZ3YxAr4OaVJU6/bnQQyQ4to1If5eDcn3TJ+JiUjWKgMZ9Fg4/vMDxNU6B
- +coG0FqesT6z3jnQ4Eef2CL87HpojeNzJxkCsb9x0e38msWMkWBA5sE4+C3KTkdSzsyHfS62W2l
- ZzPBVsOFAk8rI17dhFfYiidwPXCJdGqVMMKXTM/Hybbdhdw6AC2NNgL5d/c0IuQBmDGR+Qvv5/k
- 9VyjAm7mX3hYWIwLPPn2sCgsBHbSotWEr0Crp78xF1p58wXm77RgjTJr+7F4HKI+lw1Wcb3utIh
- zYSrw8pfuB4JgJ1pjTPr8JJXdaG5eDzUWGx3V4peRFXoSKrFTZXgiLWowbVa3poQGFmOOxtrPND
- FhQeIoYPk52S4/YGMzK7K0lyGrMqZ1JCYQcepU+zxR58c5QFznFWQJRs32SK+X4f07Sp1Z+K
-X-Received: by 2002:a05:693c:41d4:10b0:38a:ac63:84a with SMTP id
- 5a478bee46e88-38aac630ac2mr3506089eec.30.1797829106797; 
- Sun, 20 Dec 2026 20:58:26 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797829132; x=1798433932;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=fDEF25yqnMSG6lCl1ED0YqM4h2a6LKSIXCba6u3fy84=;
+ b=0rGhcqL8tgzSntGLrWnHBNKfAHrJ59f61J5KFTYL6/yDdeq1cCbyceIJFHXCoZYiqk
+ LJ11QuerC1ruA5U3TJCBaCx2AdiXEs9F2KfKfx5aHZzQAU8h9TL+ad2VBzM16OPdMJVh
+ du2yD8Znt9mX+elUZtBtVX6dMhMNMXBMIl+OZM6tBNBmwDfncnsBvSIGeZIQoNDRZDK0
+ ojAmpqVQ4SDqpLrOIrcEBmkGGhAvsBbBlA4AVgo9FdHJll30iYX1D0H4d8qRubb9tk2/
+ PHpDgtxoSPhx1JavpKTIF4rZOXUFsu0jupTeL2mj9lZAw3lm6DKK3oj2uDsoIWre2iVI
+ e0zw==
+X-Gm-Message-State: AB4q+uGqVHjlCwPRI63P3qf1o8nb+Y76CQxd/eu1klw0Pm8f0tvBvCbl
+ PymZDhD9hJhUaavrL0SHmuhYqEuF9LJNifExuWlpVrq2ZqFAYuZ5nbonGoRCtnQVWc+2VV/7uFM
+ I1AyZNe0=
+X-Gm-Gg: AZFdTZf6G3dgwNVjBa8v0gzFqakEwNW9hRVFByAqz3XeCjubqOCMCyETlECY5d3T+6t
+ FTTiS+8W3JcBClpV7jCnEq7IW81bxvgwW0/8ctXo4oS+lkASrL6b27ED90a09AAWOmMcuz7CHG6
+ /9nDhL+PUKt3N+JrCMkhiLUhRh2pyXzLV/B4NPY4Mcfz7hjJLg24/MQ8T2DyC+g+rCtw/A3tuUS
+ 1rMNYqTmcT/nkW/OY7O+XGIMAbhtS0aDd2xPzMK1xF5y/0zas5IDlJP3QlKPCI8pvrutd8D9S2N
+ f/ScjZe6c5IvjCwipMGM4itNr5Phg2AuMwnEXAg5DtnaaT2RHbeDZFu/PIN3Oqjp9igyFCQnfKO
+ 75I83Y7Slc25PeG63Zhx0iG5b6lAo1V9KyohIYdsNwNhSI//MaBeBmAZcwfsk7TpH8QiugP1Hi9
+ CrY11DEXY3uckqB105vDGBl59K+7UPoWvU+7uhu0OyD+kKFEQQfJ1dWoIINDp3Keks7/gvvefCl
+ dC3P6dc6A+RZu8RRnHXwiCTfaGWc+RcGDH5uEMltbabRGo6MQsR8Vpzruvg96cNVXz/gyIfVaOg
+ GCizg14pzi44FIVAHDR1VWYhee3zjMc9jStvdHgD7VHAJKAvCbamRhwvMJwi+ZFR/ET3j1vi
+X-Received: by 2002:a05:7300:434d:b0:386:2184:42a7 with SMTP id
+ 5a478bee46e88-38a9cf401cdmr8107330eec.10.1797829131581; 
+ Sun, 20 Dec 2026 20:58:51 -0800 (PST)
 Received: from stoup (61-68-80-90.tpgi.com.au. [61.68.80.90])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a30030bsm22248288eec.9.2026.12.20.20.58.24
+ 5a478bee46e88-38a9a30030bsm22248288eec.9.2026.12.20.20.58.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 20:58:26 -0800 (PST)
+ Sun, 20 Dec 2026 20:58:51 -0800 (PST)
 From: Richard Henderson <richard.henderson@linaro.org>
 To: qemu-devel@nongnu.org
-Cc: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Mohamed Mediouni <mohamed.mediouni@linaro.org>
-Subject: [PULL 01/16] docs/devel/tcg-icount: Describe translator_io_start()
-Date: Mon, 21 Dec 2026 15:58:02 +1100
-Message-ID: <20261221045817.3069207-2-richard.henderson@linaro.org>
+Cc: Matt Turner <mattst88@gmail.com>
+Subject: [PULL 10/16] target/alpha: Determine tininess from the delivered
+ result
+Date: Mon, 21 Dec 2026 15:58:11 +1100
+Message-ID: <20261221045817.3069207-11-richard.henderson@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221045817.3069207-1-richard.henderson@linaro.org>
 References: <20261221045817.3069207-1-richard.henderson@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::132e;
- envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132d;
+ envelope-from=richard.henderson@linaro.org; helo=mail-dy1-x132d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -109,50 +106,45 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+From: Matt Turner <mattst88@gmail.com>
 
-gen_io_start() no longer exists, and since commit 18a536f1f8d6
-("accel/tcg: Always require can_do_io") I/O instructions end the
-TB regardless of icount. Document translator_io_start() instead.
+Alpha raises underflow only if the result it delivers is tiny.
+softfloat implements IEEE 754 tininess after rounding, which rounds as
+if the exponent range were unbounded. The two disagree about a result
+that rounds up to the smallest normal:
 
-Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
-Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
-Reviewed-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
-Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+  0x4p-1024 / 0x1.0000000000001p+0 in FE_UPWARD = 0x4p-1024
+
+The binade below DBL_MIN has a finer spacing than the denormals, so
+with an unbounded exponent the quotient rounds to a value below
+DBL_MIN and softfloat raises underflow. Alpha does not. glibc marks
+math/test-float32x-float64-div as XFAIL on Alpha because of this
+(glibc commit a32db99a38), and under qemu that test unexpectedly
+passes.
+
+Use float_tininess_after_formatting.
+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
-Message-ID: <20261126211851.49019-1-philmd@oss.qualcomm.com>
+Message-ID: <20261215-alpha-fpcr-status-s-v7-5-9724d5f78f6c@gmail.com>
 ---
- docs/devel/tcg-icount.rst | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ target/alpha/cpu.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/docs/devel/tcg-icount.rst b/docs/devel/tcg-icount.rst
-index a1dcd79e0f..6541d98e17 100644
---- a/docs/devel/tcg-icount.rst
-+++ b/docs/devel/tcg-icount.rst
-@@ -73,16 +73,14 @@ system registers are the common examples here. These instructions have
- to be handled by the individual translators which have the knowledge
- of which operations are I/O operations.
- 
--When the translator is handling an instruction of this kind:
--
--* it must call gen_io_start() if icount is enabled, at some
--   point before the generation of the code which actually does
--   the I/O, using a code fragment similar to:
-+When the translator is handling an instruction of this kind, it must
-+call translator_io_start() before generating the code which actually
-+does the I/O:
- 
- .. code:: c
- 
--    if (tb_cflags(s->base.tb) & CF_USE_ICOUNT) {
--        gen_io_start();
--    }
-+    translator_io_start(&s->base);
- 
--* it must end the TB immediately after this instruction
-+This makes the instruction the last one of the TB, whether or not
-+icount is enabled, so that it executes with ``can_do_io`` set and,
-+with icount, reads an exact clock.
+diff --git a/target/alpha/cpu.c b/target/alpha/cpu.c
+index fd099c8e70..df985412de 100644
+--- a/target/alpha/cpu.c
++++ b/target/alpha/cpu.c
+@@ -220,6 +220,9 @@ static void alpha_cpu_initfn(Object *obj)
+     set_float_2nan_prop_rule(float_2nan_prop_x87, &env->fp_status);
+     /* Default NaN: sign bit clear, msb frac bit set */
+     set_float_default_nan_pattern(0b01000000, &env->fp_status);
++    /* Decide tininess from the result rounded to the destination format. */
++    set_float_detect_tininess(float_tininess_after_formatting,
++                              &env->fp_status);
+     /*
+      * TODO: this is incorrect. The Alpha Architecture Handbook version 4
+      * section 4.7.7.11 says that we flush to zero for underflow cases, so
 -- 
 2.53.0
 
