@@ -1,72 +1,120 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CC0608FD15
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E076606CC75
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=eik.bme.hu header.i=@eik.bme.hu header.a=rsa-sha256 header.s=eik.bme.hu header.b=MkIPRUW1
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oVwGxKNC
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfhX0-00041p-4u; Mon, 21 Dec 2026 12:50:42 -0500
+	id 1xfhfC-0005es-Ro; Mon, 21 Dec 2026 12:59:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xfhWa-0003yb-Le; Mon, 21 Dec 2026 12:50:22 -0500
-Received: from zero.eik.bme.hu ([2001:738:2001:2001::2001])
+ (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
+ id 1xfhfA-0005eK-Qc; Mon, 21 Dec 2026 12:59:08 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <balaton@eik.bme.hu>)
- id 1xfhWW-0007NL-7I; Mon, 21 Dec 2026 12:50:14 -0500
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id B7D6F60C09B;
- Mon, 21 Dec 2026 18:50:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eik.bme.hu;
- s=eik.bme.hu; t=1797875406;
- bh=g6+VaO8ByWeqsm6IIh8GNHYU8ynmD+DK8+EjVYFabZA=;
- h=Date:From:To:cc:Subject:In-Reply-To:References;
- b=MkIPRUW1pWYu5uRxvtze4U1lAuADb3esMqc8onJLlCOqlas38QOHxA18XUavwQPlS
- qVKVOZXHLtY55ca8j+IN04CVomIEWW1S/wA0b70/A0FLkpJ/hjUTUbKYqGROMvBjvr
- gIFjfE66tXNecnglUI/yyXRH80Iv+7fHs3DP5JmfnqflQy9Vr9hC/YKS+ZokEUZrHM
- DNiAa7ApfQpIBU9PV4zjTI6gsLE/6QE0froaAq5FjpTWGwnCloQy0crVR/ZM5d5F1O
- g/PEloOCqRVgF8GMQzjPyN4atGIcNjM2Qz38c5m6mW8lOttN4uRDl69wzYqdemuVh7
- Uys+tA/q6+DJw==
-X-Virus-Scanned: amavis at eik.bme.hu
-Received: from zero.eik.bme.hu ([127.0.0.1])
- by localhost (zero.eik.bme.hu [127.0.0.1]) (amavis, port 10028) with ESMTP
- id 5EHs08FyrevT; Mon, 21 Dec 2026 18:50:04 +0100 (CET)
-Received: by zero.eik.bme.hu (Postfix, from userid 432)
- id A838060C099; Mon, 21 Dec 2026 18:50:04 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
- by zero.eik.bme.hu (Postfix) with ESMTP id A6969139C0A;
- Mon, 21 Dec 2026 18:50:04 +0100 (CET)
-Date: Mon, 21 Dec 2026 18:50:04 +0100 (CET)
-From: BALATON Zoltan <balaton@eik.bme.hu>
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-cc: qemu-ppc@nongnu.org, qemu-devel@nongnu.org, 
- Nicholas Piggin <npiggin@gmail.com>, 
- Harsh Prateek Bora <harshpb@linux.ibm.com>, 
- Chinmay Rath <rathc@linux.ibm.com>, Glenn Miles <milesg@linux.ibm.com>, 
- Fabiano Rosas <farosas@suse.de>, Laurent Vivier <lvivier@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-Subject: Re: [PATCH 05/10] hw/ppc/mac_newworld: Run the 970 in hypervisor
- state as Apple's do
-In-Reply-To: <reply05.1797872935.a96aa6c5@snowrabbit.org>
-Message-ID: <ebb2d749-ebf0-8508-1fdb-2897a4c787d5@eik.bme.hu>
-References: <cover.1797010849.git.zakinko@snowrabbit.org>
- <db4b486c045c45e8e045c82f499233bc9082373c.1797010849.git.zakinko@snowrabbit.org>
- <6a0bdcd1-12c4-d8d9-df82-01042abd15af@eik.bme.hu>
- <reply05.1797872935.a96aa6c5@snowrabbit.org>
+ (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
+ id 1xfhf8-0001V8-Dx; Mon, 21 Dec 2026 12:59:08 -0500
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BLFUHnG2096872; Mon, 21 Dec 2026 17:59:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=pp1; bh=/b2l4HQyP9KlzRjMjuxf7r1ACLE8hX
+ pzh/l/II0uZbY=; b=oVwGxKNCZ+LQ0DkPrM/zfo96NM4XwHcS+4fUzFR5n7wWM1
+ MmUNJFeqouEtjs+qw5jzt01wBhloFXExeANRjUBIgtSwNV5GyCvmO3d6LuZbY4ki
+ h3UeuY04b4/7EvgsDtZAZ94Uhk37OtBATcTtvr/Ye+uPKiw0YuOcbkS2R4r2rclf
+ FQmgeZiEYfKO3TYPXTNOi6tqSD8jneCoJ1dqFO+DGGIae+4bJYDvuHCWvLqx8xU0
+ Q8LKggu12nf56PXSqanadj9kvd79OITSVqBK8r+ixU4VANm3rfiWyyIFDZftGL/g
+ SUBHw9GJI59PRe61lJgQ5b80PquxnQ2xLvoLOwug==
+Received: from ppma11.dal12v.mail.ibm.com
+ (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp5222t-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Mon, 21 Dec 2026 17:59:03 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BLFYHAc3599663; Mon, 21 Dec 2026 17:59:02 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+ by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xydj3v-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 21 Dec 2026 17:59:02 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com
+ [10.39.53.228])
+ by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BLHx1Oj13959776
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 21 Dec 2026 17:59:01 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 796615804B;
+ Mon, 21 Dec 2026 17:59:01 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id AD31B58055;
+ Mon, 21 Dec 2026 17:59:00 +0000 (GMT)
+Received: from fedora (unknown [9.5.7.39])
+ by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+ Mon, 21 Dec 2026 17:59:00 +0000 (GMT)
+Date: Mon, 21 Dec 2026 23:37:33 +0530
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
+To: Utkarsh Verma <uverma@linux.ibm.com>
+Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
+ Chinmay Rath <rathc@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Amit Machhiwal <amachhiw@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
+Subject: Re: [PATCH v2 1/3] spapr: nested: Check guest state buffer len in
+ H_GUEST_{GET, SET}_STATE
+Message-ID: <20261221215952.ea254049-65-amachhiw@linux.ibm.com>
+Mail-Followup-To: Utkarsh Verma <uverma@linux.ibm.com>, 
+ qemu-devel@nongnu.org, qemu-ppc@nongnu.org, Chinmay Rath <rathc@linux.ibm.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>,
+ qemu-stable@nongnu.org
+References: <20261130104850.190510-1-uverma@linux.ibm.com>
+ <20261130104850.190510-2-uverma@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Received-SPF: pass client-ip=2001:738:2001:2001::2001;
- envelope-from=balaton@eik.bme.hu; helo=zero.eik.bme.hu
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130104850.190510-2-uverma@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXyragGJDA5ed+
+ GsHeWsJuZ7UYd+C/7qsv+UtdPxjb15onrZCdpE37bt0z201RFiRA9cIjzC5jlljImyzt0sVQ6H1
+ xMPjE8mszVLzRyHlZuByqw47ewy5i10=
+X-Proofpoint-GUID: m59lC_Jlf5WU7OT5Ud6AYfqSjnzdWsy-
+X-Proofpoint-ORIG-GUID: ga-itzSxXL7YptJWcq1We8OdZ-bvfHVH
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2968e7 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=p0WdMEafAAAA:8
+ a=69wJf7TsAAAA:8 a=VnNF1IyMAAAA:8 a=iMvUrFzJH0DbuKndJhkA:9 a=CjuIK1q_8ugA:10
+ a=Fg1AiH1G6rFz08G2ETeA:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX0SU215ph95AH
+ d1fV2vpX/LahNLWtr6GF9lIHTrU1Q7sBmf0JRWIu+AtUOjiC6O8SfW40Fg8SfEgjTKVSuEeIxVK
+ bjgVlR5quFo2dQ7NcJup2Q2rEVBDqQGe2z0CEEFYM5uxc32F820sQXX4KM8ZNdifqofRBqvqOKI
+ I2ltzmH2xfpURG5Y4hFs0WnSDmf7VpMFgEYitbwqV7y/BEDNgujSkQEaig7y1gY8hvIXBr2LqBH
+ Ac0sdX62elug/ljnLCWUk3ar8HHHtZ+1ye5Tj+fYXmbHl+XDPcX6l9Kkm7Fkmg3BBGuJNzrZYH6
+ rUM5Mb7dyTIrMw8mMThPlmnLw+KLRknff0lEui+v+xjo9BW8ihqA/kh1Q9Q25O9UG0bfLqVf6LN
+ 6Z6pVF1dfE2CaZ0LXT+Lym+Uz5tOcqL10hBjQ65cg++f1prXU6mOIpEd9+YnXoC+eDbJId9BYD/
+ ijj8hG4n10V6Ald4BKQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1011 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
+Received-SPF: pass client-ip=148.163.156.1;
+ envelope-from=amachhiw@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -79,68 +127,80 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026, Showta Ishizaki wrote:
-> On Sat, 12 Dec 2026, BALATON Zoltan wrote:
->> On Sat, 12 Dec 2026, Showta Ishizaki wrote:
->>> @@ -127,6 +128,11 @@ static void ppc_core99_reset(void *opaque)
->>>     cpu_reset(CPU(cpu));
->>>     /* 970 CPUs want to get their initial IP as part of their boot protocol */
->>>     cpu->env.nip = PROM_BASE + 0x100;
->>> +    /* A system reset puts a CPU with hypervisor state into it */
->>> +    if (!kvm_enabled() && (cpu->env.msr_mask & MSR_HVB)) {
->>> +        cpu->env.msr |= MSR_HVB;
->>> +        hreg_compute_hflags(&cpu->env);
->>> +    }
->>> }
-> [...]
->>> +        cpu->lpes_read_only = !kvm_enabled();
->>
->> Is this the best place to patch CPU behaviour? If this is a behaviour of
->> the 970 CPU and not specific to Apple these should probably go somewhere
->> in target/ppc/ as part of the CPU emulation not here in machine emulation.
->> Or is it something only Apple does?
->
-> Thank you for looking at this. It is a bit of both.
->
-> Entering hypervisor state on reset belongs to the CPU: a System Reset
-> sets MSR[HV] (Power ISA 2.02 Book III 5.5, Figure 35), and Apple has
-> nothing to do with it. ppc_cpu_reset_hold() already builds its MSR with
-> HV set, but hreg_store_msr() keeps HV clear when the old MSR has it
-> clear, so a CPU only came out of reset in hypervisor state if it had
-> been in it before. pnv_core_cpu_reset() sets it again afterwards, and I
-> had followed that for mac99. For v2 I have moved it into
-> ppc_cpu_reset_hold(), for TCG, and dropped the mac99 hunk. pseries is
-> unchanged, as the virtual hypervisor takes HV out of msr_mask before
-> the first reset.
+Hi Utkarsh,
 
-Thanks, at least this avoids needing to include helper_regs.h and having 
-to poke into the CPU emulation from machine code.
+Thanks for addressing the review comments in v1 and sending the v2.
 
-> LPES0 and LPES1 staying 0 is Apple's. On their machines the 970 always
-> runs with MSR[HV] set, and Linux tells it apart from a 970 that can run
-> partitions by whether LPES1 can be set (969391c58a4e). So I would keep
-> lpes_read_only on mac99, unless you would rather see it elsewhere.
+On 2026/11/30 04:18 PM, Utkarsh Verma wrote:
+> Add validations to check for guest state buffer length before accessing
+> the element header (id, size) and value fields to avoid out of bound
+> memory reads. Also, do the similar fix in log_element() function.
+> 
+> Fixes: 64c43909b297 ("spapr: nested: Introduce H_GUEST_[GET|SET]_STATE hcalls.")
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4741
+> Cc: qemu-stable@nongnu.org
+> Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
 
-This would still need adding the lpes_read_only field to the CPU and tweak 
-it here so I wonder if that could be avoided too. Does the 970 actually 
-implement these bits or how does the Mac make them read only? The 970FX 
-documentation I could find did not explain it. The LPES bits are 
-documented in the HID4 register but not much is said about how they work. 
-Maybe it's documented somewhere else? Since we do not emulate any other 
-machine currently which uses 970 that could use LPES I'd say we could just 
-make this unconditionally read only for 970 for now matching the Mac with 
-a comment about it in HELPER(store_970_hid4) and only think about making 
-it configurable if we ever add another machine that needs different 
-behaviour. Or is there a use for non-read only LPES on 970 now? If not IMO 
-just keep it simple.
+The patch also replaces assert(len >= 4), which a guest can trigger with
+buflen < 4 and which aborts QEMU.  Could you mention that in the commit
+message?  It helps the stable maintainers.
 
-Regards,
-BALATON Zoltan
+> ---
+>  hw/ppc/spapr_nested.c | 16 +++++++++++++---
+>  1 file changed, 13 insertions(+), 3 deletions(-)
+> 
+> diff --git a/hw/ppc/spapr_nested.c b/hw/ppc/spapr_nested.c
+> index 10cf634da1..35b5ae9785 100644
+> --- a/hw/ppc/spapr_nested.c
+> +++ b/hw/ppc/spapr_nested.c
+> @@ -1104,7 +1104,11 @@ static void log_element(struct guest_state_element *element,
+>      qemu_log_mask(LOG_GUEST_ERROR, "h_guest_%s_state id:0x%04x size:0x%04x",
+>                    gsr->flags & GUEST_STATE_REQUEST_SET ? "set" : "get",
+>                    be16_to_cpu(element->id), be16_to_cpu(element->size));
+> -    qemu_log_mask(LOG_GUEST_ERROR, "buf:0x%016"PRIx64" ...\n",
+> +    if (be16_to_cpu(element->size) < 8) {
+> +        qemu_log_mask(LOG_GUEST_ERROR, "\n");
+> +        return;
+> +    }
+> +    qemu_log_mask(LOG_GUEST_ERROR, " buf:0x%016"PRIx64" ...\n",
+>                    be64_to_cpu(*(uint64_t *)element->value));
+
+This fixes the over-read I mentioned in v1.  Both callers run after the new
+payload length check, so for size >= 8 the 8 byte read is inside the buffer.
+
+>  }
+>  
+> @@ -1117,7 +1121,9 @@ static bool guest_state_request_check(struct guest_state_request *gsr)
+>      uint16_t id, size;
+>  
+>      /* gsb->num_elements = 0 == 32 bits long */
+> -    assert(len >= 4);
+> +    if (len < (int64_t)sizeof(gsb->num_elements)) {
+
+<snip>
+
+> +        if (len < (int64_t)offsetof(struct guest_state_element, value)) {
+
+<snip>
+
+> +        if (len < (int64_t)(offsetof(struct guest_state_element, value) +
+> +                            size)) {
+
+The length checks look right to me: the header and the payload are each checked
+against the remaining len before they are read, and len is only reduced after
+that.  The (int64_t) casts also take care of the signedness comment from v1.
+
+So, with the commit log fixed, please feel free to add:
+
+Reviewed-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+
+Thanks,
+Amit
 
