@@ -1,100 +1,100 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8387A606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A03606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XuXReovy;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jc/WQ5C2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ixmcxsxq;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RWDDjTsM
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfeaD-0003UN-8K; Mon, 21 Dec 2026 09:41:49 -0500
+	id 1xfeaA-0003T9-C5; Mon, 21 Dec 2026 09:41:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <leonardi@redhat.com>)
- id 1xfeaA-0003TA-A8
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:41:46 -0500
+ id 1xfea9-0003SC-1O
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:41:45 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <leonardi@redhat.com>)
- id 1xfea8-0002B3-SA
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:41:46 -0500
+ id 1xfea6-0001pX-S5
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:41:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797864104;
+ s=mimecast20190719; t=1797864100;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=q4YshTc/w5WETTMW3JWp1pZZLDfLoc+sXXyOqiiWga0=;
- b=XuXReovyr1iXdYvnW0+QNizfxoVP2fKK3JEE4Eqg58DGWSZRVtr/DpaOawGdF7v6qGRsju
- h2GU5sVJVF/MKmlHdnA6ZXrc3pYLw5NmTtsuo1WqoCEsdgtkssX9APgzlnsoMaPAuOTd0Z
- Zxysen1zvIxrB6QiDq8v1RSCKYuimfY=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ content-transfer-encoding:content-transfer-encoding;
+ bh=wFwADCg4A3/Xu6meGfwtfxeo0+JuO9d2Ej3mq4AilHA=;
+ b=ixmcxsxqKpZYtFDen9BQkCGVU6v3CUZjvoWDw5yuhl6s6PhCg1IPTe2L+1f/HrgwPnUPx9
+ fAz3MsZqFUAZ85xvOGRkhqt1oo0wgWDoUOO0UCNuuXtxzxxP+dISufftqICiuZQQFpNwcj
+ zr9GvKP8OrNf0iOoWD5cXDKtqlgVBr8=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-662-Ywip9gPIPiSCils649DE4g-1; Mon, 21 Dec 2026 14:41:40 +0000
-X-MC-Unique: Ywip9gPIPiSCils649DE4g-1
-X-Mimecast-MFC-AGG-ID: Ywip9gPIPiSCils649DE4g_1797864099
-Received: by mail-wr1-f70.google.com with SMTP id
- ffacd0b85a97d-4efeee02543so446552f8f.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 06:41:39 -0800 (PST)
+ us-mta-640-llWKlJKAMOKd5wym7MlHMw-1; Mon, 21 Dec 2026 14:41:38 +0000
+X-MC-Unique: llWKlJKAMOKd5wym7MlHMw-1
+X-Mimecast-MFC-AGG-ID: llWKlJKAMOKd5wym7MlHMw_1797864097
+Received: by mail-wr1-f71.google.com with SMTP id
+ ffacd0b85a97d-4ef3c128956so1019758f8f.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 06:41:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=redhat.com; s=google; t=1797864099; x=1798468899; darn=nongnu.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=q4YshTc/w5WETTMW3JWp1pZZLDfLoc+sXXyOqiiWga0=;
- b=jc/WQ5C2Yiqve/SFfT3I0c/xpxmI9aaWtLcIStlXhWl+tAu59Ad3DSxsqphRAbuP7t
- aEx3xWmkI3HldnHTwjyerLXVzgccK7i732DuQbyBhEbq9d7mv0bJ4WTtAoO/8vsBxOZ6
- DFaaxVV02xqENlX92lYoRLgkoggD59k5G+ERne6bpdL+Q4WgzsLuXiTzRaz9vqD0hKkR
- AV//UQMnx3x8Y/ksegsFgoN7UH3nyR9Pa2X1bj2OcAPc5AsL/LbZgbrJ5/9D35RfqFcr
- KlYLcxn26pjNhAwrWBQMBwvAC2TzEL3RNZG/7MecbdTAS1dJferYk5k2KJR/nMkVlMyR
- ZE2g==
+ d=redhat.com; s=google; t=1797864097; x=1798468897; darn=nongnu.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=wFwADCg4A3/Xu6meGfwtfxeo0+JuO9d2Ej3mq4AilHA=;
+ b=RWDDjTsMab8YBriKPBNDj4kB72GAJ+8iQDw4m7/uZw/0/kWxu+2xyBFV1L4SqaFHmZ
+ UUl6406+sMtAIXAZt0nWNilQi73hQaVHLPjcQ+Ze2g6HKn3ZYXdtI9061azZZ4Pb2Soy
+ MTs+CmOVHol2Dd0KSJMsWz9xFlMwukZSdmQMhqEx4AFc8FCJ6WlYcFglqM3+lno+22eG
+ YDHAi4zm6k1Mth/m4awqu8P5oDK0I7AMlUlC60agakuVPXyadYLkC2FBonb15oYaapV5
+ /BcU3imZ0OLvXhdS/Ta2CHENkK2uoyCAnybrwpdLT0mdfXntawEaJHZX50OUxkfljf8w
+ YIjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797864099; x=1798468899;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=q4YshTc/w5WETTMW3JWp1pZZLDfLoc+sXXyOqiiWga0=;
- b=Gud6/4Q1SZCqeM5eMZZJcH3+U9DNGtu+8hdSsO4ihvrQWNIhUWC6s96CTK5W7MBtty
- 1nTls8sMz8rNTgZZx2HhxJbw7Y6pU1kbrKr9J6rukpU462YJG/yjklVrYtN991+vw0lH
- FRGWBoiBOQIA4nGwfsy06b8kBmZG1otN2+TJyBtT3XKjqb5H6EEE9oXHw53E8yYBHtQ0
- fgSAHhqG/6hhtdnow6d3EGBdgCewUBkgQ6bWREHptl7Dlg0bdz6bOzZ5nIbRZgiIbmJt
- nyLND001BcmbAm1hRzbumTroo9QeRGELziJt9qMaIrdxIxpggLHwWcUul+quAPjIbl28
- 4y3w==
-X-Gm-Message-State: AB4q+uEN8QGlgBzm8LoE5t7UWgA29ACbIC2B3uFh/q/ZeO1IWcHEqsPD
- dUF0flpivtuPfCR3oIfkpaGXoPjNnc05vFsDFY3b7S7PrNcS6OuiNf+hJd6v0B4KkfYX2TjV/eP
- SlbzN1AXQrdsYXupDOdC8AgN0J4hk6i7ZqRu86wWrdilbyN47MFJgKO7MsIbx2F3d
-X-Gm-Gg: AZFdTZd4Hy6BErzLaurwV2vQz6aCvrBJbloYFr/8IoBgzjWIKYuSYj0KKPn9/N3U+d1
- bS9WmcfVhti/D0tHOpvphRG7yRxlcbW4dcqeBgWJDmxV54/1L9njVH2zTR2PlpWCHHUL7DJlr7u
- lhD0L5/vQAucPoPSD2iW4e2V5QFLp6AaTLG93UAlZsUYRF7ZN61AlXX0nPCKyUVgWfh/Nb2Ig0J
- hgcjN6z2GyegFcPz+lPTfDuy2wxtBempajIvZV10LWYfhUvKkLF9eZiMuYzGW9Li3eTNyIgZidh
- sZ1/cj49juziWba6DTNupQgh9bqgVTvMk/30FK51ScxJRDEwa4c66TtpWgE8kPL3vKE07jq7yI8
- oexGUxCKzvR3LqLZx2AwlkqtyWkBkpxSbzhCE0Zq8XdHnit4SLh+s8zH+/DIDKITXeEylAlboQX
- jYXHCkqZwHQRJe7/0ECSkTizt9WNSe4eA7YZg5dfga5dSakRMbt2CS
-X-Received: by 2002:a05:6000:451a:20b0:4a2:ee0f:4fa3 with SMTP id
- ffacd0b85a97d-4eede9a0cf7mr9523349f8f.8.1797864098950; 
- Mon, 21 Dec 2026 06:41:38 -0800 (PST)
-X-Received: by 2002:a05:6000:451a:20b0:4a2:ee0f:4fa3 with SMTP id
- ffacd0b85a97d-4eede9a0cf7mr9523317f8f.8.1797864098626; 
- Mon, 21 Dec 2026 06:41:38 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797864097; x=1798468897;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=wFwADCg4A3/Xu6meGfwtfxeo0+JuO9d2Ej3mq4AilHA=;
+ b=K69NN8Phi2i8mLKzQqnTiE/0cc+V9bNbCd4VjxLTJR987gc6UQfiVTd0xbQGfio7UM
+ nCDh8L/6xrFBwCXbi2DhkGcrqC7Z4D3i8OsIMRaTIXGJAXxaQnGdHM97IL38OZrWFJwO
+ sXhRHIKLxbWmgQG+vQOIpU+Rd0YehfzXayjdZG7It2V+TJjUKfHKmh+efqNgN4JGZgJ/
+ 6yPAsw44wuOuSSvnA5Dc9lBQmrqz9cNj90JTJTpb19Uw+5I+jhmDBP01KNiaa9aK9asr
+ ORa8atCfvIJM+H9I5oEKLmbqCphnAqYeWkJGJOxiAnSuN4fZ4Awn1iilHqQ+A35OUcoM
+ w+fA==
+X-Gm-Message-State: AB4q+uFm3hu/9sMQMmQ2hosjVlJ3JP5e+Bgzc3za6E7VlWLtOG5LyqoA
+ uesGIti4XBPM+sQJw704R3QyYJZO8Jz++W089z98zRvbzvwhtuU/HHWQVyfyU41Q6NoYA/egZFN
+ 6Ax0PG8yq+N2qk5+ToYciaWIIDU1kw+B4NQLtcHrGeCsEdy0T9JBAgoSD
+X-Gm-Gg: AZFdTZe7NNITD5T3jdvk37359UfCL1vHsvRMyp2YVWNMxb83sMDkK5vC9rmp+7kWsvs
+ vcqXvGNaFBcrZmxrmyWlZ6WdcnWHVNG/x1zj5R8EKfSMLwA4PZX7YH4rKjpDZdfUMjVb+rPWCaV
+ KuPq75aQjDAKrMu0rTX51/V0t/4wD6dcF6uIZnQjAIcC1vE8V9bKewlda34HRpTNhYSezPJeMA/
+ UhOABPN0heUIf1AU2w8eY8ev/3ZJOiPOc01214Ouhs+n+hmcDsNrRv3gZ+R0uWl9Nb1WI5fo1nm
+ 5+ngmfqjHr73d8Jpu4IbDHjbxjCA8/N0x0q6kKUqSjEcZqU4khLxa3q9dNiX7HgpvncNIv3WfMg
+ u3AQ2Q0Kl9n/3YZXBlvyDw7ToIvaZtdPZveXwvnl2eyZKF8TyWV7lHrNOPVx1qiQIZui1ce5cvU
+ fupTllvCCFEDTidHCL7x4GrHBWTG+R5owSJt5/4w==
+X-Received: by 2002:a5d:584f:0:b0:4ef:eff7:d973 with SMTP id
+ ffacd0b85a97d-4efeff7dbb5mr3721677f8f.51.1797864097244; 
+ Mon, 21 Dec 2026 06:41:37 -0800 (PST)
+X-Received: by 2002:a5d:584f:0:b0:4ef:eff7:d973 with SMTP id
+ ffacd0b85a97d-4efeff7dbb5mr3721575f8f.51.1797864096776; 
+ Mon, 21 Dec 2026 06:41:36 -0800 (PST)
 Received: from lleonard-thinkpadx1carbongen13.rmtit.csb ([176.206.11.90])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efdad7d8bcsm7292055f8f.32.2026.12.21.06.41.37
+ ffacd0b85a97d-4efdad7d8bcsm7292055f8f.32.2026.12.21.06.41.35
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 06:41:38 -0800 (PST)
+ Mon, 21 Dec 2026 06:41:36 -0800 (PST)
 From: Luigi Leonardi <leonardi@redhat.com>
-Date: Mon, 21 Dec 2026 15:41:34 +0100
-Subject: [PATCH 2/2] igvm: free buffer in error path
+Subject: [PATCH 0/2] igvm: fix two memory leaks
+Date: Mon, 21 Dec 2026 15:41:32 +0100
+Message-Id: <20261221-igvm_leaks-v1-0-8602fee567ad@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-igvm_leaks-v1-2-8602fee567ad@redhat.com>
-References: <20261221-igvm_leaks-v1-0-8602fee567ad@redhat.com>
-In-Reply-To: <20261221-igvm_leaks-v1-0-8602fee567ad@redhat.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyND3cz0stz4nNTE7GLdNFNTM5NUI0vL1CQTJaCGgqLUtMwKsGHRsbW
+ 1ANOG4WBcAAAA
+X-Change-ID: 20261221-igvm_leaks-f5564e299eb4
 To: qemu-devel@nongnu.org
 Cc: qemu-stable@nongnu.org, Gerd Hoffmann <kraxel@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>, Ani Sinha <anisinha@redhat.com>, 
@@ -127,32 +127,24 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qigvm_process_mem_region() calls igvm_get_header_data() which allocates a
-buffer. According to the libigvm documentation, the buffer is valid until it
-is freed by the caller or by igvm_free() when the VM is destroyed.
-One error path is missing a free, therefore this buffer won't be freed
-until the VM is destroyed, causing a memory leak.
+An AI analysis of the igvm subsystem reported 2 memory leaks.
+This series fixes it.
+More details in the individual commits
 
-Fixes: c1d466d267cf ("backends/igvm: Add IGVM loader and configuration")
 Signed-off-by: Luigi Leonardi <leonardi@redhat.com>
 ---
- backends/igvm.c | 1 +
- 1 file changed, 1 insertion(+)
+Luigi Leonardi (2):
+      igvm: free header data buffers in qigvm_page_attrs_equal()
+      igvm: free buffer in error path
 
-diff --git a/backends/igvm.c b/backends/igvm.c
-index 8796881e9a..f7eb145cf2 100644
---- a/backends/igvm.c
-+++ b/backends/igvm.c
-@@ -421,6 +421,7 @@ static int qigvm_process_mem_region(QIgvm *ctx, unsigned start_index,
-                            "IGVM file contains page data with invalid size for "
-                            "directive with index %d",
-                            page_index + start_index);
-+                igvm_free_buffer(ctx->cfg->file, data_handle);
-                 return -1;
-             }
-             data = igvm_get_buffer(ctx->cfg->file, data_handle);
+ backends/igvm.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+---
+base-commit: efd08ac5564fe63c1ad0a0362dcd3633e6261e0b
+change-id: 20261221-igvm_leaks-f5564e299eb4
 
+Best regards,
 -- 
-2.56.1
+Luigi Leonardi <leonardi@redhat.com>
 
 
