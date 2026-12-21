@@ -1,122 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2892606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C70606A338
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FBmd6TxT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+0XbUfkT;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=By2vLmwH;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+YCY6goC
+	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=dmBEJXQZ
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfeqi-0001bQ-Nj; Mon, 21 Dec 2026 09:58:52 -0500
+	id 1xferK-0001oN-9D; Mon, 21 Dec 2026 09:59:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xfeqe-0001aT-Dz
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:58:48 -0500
-Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <farosas@suse.de>) id 1xfeqa-0000yY-VC
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:58:48 -0500
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
- [IPv6:2a07:de40:b281:104:10:150:64:97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 45D701FD30;
- Mon, 21 Dec 2026 14:58:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797865123; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=8YnDfV01Z6cryHqailw0MqEnm1bcL0GdJELWEpSdbp4=;
- b=FBmd6TxTuif944gg5ZofdhBqqJqYoWx7j8H93ubVUZkDz9cX+L0Nksrv0K3GkQagIor8DN
- qpJVRvvw6182Dzl2HZzUd71hx2+yZ9ZLrLgBa2/TFLRwrJWygdC2DDLNa+XcqESiu4Aggu
- VgUc6JY7UX8owZexeBKI8xrcO3kR9O0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797865123;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=8YnDfV01Z6cryHqailw0MqEnm1bcL0GdJELWEpSdbp4=;
- b=+0XbUfkTkZMvw5YvVLWgTpNMwdW9lRPCT46+e/l6LNnMOeF41+8eoEs5py/2cWvU10OHeg
- sYAv1TpYb8xAXfAA==
-Authentication-Results: smtp-out2.suse.de;
- dkim=pass header.d=suse.de header.s=susede2_rsa header.b=By2vLmwH;
- dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=+YCY6goC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1797865122; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=8YnDfV01Z6cryHqailw0MqEnm1bcL0GdJELWEpSdbp4=;
- b=By2vLmwHRJuEJ+LeqHu14o6RZqgbR+22BiZVqvRRybHKn+vTqS0j8HgDcIKxcGBI1JJsgZ
- brZpYKR2O8NDA9/pTuauGl4fCa14GtSpuiPFPmlKkrA09nPUtGyVCuTyLmb1a4EHF8wNwe
- f9jZskjefhRMgiupHo863ZoKfBN2H/Q=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1797865122;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=8YnDfV01Z6cryHqailw0MqEnm1bcL0GdJELWEpSdbp4=;
- b=+YCY6goCdWYYjtlCmyx+4lCsOsdzyini2WpRIAX5GIlyFH0GlK1ZQcMoDHLSDchL4nbvQR
- OTWsu5y0fBQmTCDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C08531339F;
- Mon, 21 Dec 2026 14:58:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id AKNtFqE+KWv7LgAAD6G6ig
- (envelope-from <farosas@suse.de>); Mon, 21 Dec 2026 14:58:41 +0000
-From: Fabiano Rosas <farosas@suse.de>
-To: Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
- qemu-devel@nongnu.org
-Cc: Peter Xu <peterx@redhat.com>, John Snow <jsnow@redhat.com>
-Subject: Re: [PULL 2/3] migration: Ensure VMStateField compound literals are
- const
-In-Reply-To: <e40f34b6-5216-4421-801a-e7bfb4027281@oss.qualcomm.com>
-References: <20261218211442.1328157-1-farosas@suse.de>
- <20261218211442.1328157-3-farosas@suse.de>
- <e40f34b6-5216-4421-801a-e7bfb4027281@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 11:58:34 -0300
-Message-ID: <87ld5iptnp.fsf@suse.de>
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xferI-0001lk-40
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:59:28 -0500
+Received: from msg-3.mailo.com ([213.182.54.8] helo=mailo.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <philmd@mailo.com>) id 1xferF-0005U4-2w
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:59:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
+ t=1797862022; bh=42U2zLvOggHkBxW9YFXHDS2Yhz0PqjemYn0GCJ0YD0Q=;
+ h=X-EA-Auth:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+ References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ b=dmBEJXQZxvF+CTsr65QNLDisTwoAIxWM3ebwarSJj0oYbgmbr/GZpnc0nBYeWQAve
+ ANqTSk9lp/aRSwPTDveIQif9K+8MjXLjDq04h2g6g9eeWE9EwVVH6KYGawUEsS6GvF
+ lG3L2D1TejmtBmtAR3StTNSyOlodgmIm35GKYm80=
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
+ via ip-206.mailobj.net [213.182.55.206]
+ Mon, 21 Dec 2026 15:06:45 +0100 (CET)
+X-EA-Auth: LjecmHC2y9oE8GkBgBjHtSzjFGYWDxHpRr+uf0kCZ5CaXSxYTv+27ksFN1IDxwXNYmIovFGqkinrqBpeBPhX23IwD6oV05Xr
+From: =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+To: qemu-devel@nongnu.org
+Cc: Laurent Vivier <lvivier@redhat.com>, Fam Zheng <fam@euphon.net>,
+ Fabiano Rosas <farosas@suse.de>, Darren Kenny <darren.kenny@oracle.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Alexander Bulekov <alxndr@bu.edu>,
+ Stefan Hajnoczi <stefanha@redhat.com>, Craig Lalley <mr_lalley@yahoo.com>,
+ Jens von Bulow <jens@tnt.co.za>, Helge Deller <deller@gmx.de>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@mailo.com>
+Subject: [PATCH v2 1/7] hw/scsi/lsi53c895a: Factor out
+ lsi_reset_operating_registers()
+Date: Mon, 21 Dec 2026 15:06:32 +0100
+Message-ID: <20261221140639.16586-2-philmd@mailo.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261221140639.16586-1-philmd@mailo.com>
+References: <20261221140639.16586-1-philmd@mailo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 45D701FD30
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.51 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- MX_GOOD(-0.01)[]; ARC_NA(0.00)[]; RCVD_VIA_SMTP_AUTH(0.00)[];
- MISSING_XM_UA(0.00)[]; TO_DN_SOME(0.00)[];
- MIME_TRACE(0.00)[0:+];
- SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
- DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim]; RCVD_TLS_ALL(0.00)[];
- RCPT_COUNT_THREE(0.00)[4]; FROM_EQ_ENVFROM(0.00)[];
- FROM_HAS_DN(0.00)[]; MID_RHS_MATCH_FROM(0.00)[];
- RCVD_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
- DBL_BLOCKED_OPENRESOLVER(0.00)[qualcomm.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,checkpatch.pl:url,suse.de:email,suse.de:dkim];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Score: -13.51
-Received-SPF: pass client-ip=2a07:de40:b251:101:10:150:64:2;
- envelope-from=farosas@suse.de; helo=smtp-out2.suse.de
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=213.182.54.8; envelope-from=philmd@mailo.com;
+ helo=mailo.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -129,83 +68,69 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com> writes:
+From: Craig Lalley <mr_lalley@yahoo.com>
 
-> On 18/12/26 22:14, Fabiano Rosas wrote:
->> From: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
->>=20
->> Since commit 03fee66fde3f ("vmstate: constify VMStateField")
->> VMStateDescription::fields takes a const VMStateField *, and
->> the API has expected const-qualified compound literals ever
->> since. Still various files declare non-const (VMStateField[])
->> literals, forcing the linker to place these tables in .data
->> instead of .rodata.
->>=20
->> Convert the remaining (VMStateField[]) compound literals to
->> (const VMStateField[]) so the arrays can live in read-only
->> sections.
->>=20
->> Teach checkpatch.pl to reject new non-const VMStateField[]
->> compound literals, so this stays fixed.
->>=20
->> Inspired-by: John Snow <jsnow@redhat.com>
->> Signed-off-by: Philippe Mathieu-Daud=C3=A9 <philmd@oss.qualcomm.com>
->> Reviewed-by: Peter Xu <peterx@redhat.com>
->> Link: https://lore.kernel.org/qemu-devel/20261120172902.63398-1-philmd@o=
-ss.qualcomm.com
->> [farosas: added missing cpr.c and vmstate.c instances]
->
-> Uh, only 1 month passed and I don't recall this at all, but
-> pretty sure it was tested. Maybe cpr.c and vmstate were updated
-> meanwhile, requiring a rebase? Anyway thanks for fixing directly!
->
+Move the register reset code to its own function, so a software
+reset can use it without going through lsi_soft_reset().
 
-Yeah, no worries. But definitely a rebase situation, sorry if my wording
-may imply your patch was incomplete, that was not my intention.
+No functional change.
 
->> Signed-off-by: Fabiano Rosas <farosas@suse.de>
->> ---
->>   hw/acpi/generic_event_device.c |  2 +-
->>   hw/char/max78000_uart.c        |  2 +-
->>   hw/char/stm32l4x5_usart.c      |  2 +-
->>   hw/gpio/bcm2838_gpio.c         |  2 +-
->>   hw/gpio/pca9554.c              |  2 +-
->>   hw/gpio/pcf8574.c              |  2 +-
->>   hw/gpio/stm32l4x5_gpio.c       |  2 +-
->>   hw/i386/amd_iommu.c            |  4 ++--
->>   hw/i3c/dw-i3c.c                |  2 +-
->>   hw/intc/hex-l2vic.c            |  2 +-
->>   hw/misc/aspeed_ltpi.c          |  2 +-
->>   hw/misc/aspeed_pwm.c           |  2 +-
->>   hw/misc/bcm2838_rng200.c       |  2 +-
->>   hw/misc/riscv_cmgcr.c          |  2 +-
->>   hw/misc/riscv_cpc.c            |  2 +-
->>   hw/misc/stm32l4x5_exti.c       |  2 +-
->>   hw/misc/stm32l4x5_rcc.c        |  6 +++---
->>   hw/misc/stm32l4x5_syscfg.c     |  2 +-
->>   hw/net/i82596.c                |  2 +-
->>   hw/net/npcm_gmac.c             |  2 +-
->>   hw/net/npcm_pcs.c              |  2 +-
->>   hw/sensor/adc128d818.c         |  2 +-
->>   hw/uefi/var-service-core.c     |  2 +-
->>   hw/uefi/var-service-policy.c   |  2 +-
->>   hw/uefi/var-service-sysbus.c   |  2 +-
->>   hw/uefi/var-service-vars.c     |  6 +++---
->>   hw/vfio/cpr-iommufd.c          |  4 ++--
->>   hw/vfio/cpr-legacy.c           |  2 +-
->>   hw/vfio/cpr.c                  |  4 ++--
->>   migration/cpr.c                |  4 ++--
->>   migration/vmstate.c            |  2 +-
->>   scripts/checkpatch.pl          |  6 ++++++
->>   target/arm/machine.c           |  2 +-
->>   target/i386/machine.c          | 10 +++++-----
->>   target/ppc/machine.c           |  2 +-
->>   35 files changed, 52 insertions(+), 46 deletions(-)
+Reported-by: Jens von Bulow <jens@tnt.co.za>
+Signed-off-by: Craig Lalley <mr_lalley@yahoo.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
+[PMD: Split patch, reworded description]
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: Philippe Mathieu-Daudé <philmd@mailo.com>
+---
+ hw/scsi/lsi53c895a.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/hw/scsi/lsi53c895a.c b/hw/scsi/lsi53c895a.c
+index 2a7c6e9c8dc9..ebc83cc60d70 100644
+--- a/hw/scsi/lsi53c895a.c
++++ b/hw/scsi/lsi53c895a.c
+@@ -270,9 +270,13 @@ static lsi_request *get_pending_req(LSIState *s)
+     return NULL;
+ }
+ 
+-static void lsi_soft_reset(LSIState *s)
++/*
++ * Reset the controller's own operating registers and sequencer state to
++ * their defaults without touching PCI configuration space, the SCSI bus,
++ * or attached SCSI devices.
++ */
++static void lsi_reset_operating_registers(LSIState *s)
+ {
+-    trace_lsi_reset();
+     s->carry = 0;
+ 
+     s->msg_action = LSI_MSG_ACTION_COMMAND;
+@@ -339,9 +343,15 @@ static void lsi_soft_reset(LSIState *s)
+     s->sbc = 0;
+     s->csbc = 0;
+     s->sbr = 0;
++    timer_del(s->scripts_timer);
++}
++
++static void lsi_soft_reset(LSIState *s)
++{
++    trace_lsi_reset();
++    lsi_reset_operating_registers(s);
+     assert(QTAILQ_EMPTY(&s->queue));
+     assert(!s->current);
+-    timer_del(s->scripts_timer);
+ }
+ 
+ static int lsi_dma_40bit(LSIState *s)
+-- 
+2.55.0
+
+
 
