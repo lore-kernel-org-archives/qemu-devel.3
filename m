@@ -1,150 +1,127 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0ABE606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08836606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 14:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lkSoiKbx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=arVzxoup
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fs/dTkZz;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MorunChN
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfeWl-0002LO-Tm; Mon, 21 Dec 2026 09:38:23 -0500
+	id 1xfeXt-0002Pi-Ql; Mon, 21 Dec 2026 09:39:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xfeWB-0002Hb-UA
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:37:42 -0500
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xfeWp-0002MV-7K
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:38:26 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.barboza@oss.qualcomm.com>)
- id 1xfeW6-0003Q4-Ld
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:37:39 -0500
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLBV1021289195
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 14:37:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- AD1Yo2S2c26TRLyk8kNKj28DdcnfE2yAK2ddZqLNwzU=; b=lkSoiKbxi1Fai6cp
- 5M2kYv3270fJnNdy076sK6PHoGxtRWhp0tQ8P+xM6/nH+OQQoqqmZEbZWL8WavuY
- ox1nlfcdOr1gkcbsAqH4O/oSh5afs0gR+HD7JktgymzTmirwrTRKWMhLvx0UF+9/
- k3SyEqEv8zkXgJVjFg9ac2rumF8Ktk8jWc+VXiiPKb6v5ot+ufPBmvgIMBV2mYA4
- BxuaaG7Ot9vPFSi5QAJryJ1KfVNrtP8WwGazKgx1aos6ic7nvA9U2y47ohbijVAU
- D1L9Smw+5FV1xBz1ksYjpt2IbaZNaIzeV1/XL0Sm6Id6itbB4jtVHbr6hklJsxwH
- PRrVyw==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq0vx95br-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 14:37:26 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55f803d850aso30076301cf.2
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 06:37:26 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <eauger@redhat.com>) id 1xfeWl-0001cp-Jv
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 09:38:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797863891;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=8qLCORP1SJgoj8yi/Q+zo9FRZbS+MpUkP/bNhb6ts8E=;
+ b=fs/dTkZzaPoy14HQ5O1Mc5nDv21b4MZhG7h0/DryNoMoKeOOxva7dEFj/aje/ikTu+rMNf
+ Qi7DYXAF6vWaCPfT30aFevDXpa30gXCkVe0hSDR+3FNYDgj2VaKR/RBb8A0+s0hOqBSKeg
+ NboYU4lLgxCX0RFH7zck0mF16dAa8QE=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-580-q7NA68wFONu87_jO-iEP4A-1; Mon, 21 Dec 2026 14:38:09 +0000
+X-MC-Unique: q7NA68wFONu87_jO-iEP4A-1
+X-Mimecast-MFC-AGG-ID: q7NA68wFONu87_jO-iEP4A_1797863888
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4994d67d0e3so34316885e9.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 06:38:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797863846; x=1798468646; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=AD1Yo2S2c26TRLyk8kNKj28DdcnfE2yAK2ddZqLNwzU=;
- b=arVzxoupptBKYZQPBFHthx012GX3KuDE+lDmK6GoOX+mOFCMMCrUTZMDmeYR0cbXky
- rClSjzC7x2GacPczOm64AuvX5fkPku66f95zTfQuQJjRqbj8D1i/bb5KfPvHpjV0GyFk
- q8KpTD3vYmoHoxzUWy+M/lYsT1CnuNUr/EzYw35G7A4VMPzx3n2pDRfWaaiUhNsKDmPT
- z8OGhnKRwzcKB+A5RFx1iyIe0IghzqSVrRz1lgDTOjAmj++MXLWXFV640nyK61xOb/lc
- Ptiy71h95YSKcvVcfBkRVYbURiOS2MK1HSV0mBKQjDH4mZH7CdYrz4uc/EwXgWJUwPAW
- IovA==
+ d=redhat.com; s=google; t=1797863888; x=1798468688; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=8qLCORP1SJgoj8yi/Q+zo9FRZbS+MpUkP/bNhb6ts8E=;
+ b=MorunChNhbp7eE5VL5yta3keNDapzH4hvzHzXnDng7D2EMchTpcMKlBT/6dVkEvREk
+ orkrWTIJQFEZBrvMNnQSCG3TCc/mL1n35oqe2Cx1ualp98BJ5FwtIOvC7pwtN+pPsLI2
+ Mi5dNovgH7/SRSzcg2sFGcVY91UN3Io3a0tNRY5YyS2IKZnRrGLDhCYcwwlgShumogqx
+ WXPRJib7FFLy0zK+nBtzTgT8nrcWsFTJ4s8b4zaavTgLkHViKatZ7MSmTOvEHKdIGbUf
+ 1XFKmRdd7Gxqp4MvmOi3H7jI2XivyuzH+OdCdytGKgriq/xPqGW3Y6KQtpwEcr1LlaYM
+ Bsyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797863846; x=1798468646;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:references:to:subject:user-agent:mime-version:date:message-id
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=AD1Yo2S2c26TRLyk8kNKj28DdcnfE2yAK2ddZqLNwzU=;
- b=y64H+q9YijbXqyxm7CkvYXmbZm9YJQfg5UJ8jjUJXUXDTPOpqPW27PO2E3CD5M8DEh
- lSYRREefouIWlTjCONWEsNTrIsCttGj+WQR22Oce8t2xBKyslVX4B7AVkNEuLRjQ+2A1
- Sx6zd3xD2PhD2Loopp/BBRCg+dldUpDDL4o8N7WsesPpH5gO451CXx0mES5iF+uoQk8c
- IqCpVqgS5yB3dM4Y6WSgHXftu5IA3UXfiYId8/pvp/YUQow1+5SpBYJT14k05yeprMDW
- iYozk6ShF6+moDzC7S9mBcKIghKOYuYecjGmcBH4x2YZt+cBR4hK0Oam5rAgFprqKyhz
- Z/Cg==
+ d=1e100.net; s=20260707; t=1797863888; x=1798468688;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=8qLCORP1SJgoj8yi/Q+zo9FRZbS+MpUkP/bNhb6ts8E=;
+ b=2x09/HkGdKtibPp4HWM8/q9Qop+lDR0D93+eETfM4U9XAuhyIprgnYsiOylmentxI1
+ c0W4t0i5J5t4aykZREu5UdQh5W0GD1wzTjQ+nETTQeyOQY0kRTBKhVE5ILy8Ro+KBMNp
+ DwgIs0AfkEQB0Fwt/WwZwuJNzT6ZhcYtoqyAGZDnEPfp+kHwOV+9D3zVzJF84Ih47G51
+ xOwwhEfPJMG7BIMH8RINzSYqvbLbJrMYB35ll4jqSGjhKl+t9+59nSH6pkPsdvnUSaT0
+ Eyvbn1P4Yx2tHaozf8dbvAOfnHMShNC1zGidavmuzWUKJd798ZRFYs7vKmRHgaIqGsWS
+ XWiQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFZG2S6WwPYs0T8RX6fmxu8x672Bda4gW2HShZ/H0CERF6EyLGOjO/VeKs/L0d/M2bkYbHf2kgT97EA@nongnu.org
-X-Gm-Message-State: AB4q+uEa6PojRKaUZYuqgjMEtz5hmu4XqyxItbU9S06Q+VAzMvZtxopM
- 8J9qwEPD1g/l9asthmyjWq2bqz0r7J6sfJgPTAS7/dUMZj3Fl8xzy96BIE5X1F1bu4SV3W54qzo
- hBhZ4Kq0GCrFS/JRqPaDY4omMnF6XE8vEM82t24HrOYh9uQGerCF1qPn2jg==
-X-Gm-Gg: AZFdTZfvRPaVRe253dbTHs9aaK7FXvo+449t6XEU6N/SbRPLMjhvsc58XNMJBp/c9GO
- OM8jsfCFO1oLbEUY0DqtaVDhXGF77Pd/4lp5NJ6grITIaoIad5ncJ51CQ2yQNNWdG+eE4dkHjVQ
- cxmXuVhrL/djMUOUBodsa2HYQ71A1R2/iiBE4Ik9NK5v9qKyXF8+xfdXysux8xZWOPsIilzFutN
- VSa7FjkWRDtvnCEFsw2d7lXOdPDfTBnQNPP3GUmWjNrsxqDu4M4gJRNG2kMbnOKvXwArIiF9F9J
- ypSgo5v7fUF4Aq1or/a5BIrkAndJS5a4rAHv7je+PKlmwPVig+O8t6D8YbVBTGsg1BJe/3AO2Cj
- Qc1nMeTWe9oI9giTloqazrN8CUCI4mWmixj02jGvU1zeICGRTFLCFaq4L/jMHOBCJQQUVidWQyz
- 5sdMA62M9lehepMdpLaw==
-X-Received: by 2002:ac8:5f8d:0:b0:55c:3b4b:45 with SMTP id
- d75a77b69052e-5606c44a1e3mr112772171cf.24.1797863845523; 
- Mon, 21 Dec 2026 06:37:25 -0800 (PST)
-X-Received: by 2002:ac8:5f8d:0:b0:55c:3b4b:45 with SMTP id
- d75a77b69052e-5606c44a1e3mr112771621cf.24.1797863844993; 
- Mon, 21 Dec 2026 06:37:24 -0800 (PST)
-Received: from [192.168.68.102] ([191.8.109.223])
+ AL+hErF+BydouqZtrtpY4WJVIgHPL6c40NzvqZ9xayKRURacl24VubMTEluDWDoVZQHD5VyhKhCnvm62jXTV@nongnu.org
+X-Gm-Message-State: AB4q+uF2Oq5sLPp5EEUUDqBYlJKUVbL4HLKj2iqXKsPRy7HG8REZC72u
+ LVazybGtN50yb17X3HM94Y0sNTlU4Z7Vc2LiQ0KcSv6OzLr4Lfh+1ximKdmYXYA1zQBw+ehStM5
+ 4Q1Y3jGfiFT5h0eWyFPu+ry6A0hmbsAUhjyiey1C+OBxdpSkdDDi0Iu1i
+X-Gm-Gg: AZFdTZfRmYpKhIg+WcAcj98YBTDr0waHRW/tZBrFyjXOybatHKA/IcxydGtScRWLkZA
+ 57hbycjQxL9YybQFoc4D0Bkd+aBqywrTkt3XAHyoNJLv42Sqw9MnEDmLdnpb4oNGqM+AXMm34gs
+ 6BV97LrrtvfNrRRbh6/G7R/4G7RcjOiOdAFnd1LORhk1rAKaX5+yuYHtP/KnELSRnB6/OQJQ7DU
+ /DBLipw2MFYIQmHW6MSKmwoq26vh7sDnUE5F/7Vh3ySJ5WtQXCzH6X7yLDBiUX8+RmyO/vEukSr
+ JT0ZSnQRdiTGP9e94lmj7zzzQDRCgwMJ9k366h5FiD4BLt5Nb/DCO0QOm2OCktmgLF96Kds+buc
+ dRduVaNUdnvdyvl9qo102BRoxGM2mRTVl9mZnFbfBDHAsI5YvPPdbwBsYs8CQ1eSP7lF9nSyvqV
+ ofM31sdctkpE7nwkxhsIq0oV2e2A==
+X-Received: by 2002:a05:600c:4f47:b0:4bd:c852:6e2e with SMTP id
+ 5b1f17b1804b1-4bdc8526f88mr30364015e9.21.1797863887725; 
+ Mon, 21 Dec 2026 06:38:07 -0800 (PST)
+X-Received: by 2002:a05:600c:4f47:b0:4bd:c852:6e2e with SMTP id
+ 5b1f17b1804b1-4bdc8526f88mr30363465e9.21.1797863887152; 
+ Mon, 21 Dec 2026 06:38:07 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9?
+ ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a42bb6csm65021071cf.0.2026.12.21.06.37.22
+ 5b1f17b1804b1-4bdae2f8c51sm219984185e9.6.2026.12.21.06.38.06
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 06:37:24 -0800 (PST)
-Message-ID: <9304aec9-c4e1-45b9-b882-12bc918f3429@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 11:37:21 -0300
+ Mon, 21 Dec 2026 06:38:06 -0800 (PST)
+Message-ID: <45cf5f3e-7203-4bcc-a512-b8631b43749f@redhat.com>
+Date: Mon, 21 Dec 2026 15:38:05 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] target/riscv: Keep tdata CSRs available for
- disabled slots
-To: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>,
- qemu-devel@nongnu.org, Palmer Dabbelt <palmer@dabbelt.com>,
- Alistair Francis <alistair.francis@wdc.com>, Weiwei Li
- <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
- Chao Liu <chao.liu@processmission.com>, qemu-riscv@nongnu.org
-References: <20261218152150.3912737-1-himanshu.chauhan@oss.qualcomm.com>
- <20261218152150.3912737-2-himanshu.chauhan@oss.qualcomm.com>
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Subject: Re: [PATCH v11 00/20] kvm/arm: Introduce a customizable aarch64 KVM
+ host model
+To: Khushit Shah <khushit.shah@nutanix.com>,
+ Eric Auger <eric.auger@redhat.com>,
+ "peter.maydell@linaro.org" <peter.maydell@linaro.org>,
+ "richard.henderson@linaro.org" <richard.henderson@linaro.org>
+Cc: "eric.auger.pro@gmail.com" <eric.auger.pro@gmail.com>,
+ "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,
+ "qemu-arm@nongnu.org" <qemu-arm@nongnu.org>,
+ Shaju Abraham <shaju.abraham@nutanix.com>,
+ "pbonzini@redhat.com" <pbonzini@redhat.com>,
+ "skolothumtho@nvidia.com" <skolothumtho@nvidia.com>,
+ "philmd@oss.qualcomm.com" <philmd@oss.qualcomm.com>,
+ "armbru@redhat.com" <armbru@redhat.com>, "mbawa@redhat.com"
+ <mbawa@redhat.com>, "cohuck@redhat.com" <cohuck@redhat.com>
+References: <20261203171020.2594683-1-eric.auger@redhat.com>
+ <1AC3E9C1-279F-404A-8282-A23D5A13B4B0@nutanix.com>
 Content-Language: en-US
-In-Reply-To: <20261218152150.3912737-2-himanshu.chauhan@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX4anLub8wPsuP
- 7B4HqYapYmVd3pfOU43xoBec9ghKsU1O5GB/Ri4PHR778tYMLjt6kXA6DSA1ds9Jn6TABxP9O9b
- cpa2a3XMWDjFAhmVUVPZb39pwSM49Jk=
-X-Authority-Analysis: v=2.4 cv=a6qlZkSF c=1 sm=1 tr=0 ts=6b2939a6 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=qIIKOz99e4yQwZhHQXdaRw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=Pk_qp4Yd0QN3FsfdVUAA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-GUID: B-ubywteeBHcpnLpdOvDx3d_LtGLvnHR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX5TeYGdWijdKx
- /R0GmAcN8BTKcrUcdOqILK1Voso4ZHn+K8RkQ3GcQXwt4F5NZUTlJo3o8iw0FsOeO7qrVvccqNy
- +p927qSR2+eCbI5DgYh9KewLg/hk3YKCoExw5IY02jTJAdMhd6GTYk5ppC2RrJdjud7aiMcCX3X
- OAaxttdUciD64RN4moiX/a5a8A/r/sGqX0TpOszgxmfIcHS3djFRWgQAqLIM/u6CYLsDURTb2Cq
- P82e1r2aayKOHCXVrW9moclBl5Gl3kOzT4F5AUmFe7INPia/1J87cPyHdncbIBGdAuOFrpTSnEC
- rSlI8ulGOL2iDMMYk4v9I4WuRensETp85+4KnnhYiog+SakpeQpffud/gT6Z/9xMC/8f4F4hapk
- YFUhSYDd5mbw4CkbfxqHPBusuvDf/q0wa/eDUQbYbdzOHvFNN289KA/iQETlde+D+HeNk7ndg7/
- gz2n18ZFcQL4Yp9xH8A==
-X-Proofpoint-ORIG-GUID: B-ubywteeBHcpnLpdOvDx3d_LtGLvnHR
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
-Received-SPF: pass client-ip=205.220.168.131;
- envelope-from=daniel.barboza@oss.qualcomm.com; helo=mx0a-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <1AC3E9C1-279F-404A-8282-A23D5A13B4B0@nutanix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=eauger@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -36
+X-Spam_score: -3.7
+X-Spam_bar: ---
+X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -156,118 +133,250 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Khushit,
 
+On 12/21/26 11:51 AM, Khushit Shah wrote:
+>=20
+>=20
+>> On 3 Dec 2026, at 10:38=E2=80=AFPM, Eric Auger <eric.auger@redhat.com>=
+ wrote:
+>>
+>> !-------------------------------------------------------------------|
+>>  CAUTION: External Email
+>>
+>> |-------------------------------------------------------------------!
+>>
+>> This series enhances the current host KVM model with capability to
+>> set writable ID reg fields.
+>>
+>> Since v6.7 kernel, KVM/arm allows the userspace to overwrite the value=
+s
+>> of a subset of ID regs. The list of writable fields continues to grow.=
 
-On 12/18/2026 12:21 PM, Himanshu Chauhan wrote:
-> The tdata CSRs belong to an implemented trigger slot, not only to the
-> trigger type currently selected in tdata1. Writing zero to tdata1 disables
-> the trigger by selecting type zero, but it does not remove the slot.
-> 
-> Keep tdata access tied to the selected slot being present and let type-zero
-> slots accept those writes while clearing any active breakpoint state.
-> 
-> Fixes: 95799e36c15a ("target/riscv: Add initial support for the Sdtrig extension")
-> Signed-off-by: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-> ---
+>> The feature ID range is defined as the AArch64 System register space
+>> with op0=3D=3D3, op1=3D=3D{0, 1, 3}, CRn=3D=3D0, CRm=3D=3D{0-7}, op2=3D=
+=3D{0-7}.
+>>
+>> The end goal is to get more flexibility when migrating guests
+>> between different host hardware. This series is a prerequisite for
+>> aarch64 named vcpu models.
+>>
+>> QEMU retrieves the writable ID fields from KVM UAPI and
+>> match them against a generated description of ID regs and their
+>> named fields that stem from AARCHMRS Registers.json file.
+>> Current description is based on latest 2026-03 edition.
+>> The content of the generated files was compared against kernel
+>> linux/arch/arm64/tools/sysreg file. It is not straightforward
+>> to have unit tests for python scripts as there are many cases for
+>> field extraction.
+>>
+>> For each writable named field a uint64 property is created
+>> following the "SYSREG_<REG>_<FIELD>" naming convention. REG and
+>> FIELD names are those described in ARM ARM Reference manual.
+>>
+>=20
+> Hi,
+>=20
+> I would like to start a discussion on whether we should introduce only
+> writable properties, or both writable and non-writable properties.
+>=20
+> I believe properties for all fields should be exposed, for the
+> following reasons:
+>=20
+> - These properties give us the host-exposed values for those fields,
+>   which is required for the end goal of this series (which I assume is
+>   to enable migration across similar hosts, such as across kernel
+>   versions). Without verifying the complete ID register view exposed
+>   to the guest, I am not sure how that can be accomplished.
+wrt that argument, the question is do we want people to migrate between d=
+ifferent HW with the host model or do we encourage them to use named vcpu=
+ models instead?
+Some background:=20
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Enhancing the host model with SYSREG capabilities was motivated by bringi=
+ng an infrastructure to tweak what is tweakable and understand what is tw=
+eakable.=20
+Historically we have had a lot of pain understanding what was blocking wh=
+en migrating between different hosts. Then we added useful traces about b=
+locking idregs and with latest qemu you now have the list of blocking reg=
+s and this series brings the capability to understand whether they are tw=
+eakable and overwrite them.=20
 
->   target/riscv/tcg/debug.c | 50 ++++++++++++++++++++++++++--------------
->   1 file changed, 33 insertions(+), 17 deletions(-)
-> 
-> diff --git a/target/riscv/tcg/debug.c b/target/riscv/tcg/debug.c
-> index 988bc815d7..07e69bc49b 100644
-> --- a/target/riscv/tcg/debug.c
-> +++ b/target/riscv/tcg/debug.c
-> @@ -53,20 +53,6 @@
->    *     1 |    2 |         tdata1, tdata2 | Address / Data Match
->    */
->   
-> -/* tdata availability of a trigger */
-> -typedef bool tdata_avail[TDATA_NUM];
-> -
-> -static tdata_avail tdata_mapping[TRIGGER_TYPE_NUM] = {
-> -    [TRIGGER_TYPE_NO_EXIST] = { false, false, false },
-> -    [TRIGGER_TYPE_AD_MATCH] = { true, true, true },
-> -    [TRIGGER_TYPE_INST_CNT] = { true, false, true },
-> -    [TRIGGER_TYPE_INT] = { true, true, true },
-> -    [TRIGGER_TYPE_EXCP] = { true, true, true },
-> -    [TRIGGER_TYPE_AD_MATCH6] = { true, true, true },
-> -    [TRIGGER_TYPE_EXT_SRC] = { true, false, false },
-> -    [TRIGGER_TYPE_UNAVAIL] = { true, true, true }
-> -};
-> -
->   /* only breakpoint size 1/2/4/8 supported */
->   static int access_size[SIZE_NUM] = {
->       [SIZE_ANY] = 0,
-> @@ -165,13 +151,17 @@ static inline target_ulong build_tdata1(CPURISCVState *env,
->   
->   bool tdata_available(CPURISCVState *env, int tdata_index)
->   {
-> -    int trigger_type = get_trigger_type(env, env->trigger_cur);
-> -
->       if (unlikely(tdata_index >= TDATA_NUM)) {
->           return false;
->       }
->   
-> -    return tdata_mapping[trigger_type][tdata_index];
-> +    /*
-> +     * tdata CSRs belong to the trigger slot, not to the currently selected
-> +     * trigger type.  A type-zero trigger is disabled, but the slot still
-> +     * exists, so software must still be able to write tdata2/tdata3 before
-> +     * selecting a supported trigger type.
-> +     */
-> +    return env->trigger_cur < env->num_triggers;
->   }
->   
->   target_ulong tselect_csr_read(CPURISCVState *env)
-> @@ -729,6 +719,30 @@ static void type6_reg_write(CPURISCVState *env, target_ulong index,
->       }
->   }
->   
-> +static void no_trigger_reg_write(CPURISCVState *env, target_ulong index,
-> +                                 int tdata_index, target_ulong val)
-> +{
-> +    /*
-> +     * OpenSBI programs DBTR slots by first writing type zero to tdata1, then
-> +     * writing tdata2/tdata3, and finally writing the desired trigger type.
-> +     */
-> +    switch (tdata_index) {
-> +    case TDATA1:
-> +        type2_breakpoint_remove(env, index);
-> +        env->tdata1[index] = 0;
-> +        env->itrigger_enabled = riscv_itrigger_enabled(env);
-> +        break;
-> +    case TDATA2:
-> +        env->tdata2[index] = val;
-> +        break;
-> +    case TDATA3:
-> +        env->tdata3[index] = textra_validate(env, val);
-> +        break;
-> +    default:
-> +        g_assert_not_reached();
-> +    }
-> +}
-> +
->   /* icount trigger type */
->   static inline int
->   itrigger_get_count(CPURISCVState *env, int index)
-> @@ -995,6 +1009,8 @@ void tdata_csr_write(CPURISCVState *env, int tdata_index, target_ulong val)
->                         trigger_type);
->           break;
->       case TRIGGER_TYPE_NO_EXIST:
-> +        no_trigger_reg_write(env, env->trigger_cur, tdata_index, val);
-> +        break;
->       case TRIGGER_TYPE_UNAVAIL:
->           qemu_log_mask(LOG_GUEST_ERROR, "trigger type: %d does not exit\n",
->                         trigger_type);
+Effectively it does not allow to read all IDREG values and I understand t=
+his is a problem for getting the full picture, which is currently targete=
+d by the named vcpu models.
+
+Personally I am fine with both solutions but I would like to collect othe=
+r feedbacks before adding more bits in this series which already lacks re=
+views.
+
+If we expose all IDREG fields, then we need to incorporate your "[RFC PAT=
+CH v5 19/21] qmp: add query-cpu-props-info command" in this series becaus=
+e we must provide a way to understand what is writable (currently this is=
+ achieved by exposing only what is writable). =20
+
+At the moment I counted 410 writable ID reg fields versus 449 in total.=20
+> - For named CPU models, we need properties for all fields to define
+>   the full ID register view. It would be inconsistent to expose these
+>   properties for named CPU models but not for the host model.
+Well I don't know whether it is inconsistent. Those are different models.=
+ Nevertheless I checked on x86 and it seems named vcpu models and x86 hos=
+t do have the same props which goes in favour of unification> - No extra =
+verification effort is needed, as KVM will reject any
+>   unsupported value anyway.
+> - Some fields are not writable, but their values are determined by
+>   vCPU init flags (sve, pauth, ...). Not exposing these fields would
+>   require separate non-SYSREG properties for each of them.
+agreed. But that's again another feature we add the prereq series and I w=
+ould like to collect more reviews/opinions about it because it makes the =
+coexistence of both legacy composite options and SYSREG props more comple=
+x and besides you I did not receive much feedback about the preferred str=
+ategy.
+
+Peter, Richard, any opinion?
+
+Thanks
+
+Eric>=20
+> I=E2=80=99d love to hear your thoughts on this.
+>=20
+> Thanks,
+> Khushit
+>=20
+>> SYSREG properties are applied at the end of the initialization
+>> chain, after legacy composite options (sve, pauth, ...). They
+>> do not substitute to them because legacy options do more than
+>> just changing the value of ID registers. They may also interact
+>> with KVM to init the vcpu with specific features or set some
+>> VM capabilities. SYSREG properties just affect the corresponding
+>> ID register field. Some checks are performed to make sure their
+>> value is not inconsistent with legacy composite options.
+>>
+>> The list of SYSREG properties can be retrieved through the qmp
+>> monitor using query-cpu-model-expansion. They return the current
+>> value for the corresponding field. The qmp command also allows to
+>> test  setting new values. In static mode, they are tested at qemu
+>> level only, against field length, arch enum values if any and
+>> consistency with legacy composite options. With full expansion,
+>> the values are tested against KVM using a scratch vcpu initialized
+>> with the right legacy composite property values.
+>>
+>> Connie & Eric
+>>
+>> This series can be found at:
+>> https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__github.com_eaug=
+er_qemu_tree_arm-2Dcpu-2Dmodel-2Dv11&d=3DDwIDAg&c=3Ds883GpUCOChKOHiocYtGc=
+g&r=3DPGWMyignA0NiDmTlyP7vOTHozBws_VN86yrVmSMkBp0&m=3DvKZgRGCE9pPJYwhPBrJ=
+8Wj96Jrd4ElwIB6JGO1u-Tt4fPazug2k1wRG--qilGM2r&s=3Ds7njRZYpMxKdCzJNHMqfW6x=
+HjDoo5VgerStpDb1f6CQ&e=3D=20
+>>
+>> History:
+>> --------
+>> v10 -> v11:
+>> - rebase on top of v11.2 since some prerequisite patches
+>>  landed there
+>> - cpu->isar.idregs are no more initialized from max scratch
+>>  vcpu and they reflect the values from the vcpu initialized
+>>  with the proper vcpu init features.
+>> - kvm_arm_override_idreg_field replaced by kvm_arm_set_idreg_field
+>>  which takes a vcpu directly and returns the applied value (re-read)
+>> - reordering of getter and setter
+>> - we do not hide non yet writable props that are known to conflict
+>>  with legacy composite options
+>> - removal of writable-only stuff because it does not belong to
+>>  that series and anyway supporting props for non writable fields
+>>  requires other setters
+>>
+>> v9 -> v10:
+>> addressed all Khushit's comments/suggestions. Here is the
+>> list of main changes.
+>>
+>> - MIDR, REVIDIR, MPIDR storage move (this may be sent as a
+>>  separate prerequisite series)
+>> - rebase on demux register handler that has just landed
+>>  - update the json extractor accordingly
+>> - Generate conditional enum values
+>> - reorganize script patches to have the generated header
+>>  in the same patch which is much easier to maintain
+>> - New macro to encode arch enum value and ValueRanges which
+>>  gives a much more compact header. Also enabled to remove
+>>  check-patch error
+>> - Put a maximum of code in cpu64.c instead of kvm.c to
+>>  pave the way for other acceleration support. Also
+>>  changed the consistency check handling by skipping potential
+>>  new props that are known to collide with legacy composite options
+>> - add writable_only param to pave the way for exposing all fields
+>>  as props
+>> - fixes in the qmp expansion code
+>>
+>>
+>> Cornelia Huck (3):
+>>  target/arm/kvm: Retrieve writable ID reg map
+>>  arm-qmp-cmds: introspection for ID register props
+>>  arm/cpu-features: Document ID reg properties
+>>
+>> Eric Auger (16):
+>>  target/arm/cpu-sysregs.h.inc: Update with automatic generation
+>>  arm/cpu: Add infra to handle generated ID register definitions
+>>  target/arm/cpu-idregs.h.inc: Generate with script
+>>  target/arm/cpu-idregs.h.inc: Generate enum values
+>>  target/arm/cpu-idregs.h.inc: Generate reserved fields
+>>  target/arm/cpu-features.h: Remove SEBEP and TME
+>>  arm/kvm: Sync isar.idregs[] with all writable host ID regs on vcpu
+>>    init
+>>  target/arm/cpu64: Add properties for writable IDReg fields
+>>  target/arm/kvm: Implement SYSREG property getter
+>>  target/arm/cpu64: Introduce arm_cpu_apply_sysreg_props
+>>  target/arm/kvm: Introduce kvm_arm_set_idreg_field helper
+>>  target/arm/kvm: Apply SYSREG props
+>>  target/arm/kvm: Add consistency checking for SYSREG props
+>>  target/arm/kvm: Implement SYSREG property setter
+>>  target/arm/cpu64: Add helper to test SYSREG props against a scratch
+>>    vcpu
+>>  target/arm/kvm: Introduce kvm_arm_create_init_scratch_vcpu()
+>>
+>> Shaju Abraham (1):
+>>  target/arm/cpu_idregs: Generate tables for Arm64 ID registers and
+>>    fields
+>>
+>> docs/system/arm/cpu-features.rst              |  111 +-
+>> target/arm/cpu-features.h                     |    2 -
+>> target/arm/cpu-idregs.h                       |   78 +
+>> target/arm/cpu.h                              |    7 +-
+>> target/arm/kvm_arm.h                          |   22 +-
+>> target/arm/cpu-idregs.h.inc                   | 1549 +++++++++++++++++=
+
+>> target/arm/cpu-sysregs.h.inc                  |   10 +
+>> target/arm/arm-qmp-cmds.c                     |  160 +-
+>> target/arm/cpu-idregs.c                       |   93 +
+>> target/arm/cpu.c                              |    5 +-
+>> target/arm/cpu64.c                            |  324 ++++
+>> target/arm/kvm-stub.c                         |   16 +
+>> target/arm/kvm.c                              |  208 ++-
+>> scripts/aarch64_sysreg_helpers.py             |  118 ++
+>> .../update-aarch64-cpu-sysreg-properties.py   |  331 ++++
+>> scripts/update-aarch64-cpu-sysregs-header.py  |   59 +
+>> target/arm/meson.build                        |    1 +
+>> target/arm/trace-events                       |    9 +
+>> 18 files changed, 3069 insertions(+), 34 deletions(-)
+>> create mode 100644 target/arm/cpu-idregs.h
+>> create mode 100644 target/arm/cpu-idregs.h.inc
+>> create mode 100644 target/arm/cpu-idregs.c
+>> create mode 100644 scripts/aarch64_sysreg_helpers.py
+>> create mode 100644 scripts/update-aarch64-cpu-sysreg-properties.py
+>> create mode 100755 scripts/update-aarch64-cpu-sysregs-header.py
+>>
+>> --=20
+>> 2.56.1
+>>
+>=20
 
 
