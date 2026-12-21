@@ -1,117 +1,116 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62C2606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50478606A338
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 12:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dfQ8FWxE
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=T4Bfnzdk
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfcmx-0000C1-SB; Mon, 21 Dec 2026 07:46:51 -0500
+	id 1xfcps-0000o0-UQ; Mon, 21 Dec 2026 07:49:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <iii@linux.ibm.com>)
- id 1xfcmt-0000BN-Fp; Mon, 21 Dec 2026 07:46:47 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xfcpR-0000iw-Qi; Mon, 21 Dec 2026 07:49:27 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <iii@linux.ibm.com>)
- id 1xfcme-0006eS-Nd; Mon, 21 Dec 2026 07:46:47 -0500
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <nnmlinux@linux.ibm.com>)
+ id 1xfcpP-0007sG-AF; Mon, 21 Dec 2026 07:49:25 -0500
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLBUHsm1444435; Mon, 21 Dec 2026 12:46:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=liy7Km
- x9GYQpK5cVX/jxbpAY895Yi+RBZhDGzrLaBGA=; b=dfQ8FWxE2flARyxFFT2Oif
- URRsTlYP0btK8D2IKdDDfOLSlXyjIW3sWHw3f/FDD30O2gUbEuSXIpmtBmBDWU6y
- tEOtVbG/hrdg3P07HYORNBHz92aMVZ9V/dIQzhL9wuLK90OJ4der0RZYuZzHTYQd
- 72Ipykbi9AZWdDOVYYVZUgengwSk/atFy+Jc+1PFrYdVXUNIlijSJXkBJv0g413g
- Q8NCUObG5N4/ScC1mJVU0TEoYv0ibV9kPedFQxuiXmwtoxj02UysVWcp/XASdKIv
- nnlGlSv+7JAkw3H16+u0L5ATH5olgkr4WztDba9JCYtYZg0oCq6BZ9tsGmKsq+Rw
+ 6BLBUSSO1561589; Mon, 21 Dec 2026 12:49:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
+ content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=42gJ9Z
+ Z2OhVxwi0gKuatuwhyChuryJXyX8qpI420/IU=; b=T4BfnzdkPpZvJ3alnKbmxs
+ /zwLQdzxq44B0AAlupMTUjSIaibPuG9BzS4lsKuSRVAkc0kfbncux7aHJVv8KyNj
+ F0KwjO/KS5rCbABeXgGmdZX/FlWYkti4YDmFeqhgTCb5YMeBLhdtfzL5rf2D+C10
+ IPeY/AbF0xWmwTYy3xERmsRXqbap0RI4xzNJPkU+/9qdZ7x+h1iKFZTtRt7SaaCv
+ k5bloi3gz+RcbqFkOpwXWFz7yic6f+fomCG1M+HQFsqv0TiIxm3RxRP9sslVPSCD
+ 86e7YAVkNnmDwzQnvu6ylI3jSR5r0LkFLTc176wOAt+673L6/qzW+Gd+ufmkTmFg
  ==
-Received: from ppma23.wdc07v.mail.ibm.com
- (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk8fgh-1
+Received: from ppma22.wdc07v.mail.ibm.com
+ (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp50k3p-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 12:46:14 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLBYGn6264843; Mon, 21 Dec 2026 12:46:14 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
- by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rgvma3-1
+ Mon, 21 Dec 2026 12:49:20 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BLBYJiU2602280; Mon, 21 Dec 2026 12:49:20 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+ by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvcs4a-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 12:46:14 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
- [10.39.53.230])
- by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BLCjI8b31654502
+ Mon, 21 Dec 2026 12:49:20 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
+ [10.241.53.102])
+ by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BLCnICC14942758
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 21 Dec 2026 12:45:18 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B7CDC5805A;
- Mon, 21 Dec 2026 12:46:12 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id B754B58054;
- Mon, 21 Dec 2026 12:46:10 +0000 (GMT)
-Received: from [0.0.0.0] (unknown [9.111.77.53])
- by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 21 Dec 2026 12:46:10 +0000 (GMT)
-Message-ID: <16251417-85f0-434b-b946-b3d90721a089@linux.ibm.com>
-Date: Mon, 21 Dec 2026 13:46:09 +0100
+ Mon, 21 Dec 2026 12:49:18 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 5701F5805A;
+ Mon, 21 Dec 2026 12:49:18 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 195A55803F;
+ Mon, 21 Dec 2026 12:49:16 +0000 (GMT)
+Received: from [9.39.20.4] (unknown [9.39.20.4])
+ by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Mon, 21 Dec 2026 12:49:15 +0000 (GMT)
+Message-ID: <611855dc-2c51-452e-af19-95390919d62c@linux.ibm.com>
+Date: Mon, 21 Dec 2026 18:19:14 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] target/s390x/tcg: update regs and IV/tweak per
- block in CPACF AES/PAES
-To: freude@linux.ibm.com
-Cc: Andrew Holden <andy0x48@linux.ibm.com>, qemu-devel@nongnu.org,
- qemu-s390x@nongnu.org, richard.henderson@linaro.org, david@kernel.org,
- cohuck@redhat.com, farman@linux.ibm.com, mjrosato@linux.ibm.com
-References: <20261209150434.1630603-1-andy0x48@linux.ibm.com>
- <20261209150434.1630603-3-andy0x48@linux.ibm.com>
- <48bd5103-512b-4324-9188-ee0b20180909@linux.ibm.com>
- <31285f1fde372442e75b6699ee524f54@linux.ibm.com>
+Subject: Re: [PATCH v1] hw/intc/spapr_xive: Reject TIMA accesses without a vCPU
+To: Nicholas Piggin <npiggin@gmail.com>,
+ Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ Glenn Miles <milesg@linux.ibm.com>,
+ Gautam Menghani <gautam@linux.ibm.com>, qemu-ppc@nongnu.org,
+ qemu-devel@nongnu.org
+References: <20261221045422.2688-1-nnmlinux@linux.ibm.com>
+ <20261221161102.1227f922-c4-amachhiw@linux.ibm.com>
 Content-Language: en-US
-From: Ilya Leoshkevich <iii@linux.ibm.com>
-In-Reply-To: <31285f1fde372442e75b6699ee524f54@linux.ibm.com>
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+In-Reply-To: <20261221161102.1227f922-c4-amachhiw@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: 25pQvDLzGsMpQar8_RceeoYkAYGDWx-W
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX/GOAJt0/1j3y
- Bdzk9Yda3S0sTjMBozIT9sBLvnpsOM95nuWeGgfbgsitTuTDHBQ/jB29AxKqAKD3FnHADVKK1pq
- AlhDo8W77m/ASXmP8MKo+kc5dtKZ3XM=
-X-Proofpoint-ORIG-GUID: 25pQvDLzGsMpQar8_RceeoYkAYGDWx-W
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b291f96 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX+8DumqZaZMLz
+ uVL3CkuXRO7shGe/cbim0fDeRFxyiTC3WCDapSvArB5fM2/Bzj85BDPA2ji3y77j0EeHZhQFd00
+ BDZ2xM+W7fbc7juXizwzvBGZOyINWIU=
+X-Proofpoint-GUID: KS23p77LAZra1APuqYy1kT5FDh56d-kC
+X-Proofpoint-ORIG-GUID: 5o9m-2DwIwCiMeCPHEIrZH6n8e9DOQRo
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b292051 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=8zcES9XjwJP4oOT3F_QA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX+zXHMSh17t9e
- Nk5pKXwFTkpBOz6K1VJ+Ll/Z8ysS4GlaNDc6mqFa1B11pnmCrysMQaNrcUqpoxZkkalKLOx78Ag
- va63QgDSVojY19TdmwnmR+4MTpC8zeoipTBgdt0q1XM55STyA+lswPRiC2yaLimjoYotpjXCY4A
- 5OwX81c7nIidhMwcgfxLms5FJIRGXxStBSB6b/kd7kay37zEl6PXfyhsQerUyuZvUoNYC15NgIr
- xkfyZ0b+u6u9bnGcXWq3VqSDX4wW1h+3JLiqBLC3C5T6kiE2S4wV7+8EcZ2Ds5QT/88a0R75tY5
- G5DaePUoEXOn+0z7LVDwZdbfspqkttu6hSex0I01zJxthyp1CAebyihmiVEQkfDqerahSrPWm4H
- 0yuow4L2+0SvCbRzt/kh55LXuVwTuaemQ3eD9yttJCoOrBnoQ0/+3iXS1JeGnWseN1ItlE/aRzK
- eQOF3KHw1rLznot4+0Q==
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=p0WdMEafAAAA:8
+ a=VnNF1IyMAAAA:8 a=YpJL4k1ubaVBDMsDjAEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfXwJNQgn0ilAcS
+ UGrbTdumfbKRq+c0olY1CNe/2Pw5jQxFdym7+zYrGq4p7/tfeypsckV9i0ZRh56TaUHdLMqJXoE
+ bZilk4wwGQNCcejMcWkQispwp/EhavxNecAcvMfahwaw4ANXwwR75Tp/P/betD0S8Tk+VObroNJ
+ S6yqNo/fRg4hNVuoY6Mv2EPNFes3xfls+rwF+z5Htx/WaMwjnW9nyLsP4akUIOznRTKQ2ajma4j
+ +WOR9ZgzoCHiCBn++NhU35AHhjPiKgbDMFIIOtZhuQ+zPg2ZHJnRahhYC2JwN/qQ3tVGZvxUVK3
+ 0bbXYLheI625rYTrEytyT9VVpgHYZEx0Cqp0I+K5zLq9h8JLtZ5SitgMbuMkmpslk6MVRNbxhAN
+ jt+Kyd3b9PpJoqyXgdnJ5RUBlSM5wApA8YF266kc87Cp0kFgseiLMdD2h8jX6BmDjaznWLup/my
+ ASriHYTWruVWUVLAteg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210031
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=iii@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
+Received-SPF: pass client-ip=148.163.156.1;
+ envelope-from=nnmlinux@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
 X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -124,316 +123,177 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Amit,
 
-
-On 12/17/26 10:00, Harald Freudenberger wrote:
-
-[...]
-
->> I played a bit with GDB on the real hardware and I suspect that what we
->> have here is a bit imprecise.
->>
->> When the first input page is accessible and the second one is not, QEMU
->> with this patch processes the first one, updates the registers, and
->> raises an exception without updating CC.
->>
->> The hardware, as seen in GDB, processes the first page and ends the
->> instruction with CC=3. Then the instruction is invoked again by the
->> loop, but this time the very first block is not accessible - and only
->> then an exception is raised.
->>
->> I tried to find the formalism behind this (because it can be that PoP
->> allows both behaviors) and found the following:
->>
->> 1. Execution of interruptible instructions consists of one or more
->>    units of operation (page 5-24).
->>
->> 2. KM is subject to "Condition-Code Alternative to Interruptibility"
->>    rules (z17 PoP page 5-26) though, in particular:
->>
->>      [...] each execution is considered the
->>      execution of one unit of operation.
->>
->>    Thus I think for QEMU it would be fair to define the KM's unit of
->>    operation as "until MAX_BLOCKS_PER_RUN blocks or an inaccessible
->>    page"; I guess that's what we have already anyway.
->>
->> 3. DAT / protection exceptions, respectively, cause nullification (page
->>    6-33) or suppression (page 6-35) of the respective unit of operation.
->>
->> 4. Partial completion is a separate type of instruction / unit of
->>    operation ending (page 5-22) and thus is not compatible with
->>    nullification and suppression.
->>
->> This means we can't both process blocks (that would be partial or full
->> completion) and raise an exception (that would be nullification or
->> suppression) at the same time - we need to split these two actions
->> between two executions of the instruction.
->>
->> [...]
+On 21/12/26 4:48 PM, Amit Machhiwal wrote:
+> Hi Narayana,
 > 
-> Ilya, we know that the behavior between Qemu and real hardware
-> with respect of the page crossing is not the same.
-> This is as of now a known limitation and this patch series
-> is not to fix this.
-> Long term I think we should adapt the behavior more to what the
-> actual hardware is doing - for now it is enought to have the
-> register and memory update done consistently - the claim is not
-> to be perfect here.
+> Thanks for the patch.  Please find my review comments below:
+> 
+> On 2026/12/21 10:24 AM, Narayana Murty N wrote:
+>> The XIVE TIMA is banked per CPU thread. Its MMIO read and write
+>> handlers use current_cpu to obtain the corresponding thread context.
+>>
+>> When accessed outside a vCPU context, such as through qtest,
+>> current_cpu is NULL, causing a NULL pointer dereference in
+>> spapr_cpu_state() and crashing QEMU.
+>>
+>> Add a MemoryRegionOps.valid.accepts callback to reject accesses
+>> without a vCPU before reaching the TIMA handlers, while leaving
+>> normal vCPU accesses unchanged.
+>>
+>> Verified with a UBSan-enabled build using a qtest TIMA read:
+>>
+>>    Before: NULL pointer dereference in spapr_cpu_state(), abort (134).
+>>    After:  Read completes without UBSan errors; QEMU remains running
+>>            until terminated by timeout (124).
+>>
+>> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5021
+>> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+>> ---
+>>   hw/intc/spapr_xive.c | 8 ++++++++
+>>   1 file changed, 8 insertions(+)
+>>
+>> diff --git a/hw/intc/spapr_xive.c b/hw/intc/spapr_xive.c
+>> index c30dace4e2..ccfe06617a 100644
+>> --- a/hw/intc/spapr_xive.c
+>> +++ b/hw/intc/spapr_xive.c
+>> @@ -227,6 +227,13 @@ static uint64_t spapr_xive_tm_read(void *opaque, hwaddr offset, unsigned size)
+>>       return xive_tctx_tm_read(XIVE_PRESENTER(opaque), tctx, offset, size);
+>>   }
+>>   
+>> +static bool spapr_xive_tm_accepts(void *opaque, hwaddr addr, unsigned size,
+>> +                                  bool is_write, MemTxAttrs attrs)
+>> +{
+>> +    /* The TIMA is banked per thread: it requires a vCPU */
+>> +    return current_cpu != NULL;
+>> +}
+>> +
+>>   const MemoryRegionOps spapr_xive_tm_ops = {
+>>       .read = spapr_xive_tm_read,
+>>       .write = spapr_xive_tm_write,
+>> @@ -234,6 +241,7 @@ const MemoryRegionOps spapr_xive_tm_ops = {
+>>       .valid = {
+>>           .min_access_size = 1,
+>>           .max_access_size = 8,
+>> +        .accepts = spapr_xive_tm_accepts,
+> 
+> The fix looks clean and correctly rejects non-vCPU TIMA accesses via
+> MemoryRegionOps.valid.accepts before spapr_xive_tm_read/write can dereference
+> current_cpu.  Verified that the qtest reproducer on `pseries,ic-mode=xive` no
+> longer crashes QEMU.
+> 
+> So, as for this patch:
+> 
+> Reviewed-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+> Tested-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+> 
+> Note:
+> =====
+> pnv_xive_tm_ops (in hw/intc/pnv_xive.c) and pnv_xive2_tm_ops (in
+> hw/intc/pnv_xive2.c) also dereference POWERPC_CPU(current_cpu) directly.  The
+> existing pseries reproducer ("read 0x0006030203180000 0x4") does not trigger
+> this on powernv, powernv9 or powernv10: it returns 0x00000000 and QEMU keeps
+> running.
+> 
+> The reason is that spapr_xive_realize() maps tm_mmio into system memory
+> unconditionally at realize time, whereas on PowerNV the TIMA is only added to
+> sysmem when firmware programs CQ_TM_BAR through XSCOM (pnv_xive_ic_reg_write() /
+> pnv_xive2_ic_cq_write() add the region when CQ_TM_BAR_VALID is set).  At cold
+> reset under qtest no firmware has run, CQ_TM_BAR_VALID is 0, so the read lands
+> in unassigned memory and never reaches the TM handlers.  Once CQ_TM_BAR is
+> configured via XSCOM (for example, with the reproducer like below), non-vCPU
+> accesses trigger the same NULL pointer dereference in ppc_cpu_pir(cpu).
+> 
+>    writeq 0x000603fc10084048 0xc006030203180000
+>    read 0x0006030203180000 0x4
+> 
+> and crashes as:
+> 
+>    ../hw/ppc/ppc.c:1538:18: runtime error: member access within null pointer of type 'struct PowerPCCPU'
+> 
+>    (run with: -machine powernv -accel tcg -nodefaults -display none -qtest stdio)
+> 
+> 
+> I confirmed that applying the same .valid.accepts callback to pnv_xive_tm_ops
+> and pnv_xive2_tm_ops fixes this: the read is rejected and QEMU exits cleanly
+> without the UBSan error or core dump.  Would you consider folding that into a
+> v2, or alternatively I can send it as a follow-up patch.  The change is:
+> 
+> 
+> diff --git a/hw/intc/pnv_xive.c b/hw/intc/pnv_xive.c
+> index 13ac2c6ccbf3..ba1375c32347 100644
+> --- a/hw/intc/pnv_xive.c
+> +++ b/hw/intc/pnv_xive.c
+> @@ -1646,6 +1646,12 @@ static uint64_t pnv_xive_tm_read(void *opaque, hwaddr offset, unsigned size)
+>       return xive_tctx_tm_read(XIVE_PRESENTER(xive), tctx, offset, size);
+>   }
+>   
+> +static bool pnv_xive_tm_accepts(void *opaque, hwaddr addr, unsigned size,
+> +                                bool is_write, MemTxAttrs attrs)
+> +{
+> +    return current_cpu != NULL;
+> +}
+> +
+>   const MemoryRegionOps pnv_xive_tm_ops = {
+>       .read = pnv_xive_tm_read,
+>       .write = pnv_xive_tm_write,
+> @@ -1653,6 +1659,7 @@ const MemoryRegionOps pnv_xive_tm_ops = {
+>       .valid = {
+>           .min_access_size = 1,
+>           .max_access_size = 8,
+> +        .accepts = pnv_xive_tm_accepts,
+>       },
+>       .impl = {
+>           .min_access_size = 1,
+> diff --git a/hw/intc/pnv_xive2.c b/hw/intc/pnv_xive2.c
+> index ae424d01c42f..62e561850f7a 100644
+> --- a/hw/intc/pnv_xive2.c
+> +++ b/hw/intc/pnv_xive2.c
+> @@ -2256,6 +2256,12 @@ static uint64_t pnv_xive2_tm_read(void *opaque, hwaddr offset, unsigned size)
+>       return xive_tctx_tm_read(xptr, tctx, offset, size);
+>   }
+>   
+> +static bool pnv_xive2_tm_accepts(void *opaque, hwaddr addr, unsigned size,
+> +                                 bool is_write, MemTxAttrs attrs)
+> +{
+> +    return current_cpu != NULL;
+> +}
+> +
+>   static const MemoryRegionOps pnv_xive2_tm_ops = {
+>       .read = pnv_xive2_tm_read,
+>       .write = pnv_xive2_tm_write,
+> @@ -2263,6 +2269,7 @@ static const MemoryRegionOps pnv_xive2_tm_ops = {
+>       .valid = {
+>           .min_access_size = 1,
+>           .max_access_size = 8,
+> +        .accepts = pnv_xive2_tm_accepts,
+>       },
+>       .impl = {
+>           .min_access_size = 1,
+> 
 
-These things may lead to very long debugging sessions later on; of
-course, we can't catch them all during review and some may not be
-trivial to fix, but fortunately this is not one of these cases.
+Thanks for the review and for identifying the same issue in the PowerNV 
+XIVE and XIVE2 TIMA handlers.
 
-The following small fixups resolved the issue for me. The idea is to
-export the non-faulting probe variant, use the faulting variant only for
-the first block, and stop the loop early on fault:
+I'll keep the pSeries fix as patch 1 and include the PowerNV changes as 
+a separate patch in v2, preserving your authorship.
 
+Thanks for testing the reproducer and providing the fix.
 
-     fixup! target/s390x: export access_prepare, access_memmove, and add 
-memcpy helpers
+Regards,
+Narayana Murty
+> 
+> Thanks,
+> Amit
+> 
 
-diff --git a/target/s390x/s390x-internal.h b/target/s390x/s390x-internal.h
-index 81a9c993f2..786e7ecbd2 100644
---- a/target/s390x/s390x-internal.h
-+++ b/target/s390x/s390x-internal.h
-@@ -390,6 +390,10 @@ typedef struct S390Access {
-      int mmu_idx;
-  } S390Access;
-
-+int access_prepare_nf(S390Access *access, CPUS390XState *env,
-+                      bool nonfault, vaddr vaddr1, int size,
-+                      MMUAccessType access_type,
-+                      int mmu_idx, uintptr_t ra);
-  void access_prepare(S390Access *ret, CPUS390XState *env, vaddr vaddr,
-                      int size, MMUAccessType access_type, int mmu_idx,
-                      uintptr_t ra);
-diff --git a/target/s390x/tcg/mem_helper.c b/target/s390x/tcg/mem_helper.c
-index c8b0dd9e51..97a21a9d65 100644
---- a/target/s390x/tcg/mem_helper.c
-+++ b/target/s390x/tcg/mem_helper.c
-@@ -165,10 +165,10 @@ static inline int s390_probe_access(CPUArchState 
-*env, vaddr addr,
-      return 0;
-  }
-
--static int access_prepare_nf(S390Access *access, CPUS390XState *env,
--                             bool nonfault, vaddr vaddr1, int size,
--                             MMUAccessType access_type,
--                             int mmu_idx, uintptr_t ra)
-+int access_prepare_nf(S390Access *access, CPUS390XState *env,
-+                      bool nonfault, vaddr vaddr1, int size,
-+                      MMUAccessType access_type,
-+                      int mmu_idx, uintptr_t ra)
-  {
-      int size1, size2, exc;
-
-
-     fixup! target/s390x/tcg: update regs and IV/tweak per block in 
-CPACF AES/PAES
-
-diff --git a/target/s390x/tcg/cpacf_aes.c b/target/s390x/tcg/cpacf_aes.c
-index 4d2fffaa93..6501744b7d 100644
---- a/target/s390x/tcg/cpacf_aes.c
-+++ b/target/s390x/tcg/cpacf_aes.c
-@@ -23,13 +23,15 @@
-   * probe one AES block at guest address, which is wrapped according to 
-current
-   * addressing mode, since access_prepare() only wraps second page.
-   */
--static inline void aes_prepare_block(CPUS390XState *env, const int mmu_idx,
-+static inline bool aes_prepare_block(CPUS390XState *env, const int mmu_idx,
-                                       const uintptr_t ra, S390Access *acc,
--                                     uint64_t addr, MMUAccessType type)
-+                                     uint64_t addr, MMUAccessType type,
-+                                     bool first)
-  {
--    uint64_t waddr;
--    waddr = wrap_address(env, addr);
--    access_prepare(acc, env, waddr, AES_BLOCK_SIZE, type, mmu_idx, ra);
-+    uint64_t waddr = wrap_address(env, addr);
-+
-+    return !access_prepare_nf(acc, env, !first, waddr, AES_BLOCK_SIZE, 
-type,
-+                              mmu_idx, ra);
-  }
-
-  /*
-@@ -130,10 +132,12 @@ int cpacf_aes_ecb(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source and destination access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
-
-@@ -227,12 +231,14 @@ int cpacf_aes_cbc(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source, destination, and iv access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
--        aes_prepare_block(env, mmu_idx, ra, &iva, param_addr,
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &iva, param_addr,
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
-
-@@ -324,12 +330,14 @@ int cpacf_aes_ctr(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source, counter, and destination access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &ctra, *ctr_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &ctra, *ctr_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
-
-@@ -473,12 +481,14 @@ int cpacf_aes_xts(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source, destination, and tweak access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
--        aes_prepare_block(env, mmu_idx, ra, &tweaka, param_addr + keysize,
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &tweaka, param_addr + 
-keysize,
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
-
-@@ -660,10 +670,12 @@ int cpacf_paes_ecb(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source and destination access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
-
-@@ -768,12 +780,14 @@ int cpacf_paes_cbc(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source, destination, and iv access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
--        aes_prepare_block(env, mmu_idx, ra, &iva, param_addr,
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &iva, param_addr,
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
-
-@@ -875,12 +889,14 @@ int cpacf_paes_ctr(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source, counter, and destination access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &ctra, *ctr_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &ctra, *ctr_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
-
-@@ -1046,13 +1062,15 @@ int cpacf_paes_xts(CPUS390XState *env, const int 
-mmu_idx, uintptr_t ra,
-      /* process up to MAX_BLOCKS_PER_RUN aes blocks */
-      for (i = 0; i < MAX_BLOCKS_PER_RUN && len >= AES_BLOCK_SIZE; i++) {
-          /* probe source, destination, and tweak access */
--        aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
--                          MMU_DATA_LOAD);
--        aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
--                          MMU_DATA_STORE);
--        aes_prepare_block(env, mmu_idx, ra, &tweaka,
--                          param_addr + keysize + sizeof(wkvp),
--                          MMU_DATA_STORE);
-+        if (!aes_prepare_block(env, mmu_idx, ra, &srca, *src_ptr_reg,
-+                               MMU_DATA_LOAD, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &dsta, *dst_ptr_reg,
-+                               MMU_DATA_STORE, !i) ||
-+            !aes_prepare_block(env, mmu_idx, ra, &tweaka,
-+                               param_addr + keysize + sizeof(wkvp),
-+                               MMU_DATA_STORE, !i)) {
-+            break;
-+        }
-
-          set_helper_retaddr(ra);
 
