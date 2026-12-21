@@ -1,85 +1,85 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0EA606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE056606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:42:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TvVfc9WL
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g/d4WTme
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfbkx-0003rF-Qq; Mon, 21 Dec 2026 06:40:43 -0500
+	id 1xfbkq-0003do-90; Mon, 21 Dec 2026 06:40:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xfbkq-0003fS-Cx
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 06:40:36 -0500
+ id 1xfbkk-0003K4-9T
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 06:40:30 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <marcandre.lureau@redhat.com>)
- id 1xfbko-00024V-Ce
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 06:40:35 -0500
+ id 1xfbkh-0001WN-MG
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 06:40:28 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797853233;
+ s=mimecast20190719; t=1797853227;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Ag+CNeyAxqtW/CjvKbZJkc6aFmdxfubgyJeZ04xOGhs=;
- b=TvVfc9WLC4lL2F+lFbCHnAsYVz8yayDhe2LufXaQWWGgdVVO7IoAWFk2nvo+PY2IUEX5zs
- s9iGIlEYHPwuRt0ilDv4g4YOPPz2vwcmrjJkoTKaWwZZliXAr9HD1yoeZaUmW9immJlWYm
- +LFjtuCACgjKKHy1o+7bpIwq5Dd/XEE=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ bh=3PVwydYbDaus4yq3RbZHMxbO8896s9qGBjtc8pI4lcM=;
+ b=g/d4WTme4Y7qT1nZDDBIIPC0VLQ4sXk/x5/zHx13iAq1lot0w23HTszW14x4PrCs2GOvwX
+ NqKEJA0d5amrgvbA1al+7UF5oGFWLaHMcVoajN/Ak7OIh6C4WHYO81c2GwfmfXhhwpH+OW
+ sIxuYfv5qdZonyU4Jl0AB1ngiFa79mk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-260-Vsq5roIwNQWjYemvacuUnQ-1; Mon,
- 21 Dec 2026 11:40:31 +0000
-X-MC-Unique: Vsq5roIwNQWjYemvacuUnQ-1
-X-Mimecast-MFC-AGG-ID: Vsq5roIwNQWjYemvacuUnQ_1797853231
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-518-WsuvCBeRPpe8m0jEbDTiEQ-1; Mon,
+ 21 Dec 2026 11:40:25 +0000
+X-MC-Unique: WsuvCBeRPpe8m0jEbDTiEQ-1
+X-Mimecast-MFC-AGG-ID: WsuvCBeRPpe8m0jEbDTiEQ_1797853224
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id F0B29180049F
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 11:40:30 +0000 (UTC)
+ by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id B760818003FD
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 11:40:24 +0000 (UTC)
 Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
  [10.4.224.30])
- by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 170B0420; Mon, 21 Dec 2026 11:40:29 +0000 (UTC)
+ by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 100FF1800BFC; Mon, 21 Dec 2026 11:40:23 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 25/27] hw: mark interfaces secure if used from secure
- ppc machines
+Subject: Re: [PATCH 23/27] hw: mark interfaces secure if used from secure
+ x86 machines
 From: marcandre.lureau@redhat.com
 To: =?utf-8?q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
 Cc: qemu-devel@nongnu.org, marcandre.lureau@redhat.com
-In-Reply-To: <20261218111704.1516266-26-berrange@redhat.com>
+In-Reply-To: <20261218111704.1516266-24-berrange@redhat.com>
 References: <20261218111704.1516266-1-berrange@redhat.com>
- <20261218111704.1516266-26-berrange@redhat.com>
+ <20261218111704.1516266-24-berrange@redhat.com>
 Date: Mon, 21 Dec 2026 15:39:10 +0400
-Message-Id: <179785315057.2414377.16677670124091950940.b4-review@b4>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=329;
+Message-Id: <179785315055.2414377.2236191765251497753.b4-review@b4>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=332;
  i=marcandre.lureau@redhat.com; h=from:subject:message-id;
- bh=PvTFuHA9njoqZkXhNzueMt6KH+6UqSoNhemDEQ4XGv4=;
- b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrKQ/jy7u2qbLxB5jVLdA0tmsOSlQjst2RYzGpf
- cmC1spSG2SJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaykP4wAKCRDa6OEJdZac
- 5XoqEACF0qDa1fxN/7MUzPA5OHbIBKQ9Rd7M760QsoKykDWYFzYWGSlRO28Yh750E1wMYSjLl5Q
- hIcWiJusRE/gYY3sYbsE+rD5JnYSfixh365i3j63ENxpKUvlP2EGZDuCnJkMPu3JYJCb7Fs1ptd
- rmXItYVDEL2drd5iRy5tPTxdvsXgYi5oaWShycS7BQVWkB/99c9mFRGAwTZLaTM6mBm+wuiqgPx
- DqnmXNz/Zli0uUZpGTq+ra1bLQj8cwrMTaV/HgMAZ3DtDx1Knfg3Oc5FSsXSJDupA+UAQHn6zf5
- 6vonSRts81B/NkNqbBklPzPnc3KaAXtzz8qZPjJLtfQbWBT09NAKDjOXk0ykx9fnqMz4tOIrYDa
- VAvvPqEQCUg3UUCs6yfXepEn/dNN0Ed8mUoeQkfmOK+D8mieU3GQqvP+tTJ+XZDWSubbvi4rB2J
- bTJ15naQ6mS4lCdyWHjIlHUviot53Vi7OSaTup3vN0iXmugsi54/mX4jdBVpWaK7uWSM9jJcftZ
- rX73weOxhX+0787AkO45RoZJSCDeFs7+gDWchu2txQ+5x7gCVr8TMaJ+PWDNpeu8pJV6xF0/kgg
- sATu9fUVchqIJrmuWBKktaI5axBCsSMj53qGRwg00MfVYxpiiyLJofE5kT49h9t4YKAgNi+KT4z
- R+HooAPs4WoR2Hg==
+ bh=vxvnfpgVkhNqBYvytIK7VcTpupOd3ZpnKnUav0dzIg8=;
+ b=owEBbQKS/ZANAwAKAdro4Ql1lpzlAcsmYgBrKQ/jr+tUzRFxDhtM5C/PyHZO74P3Z4yvGBNZ6
+ mzddtfT5LqJAjMEAAEKAB0WIQSHqb2TP4fGBtJ29i3a6OEJdZac5QUCaykP4wAKCRDa6OEJdZac
+ 5dHKD/wIL9sPFFX0gMDDQ8B/zpZsKTAmJuw5hBil+vaBDU5LQpSrSFF7ORdp+VuMdH2dMxUi7bB
+ 3/u8QAZZLnyiaMLtzlz7Tja1p66I+DbEQ8wH18KtCRdvPc30yyCT+WrlfslrSxn7BYMgOymhhGj
+ +GVsCn12pvjE4vYvk0U0sdOu44s7i/NqCildyPJTh1IvikXwJdEHVgYbg0a94mTUG6W/UgYqmsE
+ hDC+EDnvDdqwpmanVJkQQHuAU3M8u6xVZPVCZhmb4AI1ZxNX3GPuBpOBt1LnmurDeraF5zuaUH2
+ F0Yl7s3IUixjCjVxTM6eECfc12JsA0Xp+0REp6rPGT86f/Udp6MuE2ZiawhWqehOI/m7VvYkiuK
+ 3wF8RlJzfUE0BniyMY5tsl7Q9OtyOt6cJfZxB0GNAfgDLd1vUF4EEIaXZgeYCK9vqpgIVHsP7Q+
+ oGEhJmjPJVnD8wZWdA3rkeLqaER+k4/l2qk7js7zTo74yFQXXCUPjofI5TDmbXiFn2mSLTM2Qt6
+ WdURlorTSRIKsA0/tMl1K23LAYOMeWOv6jKrGV5irLcQqI8H80HEej2lwqjNElsrrClzbGXO0iY
+ iNUwmLJVSpbq1TOqxpYwZKyFZiYM+Xrz4lL4n3X21VyYfAI+YI9osl3H6mYGXSgzUXPkuolQCPT
+ fT1w3b/GgPCkk2Q==
 X-Developer-Key: i=marcandre.lureau@redhat.com; a=openpgp;
  fpr=87A9BD933F87C606D276F62DDAE8E10975969CE5
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 Received-SPF: pass client-ip=170.10.133.124;
  envelope-from=marcandre.lureau@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -108,11 +108,11 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 11:17:02 +0000, Daniel P. Berrangé <berrange@redhat.com> wrote:
+On Fri, 18 Dec 2026 11:17:00 +0000, Daniel P. Berrangé <berrange@redhat.com> wrote:
 > If a device is declared as secure and it implements an interface
 > that interface type should be considered secure too.
 
-Acked-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
 
 -- 
 Marc-André Lureau <marcandre.lureau@redhat.com>
