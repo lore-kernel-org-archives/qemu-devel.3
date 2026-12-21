@@ -1,120 +1,98 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93539606A685
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 03:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB19D606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 03:47:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PRBJquaT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRESEhMs
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfUG0-0004fH-PC; Sun, 20 Dec 2026 22:40:16 -0500
+	id 1xfUMb-0006na-UX; Sun, 20 Dec 2026 22:47:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xfUFz-0004f0-Fp; Sun, 20 Dec 2026 22:40:15 -0500
-Received: from mail-southcentralusazon11012055.outbound.protection.outlook.com
- ([40.93.195.55] helo=SN4PR2101CU001.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Michael.Roth@amd.com>)
- id 1xfUFw-0007tx-Ur; Sun, 20 Dec 2026 22:40:15 -0500
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sxlYpKqSjfkTL4Ky70vOep0rAw16F/b3G3V7NzZRbT0MVbN6dvvslLl8Fv2jffF+LFnr14dLzgECKQOjys9gM9WLsCfe3nK9iqEnZpZqlNYV3925fDb/ZqGj9IM16ZyoZq2gc07riX+wRUoTGFNEQjyrt7+LCGmbVfvc6TN/Q8Lzfs+za25zTBJ7FDcO8wenQAhiUAQzY7hvNI9nNkUAa0ZfJgs1hLftG1pFlbg5e/SSFQ2uz0zQ6iGjzgXM6DvXQq1OCFsw6P4jrR30WlL3grPeZ6MMCU0VnHq4f1sQDVZH3qf4yPsXuUbIoi/BmGZyojb70IS+RxRfMI7BlfmhRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hveJs+LJZAYEdUtS26CbId967SRfhzbVDVDT35jqof0=;
- b=netwbD9+n0UIfgeh6PyfEgtjjYS203/pTA8SgNWHs++rRFyVjw+XbguyKZ/BFr3wIekZaHNGFdT9OGAJ98kkiSOgTjlH0roT6ZxcbWRMh1ZyU4NCHEz4TrQ6ZOXb/SMcPb50qBliwtE33nchuGUVXAws9/bnLWK3BaecQg+0tAfEJ1Xl5iDugzsqb9OlVMjVZSyjMnSTd73qpI4Wsn49o/pFT9dMp+jRomro4qrdiFCG9aC7Fn6XiE6vOzgfNfUaQGljzGylDNyVtctm8GAP2FNtxNIe8lLeXKTvoEn3Kl1SfNyhem7Wah7brtDJJKTltqcQwvfpsRsxl9utn7AygQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=redhat.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hveJs+LJZAYEdUtS26CbId967SRfhzbVDVDT35jqof0=;
- b=PRBJquaTG2xtQ966Bhtm31VJL41y2x7X7junHEHUg0R7UmEoa+mXj19/yGSuMFY5MBpl7zE1Rgoz6IwBJf2spzL62HRcg/sfQpzgHaaCWRcqzc5kv2HpwTBvh1x6ca+Wp9doBt4nacLdr/MCvwFGkqxArO+Wwe4kKI5JmbNudb0=
-Received: from DS7PR03CA0285.namprd03.prod.outlook.com (2603:10b6:5:3ad::20)
- by SN7PR12MB6743.namprd12.prod.outlook.com (2603:10b6:806:26d::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 03:35:06 +0000
-Received: from DS2PEPF0000710A.namprd05.prod.outlook.com
- (2603:10b6:5:3ad:cafe::43) by DS7PR03CA0285.outlook.office365.com
- (2603:10b6:5:3ad::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 03:35:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- DS2PEPF0000710A.mail.protection.outlook.com (10.167.23.73) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 03:35:06 +0000
-Received: from localhost (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 20 Dec
- 2026 21:35:05 -0600
-Date: Sun, 20 Dec 2026 21:34:26 -0600
-From: Michael Roth <michael.roth@amd.com>
-To: Ani Sinha <anisinha@redhat.com>
-CC: qemu-devel <qemu-devel@nongnu.org>, <qemu-stable@nongnu.org>, Paolo
- Bonzini <pbonzini@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>, Zhao
- Liu <zhao1.liu@intel.com>, <kvm@vger.kernel.org>, Gerd Hoffmann
- <kraxel@redhat.com>
-Subject: Re: [PATCH v2] i386/sev: Fix AP launch measurement across
- confidential reset
-Message-ID: <ynorrog5kzkphc55grml6rvvkt2icphhlgdsvl4rzhclrgtw4l@pms6hohhmind>
-References: <20261208184129.24960-2-michael.roth@amd.com>
- <18FD7FAC-AC26-4118-AA2E-AE32B7DA96CA@redhat.com>
- <3s5i27z5pr2loimoesm4lsujb3wpcezl263gb64lcilg7zey4q@4vlaze3qrqqf>
- <73E70792-63F3-494D-A41C-F7F453DB92D6@redhat.com>
- <a374aurlqqfuek575f2xdymkqlokdknazef3inl4gdo5qb4w3z@vkhnqaw2biyq>
- <E660E9A5-3B09-4D3F-A62D-29B620287B74@redhat.com>
+ (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
+ id 1xfUMJ-0006mW-17
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 22:46:48 -0500
+Received: from mail-pj2-x03.google.com ([2607:f8b0:4864:39::3])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <fritchleybohrer@gmail.com>)
+ id 1xfUMF-0006TT-4w
+ for qemu-devel@nongnu.org; Sun, 20 Dec 2026 22:46:44 -0500
+Received: by mail-pj2-x03.google.com with SMTP id
+ 98e67ed59e1d1-3b50fdbb269so1094751a91.1
+ for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 19:46:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797824802; x=1798429602; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=3ZJKMKQFOtTpNbJphmdx8Ad+JugeKQ8mYLMAOEaKu18=;
+ b=FRESEhMsbEoqUxiICSck+e18ktOzBAFX7z5QNzVRlSfLST917y3d5O2yPPJJBPlI1R
+ nhRnP32OCOOy4IDJEI1tj05cyrSGqjNe4V8pVah7Ub+R5e59znN/klcdrQHVBvHbsUcP
+ NHEQHo5wEYJU/+slaI5YG6dJ0H7ui9UKOOxV2WP7A0Nfzjy8qp/yRJF6+B7t6MicCqZU
+ OC7blbgkUgJJy+QcseVacPbffoe6Ob9JQNOQHRbkWxzGzj9B2Q812BFoefyCp/S8HLS/
+ Uielqq1K+5MaFKc353dMz8aMZh5gEEyEQu9kEJ6T8N83Qu1JNBG3hCADwERDTMunBRtS
+ uitg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797824802; x=1798429602;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3ZJKMKQFOtTpNbJphmdx8Ad+JugeKQ8mYLMAOEaKu18=;
+ b=SzBm2cfyo6HVyn1ttmcgnljTJR62zqljNi+nJ66IBF3I2fRQ0a8BDXE4AiyHKPNXzl
+ kGPfzUBXskJv9BfRbh0rJRTagkpXoYQMh6/oA3Xt4NQhQSg0JrppwJdhmRoEuabUBQ1g
+ lgkdO7RsKjggV6T2Ljhdwd9pVwkhqkZLTafvGUmXCfnRARfmsDpAqw1zQjgPtk25HYkJ
+ LA7ms/iXX7Y4YoMBVQ23FNYfCF947xDTCLMRRXqMkVjeC+G7Cbh+fgKgUKq7HtpBjYCU
+ wo1JlQ+LjDicvaPLmpy7eOSkIN82skM+06hdbQuQTNN6NugWqYz0iDZO1QMcn+Bi9EXh
+ 4TdQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE3ExC8HpKrB0tjDZjCYc+J/TBPeikp8crrwW5pD6kj2zIo3kweMUXMpYERHY0vULVWTVwHjo+dAiMy@nongnu.org
+X-Gm-Message-State: AB4q+uHWbv7iV0HqWpsMuDE23lkYMV+Plzm0MWMS3iLJKQZaVfKmwS5F
+ 9lQthoVnx+Q9DICQRuV4N/HzZ7TuqDTbINQnBzwUF4bTpaJPU8WsDPK0
+X-Gm-Gg: AZFdTZcqDDnNzDVLkFT/czuPK6M+InaPDvXV57id5B8+qD9QnvUwWvmSQgdifjW0NSm
+ QUfEmnl1KYk3tzWLL2wJ2MdvdIJBdDPBRNoZxCdOn3OS9bKwjO7CN4+G9lJdzNfIdKzPVz1dIbL
+ fdCDQrS871UQIF4r/HJt/F6sTxMuIi1p8V+AGJXjVMuK2q28r7hvURIhHp/xylp+2GKRvW/jxU/
+ Y9Kf21y6MH9zn56Oo/f0HXsAjkNyNog8HLOqCKR0mEsz67GaSPASyVTxArQ982co1NFiZ55ortH
+ LoYvW+4BegLc/NhJtcJHif1lpMgPV3Kji4w9tpCU7SqsIo27lbV7o4St0CYPy6R9G4AzaYXFMZr
+ kaETVnOHN+YNizRFlJJYXmSrKCdfpGyEIjMIKUgij0fq5yuCthyLnce4y+OsPMy2il8+a5bSiso
+ Ujiwu93/6krZFFCA+q7Mt6VUqtifu6K2MR03L3X5AJll6NFi6tWJHiwV6GQ38eqJjDiwFBbhdkk
+ zjmJmNOw82Eud2RUFU1tt/BpdUTX7gqRfy12cb/ACYPYR9vBZv2nW673twn0Ua6SyC9Oo3ny5J1
+ 2E4NYSzpTEPPiIOl/+gB40TyQhG0fxhOWk8yGzvAAx9hMNi4mo5WGk/ZamhzRbAgAf//5yNxYPG
+ JD8ILHjXdZgKF2fkl5vIZcsH9+regNmsf9pVj2atHwMi1UpXbQFbXaGJldvIIVvVFNyE=
+X-Received: by 2002:a17:90b:2743:b0:3ba:9f62:98a9 with SMTP id
+ 98e67ed59e1d1-3ba9f629a10mr2654848a91.21.1797824801383; 
+ Sun, 20 Dec 2026 19:46:41 -0800 (PST)
+Received: from Dell-WorkStation.localdomain
+ (111-243-104-247.dynamic-ip.hinet.net. [111.243.104.247])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9a6afb8aesm9960649a91.3.2026.12.20.19.46.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 19:46:40 -0800 (PST)
+From: Zephyr Li <fritchleybohrer@gmail.com>
+To: Palmer Dabbelt <palmer@dabbelt.com>,
+ Alistair Francis <alistair.francis@wdc.com>
+Cc: Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ Chao Liu <chao.liu@processmission.com>, Fabiano Rosas <farosas@suse.de>,
+ Laurent Vivier <lvivier@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ qemu-riscv@nongnu.org, qemu-devel@nongnu.org,
+ Zephyr Li <fritchleybohrer@gmail.com>
+Subject: [PATCH v2 0/2] hw/riscv/iommu: Fix MSI debug translation
+Date: Mon, 21 Dec 2026 11:46:14 +0800
+Message-ID: <20261221034616.383731-1-fritchleybohrer@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <E660E9A5-3B09-4D3F-A62D-29B620287B74@redhat.com>
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF0000710A:EE_|SN7PR12MB6743:EE_
-X-MS-Office365-Filtering-Correlation-Id: edb4de79-16fa-4b86-9a39-08df5f1367d6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|10067099003|261009223027099003|261022075727099003|261026121527099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: rAR8bG9gdGYBogy98DiLoJpnNMxbizzGw6cQpmGEA1PBtyqdfqjtKzAIFSo6wPHQ3kS4cWIoAoastswADhppilJ9devEYcIiYCay53JeK1YraVPJ19AKKaRnksLj+E87AeVO4D69J3+MvSo27bZpeE4nNEAulFDoIDHCBxc8uHmKMcH8q9CAZj4okkw/Y/g8lmlYaykVrfgoQwYc+gL/XjqtImWSIO/5oN5LuGSB+fCwuNoYCCfITZD846b4ZA4W7kzGP2yT2xhKiyJSSX0MsyVn8eWI30ZaQhouzh+dxbDCb/4j+ZiWRrQNAHdKqmhnw511BCYLXD9QDfh3wP7PgHL+RXT7F9T/iEZgZRCpO6wyQhFBO04nye5CQgKYcEtHpr8h9wh6v+6CPWBpkoxXp+AzuZKqOPJJilIzEs7ZoueV4YcNvSJ1DCOEwTA7dOx9EVaI+whA4Nc8+MFI+7cd6BdCGZGYlY3Un4WrLdYdfqU5GVdx0XijkJ8+q2znXuy/b4i8KS6gcgxvldHUJKjVPDvS7mzeHYHU7m7UzNMbiAVgORSp0/vua7X1KEr1KGj7+s62gI4V4iTXWWTnjqkbP/mchQbEs8xo5O3wMoyfNbOtoszC5gBgs/UjUz2P7POI8gMY9QFibNY9NpoHA2VEElXSB7tsJ6/ZXqDM9VIyevy/+Ir0q6hQis1PsxR+x1u2qZdYojnO3OkSr4quzE1bqQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(261009223027099003)(261022075727099003)(261026121527099003)(56012099006)(11063799006)(4143699003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: NauvZ0m40KQ/GioReeOHWD4D7hxOZsBlGREHdb3enBscfPV4QiJn6TCKecur4CDPcIpt6C0K+RAQd4eMDuViSSyr6mn7Gu3rsRujeLPsJek6DCRDKUTzvpSEOadPIoPcgaGMLf2eC1iT9rGRzryxNVd7wxY83L5ZvbxCJ6gwoz9CTXNSnR3t3/BpcnO77YXoDz3Em6YOGxfnPtmzVOojX2tkvutdbR/YImBTuPVkTUF+kDakkqbsQQjk+KHGjnCkkdU87HD5eJmpA0uGzrpMahkwilZsNdLixSy2y2QarTT8M5gzFtFPql2Zxm6kRLzW6YNSJywTGFmBPBxA7u1SVbIwi36jTGF69bTV1S6hB/QUeUmwug3BCCxHRKPNzA1kACXGbXAaiAnj9K0ghrgaCJBald40X7Wu/v8MPZpyGEDzAZcQlSrhZ5M/Y2axNbuf
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:35:06.0626 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: edb4de79-16fa-4b86-9a39-08df5f1367d6
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF0000710A.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6743
-Received-SPF: pass client-ip=40.93.195.55; envelope-from=Michael.Roth@amd.com;
- helo=SN4PR2101CU001.outbound.protection.outlook.com
-X-Spam_score_int: -34
-X-Spam_score: -3.5
-X-Spam_bar: ---
-X-Spam_report: (-3.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.359,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.01, SPF_HELO_PASS=-0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:39::3;
+ envelope-from=fritchleybohrer@gmail.com; helo=mail-pj2-x03.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -127,45 +105,55 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 12:40:33PM +0530, Ani Sinha wrote:
-> 
-> 
-> > On 12 Dec 2026, at 4:19 AM, Michael Roth <michael.roth@amd.com> wrote:
-> > 
-> > ATM I'm leaning towards just doing this for v3 as a minimal fix for now:
-> > 
-> >  diff --git a/target/i386/sev.c b/target/i386/sev.c
-> >  index 80c4263cff..738e7607b5 100644
-> >  --- a/target/i386/sev.c
-> >  +++ b/target/i386/sev.c
-> >  @@ -2137,6 +2137,7 @@ static void sev_handle_reset(Object *obj, ResetType type)
-> >           return;
-> >       }
-> > 
-> >  +    cpu_synchronize_all_post_init();
-> >       sev_add_kernel_loader_hashes(&sev_load_ctx, &error_fatal);
-> > 
-> > though it's a bit ugly that the kvm_reset_vmfd() sync and the one you're
-> > adding in igvm_reset_hold() become redundant, so let me know if you
-> > think we should do something a bit cleaner.
-> 
-> Michael, do you want me to send a patch based on the discussion or are you going to?
+Register-based debug translation requests do not correctly handle
+addresses matching virtual interrupt files.
 
-Some elements of my original patch are still needed for the non-IGVM SEV
-reset case, so I'll send a small v3 of this series that handles the IGVM
-reset as discussed, with an additional patch for the non-IGVM case.
+https://gitlab.com/qemu-project/qemu/-/issues/3571
 
-I've taken the liberty of adding your SoB as it's the patch you and Gerd
-tested but let me know if there's any objection.
+According to the RISC-V IOMMU specification, debug translation must
+return the translated physical page number for valid Basic MSI PTEs
+and report transaction type disallowed (cause 260) for valid MRIF MSI
+PTEs.
 
-Thanks for the testing/recommendations!
+Extract MSI PTE fetching and validation from riscv_iommu_msi_write()
+into a separate helper. This allows the MSI PTE parsing logic to be
+reused by register-based debug translation requests without delivering
+an interrupt.
 
--Mike
+Bypass the IOTLB lookup for debug requests when MSI address translation
+is enabled, as cached DMA translations lack the GPA needed for MSI
+address matching.
+
+Add qtest coverage for G-stage-only and nested translation modes, both
+NW settings, and debug requests following DMA reads that populate the
+IOTLB. Verify that debug translation does not modify the MRIF or
+deliver an MSI.
+
+Changes in v2:
+- Rebase onto Alistair's riscv-to-apply.next (3a60ec89d0c5).
+- Resolve conflicts in tests/qtest/iommu-riscv-test.c, keeping the
+  queued MSI vector-mask tests alongside the MSI debug tests.
+
+Build: ninja qemu-system-riscv64 tests/qtest/iommu-riscv-test
+qtest (WSL x86_64, riscv64-softmmu): 23/23 passed
+
+Zephyr Li (2):
+  hw/riscv/iommu: Extract MSI PTE fetching
+  hw/riscv/iommu: Fix MSI translation for debug requests
+
+ hw/riscv/riscv-iommu.c         | 154 ++++++++++++++--------
+ tests/qtest/iommu-riscv-test.c | 233 ++++++++++++++++++++++++++++++---
+ 2 files changed, 314 insertions(+), 73 deletions(-)
+
+-- 
+2.43.0
+
 
