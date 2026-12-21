@@ -1,121 +1,56 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF55C606A615
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8F2606A334
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AaoZCasR
+	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=seHRB9NU
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfimi-0007wD-Do; Mon, 21 Dec 2026 14:11:00 -0500
+	id 1xfiyT-0001Zc-Nl; Mon, 21 Dec 2026 14:23:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xfimg-0007vd-95; Mon, 21 Dec 2026 14:10:58 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1)
+ (envelope-from <48df4070d368ef16b99fec96d168db07a013c3f7@kylie.crudebyte.com>)
+ id 1xfiyT-0001ZT-2B
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:23:09 -0500
+Received: from kylie.crudebyte.com ([5.189.157.229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amachhiw@linux.ibm.com>)
- id 1xfimZ-0003sM-Fs; Mon, 21 Dec 2026 14:10:54 -0500
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLFUXO5709741; Mon, 21 Dec 2026 19:10:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=pp1; bh=Yv1res2s/j4FN+vfDkCZywnyLyBtF9
- HOkb0Z72TU/Hc=; b=AaoZCasRPE+6tx4zPsHbvG7VnzMKll4A8BRadyBUoQaVu7
- yCum0rR7jW+e3qL99iqbE6mDRh2Vu3RzeTUDpgGHS4erra65/LoG/URgy38zRv9v
- KFh8hGT4yMTkArduJj452anaN9vtuyUWVlLmJEdKkuWH1kZO527GBjbF1S6o9NAc
- z+J7l7Tvvxueexc2DSg5A0VzHq8dkVBRJgLe0SgtCCZTEfP26PwYWUABkscYt6vb
- YIWTpcxgowBZQKR4CseMGVapaQcsg43O+TGPMCTkGlffaz8Y9X/i0qLlSX+GIY6W
- EqWrrI53202gNEAVtocP2c/wl0qEfAUKCmkZm2eA==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfqerk-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 19:10:46 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLFYIoi2873372; Mon, 21 Dec 2026 19:10:46 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mve4a6-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 19:10:46 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com
- [10.39.53.228])
- by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BLJAivr9241230
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 21 Dec 2026 19:10:44 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 6457B58066;
- Mon, 21 Dec 2026 19:10:44 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 9D95558055;
- Mon, 21 Dec 2026 19:10:43 +0000 (GMT)
-Received: from fedora (unknown [9.5.7.39])
- by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
- Mon, 21 Dec 2026 19:10:43 +0000 (GMT)
-Date: Tue, 22 Dec 2026 00:49:20 +0530
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
-To: Utkarsh Verma <uverma@linux.ibm.com>
-Cc: qemu-devel@nongnu.org, qemu-ppc@nongnu.org,
- Chinmay Rath <rathc@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>,
- Amit Machhiwal <amachhiw@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, qemu-stable@nongnu.org
-Subject: Re: [PATCH v2 2/3] spapr: nested: Fix the return codes for
- H_GUEST_{GET, SET}_STATE and H_GUEST_RUN_VCPU
-Message-ID: <20261222000405.c1a7861d-cd-amachhiw@linux.ibm.com>
-Mail-Followup-To: Utkarsh Verma <uverma@linux.ibm.com>, 
- qemu-devel@nongnu.org, qemu-ppc@nongnu.org, Chinmay Rath <rathc@linux.ibm.com>,
- Harsh Prateek Bora <harshpb@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>,
- qemu-stable@nongnu.org
-References: <20261130104850.190510-1-uverma@linux.ibm.com>
- <20261130104850.190510-3-uverma@linux.ibm.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130104850.190510-3-uverma@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: PD_imHO4axrWSexHBnfBCzvY5YepPHjn
-X-Proofpoint-GUID: s9dpgmXJReynQ7QlfRJii9zZpEdq1eBX
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2979b6 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=69wJf7TsAAAA:8
- a=VnNF1IyMAAAA:8 a=Mv0XTgYJyNb9LOP-nfQA:9 a=CjuIK1q_8ugA:10
- a=Fg1AiH1G6rFz08G2ETeA:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX0kvaV7yTYCqy
- dHjExdlnnprrSiZiNdDZDWwUERfiEKqnsqnBOwPAD/zvabH80dKfugRWGq30oU/2Szs7nCRxtNT
- qfjfuMCSZb+ALIFwHqGUaXJvH7lQTEI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX6kkMnn/IWWOy
- 4WnHkMZt72UhYQPxlwVUaMS/cVwixQ+liXLYbJNBuYJYezXE2Fd1GlPw/FfOIKhQnoub4wp5UM2
- ujHDYGLPnfks7IY+pzoy0/Wh7+kt/bHNs8PkU9DDnSyfgwFiN9U9zHCW6rJvWDUZcuYtwAZb7PB
- BJs6A6P0nbz+7FCaf8vuKhccPpEbFp3pipCIjwb6D9hLprhU4tRISEkc1te0GZci7ZXVJbXmXa0
- yyL8MqGV8cJLd9HYo5BQtPlXIrpPLjhRs/NP84qH46vAarYgJnuhrBeRQzyicH+TmUhUinXhJB/
- 02Rc3HBfBSRxfdcUeRbsQl4bJHtZuWUepyrJ8MF10OY0GzAqknJowJyv8jTw11jeiscYpT7iu5c
- GIjq2K2AiGjBcL+obi+tQA5dp7wUOROiUTjwH5rvQ7Bt1m8k+1xeYRF90Yf1VnAP7qMuUj5Z2yt
- ebM58jaIgwDbY3jqv7Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210043
-Received-SPF: pass client-ip=148.163.158.5;
- envelope-from=amachhiw@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+ (Exim 4.90_1)
+ (envelope-from <48df4070d368ef16b99fec96d168db07a013c3f7@kylie.crudebyte.com>)
+ id 1xfiyR-0002q9-By
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:23:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=crudebyte.com; s=kylie; h=Message-Id:Cc:To:Subject:Date:From:Content-Type:
+ Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Content-ID:
+ Content-Description; bh=FDAS1xltVrJJIh4lFYorHOrFuERAMnvXRWzu6C33Bg4=; b=seHRB
+ 9NUJtWi1ZSnI4OZ4U/gXGAl+n59i7HF8I0W6SGtNLOgOEp4gajd+hI0kvaf1VcOEbS465xv4BN+yi
+ p9MV5opf/dIgyd/T8ihWyaUFEpYDe6/MnQgE+1VE/2bzH6lRoiP7/gPuSIdK2uVzB8w1IwRzqCXuD
+ KuIeqJI/nY0+cjdFJEklxYr/4kcqHQ95TdiX7sG+vhoAjlgZ4alZzewjDzXdXRLR6sxm/6t/R9tez
+ VOZAystiI78ocOgIjZeJr4tndpUKe2MxVIjghdJhTfsx9SSwRA3wFtrph8bsdW7zOntkYgnJJoOP3
+ DDr48/y+karmto2iFrpu240NHzxuiDc4B+fK7pHvLw1U8X/LjrMnrVESb3iTGfQxeMtHSvDIKxGhQ
+ EFQ07AkwgVfR4a347U+Ojh1rKig3q6T+1Jz5lB1+qwnbL0AAJDdJGnAPXvCsxVwpFuGX8H+1LeO4n
+ LkdAJr29E7ruXToB9CbWWLfITV0yuQ3pe91LMur0LKPjcJG3wVPxj1B/aIEOxAd5bd1tihs8oY5SW
+ 3+Mafh4WbRD5XNrPM+qCYvOVZQTOMmA7/rUw6TgPrOUrtCJgAoKw2eciDV4Ttze/p5kTnoT9McOAT
+ tbXIW6cYc02cznaWWCoUrGcE2wlD6Y/76O1cntAP5MeArKbZeHKFuPenX6PpRY=;
+From: Christian Schoenebeck <qemu_oss@crudebyte.com>
+Date: Mon, 21 Dec 2026 20:17:52 +0100
+Subject: [PATCH v2] tests/unit/forktest: disable core dumps for expected aborts
+To: qemu-devel@nongnu.org
+Cc: Fabiano Rosas <farosas@suse.de>,
+    Greg Kurz <groug@kaod.org>,
+    Paolo Bonzini <pbonzini@redhat.com>,
+    "Marc-André Lureau" <marcandre.lureau@redhat.com>
+Message-Id: <E1xfiyN-00000000VEb-1Vdp@kylie.crudebyte.com>
+Received-SPF: pass client-ip=5.189.157.229;
+ envelope-from=48df4070d368ef16b99fec96d168db07a013c3f7@kylie.crudebyte.com;
+ helo=kylie.crudebyte.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -128,77 +63,120 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 2026/11/30 04:18 PM, Utkarsh Verma wrote:
-> Instead of returning H_P3 for any kind of error in
-> H_GUEST_{GET,SET}_STATE and H_GUEST_RUN_VCPU hcalls, return proper error
-> code.
-> Additionally add the missing return code values: H_INVALID_ELEMENT_ID,
-> H_INVALID_ELEMENT_SIZE, H_INPUT_BUFFER_NOT_DEFINED, and
-> H_INPUT_BUFFER_TOO_SMALL (values taken from Table 180 in PAPR v10.60)
+The test-9p-internals test suite is expecting certain individual tests to
+abort() the running (sub)process. So process abortion is the sane result.
 
-The values match Linux's arch/powerpc/include/asm/hvcall.h.  A few comments on
-the commit message:
+Therefore disable core dumps specifically for those subprocesses running
+those tests expected to abort(), to prevent them from spilling the
+test directory with useless core dumps.
 
-- I believe it needs a Fixes tag:
-  Fixes: 64c43909b297 ("spapr: nested: Introduce H_GUEST_[GET|SET]_STATE hcalls.")
+Core dumps are not disabled for tests that are not expected to abort. So
+these would still rightfully generate core dumps.
 
-- This patch also replaces assert(buflen <= GSB_MAX_BUF_SIZE) below with a
-  return of H_P5.  That is a guest-triggerable abort fix like the ones in 1/3.
-  Either mention it here, or move it to 1/3, as an L1 with buflen > 1 MiB still
-  aborts QEMU after 1/3 alone.
+To actually disable the core dumps:
 
-> 
-> Cc: qemu-stable@nongnu.org
-> Signed-off-by: Utkarsh Verma <uverma@linux.ibm.com>
-> ---
->  hw/ppc/spapr_nested.c         | 64 ++++++++++++++++++++++++++---------
->  include/hw/ppc/spapr.h        |  4 +++
->  include/hw/ppc/spapr_nested.h |  1 +
->  3 files changed, 53 insertions(+), 16 deletions(-)
-> 
-> diff --git a/hw/ppc/spapr_nested.c b/hw/ppc/spapr_nested.c
-> index 35b5ae9785..b636da8dd0 100644
-> --- a/hw/ppc/spapr_nested.c
-> +++ b/hw/ppc/spapr_nested.c
-> @@ -1112,17 +1112,23 @@ static void log_element(struct guest_state_element *element,
->                    be64_to_cpu(*(uint64_t *)element->value));
->  }
->  
-> -static bool guest_state_request_check(struct guest_state_request *gsr)
-> +static target_ulong guest_state_request_check(struct guest_state_request *gsr)
->  {
->      int64_t num_elements, len = gsr->len;
->      struct guest_state_buffer *gsb = gsr->gsb;
->      struct guest_state_element *element;
->      struct guest_state_element_type *type;
->      uint16_t id, size;
-> +    target_ulong rc;
->  
->      /* gsb->num_elements = 0 == 32 bits long */
->      if (len < (int64_t)sizeof(gsb->num_elements)) {
-> -        return false;
-> +        if (gsr->hcall == H_GUEST_RUN_VCPU) {
-> +            rc = H_INPUT_BUFFER_TOO_SMALL;
-> +        } else {
-> +            rc = H_P5;
-> +        }
+  - Linux: call prctl(PR_SET_DUMPABLE, 0)
 
-This block is repeated four times (three in guest_state_request_check() and
-once in map_and_getset_state()).  A small helper would avoid that and the local
-rc in guest_state_request_check() would go away:
+  - other POSIX systems: call setrlimit(RLIMIT_CORE, ...) to set it to 0
 
-    static target_ulong gsr_buf_too_small(struct guest_state_request *gsr)
-    {
-        return gsr->hcall == H_GUEST_RUN_VCPU ? H_INPUT_BUFFER_TOO_SMALL : H_P5;
-    }
+This distinguishment addresses a quirk with the Linux kernel. The latter
+supports setting RLIMIT_CORE as well, however by setting it to zero it
+would cause the Linux kernel to ignore this setting if core dumps are
+piped (i.e. if /proc/sys/kernel/core_pattern contains a pipe command).
 
-Thanks,
-Amit
+An alternative would be setting RLIMIT_CORE to one, which would disable
+core dumps also with piped dumps, however that would still cause them to
+generate messages in dmesg on Linux.
+
+One downside of prctl(PR_SET_DUMPABLE, 0): it also disallows attaching
+to the running process for debugging purposes. Already attached ones
+should not be affected though, so we should be fine.
+
+And prctl() is a Linux-specific API. So we can't use it on other systems,
+therefore the used fallback to setrlimit(RLIMIT_CORE, ...).
+
+Fixes: 02ef1ea11190 ("tests/unit: add test-9p-internals.c")
+Reported-by: Fabiano Rosas <farosas@suse.de>
+Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
+---
+ v2: use prctl(PR_SET_DUMPABLE, 0) on Linux
+---
+ meson.build           |  2 ++
+ tests/unit/forktest.h | 25 +++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+
+diff --git a/meson.build b/meson.build
+index eda80b899a..38d894f576 100644
+--- a/meson.build
++++ b/meson.build
+@@ -2707,6 +2707,8 @@ config_host_data.set('CONFIG_GETCPU',
+ config_host_data.set('CONFIG_GETRANDOM',
+                      cc.has_function('getrandom') and
+                      cc.has_header_symbol('sys/random.h', 'GRND_NONBLOCK'))
++config_host_data.set('CONFIG_PRCTL_PR_SET_DUMPABLE',
++                     cc.has_header_symbol('sys/prctl.h', 'PR_SET_DUMPABLE'))
+ config_host_data.set('CONFIG_PRCTL_PR_SET_TIMERSLACK',
+                      cc.has_header_symbol('sys/prctl.h', 'PR_SET_TIMERSLACK'))
+ config_host_data.set('CONFIG_RTNETLINK',
+diff --git a/tests/unit/forktest.h b/tests/unit/forktest.h
+index ece5ccd835..149d5b2e00 100644
+--- a/tests/unit/forktest.h
++++ b/tests/unit/forktest.h
+@@ -12,6 +12,12 @@
+ 
+ #include <signal.h>
+ #include <sys/wait.h>
++#ifdef CONFIG_POSIX
++# include <sys/resource.h>
++#endif
++#ifdef CONFIG_PRCTL_PR_SET_DUMPABLE
++# include <sys/prctl.h>
++#endif
+ 
+ /* Test case passed without aborting, as expected. */
+ #define FORKTEST_EXIT_OK 0
+@@ -30,6 +36,21 @@ static inline void forktest_exit(int code)
+     _exit(code);
+ }
+ 
++/* disable core dumps in caller's process */
++static inline void forktest_disable_coredumps(void)
++{
++#ifdef CONFIG_PRCTL_PR_SET_DUMPABLE
++    prctl(PR_SET_DUMPABLE, 0L);
++#elif defined(CONFIG_POSIX)
++    struct rlimit rlim;
++
++    if (getrlimit(RLIMIT_CORE, &rlim) == 0) {
++        rlim.rlim_cur = 0;
++        setrlimit(RLIMIT_CORE, &rlim);
++    }
++#endif
++}
++
+ /* Wraps the actual test code to run, forked into a subprocess. */
+ typedef struct {
+     /* entry point of the test case (to be executed on a subprocess) */
+@@ -63,6 +84,10 @@ static inline void forktest_run(ForkTest test)
+         g_error("fork failed: %s", g_strerror(errno));
+     }
+     if (pid == 0) {
++        if (test.expect_abort) {
++            /* prevent test's expected abort() from writing a core dump */
++            forktest_disable_coredumps();
++        }
+         test.child_fn(test.opaque);
+         forktest_exit(FORKTEST_EXIT_MISSED);
+     }
+-- 
+2.47.3
+
 
