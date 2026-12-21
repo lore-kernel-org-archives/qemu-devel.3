@@ -1,55 +1,55 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89279606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290A9606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:52:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=MUNzJfXm;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=GmkzNoY8
+	dkim=pass (2048-bit key) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=t79GX6R1;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=YFZBLkg7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
 	 s=lists1p-gnu-org; h=From:To:In-Reply-To:References:MIME-Version:Subject:
-	Date; bh=3GQ/3c8/Kul4spQbwr/ZV/2CUzoJ5gbJRktszgDfXF8=; b=MUNzJfXmPWrUmiwkPLKC
-	RYxice8VZNE4Xfr0EoKKD2A4/T9pf61EDKErionuTWbEH1kzlu/pPMldcmfY+SJiE66Eq1g4/O0ad
-	AFS/K09Upbxe/fdLivi/4b9rxiDTZsZVX09XUfZ/YSA1e5UPuXMz4Ja0O/AMDmHLHijTooHCS4I1m
-	YcndZ9rm75gE0GEcfMa7/fDQaziaCIaaTthOSmf0BdxFRiWWR8+FXuOgRmzD8zngMwds/WdkF+IcT
-	2wVg5EgeJuCCioswncYFweRSeLsb0goMC7Qawed7SodSIw77SWF3dFeVQB51sjWDj3vwQKPSCiOy9
-	JiZR2DvjbcIjhQ==;
+	Date; bh=HZVopVNjAoRcgRQtt8EqEYZUwWmUYvFAMYrtBJaERCk=; b=t79GX6R1fj0VByGPVjVd
+	tM8xPW5GIFLVCknArXNs2C0jc4vxNHQ1jzqvdiuP30xGDS08ZWgtMKPWrI06y7nTuz9pE3tF/33ey
+	d75SMn1OcFJNIQuuMOotqjEjfWiPFEMzVs0+frMIgHSm46XAyXTPG9+59lZBGJAN8AqFoO/Hjqtoj
+	KKMJuH8ipSuFdYwzoiEupbKIALeHyDs4/U2rIXTeGgdS3rKXZPreVMV6Yq7YoAdS3MZ6orcjDvdV8
+	tRCkk0WfhpYqgbhaiuaKOxn86K7iG0N/4bw80hxNcDG4bwdpW/Rn87V+zcQf1l0GGUCmn+ROs+wnG
+	SaRSkKB9jkqG3A==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xffeV-0002Hd-DT; Mon, 21 Dec 2026 10:50:19 -0500
+	id 1xffed-0002IG-21; Mon, 21 Dec 2026 10:50:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-20261221153933adedda3b9900020771-V5e6eC@rts-flowmailer.siemens.com>)
- id 1xffe2-00024f-5j
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 10:49:59 -0500
-Received: from mta-65-228.siemens.flowmailer.net ([185.136.65.228])
+ <fm-1329275-2026122115393596471dad9a00020798-d3i_wd@rts-flowmailer.siemens.com>)
+ id 1xffe4-00024o-0x
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 10:50:00 -0500
+Received: from mta-65-226.siemens.flowmailer.net ([185.136.65.226])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from
- <fm-1329275-20261221153933adedda3b9900020771-V5e6eC@rts-flowmailer.siemens.com>)
- id 1xffdz-0003yU-96
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 10:49:49 -0500
-Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id
- 20261221153933adedda3b9900020771 for <qemu-devel@nongnu.org>;
- Mon, 21 Dec 2026 16:39:33 +0100
+ <fm-1329275-2026122115393596471dad9a00020798-d3i_wd@rts-flowmailer.siemens.com>)
+ id 1xffe0-0004AP-4M
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 10:49:51 -0500
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id
+ 2026122115393596471dad9a00020798 for <qemu-devel@nongnu.org>;
+ Mon, 21 Dec 2026 16:39:35 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=adrian.freihofer@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=3GQ/3c8/Kul4spQbwr/ZV/2CUzoJ5gbJRktszgDfXF8=;
- b=GmkzNoY8uIp9PF8DvBsHtY+l/oER93gFb6aGEjpM0+BdRtPaj+N4ylglqjRJD9VHyUJN5O
- Y0hKKzd2zTXUaW3U8u9O4qoxZJuxHfgv2IsA0gpYTLBKvRaj9UQXQfdUB5ZkyE+Ap3mlhzN6
- gESz/Xw8uyAqSXt5ejzThgUsSR6Y/uGphVqljEizWwvbCB5/6ufcxRQWpJ/mbxkjH40U/LFa
- 3C2iY3pl/8Ds8sWQBQVp3QTGxJuYdjMge3f0zowRyNpioVODG8HnyzXXbWMfubvekQ4xH0b1
- NsXqFQi+MwC5hCZS0LQI7mjObTc8g7URVi5R8b7mbRBe39JPzySx5Jqg==;
-Date: Mon, 21 Dec 2026 16:38:57 +0100
-Subject: [PATCH v3 03/16] net/slirp: move slirp_lookup() and
- hmp_hostfwd_remove() down
+ bh=HZVopVNjAoRcgRQtt8EqEYZUwWmUYvFAMYrtBJaERCk=;
+ b=YFZBLkg7jWw3rPyEWoW9qxX3qcqhwb5YEFtgbAUXlwjU+1X9UMaQuWF8E3F5AzFhUdDeUA
+ Xvip/A6GlRANYB9Eu7DxAa6KEBLRzZ14JSEDggNWxHWI7xCB5dn+f4X8MUe2Bl2yyDtCFLtx
+ A3ImPnsBpDWiKh+LgrtvOpSEmixlqAK4GfyMPf/4Gw8GBBtCOFlcwvcIl61q+dyQz/a+AWhU
+ +K4uJxS+M8bAFKbjPDWiSGN4fOGJORsPe9X+oLOWKSeppNgDbyQd+mHORxoC+OR7x/NDMZ8n
+ KPy/PbQCYb48lZy3umeSOPQpOSnGak78pF57K3yxvyijLeTFYakVDe2A==;
+Date: Mon, 21 Dec 2026 16:39:07 +0100
+Subject: [PATCH v3 13/16] net/slirp: add netdev-user-hostfwd-add QMP
+ command
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261221-adrianf-netdev-user-hostfwd-v3-3-4a1c4364d9ac@siemens.com>
+Message-Id: <20261221-adrianf-netdev-user-hostfwd-v3-13-4a1c4364d9ac@siemens.com>
 References: <20261221-adrianf-netdev-user-hostfwd-v3-0-4a1c4364d9ac@siemens.com>
 In-Reply-To: <20261221-adrianf-netdev-user-hostfwd-v3-0-4a1c4364d9ac@siemens.com>
 To: qemu-devel@nongnu.org
@@ -64,15 +64,15 @@ Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
  Adrian Freihofer <adrian.freihofer@siemens.com>
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1329275:519-21489:flowmailer
-Received-SPF: pass client-ip=185.136.65.228;
- envelope-from=fm-1329275-20261221153933adedda3b9900020771-V5e6eC@rts-flowmailer.siemens.com;
- helo=mta-65-228.siemens.flowmailer.net
+Received-SPF: pass client-ip=185.136.65.226;
+ envelope-from=fm-1329275-2026122115393596471dad9a00020798-d3i_wd@rts-flowmailer.siemens.com;
+ helo=mta-65-226.siemens.flowmailer.net
 X-Spam_score_int: -25
 X-Spam_score: -2.6
 X-Spam_bar: --
 X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.498,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -94,222 +94,103 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move slirp_lookup() and hmp_hostfwd_remove() below slirp_hostfwd(), into
-the CONFIG_HMP block of hmp_hostfwd_add(), so that the HMP host
-forwarding commands are next to each other and can use helpers defined
-after slirp_hostfwd() in later patches.
+Host forwarding rules of a user mode network backend can only be added
+at run time with the "hostfwd_add" HMP command. It takes the rule as
+a string, implicitly picks the first backend when no netdev id is given
+and reports errors as free form text that does not even distinguish
+success from failure.
 
-Pure code motion, no functional change.
+Add netdev-user-hostfwd-add as a stable, structured QMP equivalent. It
+requires the netdev id, takes the rule as NetdevUserHostFwd, as also
+returned by query-netdev-user-hostfwd, and reports failures as QMP
+errors. On success, it returns the rule as added. With libslirp 4.10 or
+later this includes the host port picked for a host port of 0.
 
+This enables management applications to let QEMU bind the host ports
+itself and fall back to another port if the preferred one is in use,
+instead of probing for free ports before starting QEMU, which is racy.
+
+AI-used-for: docs
 Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
-Reviewed-by: Markus Armbruster <armbru@redhat.com>
 Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
- net/slirp.c | 184 ++++++++++++++++++++++++++++++------------------------------
- 1 file changed, 91 insertions(+), 93 deletions(-)
+ net/slirp.c   | 13 +++++++++++++
+ qapi/net.json | 41 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
 
 diff --git a/net/slirp.c b/net/slirp.c
-index 8778103327..58e698fdf0 100644
+index ceb707a5d1..f39bbd5283 100644
 --- a/net/slirp.c
 +++ b/net/slirp.c
-@@ -702,99 +702,6 @@ error:
-     return -1;
+@@ -1163,6 +1163,19 @@ NetdevUserHostFwdInfoList *qmp_query_netdev_user_hostfwd(const char *id,
+     return g_steal_pointer(&head);
  }
  
--#ifdef CONFIG_HMP
--static SlirpState *slirp_lookup(MonitorHMP *hmp, const char *id)
--{
--    if (id) {
--        NetClientState *nc = qemu_find_netdev(id);
--        if (!nc) {
--            monitor_hmp_printf(hmp, "unrecognized netdev id '%s'\n", id);
--            return NULL;
--        }
--        if (strcmp(nc->model, "user")) {
--            monitor_hmp_printf(hmp, "invalid device specified\n");
--            return NULL;
--        }
--        return DO_UPCAST(SlirpState, nc, nc);
--    } else {
--        if (QTAILQ_EMPTY(&slirp_stacks)) {
--            monitor_hmp_printf(hmp, "user mode network stack not in use\n");
--            return NULL;
--        }
--        return QTAILQ_FIRST(&slirp_stacks);
--    }
--}
--
--void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
--{
--    /* TODO: support removing unix fwd */
--    struct sockaddr_in host_addr = {
--        .sin_family = AF_INET,
--        .sin_addr = {
--            .s_addr = INADDR_ANY,
--        },
--    };
--    int host_port;
--    char buf[256];
--    const char *src_str, *p;
--    SlirpState *s;
--    int is_udp = 0;
--    int err;
--    const char *arg1 = qdict_get_str(qdict, "arg1");
--    const char *arg2 = qdict_get_try_str(qdict, "arg2");
--
--    if (arg2) {
--        s = slirp_lookup(hmp, arg1);
--        src_str = arg2;
--    } else {
--        s = slirp_lookup(hmp, NULL);
--        src_str = arg1;
--    }
--    if (!s) {
--        return;
--    }
--
--    p = src_str;
--    if (!p || get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
--        goto fail_syntax;
--    }
--
--    if (!strcmp(buf, "tcp") || buf[0] == '\0') {
--        is_udp = 0;
--    } else if (!strcmp(buf, "udp")) {
--        is_udp = 1;
--    } else {
--        goto fail_syntax;
--    }
--
--    if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
--        goto fail_syntax;
--    }
--    if (buf[0] != '\0' && !inet_aton(buf, &host_addr.sin_addr)) {
--        goto fail_syntax;
--    }
--
--    if (qemu_strtoi(p, NULL, 10, &host_port)) {
--        goto fail_syntax;
--    }
--    host_addr.sin_port = htons(host_port);
--
--#if SLIRP_CHECK_VERSION(4, 5, 0)
--    err = slirp_remove_hostxfwd(s->slirp, (struct sockaddr *) &host_addr,
--            sizeof(host_addr), is_udp ? SLIRP_HOSTFWD_UDP : 0);
--#else
--    err = slirp_remove_hostfwd(s->slirp, is_udp, host_addr.sin_addr, host_port);
--#endif
--
--    monitor_hmp_printf(hmp, "host forwarding rule for %s %s\n", src_str,
--                       err ? "not found" : "removed");
--    return;
--
-- fail_syntax:
--    monitor_hmp_printf(hmp, "invalid format\n");
--}
--#endif
--
- static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
- {
-     union {
-@@ -953,6 +860,97 @@ static int slirp_hostfwd(SlirpState *s, const char *redir_str, Error **errp)
- }
- 
++NetdevUserHostFwd *qmp_netdev_user_hostfwd_add(const char *id,
++                                               NetdevUserHostFwd *hostfwd,
++                                               Error **errp)
++{
++    SlirpState *s = slirp_find(id, errp);
++
++    if (!s || slirp_add_hostfwd_rule(s, hostfwd, errp) < 0) {
++        return NULL;
++    }
++    /* slirp_add_hostfwd_rule() appends the rule as added */
++    return QAPI_CLONE(NetdevUserHostFwd, g_slist_last(s->hostfwds)->data);
++}
++
  #ifdef CONFIG_HMP
-+static SlirpState *slirp_lookup(MonitorHMP *hmp, const char *id)
-+{
-+    if (id) {
-+        NetClientState *nc = qemu_find_netdev(id);
-+        if (!nc) {
-+            monitor_hmp_printf(hmp, "unrecognized netdev id '%s'\n", id);
-+            return NULL;
-+        }
-+        if (strcmp(nc->model, "user")) {
-+            monitor_hmp_printf(hmp, "invalid device specified\n");
-+            return NULL;
-+        }
-+        return DO_UPCAST(SlirpState, nc, nc);
-+    } else {
-+        if (QTAILQ_EMPTY(&slirp_stacks)) {
-+            monitor_hmp_printf(hmp, "user mode network stack not in use\n");
-+            return NULL;
-+        }
-+        return QTAILQ_FIRST(&slirp_stacks);
-+    }
-+}
+ static bool slirp_hostfwd_host_equal(NetdevUserHostFwdProtocol protocol_a,
+                                      SocketAddress *a,
+diff --git a/qapi/net.json b/qapi/net.json
+index 6087831c5e..b659d0a501 100644
+--- a/qapi/net.json
++++ b/qapi/net.json
+@@ -1529,3 +1529,44 @@
+   'data': { '*id': 'str' },
+   'returns': ['NetdevUserHostFwdInfo'],
+   'if': 'CONFIG_SLIRP' }
 +
-+void hmp_hostfwd_remove(MonitorHMP *hmp, const QDict *qdict)
-+{
-+    /* TODO: support removing unix fwd */
-+    struct sockaddr_in host_addr = {
-+        .sin_family = AF_INET,
-+        .sin_addr = {
-+            .s_addr = INADDR_ANY,
-+        },
-+    };
-+    int host_port;
-+    char buf[256];
-+    const char *src_str, *p;
-+    SlirpState *s;
-+    int is_udp = 0;
-+    int err;
-+    const char *arg1 = qdict_get_str(qdict, "arg1");
-+    const char *arg2 = qdict_get_try_str(qdict, "arg2");
-+
-+    if (arg2) {
-+        s = slirp_lookup(hmp, arg1);
-+        src_str = arg2;
-+    } else {
-+        s = slirp_lookup(hmp, NULL);
-+        src_str = arg1;
-+    }
-+    if (!s) {
-+        return;
-+    }
-+
-+    p = src_str;
-+    if (!p || get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
-+        goto fail_syntax;
-+    }
-+
-+    if (!strcmp(buf, "tcp") || buf[0] == '\0') {
-+        is_udp = 0;
-+    } else if (!strcmp(buf, "udp")) {
-+        is_udp = 1;
-+    } else {
-+        goto fail_syntax;
-+    }
-+
-+    if (get_str_sep(buf, sizeof(buf), &p, ':') < 0) {
-+        goto fail_syntax;
-+    }
-+    if (buf[0] != '\0' && !inet_aton(buf, &host_addr.sin_addr)) {
-+        goto fail_syntax;
-+    }
-+
-+    if (qemu_strtoi(p, NULL, 10, &host_port)) {
-+        goto fail_syntax;
-+    }
-+    host_addr.sin_port = htons(host_port);
-+
-+#if SLIRP_CHECK_VERSION(4, 5, 0)
-+    err = slirp_remove_hostxfwd(s->slirp, (struct sockaddr *) &host_addr,
-+            sizeof(host_addr), is_udp ? SLIRP_HOSTFWD_UDP : 0);
-+#else
-+    err = slirp_remove_hostfwd(s->slirp, is_udp, host_addr.sin_addr, host_port);
-+#endif
-+
-+    monitor_hmp_printf(hmp, "host forwarding rule for %s %s\n", src_str,
-+                       err ? "not found" : "removed");
-+    return;
-+
-+ fail_syntax:
-+    monitor_hmp_printf(hmp, "invalid format\n");
-+}
-+
- void hmp_hostfwd_add(MonitorHMP *hmp, const QDict *qdict)
- {
-     const char *redir_str;
++##
++# @netdev-user-hostfwd-add:
++#     Add a host forwarding rule to a user mode network backend.  This
++#     is the structured equivalent of the "hostfwd_add" HMP command.
++#
++# @id: the netdev id of the backend
++#
++# @hostfwd: the rule to add
++#
++# Returns: the rule as added, with the host address and port of TCP
++#     and UDP rules it is effectively bound to, as
++#     @query-netdev-user-hostfwd reports them
++#
++# Errors:
++#     - If @id is not the netdev id of a user mode network backend
++#     - If the rule is invalid
++#     - If the host endpoint cannot be set up, e.g. because the host
++#       port is already in use
++#
++# Since: 12.0
++#
++# .. qmp-example::
++#
++#     -> { "execute": "netdev-user-hostfwd-add",
++#          "arguments": { "id": "net0",
++#                         "hostfwd": {
++#                           "host": { "type": "inet",
++#                                     "host": "127.0.0.1",
++#                                     "port": "0" },
++#                           "guest": { "host": "", "port": "22" } } } }
++#     <- { "return": {
++#            "protocol": "tcp",
++#            "host": { "type": "inet", "host": "127.0.0.1",
++#                      "port": "40123" },
++#            "guest": { "host": "10.0.2.15", "port": "22" } } }
++##
++{ 'command': 'netdev-user-hostfwd-add',
++  'data': { 'id': 'str', 'hostfwd': 'NetdevUserHostFwd' },
++  'returns': 'NetdevUserHostFwd',
++  'if': 'CONFIG_SLIRP' }
 
 -- 
 2.56.1
