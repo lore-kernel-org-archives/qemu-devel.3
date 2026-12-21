@@ -1,56 +1,116 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8F2606A334
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5729606A330
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=seHRB9NU
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OTBYMUq2
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfiyT-0001Zc-Nl; Mon, 21 Dec 2026 14:23:09 -0500
+	id 1xfj2B-0002Dj-I6; Mon, 21 Dec 2026 14:26:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1)
- (envelope-from <48df4070d368ef16b99fec96d168db07a013c3f7@kylie.crudebyte.com>)
- id 1xfiyT-0001ZT-2B
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:23:09 -0500
-Received: from kylie.crudebyte.com ([5.189.157.229])
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1xfj20-0002D1-N3
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:26:48 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1)
- (envelope-from <48df4070d368ef16b99fec96d168db07a013c3f7@kylie.crudebyte.com>)
- id 1xfiyR-0002q9-By
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:23:08 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=crudebyte.com; s=kylie; h=Message-Id:Cc:To:Subject:Date:From:Content-Type:
- Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Content-ID:
- Content-Description; bh=FDAS1xltVrJJIh4lFYorHOrFuERAMnvXRWzu6C33Bg4=; b=seHRB
- 9NUJtWi1ZSnI4OZ4U/gXGAl+n59i7HF8I0W6SGtNLOgOEp4gajd+hI0kvaf1VcOEbS465xv4BN+yi
- p9MV5opf/dIgyd/T8ihWyaUFEpYDe6/MnQgE+1VE/2bzH6lRoiP7/gPuSIdK2uVzB8w1IwRzqCXuD
- KuIeqJI/nY0+cjdFJEklxYr/4kcqHQ95TdiX7sG+vhoAjlgZ4alZzewjDzXdXRLR6sxm/6t/R9tez
- VOZAystiI78ocOgIjZeJr4tndpUKe2MxVIjghdJhTfsx9SSwRA3wFtrph8bsdW7zOntkYgnJJoOP3
- DDr48/y+karmto2iFrpu240NHzxuiDc4B+fK7pHvLw1U8X/LjrMnrVESb3iTGfQxeMtHSvDIKxGhQ
- EFQ07AkwgVfR4a347U+Ojh1rKig3q6T+1Jz5lB1+qwnbL0AAJDdJGnAPXvCsxVwpFuGX8H+1LeO4n
- LkdAJr29E7ruXToB9CbWWLfITV0yuQ3pe91LMur0LKPjcJG3wVPxj1B/aIEOxAd5bd1tihs8oY5SW
- 3+Mafh4WbRD5XNrPM+qCYvOVZQTOMmA7/rUw6TgPrOUrtCJgAoKw2eciDV4Ttze/p5kTnoT9McOAT
- tbXIW6cYc02cznaWWCoUrGcE2wlD6Y/76O1cntAP5MeArKbZeHKFuPenX6PpRY=;
-From: Christian Schoenebeck <qemu_oss@crudebyte.com>
-Date: Mon, 21 Dec 2026 20:17:52 +0100
-Subject: [PATCH v2] tests/unit/forktest: disable core dumps for expected aborts
-To: qemu-devel@nongnu.org
-Cc: Fabiano Rosas <farosas@suse.de>,
-    Greg Kurz <groug@kaod.org>,
-    Paolo Bonzini <pbonzini@redhat.com>,
-    "Marc-André Lureau" <marcandre.lureau@redhat.com>
-Message-Id: <E1xfiyN-00000000VEb-1Vdp@kylie.crudebyte.com>
-Received-SPF: pass client-ip=5.189.157.229;
- envelope-from=48df4070d368ef16b99fec96d168db07a013c3f7@kylie.crudebyte.com;
- helo=kylie.crudebyte.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+ (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
+ id 1xfj1x-0000v7-W7
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:26:48 -0500
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BLFUIlF2024099; Mon, 21 Dec 2026 19:26:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=3IgQN+
+ hiEvW35DfH9KTY2qL7LvsQEp9koeycoqQOlWg=; b=OTBYMUq2p5jtgVb1V8Bpbr
+ ObG3+QArqAFiG///ogrd71ac3tRYGMAhNJZBzjpFeTIEKHzj6xbst47cGy1sLtJZ
+ s33SeHQXqzZZuf8FjLzAX+U6Dg3oWoOVjFDWUtJyq+inlYwOk2TVAUYfA2BEQN5n
+ juHZTlQMPpLJyFv1QlMQNFBU7cpVorcpl9kLVbjlSwAXh7yctojjAqkyKLKEK6bG
+ ntt8gYJaBZra29cgB6MRLexf7BkU4dC4AFmEpEEAf7E4ACZb1yTl5u9Ds0WdjdHu
+ lG1ptF6psDw6igUFU9rZdmalM7qOxSDMjzWyai2KUJ1ScI3prGdCU1CZDJ/YqzSQ
+ ==
+Received: from ppma11.dal12v.mail.ibm.com
+ (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2ueqg1y-1
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+ Mon, 21 Dec 2026 19:26:39 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BLFYObi3599771; Mon, 21 Dec 2026 19:26:39 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+ by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xydtne-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 21 Dec 2026 19:26:39 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com
+ [10.241.53.105])
+ by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 6BLJQcKN4981660
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 21 Dec 2026 19:26:38 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id E4FD558055;
+ Mon, 21 Dec 2026 19:26:37 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 726E55805D;
+ Mon, 21 Dec 2026 19:26:37 +0000 (GMT)
+Received: from [9.47.158.153] (unknown [9.47.158.153])
+ by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Mon, 21 Dec 2026 19:26:37 +0000 (GMT)
+Message-ID: <f8919faf-6c19-495e-898c-5aac3bd2e6dc@linux.ibm.com>
+Date: Mon, 21 Dec 2026 14:26:36 -0500
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] backends/tpm: add vTPM health check ping and QMP
+ interface
+To: Chakravarthy Arisetty <arisetty@gmail.com>, qemu-devel@nongnu.org
+Cc: stefanb@linux.vnet.ibm.com, armbru@redhat.com, eblake@redhat.com,
+ Chakravarthy Arisetty <carisett@akamai.com>
+References: <20261217023601.32726-1-carisett@akamai.com>
+Content-Language: en-US
+From: Stefan Berger <stefanb@linux.ibm.com>
+In-Reply-To: <20261217023601.32726-1-carisett@akamai.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX8Eawn+fMtsgL
+ 8BY/ocV0CAhqL3allXJ3HacKKAl2BNs6vEjk6VoAwN8aViXuV+iqSHrQzzWX9/NL0iGOaP+xyK5
+ 6rJYHaqgRF964hCRLjSsXWovlAmvHNxT5s0tqMKObHX/y7Lo/rwk6XGoJDkXPQnuLkcHG40p0B9
+ P38xoleNAnghmKc/Pi6ol0kJgUXVJ8OFFNbfN7MOLpghwo2IhiEfZXKGTq/kJY0evF4865gxPUk
+ ZOTkoNpU4c+Dulo2KVZLzNgSfvoKh7Y5oTe+/xR2Ge8K8x33y6keFEaz2vg29HpP0ThRoaZsfQP
+ d3MFE2o4N+/v54OJikttDu14RlYrTDPtPg3NKCBxw71DVfhZh4PzqYdlhTQQeWhYLeIaUOi/obZ
+ e2OHrv8ye7ZEiMnZKQOTvShO+DJEUAhYQ2bX0KrpbpYgrwmY9PyLMPUcpymlJ1+vu0nE3TW0DOb
+ l6+q01hPBOh5rBf0s/w==
+X-Proofpoint-ORIG-GUID: B5jxugmbSGGv8J4Wf_iMXSZ5MfF9CJRu
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b297d70 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=JpbBNPPw1OoNacWCvHIA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX7HYpbgKlgqmR
+ ljuwLGR9TwhNdYyAKd+4w4gJkQ6MahCgn+OfjYqzcvIE1n+rFGXJ2Gs568CC8cEWjr10kmaKqsj
+ 44qzSpDMwMtI1vneVOEQdB4lJEuNB6M=
+X-Proofpoint-GUID: AoIK_TJ-v_Dv0XMr2SlUSJ2wBdXzCva3
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 clxscore=1011 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210043
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
@@ -63,120 +123,81 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The test-9p-internals test suite is expecting certain individual tests to
-abort() the running (sub)process. So process abortion is the sane result.
 
-Therefore disable core dumps specifically for those subprocesses running
-those tests expected to abort(), to prevent them from spilling the
-test directory with useless core dumps.
 
-Core dumps are not disabled for tests that are not expected to abort. So
-these would still rightfully generate core dumps.
+On 12/16/26 9:35 PM, Chakravarthy Arisetty wrote:
+> Hi all,
+> 
+> This series adds a lightweight health-check mechanism for QEMU's
+> tpm-emulator backend to detect hung or unresponsive swtpm processes.
 
-To actually disable the core dumps:
+Do you have a reproducer for a hung or unresponsive swtpm process beyond 
+the things that have recently been fixed? swtpm is not supposed to 
+become unresponsive (due to crash) and it would be a bug in swtpm if it 
+became so unresponsive that it doesn't send responses back.
 
-  - Linux: call prctl(PR_SET_DUMPABLE, 0)
+> 
+> Motivation
+> ----------
+> When an external swtpm daemon stops responding (e.g., due to a stall or
+> deadlock), QEMU currently has no proactive way to detect the outage
 
-  - other POSIX systems: call setrlimit(RLIMIT_CORE, ...) to set it to 0
+Which deadlock? I would rather fix deadlocks in swtpm if they are known 
+to occur than introducing pings...
 
-This distinguishment addresses a quirk with the Linux kernel. The latter
-supports setting RLIMIT_CORE as well, however by setting it to zero it
-would cause the Linux kernel to ignore this setting if core dumps are
-piped (i.e. if /proc/sys/kernel/core_pattern contains a pipe command).
-
-An alternative would be setting RLIMIT_CORE to one, which would disable
-core dumps also with piped dumps, however that would still cause them to
-generate messages in dmesg on Linux.
-
-One downside of prctl(PR_SET_DUMPABLE, 0): it also disallows attaching
-to the running process for debugging purposes. Already attached ones
-should not be affected though, so we should be fine.
-
-And prctl() is a Linux-specific API. So we can't use it on other systems,
-therefore the used fallback to setrlimit(RLIMIT_CORE, ...).
-
-Fixes: 02ef1ea11190 ("tests/unit: add test-9p-internals.c")
-Reported-by: Fabiano Rosas <farosas@suse.de>
-Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
----
- v2: use prctl(PR_SET_DUMPABLE, 0) on Linux
----
- meson.build           |  2 ++
- tests/unit/forktest.h | 25 +++++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
-
-diff --git a/meson.build b/meson.build
-index eda80b899a..38d894f576 100644
---- a/meson.build
-+++ b/meson.build
-@@ -2707,6 +2707,8 @@ config_host_data.set('CONFIG_GETCPU',
- config_host_data.set('CONFIG_GETRANDOM',
-                      cc.has_function('getrandom') and
-                      cc.has_header_symbol('sys/random.h', 'GRND_NONBLOCK'))
-+config_host_data.set('CONFIG_PRCTL_PR_SET_DUMPABLE',
-+                     cc.has_header_symbol('sys/prctl.h', 'PR_SET_DUMPABLE'))
- config_host_data.set('CONFIG_PRCTL_PR_SET_TIMERSLACK',
-                      cc.has_header_symbol('sys/prctl.h', 'PR_SET_TIMERSLACK'))
- config_host_data.set('CONFIG_RTNETLINK',
-diff --git a/tests/unit/forktest.h b/tests/unit/forktest.h
-index ece5ccd835..149d5b2e00 100644
---- a/tests/unit/forktest.h
-+++ b/tests/unit/forktest.h
-@@ -12,6 +12,12 @@
- 
- #include <signal.h>
- #include <sys/wait.h>
-+#ifdef CONFIG_POSIX
-+# include <sys/resource.h>
-+#endif
-+#ifdef CONFIG_PRCTL_PR_SET_DUMPABLE
-+# include <sys/prctl.h>
-+#endif
- 
- /* Test case passed without aborting, as expected. */
- #define FORKTEST_EXIT_OK 0
-@@ -30,6 +36,21 @@ static inline void forktest_exit(int code)
-     _exit(code);
- }
- 
-+/* disable core dumps in caller's process */
-+static inline void forktest_disable_coredumps(void)
-+{
-+#ifdef CONFIG_PRCTL_PR_SET_DUMPABLE
-+    prctl(PR_SET_DUMPABLE, 0L);
-+#elif defined(CONFIG_POSIX)
-+    struct rlimit rlim;
-+
-+    if (getrlimit(RLIMIT_CORE, &rlim) == 0) {
-+        rlim.rlim_cur = 0;
-+        setrlimit(RLIMIT_CORE, &rlim);
-+    }
-+#endif
-+}
-+
- /* Wraps the actual test code to run, forked into a subprocess. */
- typedef struct {
-     /* entry point of the test case (to be executed on a subprocess) */
-@@ -63,6 +84,10 @@ static inline void forktest_run(ForkTest test)
-         g_error("fork failed: %s", g_strerror(errno));
-     }
-     if (pid == 0) {
-+        if (test.expect_abort) {
-+            /* prevent test's expected abort() from writing a core dump */
-+            forktest_disable_coredumps();
-+        }
-         test.child_fn(test.opaque);
-         forktest_exit(FORKTEST_EXIT_MISSED);
-     }
--- 
-2.47.3
+> over the control channel and surface it to management layers.
+> 
+> Summary of changes
+> ------------------
+> Patch 1 adds CMD_PING (0x14) / PTM_PING definitions to tpm_ioctl.h,
+> a generic tpm_backend_ping() hook, a periodic health-check timer in
+> tpm-emulator (5s interval, 1s timeout), and stale-response draining
+> (tpm_emulator_drain_stale_ping()) so delayed responses from a timed-out
+> ping do not desynchronize subsequent control commands (such as
+> CMD_SET_LOCALITY or CMD_CANCEL_TPM_CMD) when swtpm resumes.
+> 
+> Patch 2 adds TPMHealthInfo, the on-demand query-tpm-health QMP command
+> (returning health status and round-trip latency per backend), and the
+> edge-triggered TPM_HEALTH_CHANGED QMP event on state transitions.
+> 
+> Companion swtpm change
+> ----------------------
+> This series depends on adding CMD_PING (0x14) support to swtpm over
+> the control channel. I will coordinate the corresponding swtpm patch
+> in parallel.
+> 
+> Testing
+> -------
+> Verified against a live swtpm-backed guest (with -smp 2 and tpm-crb)
+> by pausing and resuming swtpm with SIGSTOP / SIGCONT:
+> - Sending SIGSTOP triggers a PTM_PING timeout and emits
+>    TPM_HEALTH_CHANGED with "healthy": false.
+> - Sending SIGCONT recovers the channel, drains any delayed ping
+>    response bytes without control-channel desynchronization, and emits
+>    TPM_HEALTH_CHANGED with "healthy": true.
+> - Subsequent query-tpm-health calls and guest TPM commands succeed
+>    without guest vCPU lockups.
+> 
+> AI-used-for: code, docs
+> 
+> Chakravarthy Arisetty (2):
+>    backends/tpm: add PTM_PING health check over swtpm control channel
+>    qapi/tpm: add query-tpm-health command and TPM_HEALTH_CHANGED event
+> 
+>   backends/tpm/tpm_backend.c   |  12 +++
+>   backends/tpm/tpm_emulator.c  | 193 +++++++++++++++++++++++++++++++++++
+>   backends/tpm/tpm_ioctl.h     |   2 +
+>   include/system/tpm_backend.h |   4 +
+>   qapi/tpm.json                |  55 ++++++++++
+>   system/tpm.c                 |  37 +++++++
+>   6 files changed, 303 insertions(+)
+> 
 
 
