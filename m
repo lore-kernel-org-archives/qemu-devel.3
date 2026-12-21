@@ -1,117 +1,107 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5729606A330
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FB6606A330
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 19:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OTBYMUq2
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Fh4cGdVS;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=h50Gz0sm
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfj2B-0002Dj-I6; Mon, 21 Dec 2026 14:26:59 -0500
+	id 1xfjKR-0007fU-Uh; Mon, 21 Dec 2026 14:45:51 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1xfj20-0002D1-N3
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:26:48 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xfjKA-0007bt-MT
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:45:48 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1xfj1x-0000v7-W7
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:26:48 -0500
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLFUIlF2024099; Mon, 21 Dec 2026 19:26:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=3IgQN+
- hiEvW35DfH9KTY2qL7LvsQEp9koeycoqQOlWg=; b=OTBYMUq2p5jtgVb1V8Bpbr
- ObG3+QArqAFiG///ogrd71ac3tRYGMAhNJZBzjpFeTIEKHzj6xbst47cGy1sLtJZ
- s33SeHQXqzZZuf8FjLzAX+U6Dg3oWoOVjFDWUtJyq+inlYwOk2TVAUYfA2BEQN5n
- juHZTlQMPpLJyFv1QlMQNFBU7cpVorcpl9kLVbjlSwAXh7yctojjAqkyKLKEK6bG
- ntt8gYJaBZra29cgB6MRLexf7BkU4dC4AFmEpEEAf7E4ACZb1yTl5u9Ds0WdjdHu
- lG1ptF6psDw6igUFU9rZdmalM7qOxSDMjzWyai2KUJ1ScI3prGdCU1CZDJ/YqzSQ
- ==
-Received: from ppma11.dal12v.mail.ibm.com
- (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2ueqg1y-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 19:26:39 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
- by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BLFYObi3599771; Mon, 21 Dec 2026 19:26:39 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
- by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xydtne-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 21 Dec 2026 19:26:39 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com
- [10.241.53.105])
- by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6BLJQcKN4981660
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 21 Dec 2026 19:26:38 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id E4FD558055;
- Mon, 21 Dec 2026 19:26:37 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 726E55805D;
- Mon, 21 Dec 2026 19:26:37 +0000 (GMT)
-Received: from [9.47.158.153] (unknown [9.47.158.153])
- by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 21 Dec 2026 19:26:37 +0000 (GMT)
-Message-ID: <f8919faf-6c19-495e-898c-5aac3bd2e6dc@linux.ibm.com>
-Date: Mon, 21 Dec 2026 14:26:36 -0500
+ (Exim 4.90_1) (envelope-from <peterx@redhat.com>) id 1xfjK7-000462-0T
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 14:45:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1797882325;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=TDApeWDofcHisiwNWvOJZe+HwMeDHFs4NZileugqar0=;
+ b=Fh4cGdVSbwAZeYwvViE7F2x4mINOCM6TP3jc1TGxiTW4RUf2G6cd3C5UNWW20fEXZJE/hs
+ 9fMA2rK0J6k16L5cmdD0Sc7Q9MS/3L0sftlvvuvyvMs9YzUlO1HtF8851XHdOkoKvCEBGu
+ cpCZ5ibBfnYYiArQSuGpYuo/SWrOySs=
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-328-F2bEmQ1wNy21kDdPRd4alw-1; Mon, 21 Dec 2026 19:45:23 +0000
+X-MC-Unique: F2bEmQ1wNy21kDdPRd4alw-1
+X-Mimecast-MFC-AGG-ID: F2bEmQ1wNy21kDdPRd4alw_1797882323
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-94e82c0d587so821492385a.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 11:45:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=redhat.com; s=google; t=1797882323; x=1798487123; darn=nongnu.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=TDApeWDofcHisiwNWvOJZe+HwMeDHFs4NZileugqar0=;
+ b=h50Gz0smFWhb0v9/m4A/jmN9GkGMq1NnwpmOjSm2KsWBGQIl3aMVSDa/Y8Z1GWgST9
+ Or1zClXNqXcJUTqcmH1TQINonIGQZEL2/rH3kPB7HlwQoINFFo5MOycsvK+5arJE8qDA
+ t+HXntbMYsXnTOEBiX5sEtNTAtubC2BRfFibHZPe3FO6+pJT80PwKafWVp1k1NdlG/kh
+ GvpSnODDK+0a6v8S2IzvLj6NU8qdJpbDUPEMMbp1O8KdWhNzgX6GW5iviWihyA4L2SHS
+ AFjt+BJVh/QEFXJTMteMJqmlV0acj10mqRBrSwNxkeCDItA2WFRMhvoMvQt9Kx9la2tN
+ rOLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797882323; x=1798487123;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=TDApeWDofcHisiwNWvOJZe+HwMeDHFs4NZileugqar0=;
+ b=CbRcZygSLe/jxdo6ZPjtKEHdV0+6Iv54RHCLu4zLhsqWqoU6QPeTc5WlV2kjPA3QYJ
+ hFb4V4Y7zUJxds6Wy1LyO/SyULXFib4rpnG3L43/SCy3eH/zRDXncHjYXjK8rN//cl2M
+ XOGYTLcvQXqtjRHc0skqKli/UT/aGhvNdkDVxM7xXrDrCSfFYjnnG3ZCDDPvVj2qKfFr
+ APAtWHq44y6iRBIzSrBdKUmWBKzEDXaJgIfYyM5PF4HNZjKLjMV/6slTzVB4isxqcdRQ
+ vhncxVKvWqH5K0PHTV+T5UpBHAvJaZrIZH/E+BrjiSKIwwpNlP2bMXRjU8IwpxrM2IpO
+ p+6Q==
+X-Gm-Message-State: AB4q+uFwBrtAxs86oZ5xGYzOefTXXG3pxy9QOo3mY/jYLqWmxI1iA4GM
+ RivnUdxG2lqFG/hP9fnhWWEws765qGVChAajj+poLDeJv9IwO1vqv9ZnZCiKBzB5GVJh3N/jCXJ
+ Cno0v7NbaKH4xskh8ztUivrlOvJ8w7nsbCDwamQSsBUVCQglVoszTkoYcIl31p+qA
+X-Gm-Gg: AZFdTZeeCXDfdZpTA9fKPO69zh73qcB+hMen1WVyOxsmcLMUX6QzZGS2sETKzd7Shlu
+ 9zS+NXuG1PC2cVPcj68CFcBAUQKfWqrc1d0xS4Z6tVknR0YIbVWUSUVvYXTwYW4gRPMJLVCvr1Z
+ u5T1Aj1b4LTYJ6E1CB6TCg5UsZYLDtxS/MsMkaYjF0eighGMFH0E32ChhyA8HAaw2fDv+RKpH5O
+ k2RGWn2WnE/pFcJBgvyMPxw0Tl+8C96gnAU3LrEvIPjEe+qApUBze3wXfYq3hZDkbs0OyrTpBBK
+ M9TXr9Rvn/FhpKhD+Lj0yBVwpzxSxdSYWXO/3jyXVXNpt86HQLZIhvejl+IooOOei9k8twJ6OY/
+ qfq2cIiRCaBlffX93eMsHtAIWC3vbqT9JoBBvX96AFTMbVFYu1f51vzE=
+X-Received: by 2002:a05:620a:2946:b0:94c:e893:69dd with SMTP id
+ af79cd13be357-951dcfe165fmr1635369185a.35.1797882318042; 
+ Mon, 21 Dec 2026 11:45:18 -0800 (PST)
+X-Received: by 2002:a05:620a:2946:b0:94c:e893:69dd with SMTP id
+ af79cd13be357-951dcfe165fmr1635363685a.35.1797882317418; 
+ Mon, 21 Dec 2026 11:45:17 -0800 (PST)
+Received: from localhost ([142.188.212.246]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-951dfbf101csm636161485a.32.2026.12.21.11.45.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 11:45:16 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:45:15 -0500
+From: Peter Xu <peterx@redhat.com>
+To: Jonathan Conder <jonathan.conder@canonical.com>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Subject: Re: [PATCH] system/physmem: increase memfd-backed RAM alignment
+Message-ID: <aymByyJK1va6mlkv@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <20261111223257.86432-1-jonathan.conder@canonical.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] backends/tpm: add vTPM health check ping and QMP
- interface
-To: Chakravarthy Arisetty <arisetty@gmail.com>, qemu-devel@nongnu.org
-Cc: stefanb@linux.vnet.ibm.com, armbru@redhat.com, eblake@redhat.com,
- Chakravarthy Arisetty <carisett@akamai.com>
-References: <20261217023601.32726-1-carisett@akamai.com>
-Content-Language: en-US
-From: Stefan Berger <stefanb@linux.ibm.com>
-In-Reply-To: <20261217023601.32726-1-carisett@akamai.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX8Eawn+fMtsgL
- 8BY/ocV0CAhqL3allXJ3HacKKAl2BNs6vEjk6VoAwN8aViXuV+iqSHrQzzWX9/NL0iGOaP+xyK5
- 6rJYHaqgRF964hCRLjSsXWovlAmvHNxT5s0tqMKObHX/y7Lo/rwk6XGoJDkXPQnuLkcHG40p0B9
- P38xoleNAnghmKc/Pi6ol0kJgUXVJ8OFFNbfN7MOLpghwo2IhiEfZXKGTq/kJY0evF4865gxPUk
- ZOTkoNpU4c+Dulo2KVZLzNgSfvoKh7Y5oTe+/xR2Ge8K8x33y6keFEaz2vg29HpP0ThRoaZsfQP
- d3MFE2o4N+/v54OJikttDu14RlYrTDPtPg3NKCBxw71DVfhZh4PzqYdlhTQQeWhYLeIaUOi/obZ
- e2OHrv8ye7ZEiMnZKQOTvShO+DJEUAhYQ2bX0KrpbpYgrwmY9PyLMPUcpymlJ1+vu0nE3TW0DOb
- l6+q01hPBOh5rBf0s/w==
-X-Proofpoint-ORIG-GUID: B5jxugmbSGGv8J4Wf_iMXSZ5MfF9CJRu
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b297d70 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=JpbBNPPw1OoNacWCvHIA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX7HYpbgKlgqmR
- ljuwLGR9TwhNdYyAKd+4w4gJkQ6MahCgn+OfjYqzcvIE1n+rFGXJ2Gs568CC8cEWjr10kmaKqsj
- 44qzSpDMwMtI1vneVOEQdB4lJEuNB6M=
-X-Proofpoint-GUID: AoIK_TJ-v_Dv0XMr2SlUSJ2wBdXzCva3
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1011 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210043
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
-X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261111223257.86432-1-jonathan.conder@canonical.com>
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=peterx@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -36
+X-Spam_score: -3.7
+X-Spam_bar: ---
+X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.9,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -123,81 +113,158 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Jonathan,
 
+Sorry for a late reply.
 
-On 12/16/26 9:35 PM, Chakravarthy Arisetty wrote:
-> Hi all,
+On Thu, Nov 12, 2026 at 11:32:57AM +1300, Jonathan Conder wrote:
+> This is a VM boot optimisation for Linux systems with transparent huge
+> pages enabled for shared memory. It shaves about 1.4s off a 13s boot.
+> For nested VMs it reduces a 22.5s boot by about 4.6s.
 > 
-> This series adds a lightweight health-check mechanism for QEMU's
-> tpm-emulator backend to detect hung or unresponsive swtpm processes.
+> It applies to VMs using memory-backend-memfd, which LXD uses by default.
+> Other backends can already use huge pages [1], but the memfd backend
+> only will if allocations are aligned correctly. This patch fixes that.
+> 
+> A drawback is that pc-dimm devices need to have sizes compatible with
+> the new alignment. I could have limited the change to x86_64 + KVM only,
 
-Do you have a reproducer for a hung or unresponsive swtpm process beyond 
-the things that have recently been fixed? swtpm is not supposed to 
-become unresponsive (due to crash) and it would be a bug in swtpm if it 
-became so unresponsive that it doesn't send responses back.
+That part you should spell it out, I believe your patch almost reverts
+8360668e6988, which will re-introduce the bug that wanted to fix.
 
-> 
-> Motivation
-> ----------
-> When an external swtpm daemon stops responding (e.g., due to a stall or
-> deadlock), QEMU currently has no proactive way to detect the outage
+Said that, I'm not 100% sure that we should check mem device sizes against
+its alignment, maybe more suitable to check against its page size when
+available.
 
-Which deadlock? I would rather fix deadlocks in swtpm if they are known 
-to occur than introducing pings...
+The other thing is I found anon is already broken even for now (if we say
+your patch will break 8360668e6988 again):
 
-> over the control channel and surface it to management layers.
+$ qemu-system-x86_64 -display none -m 1G,slots=1,maxmem=2G \
+  -object memory-backend-ram,id=m,size=1023M -device pc-dimm,memdev=m
+qemu-system-x86_64: -device pc-dimm,memdev=m: backend memory size must be multiple of 0x200000
+
+But still, please spell it out if that is what you meant to avoid people
+digging.
+
+> which is the only configuration I've tested. It's already enabled for
+> s390x + KVM. But I think any system can benefit from using huge pages.
 > 
-> Summary of changes
-> ------------------
-> Patch 1 adds CMD_PING (0x14) / PTM_PING definitions to tpm_ioctl.h,
-> a generic tpm_backend_ping() hook, a periodic health-check timer in
-> tpm-emulator (5s interval, 1s timeout), and stale-response draining
-> (tpm_emulator_drain_stale_ping()) so delayed responses from a timed-out
-> ping do not desynchronize subsequent control commands (such as
-> CMD_SET_LOCALITY or CMD_CANCEL_TPM_CMD) when swtpm resumes.
+> Disclaimer: I found this issue with LLM assistance. It located the part
+> of the code responsible for alignment in the memfd backend, but I typed
+> out the change myself.
 > 
-> Patch 2 adds TPMHealthInfo, the on-demand query-tpm-health QMP command
-> (returning health status and round-trip latency per backend), and the
-> edge-triggered TPM_HEALTH_CHANGED QMP event on state transitions.
+> [1] https://linuxcontainers.org/incus/docs/main/explanation/performance_tuning/#virtual-machine-memory-allocation
 > 
-> Companion swtpm change
-> ----------------------
-> This series depends on adding CMD_PING (0x14) support to swtpm over
-> the control channel. I will coordinate the corresponding swtpm patch
-> in parallel.
+> Signed-off-by: Jonathan Conder <jonathan.conder@canonical.com>
+> ---
+> Tested using the following script. It's AI-generated but I can vouch
+> that it does the right thing.
 > 
-> Testing
-> -------
-> Verified against a live swtpm-backed guest (with -smp 2 and tpm-crb)
-> by pausing and resuming swtpm with SIGSTOP / SIGCONT:
-> - Sending SIGSTOP triggers a PTM_PING timeout and emits
->    TPM_HEALTH_CHANGED with "healthy": false.
-> - Sending SIGCONT recovers the channel, drains any delayed ping
->    response bytes without control-channel desynchronization, and emits
->    TPM_HEALTH_CHANGED with "healthy": true.
-> - Subsequent query-tpm-health calls and guest TPM commands succeed
->    without guest vCPU lockups.
+> To run it, build QEMU, download a Debian image [2] and set
+> /sys/kernel/mm/transparent_hugepage/shmem_enabled to "advise." Any image
+> should work, provided you supply any flags it needs to boot properly.
 > 
-> AI-used-for: code, docs
+> I ran it 3 times per configuration. Results:
 > 
-> Chakravarthy Arisetty (2):
->    backends/tpm: add PTM_PING health check over swtpm control channel
->    qapi/tpm: add query-tpm-health command and TPM_HEALTH_CHANGED event
+> Before (bare metal):
+> boot: 13135ms 12918ms 13046ms
+> huge pages mapped: 0 0 0
 > 
->   backends/tpm/tpm_backend.c   |  12 +++
->   backends/tpm/tpm_emulator.c  | 193 +++++++++++++++++++++++++++++++++++
->   backends/tpm/tpm_ioctl.h     |   2 +
->   include/system/tpm_backend.h |   4 +
->   qapi/tpm.json                |  55 ++++++++++
->   system/tpm.c                 |  37 +++++++
->   6 files changed, 303 insertions(+)
+> After (bare metal):
+> boot: 11694ms 11647ms 11687ms
+> huge pages mapped: 264 269 265
+> 
+> Before (inside another VM):
+> boot: 22528ms 22232ms 22327ms
+> huge pages mapped: 0 0 0
+> 
+> After (inside another VM):
+> boot: 17498ms 17677ms 18085ms
+> huge pages mapped: 265 271 266
+> 
+> Reproducer:
+> #!/bin/bash
+> # Time how long a VM using memfd-backed RAM takes to boot.
+> 
+> set -eo pipefail
+> 
+> build=${1:-build}
+> image=${2:-debian-13-nocloud-amd64-20261103-2651.qcow2}
+> 
+> huge_pages_mapped() {
+> 	awk '$1 == "thp_file_mapped" { print $2 }' /proc/vmstat
+> }
+> 
+> fifo=$(mktemp -u)
+> mkfifo "$fifo"
+> trap 'rm -f "$fifo"' EXIT
+> 
+> before=$(huge_pages_mapped)
+> start=$(date +%s%N)
+> 
+> "$build/qemu-system-x86_64" \
+> 	-accel kvm -m 4G \
+> 	-machine q35,memory-backend=ram \
+> 	-object memory-backend-memfd,id=ram,size=4G \
+> 	-nodefaults -display none -serial stdio -snapshot \
+> 	-drive if=pflash,format=raw,file="$build/pc-bios/edk2-x86_64-code.fd" \
+> 	-drive if=virtio,file="$image" \
+> 	-smbios type=11,value=io.systemd.credential:firstboot.timezone=UTC \
+> 	-smbios type=11,value=io.systemd.credential:passwd.hashed-password.root= \
+> 	</dev/null >"$fifo" &
+> grep -a -q -m1 'Reached target .*graphical\.target' "$fifo"
+> 
+> end=$(date +%s%N)
+> after=$(huge_pages_mapped)
+> 
+> kill -KILL $!
+> wait $! 2>/dev/null || true
+> 
+> echo "boot: $(( (end - start) / 1000000 ))ms, huge pages mapped: $(( after - before ))"
+> 
+> [2] https://cloud.debian.org/images/cloud/trixie/20261103-2651/debian-13-nocloud-amd64-20261103-2651.qcow2
+> 
+>  system/physmem.c | 6 +-----
+>  1 file changed, 1 insertion(+), 5 deletions(-)
+> 
+> diff --git a/system/physmem.c b/system/physmem.c
+> index a7300bb9d9..758469bb3a 100644
+> --- a/system/physmem.c
+> +++ b/system/physmem.c
+> @@ -1730,11 +1730,7 @@ static void *file_ram_alloc(RAMBlock *block,
+>          return NULL;
+>      }
+>      block->mr->align = MAX(block->page_size, block->mr->align);
+> -#if defined(__s390x__)
+> -    if (kvm_enabled()) {
+> -        block->mr->align = MAX(block->mr->align, QEMU_VMALLOC_ALIGN);
+> -    }
+> -#endif
+> +    block->mr->align = MAX(block->mr->align, QEMU_VMALLOC_ALIGN);
+
+I still question if 540a1abbf0 should use psize as mentioned above, but
+requesting to look at that will enlarge your work.  One way to make your
+change landing faster without breaking anything is if you could avoid not
+touching mr->align for now (which is kind of "abused" imho in qemu for
+other things, that needs some careful look separately), but only change
+what is used later for qemu_ram_mmap().  That's trivially safer.
+
+Thanks,
+
+>  
+>      if (memory < block->page_size) {
+>          error_setg(errp, "memory size 0x" RAM_ADDR_FMT " must be equal to "
+> -- 
+> 2.43.0
 > 
 
+-- 
+Peter Xu
 
