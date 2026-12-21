@@ -1,92 +1,61 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22C4606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:13:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E57606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bJ+1neCn
+	dkim=pass (4096-bit key, unprotected) header.d=crudebyte.com header.i=@crudebyte.com header.a=rsa-sha256 header.s=kylie header.b=dola0+7W
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xff37-0004GI-NN; Mon, 21 Dec 2026 10:11:41 -0500
+	id 1xff6x-0007t8-IT; Mon, 21 Dec 2026 10:15:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <takshformal@gmail.com>)
- id 1xfZUG-0001zJ-7I
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 04:15:20 -0500
-Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <takshformal@gmail.com>)
- id 1xfZUE-0000wN-F2
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 04:15:19 -0500
-Received: by mail-pf1-x429.google.com with SMTP id
- d2e1a72fcca58-8f242854902so1529341b3a.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 01:15:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797844516; x=1798449316; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ckTP9hzP05Q03Ox0pUnPgVjrFKg6huc4YnsU3l0ccO8=;
- b=bJ+1neCnLtk0yaVILviE0Kd9QqhKUAf4LOvA01uA5xhyJTFyL0XQXraURlStWs7Uep
- CxNpLjRLbNFD0doP0tvkRlJjOcTaZO1pi8nO7U2DFRf+TSHJlFjPqzIWWukXZJ6LR7VB
- KLXbg7aVuHj4LyvjE1pcSpOaqVbNyBJZOCSfzUaDXBm1cu1Kaiy5GOE7lXSZOpeMSHaE
- aGpPvTDCqTXde0ZkqjQywb/wK8YmY0ENZMds2VFnNkVe6xcUHgJuyL13dWZN+F2YPwp9
- EeXz9zDeRjblwg4GgJGyGFFGxxIdGOYww/wtra3b8jft33xdn8TT5PQwPk9RQdSdQOh3
- lu6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797844516; x=1798449316;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ckTP9hzP05Q03Ox0pUnPgVjrFKg6huc4YnsU3l0ccO8=;
- b=enZKQGvp2Y9iI5SlXQCyqnPQLPDyB4w9eIWXAMmzByboeJAPWe9zNwA8fn+efIvEao
- 0++aKYGV7A2JD6DfluDq4MLHGsbBmpQ+I/cZjaYM0DSnaIB+YW9ZJd8qx20R8ujuGIZ/
- 7VXkyY41m8HtBTgloHl63nU6OTTF+MMS7RMuhXyspZEWj4uDUIDTRH+3sg7MwSxoMM9q
- 3NZN3zpDa63v/caTb2IdeFon8EvniasUMub76ubZe7VYCLidMjNBYYnLCx8GAhHWAUGI
- P9ISHoWzdXtBvMW8ni+iZ69VfZUeAhaAFgprj2aiMwB3Ek5sNQFydxY0tQL8kU5Efvjb
- 7ZsQ==
-X-Gm-Message-State: AB4q+uF0SZCP1D1WOZhKENQ4EQRSkVhMKLV2rW5hVc9N5Egnf/xEvZrR
- FwqgLMFkkkmJh2KnVI41IE3Q3krkH0uTVr0NjZtPiPzLz+7GaOC65QnEtlP1dW/C
-X-Gm-Gg: AZFdTZfwmQe0Ht0j0rgzSwJnuKSero3E83pa9n8GmBKlfpgtrvTYp0jD4Pd6ffuJEPL
- naYkV9Bvce0D4A28WPlb0m3HWQCQBj9vH8DNMzdZsmAxNkfH8yYptpSBilQ2mzvWdU/amda+uN/
- aCdhDDYNqi4ZrPyNk+iM+bXIjPTzqD1AahahM3ukWCHo7UT2oPyW17k9mASYDJO1+QXQqbi7Y41
- ziaURYzpU8u1E4IoRFTVbL/pSwrUQnqIuQYk+knWNGrXKuA8qyKT87IqIqiWfpZnbN677wgEtYe
- X67OD72r/V8GM9ZNlsIaZTAscT3vLLn2ry1P+/Ul327wrnoUGj2MKeUMMP6T4LbzXL77HyEpWnI
- oqXfK16VEAIaD4yiiHOXVa2b5wOMNSXc6TIsgRVmR2mxmcK+pUMcIPkD1dot6ARcdl7pJcmMD5M
- TtXB6rK7Khz90MS5TXGdw+t1DNYvkQGysMWhHKcfM3UBm+9IRy4tdEKhcqu5tNy7nVbyjEJpb1J
- /9qzg4ZvCYQ4bOXvChnQONQqXSFw9NCuVvh6OX03ksnLEQGekkPQMNG7y/3osHAxTf+2cZstG3P
- 37J0jVr7rtcP2UU3b0RQnjQnv2NTmRes8hsdZDvtdiJvQFX9HlkLLlshJ2/QFsfqWCa7FEWup/0
- eYeR4rWuApzpy2hV+T/d7rQnIW4CERanOl2mBZiIgxEza3NnTvsqPvar7ziJLW3Qd5CFziPyUgQ
- OSNzG1f8xCrW0unlFYUBPNNoR82x3TYhqYNYIdIz8=
-X-Received: by 2002:a05:6a00:2e14:b0:8f2:453b:5b4c with SMTP id
- d2e1a72fcca58-8f246c4eb72mr4440370b3a.7.1797844516244; 
- Mon, 21 Dec 2026 01:15:16 -0800 (PST)
-Received: from wmg ([45.126.171.10]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626801bsm4972253b3a.31.2026.12.21.01.15.14
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 01:15:15 -0800 (PST)
-From: Taksh Patel <takshformal@gmail.com>
-To: qemu-devel@nongnu.org
-Cc: richard.henderson@linaro.org,
-	Taksh Patel <takshformal@gmail.com>
-Subject: [PATCH] tcg: report error instead of asserting on undersized tb-size
-Date: Mon, 21 Dec 2026 14:44:42 +0530
-Message-ID: <20261221091442.47513-1-takshformal@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
+ id 1xff6n-0007rX-Fg
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 10:15:35 -0500
+Received: from kylie.crudebyte.com ([5.189.157.229])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <qemu_oss@crudebyte.com>)
+ id 1xff6l-00013w-Od
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 10:15:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=crudebyte.com; s=kylie; h=Content-Type:Content-Transfer-Encoding:
+ MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+ Content-ID:Content-Description;
+ bh=TtWkPHm0xvnSQmJgLZ+4L9YHeBlkXN6z0jI7lL73sGg=; b=dola0+7WKjieAfkbvS3FgLIy6j
+ QPV4yIB9BhmTYU2hZz0S5My1iZT7QmMXwOAS8cNivwBHRyCCknWGIYsnlYVru0cIUW5lVkwqzPxYS
+ FxffwDvmVtAtYp1R5bOiYoUuxUi+9JuchJHtCJvJrCSwcTKk2pRaAnxa1iCE8uR0SLwwcpLHJf7gq
+ BYZdFXil+KZPKSI4Q/AeLCTU8qFak+FMBuMpTImyjTwAtckv1y1bsC975ET0MUQ347ph/IzRsCBY4
+ O8jpJx6YdIvUIELLI2LS82cGW8QWvfaI3U5VBM626343fJ6Gc1dbtUl5dgYkkigDiTKNQjN0shpjx
+ NIMoEAIh56sPQilhUFx44c6mv7SVAxRssZJtgzxku0i/o9HwipQB1rhUtgdYFU21YpwFDT0YgeODx
+ LQftkhJlbO4Z98US9WAPNSbx4XZuzrfIo00sHpgESxJEG+teelzptPNQ8xbAUoHvqTNI8VzGTkziI
+ 4LuiyhRrH9JifvZXZro7JwagHc2Oo5kJmVKQydE6Cfds1usVlE3cPZyFRnCtizpUucG70K1Intet3
+ pL9e60q/mxBgIyxGioEWaCev0LWw4N4NdIvnxMac/tHR95perfAv/xPatY8fFJEw8RX8eH+fpRKGz
+ WTHJtQD8AkGaRog9c4cUyQ1xztxNncWwZ6CWejjxY=;
+From: Christian Schoenebeck <qemu_oss@crudebyte.com>
+To: qemu-devel@nongnu.org, Fabiano Rosas <farosas@suse.de>
+Cc: Greg Kurz <groug@kaod.org>
+Subject: Re: [PATCH] tests/unit/forktest: disable core dumps for expected
+ aborts
+Date: Mon, 21 Dec 2026 16:15:14 +0100
+Message-ID: <6057596.DvuYhMxLoT@weasel>
+In-Reply-To: <87sdzqu1r0.fsf@suse.de>
+References: <E1xf0PR-00000000GNC-1jNS@kylie.crudebyte.com>
+ <87sdzqu1r0.fsf@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
- envelope-from=takshformal@gmail.com; helo=mail-pf1-x429.google.com
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+Received-SPF: pass client-ip=5.189.157.229;
+ envelope-from=qemu_oss@crudebyte.com; helo=kylie.crudebyte.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 21 Dec 2026 10:11:31 -0500
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,45 +66,119 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since each regions requires 2 pages, a smaller tb-size causes assert.
-But the user does not come to know about the error for it.
-So replaced the assert with an error report and exit instead of SIGABRT.
+On Monday, 21 December 2026 15:50:11 CET Fabiano Rosas wrote:
+> Christian Schoenebeck <qemu_oss@crudebyte.com> writes:
+> > The test-9p-internals test suite is expecting certain individual tests to
+> > abort() the running (sub)process. So process abortion is the sane result.
+> > 
+> > Therefore disable core dumps specifically for those subprocesses running
+> > those tests expected to abort(), to prevent them from spilling the
+> > test directory with useless core dumps.
+> > 
+> > Core dumps are not disabled for tests that are not expected to abort. So
+> > these would still rightfully generate core dumps.
+> > 
+> > Fixes: 02ef1ea11190 ("tests/unit: add test-9p-internals.c")
+> > Reported-by: Fabiano Rosas <farosas@suse.de>
+> > Signed-off-by: Christian Schoenebeck <qemu_oss@crudebyte.com>
+> > ---
+> > 
+> >  tests/unit/forktest.h | 20 ++++++++++++++++++++
+> >  1 file changed, 20 insertions(+)
+> > 
+> > diff --git a/tests/unit/forktest.h b/tests/unit/forktest.h
+> > index ece5ccd835..4cd9a310f1 100644
+> > --- a/tests/unit/forktest.h
+> > +++ b/tests/unit/forktest.h
+> > @@ -12,6 +12,9 @@
+> > 
+> >  #include <signal.h>
+> >  #include <sys/wait.h>
+> > 
+> > +#ifdef CONFIG_POSIX
+> > +# include <sys/resource.h>
+> > +#endif
+> > 
+> >  /* Test case passed without aborting, as expected. */
+> >  #define FORKTEST_EXIT_OK 0
+> > 
+> > @@ -30,6 +33,19 @@ static inline void forktest_exit(int code)
+> > 
+> >      _exit(code);
+> >  
+> >  }
+> > 
+> > +/* disable core dumps in caller's process */
+> > +static inline void forktest_disable_coredumps(void)
+> > +{
+> > +#ifdef CONFIG_POSIX
+> > +    struct rlimit rlim;
+> > +
+> > +    if (getrlimit(RLIMIT_CORE, &rlim) == 0) {
+> > +        rlim.rlim_cur = 0;
+> 
+> This doesn't work reliably. From man core:
+> 
+>    "However, RLIMIT_CORE will be ignored if the system is configured to
+>    pipe core dumps to a program."
+> 
+> If /proc/sys/kernel/core_pattern contains a pipe to a program or custom
+> script, then that program is still invoked to produce the coredump
+> file. I think prctl(PR_SET_DUMPABLE, 0) is the one we want here.
+> 
+> man 2 PR_SET_DUMPABLE:
+> 
+>    "Set the state of the "dumpable" attribute, which determines whether
+>    core dumps are produced for the calling process upon delivery of a
+>    signal whose default behavior is to produce a core dump."
+> 
+> > +        setrlimit(RLIMIT_CORE, &rlim);
+> > +    }
+> > +#endif
+> > +}
+> > +
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5136
-AI-used-for: analyze issue and understanding qemu specific coding style
-Signed-off-by: Taksh Patel <takshformal@gmail.com>
----
- tcg/region.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Right, but in turn from man 2 pr_set_dumpable:
 
-diff --git a/tcg/region.c b/tcg/region.c
-index 1145f35085..8a7d5f599c 100644
---- a/tcg/region.c
-+++ b/tcg/region.c
-@@ -797,7 +797,13 @@ void tcg_region_init(size_t tb_size, int splitwx, unsigned max_threads)
-     region_size = QEMU_ALIGN_DOWN(region_size, page_size);
- 
-     /* A region must have at least 2 pages; one code, one guard */
--    g_assert(region_size >= 2 * page_size);
-+    if (region_size < 2 * page_size) {
-+        error_report("tb-size %zu MiB is too small: "
-+                     "%u vCPUs need at least %zu MiB",
-+                     (size_t)(tb_size / MiB), max_threads,
-+                     (size_t)DIV_ROUND_UP(region.n * 2 * page_size, MiB));
-+        exit(1);
-+    }
-     region.stride = region_size;
- 
-     /* Reserve space for guard pages. */
--- 
-2.56.1
+    "Processes that are not dumpable can not be attached via ptrace(2) 
+     PTRACE_ATTACH; see ptrace(2) for further details."
+
+So you would loose debugging capability on that process.
+
+So maybe better would be sticking to setrlimit and setting rlim_cur = 1 ?
+
+> > 
+> >  /* Wraps the actual test code to run, forked into a subprocess. */
+> >  typedef struct {
+> >  
+> >      /* entry point of the test case (to be executed on a subprocess) */
+> > 
+> > @@ -63,6 +79,10 @@ static inline void forktest_run(ForkTest test)
+> > 
+> >          g_error("fork failed: %s", g_strerror(errno));
+> >      
+> >      }
+> >      if (pid == 0) {
+> > 
+> > +        if (test.expect_abort) {
+> > +            /* prevent test's expected abort() from writing a core dump
+> > */
+> > +            forktest_disable_coredumps();
+> > +        }
+> > 
+> >          test.child_fn(test.opaque);
+> >          forktest_exit(FORKTEST_EXIT_MISSED);
+> >      
+> >      }
+
+
+
 
 
