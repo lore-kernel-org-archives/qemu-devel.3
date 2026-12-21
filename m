@@ -1,96 +1,99 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8193606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 20:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594FA606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 20:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sDq+snVc
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X1oBnVf9
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfjeo-0003BE-JK; Mon, 21 Dec 2026 15:06:54 -0500
+	id 1xfjf8-0003DZ-By; Mon, 21 Dec 2026 15:07:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfjek-0003Ak-N9
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 15:06:50 -0500
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
+ id 1xfjf0-0003Bw-4a
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 15:07:06 -0500
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <richard.henderson@linaro.org>)
- id 1xfjej-0000AM-1e
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 15:06:50 -0500
-Received: by mail-pj1-x102c.google.com with SMTP id
- 98e67ed59e1d1-3b58cdb9088so17378a91.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 12:06:48 -0800 (PST)
+ id 1xfjey-00032w-If
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 15:07:05 -0500
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-2f743644693so867625ad.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 12:07:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797883607; x=1798488407; darn=nongnu.org;
+ d=linaro.org; s=google; t=1797883623; x=1798488423; darn=nongnu.org;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=RssHw1HnBihF5XL7M4O50/1kwzykSmYtdQPFlumAHcE=;
- b=sDq+snVcSgGcq9v/OPK3qm6BLi/2mDaHbkwuUr5GAxK0TA2pOBwlc9fVGPLwhqbq+2
- WTwW6CF8UbMQxq7ifQS00wU8EkmOOTwtNN9z0G6OrWh0NQxsBWmTknQQkOq28Sfc1NoU
- 4pp+eeX87cZzxMAtdBeqtuQvMPBRhBsaDQjCUVH5Y84y7D7F/PvZaTZHkfd19JTgugI0
- A/VINR6pYP4jHiyzY/10n3wuoQX0uiDN736B/HYkVW8hfju2JYTaDuxbZ+5Vl9pdxXFO
- xoTcYeCMTT0x1TYUrQyZzL2ITpbjD/GO/xlfIxT/v5IX3bd3r4aqs6bjdEIAacLEd2u4
- HYYA==
+ bh=w0CSPxtdtCDZ1oVvud/TDIRE9PtkT7sbBUGPJWataCI=;
+ b=X1oBnVf9Hgs6DESHPAtvOWNYQKMh8DBJZrLnSrq3K4z2OHdfqGBA98q/5LvTVEgR2p
+ llglNW/E6H7O7GqtSu9R0qzhGyeQR5/+a79mncpFeXK0q/HRwjplnwl7C+m8HFXDgJjV
+ KVOYgyKCIZ28rXVM4V3TRfwNgKEmjbnttk38MdRwZKxYycaOElor0TVjEeVkDOlnWUnt
+ YH8/SaBboADgGwvBpgVgHoCqJRD73NZr+Kt8x6koWbUnW9xCUxswRN6jfpE1N/MfuUmu
+ 7H4RsFaUQNz6Cwx5TwAudxNmvRgErvGClvBpM7MWzPGBAuRrqWo7sX85VdzH+NDHg0vo
+ PK4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797883607; x=1798488407;
+ d=1e100.net; s=20260707; t=1797883623; x=1798488423;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=RssHw1HnBihF5XL7M4O50/1kwzykSmYtdQPFlumAHcE=;
- b=nN0/M2LUuksXtXz9TQOono4OE08xIl2ZsIZlKZ+dXVhsyKUpkzVA6C7rAlaRdttcGO
- CqnW17u++IfQYZd5Shcs2/inPf/zcB58oZcQbdiIIc0Vnh6aZZ7iiPyzqD3bHfLcbZwJ
- ePLX/WbQ+5vUsItBDt1BNAyL2mg3sfAgb7RjKGxk3TBIODHXlnqM2VmV4IcGoFXMwUr1
- WdfIyDsxvGZbAlbkH1MjJfwlJXeVUyK5a2rUfWjSnX08huaT/z/t9SMIxJwChVlN+07K
- lRFmNvY6QQfwzojBQXt1QMLDJ+zalkB09HbHof1kD6L7z9SrDr0VuaayMIgim9QUeiaS
- oHYw==
+ bh=w0CSPxtdtCDZ1oVvud/TDIRE9PtkT7sbBUGPJWataCI=;
+ b=dIfG2ItiGdz1oCmD0XjZJceRWfh1PsZXS3+TKkwDgkMuYrxG/+RYF1HzN5B82YWjHf
+ Wk/6HD+/Jnpc8Cl7pMunZrnL5ikw5raOjIXI9c/e+8fSnB7RzfXcNXwFjm4Z8X3j0i8R
+ +zTSQVHd4gP3fd0dTUSt1V4uerSH34OqskuNtSthgMr9b7wLnKNziOYNV/RMSvXxFv+C
+ URdzp6ZLEgX3XCj4z6CUTNCUFyFFBS69SeqMNJqkbA47mz8sdiF+Q+3+iGW9rAGDBb55
+ ELxzy174tC4UcEwF8aXo9y8PL8F8pIsHoXrT2BZQax6xS9gNF9Wumk/6yn0M3AzrcdZY
+ 8Q8A==
 X-Forwarded-Encrypted: i=1;
- AL+hErFNVPfM01O3JcoT0z0ZgLJvol0SOsJnkyp6H0EjzOSYBLCzbcPBUTt3jds17vDkxrmf7xrdrNxm5N+B@nongnu.org
-X-Gm-Message-State: AB4q+uGTvn2jK7RCxJqdBdUQi48Ial4yr9b+Xz87Q74EtoHxSNqAs+H6
- XrerOsUGQpUI15oR8o4bEfEqRN19rK+KoypSu/U6Wn+feRlUD/58nIq+wR4GCxMcwN4=
-X-Gm-Gg: AZFdTZfC10i/ctRoXqsY8ZN4Q8HrFizQ00JFi7CJUfUTtqwZUkyfe8pqPaoqT+LSETu
- 6qLp42lB6nEDQqmeMrULBlLEv8TbLH9lnrmFGaVUzltS0KeMq6hVsJ3oAPwE8YmceUpDVLpEdnm
- KTUjD9q4p9hlmHQ4mUwNcps0TMAdcZjKWj/Z3hQyH+P7MA6loBGOG8whfasnHfq1uNzCQYztiBF
- 3cWXO3LSgpZDcY4kaEOHG9sFTOexSP81bQj/0+8O7PU67F9Izsbw69LmqjT6VzbJKmRBNwuEJtz
- YDz1bkhU4tIHZeU2Bh3I4SObprBvA09Lz+pgiCLY+59ifEOBx8p0p3BtQaEUR/CvsHVrBBVASuz
- Yhp5YwLNseE2IKzLG7NJKHMfmq84xHWZLhqLJolgpy2NCZtnW98qakeArjt4lb4IOXVfjeHQwjm
- i/N1OSNTzjaIiYUVgkjDDoV+se9bye21U7cfsaWR5SNl6qwZGa/hXZvKeEuJvOhlL1faYai1pET
- B+/aWTh4JXiIFxVwJSqc0H7PVn4/FZwZIJVITW4gTGi5ry2vj+oEUzREZc11L3jR+jvb6NljDdz
- 3BqFcxqw62kK+Wg5v6hVWkPEfHNavqvIQFxbPCc0zDttPFW0BFH7+4gzkInQYXxGr4fpVg==
-X-Received: by 2002:a17:90b:5107:b0:3b9:744d:1f5a with SMTP id
- 98e67ed59e1d1-3b9b41c8897mr5254654a91.50.1797883606997; 
- Mon, 21 Dec 2026 12:06:46 -0800 (PST)
+ AL+hErFRKiiDvEdE6z10EWbJz0VKAUAKYf7oxH4sw44rpF5RbqGOyr8YBTdcao1958RGCY8FLmcevZWK7nIR@nongnu.org
+X-Gm-Message-State: AB4q+uGVyBi9uzsedFjTW75chY8h3U/E9+EpvWCZ5I6kGp0K+/AosjuY
+ du/+FHlI4pa8EPNQXrz6qR/D8CHiwWFFUk5aKYPQesA40vFXKrxZL4tYsVPLu4x7+UM=
+X-Gm-Gg: AZFdTZds7+HI/1BLQTQa461/DUxbI8r6XGOWhPwufygO0gc0nk7sAacPwdGQT0rCl+E
+ abDhh070ZjzkvRtTStZ9K0cJHf9J3NR/nK2ksnCwJtx2ZDZfK8dGdSe+lu3wWLPRYSgNKSEhhqW
+ Q1xDGQrjJtCmQCz3YopRK9xyzg94G9Ck48kDkp2QY8GhAOWUymcWN5UDyV51wminNW0lMMXTAGt
+ 3x2qnz+5Ll9SmBwRCJSyLP4xMlGNv8M+WHWnuRZQLMJ088cjnaQTYPfRmnspnZ5b3omsBLcPSHl
+ BkfKJjzYWwAGcb2/Vbcuj3ZgzIHyVOzFe/EFvts/Ejsy8r6mBy9S6Pm4p/UvvkGoUKd9mK1XO5r
+ VS4KQ5PoDwrkKb5nTEUR9R8dFigiI4pmTK+ea/H3HJjUbP4UhfTC3e1UqqTop1M4M++azxz8XNI
+ GRRZaRLkApPZVY65lqYr5IbHaUxQOloYqesLaW5wlGti+tYTu//PrICrJpp/VKV39MaKhmnMh1x
+ +ujlehKTa1ed4TYzRLpCcsNn69RRSZyuv2jKR3UWUwsT1OlM+zJk5GVwO8yMiuhCikP6W/i5aRy
+ TnhpSqkA2TkPjKMO/Sl6+x+Y+05q4ycoTKLjO7cbO6koJES2AGk80viSmiHZYPsqAI63xzU=
+X-Received: by 2002:a17:902:f706:b0:2f7:3412:4d53 with SMTP id
+ d9443c01a7336-2f734124feamr34168885ad.49.1797883622851; 
+ Mon, 21 Dec 2026 12:07:02 -0800 (PST)
 Received: from [192.168.10.140] ([180.233.125.199])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb8c08bab0sm3427574a91.3.2026.12.21.12.06.44
+ d9443c01a7336-2f727ade693sm31253425ad.12.2026.12.21.12.06.58
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 12:06:46 -0800 (PST)
-Message-ID: <0ab546d5-b971-4fb4-b79c-bd57755dd3ac@linaro.org>
-Date: Tue, 22 Dec 2026 07:06:40 +1100
+ Mon, 21 Dec 2026 12:07:02 -0800 (PST)
+Message-ID: <5024e7e7-13de-4cf4-a68a-2ef4749d1a94@linaro.org>
+Date: Tue, 22 Dec 2026 07:06:55 +1100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL v3 00/18] Linux user updates
-To: Helge Deller <deller@kernel.org>, qemu-devel@nongnu.org
-Cc: Helge Deller <deller@gmx.de>, TAKANO Mitsuhiro <takano32@gmail.com>
-References: <20261220175217.13751-1-deller@kernel.org>
+Subject: Re: [PULL 0/2] ufs queue
+To: Jeuk Kim <jeuk20.kim@gmail.com>, qemu-devel@nongnu.org
+Cc: qemu-block@nongnu.org, pierrick.bouvier@oss.qualcomm.com,
+ kwolf@redhat.com, hreitz@redhat.com, pbonzini@redhat.com,
+ asrinivasan@oss.tenstorrent.com, jeuk20.kim@samsung.com,
+ j-young.choi@samsung.com
+References: <cover.1797832033.git.jeuk20.kim@samsung.com>
 From: Richard Henderson <richard.henderson@linaro.org>
 Content-Language: en-US
-In-Reply-To: <20261220175217.13751-1-deller@kernel.org>
+In-Reply-To: <cover.1797832033.git.jeuk20.kim@samsung.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=richard.henderson@linaro.org; helo=mail-pj1-x102c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
+ envelope-from=richard.henderson@linaro.org; helo=mail-pl1-x62c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,28 +113,26 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/21/26 04:51, Helge Deller wrote:
-> From: Helge Deller<deller@gmx.de>
+On 12/21/26 16:49, Jeuk Kim wrote:
+> From: Jeuk Kim<jeuk20.kim@samsung.com>
 > 
-> The following changes since commit 88504569ca0b866453260fbc01f7990bbbf40b47:
+> The following changes since commit e3245deb0de0f44ac2b779cda2ff21fb0f1b0e49:
 > 
->    Update version for v11.2.0 release (2026-12-16 19:23:46 +1100)
+>    Merge tag 'mkulke-pull-20261218' ofhttps://github.com/mkulke/qemu into staging (2026-12-20 13:22:04 +1100)
 > 
 > are available in the Git repository at:
 > 
->    https://github.com/hdeller/qemu-hppa.git tags/linux-user-next-pull-request
+>    https://gitlab.com/jeuk20.kim/qemu.git tags/pull-ufs-20261221
 > 
-> for you to fetch changes up to 5b583977bdf7a98c9300d5df57b0107111692b72:
+> for you to fetch changes up to 370059d1bcc8209bc4f705d0edd40017708249fc:
 > 
->    linux-user: align target_time64_t like a pair of longs (2026-12-20 18:45:49 +0100)
+>    hw/ufs: Add minimal model for M-PHY TX/RX FSM states (2026-12-21 14:45:21 +0900)
 > 
 > ----------------------------------------------------------------
-> Linux user updates
+> UFS lane configuration and M-PHY state emulation
 > 
-> Many patches for linux-user, add MAP_SHARED_VALIDATE, hppa stack- and vdso
-> clock fixes, new QEMU_MMAP_TOP option and modify_ldt ABI fixes on x86-64.
-> Additional parameter checking in setsockopt(), a target_time64_t alignment fix
-> and some more syscall locking fixes.
+> - Make the number of TX/RX lanes advertised to the guest configurable
+> - Model M-PHY TX/RX FSM states for link startup and hibernation
 
 Applied, thanks.
 
