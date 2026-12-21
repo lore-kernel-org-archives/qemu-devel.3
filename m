@@ -1,85 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCBE606A31A
-	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FD9606A31A
+	for <qemu-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xeHdxYwi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yJz/JbES
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfWH1-00010t-KG; Mon, 21 Dec 2026 00:49:28 -0500
+	id 1xfWH5-00011g-7y; Mon, 21 Dec 2026 00:49:31 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
- id 1xfWGz-0000zV-7C
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 00:49:25 -0500
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+ id 1xfWH2-000112-Oh
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 00:49:28 -0500
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <jeuk20.kim@gmail.com>)
- id 1xfWGx-00019e-4S
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 00:49:24 -0500
-Received: by mail-dy1-x1332.google.com with SMTP id
- 5a478bee46e88-38aa699ce1cso2352492eec.1
- for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 21:49:22 -0800 (PST)
+ id 1xfWH0-0001RG-IE
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 00:49:28 -0500
+Received: by mail-dy1-x132e.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so8235332eec.1
+ for <qemu-devel@nongnu.org>; Sun, 20 Dec 2026 21:49:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797832162; x=1798436962; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797832165; x=1798436965; darn=nongnu.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=tCmvHDceyzZsK3N90MaebIyiv6GXYnPWVavj9aQ9R7k=;
- b=xeHdxYwifTr9qv+Xuy2EygHHsYsKuyCEK5tSgyvKd8gVl5ASwVO/4ovXSoJ/QdZPG7
- ZTtlNRPlTeZ8e+9jXYBfM5VitO92acZrx5ZgpTnbnhd1Unbn172c40BuYZ+aXBH5jnvh
- HCSmbEaePJh9JYQdYgVPrui7GRq6Uy3rrg3JmXFgHQMqH/NiLjOHAu/ZBp4z5dpFRYEM
- 1OGe/5yjrqhFtgJNpTebV1IOgPD+UnKXyGn4gqnQNV8C3Y2oNhdLPdU6TnPYptoqSnGP
- mV8n3QOa2/od2+FEhFawpacDVX3KWI0rdzuyQB6iox3EF1P2faQ/4KPqwUuRrKS3/h4A
- ydoQ==
+ bh=SLTZedwHXSUXEYMPhKnHJdzpJi98wVoqVk8NUDC5klA=;
+ b=yJz/JbESHKoJlx7kvzcwAKuI1jn8y2qq2fAe3PKcKA6iRiykETQArv0so4UD7rFLlG
+ 5sBQFjxXvgJkjpjUc4SlFOM/ZqCXEUHgtPyioz+aox0AzpbN81enh+ogEgA9PTJKDdm+
+ qjcHXnpEGaW97NnjarQWCN9v4kQryqegzuEcPBB5RvmAX8aPKrkEr/JztMPpuvKkQ6ai
+ fFK70oZA7yoLhCbGE1Bz9jw8Dh6tCkX0LJKxWUUPpvKDqeN1AweS2AylPX7uG0TY/WLt
+ 3Deu5GlTZzZB7BWwmT81tKiLlC4Rn9B/vN66e42/RgFIeyHQQVC+LfKTo3nOgbQiOasO
+ vfOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797832162; x=1798436962;
+ d=1e100.net; s=20260707; t=1797832165; x=1798436965;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=tCmvHDceyzZsK3N90MaebIyiv6GXYnPWVavj9aQ9R7k=;
- b=jpBGSkeQCb68sCdZ++ZaKHCyBg2deocJTcY5al3nfDupcISdQe0GA0+0f+F/PLtmrv
- GzAlF9z8QXk3X+Hulhxfxi8dsttWIsP1nDM0wLLimpmrBE0jBrswRDYRZTUR/c65zhVe
- XoDvpJD0zAi8c7xfCTwNJxnvycb5vmAHDR5QfAeTJehmrBZ6693enRHKuP59w0gC7WZ9
- XpaDWPbqnjBE6BrceornYG7u6NCoZgXEZTg+PIPcuy9Iu0p3RxO44SLSSVTSk1TaKah5
- fVDtunnf6yBNlBik5ngDcPgiwz98cW9oVDcJzzZ9z5FaKTIyysWc9i82BH8XMP/yQgrj
- +njw==
-X-Gm-Message-State: AB4q+uGcKQVRpXq0bvth9HnWQPFC7kIHwW98+oPfLULhguOaVf1kS252
- kTnrwNO5V+tjuMBXTywIcQVKFYAK1W/iUGAH6kW3MLo/jx2uH2lBGPnvHU3Mbg==
-X-Gm-Gg: AZFdTZf0VUcp1ADP5tOWQOqe2/e4Tp/jCWQfa1HtFVcxFwJ+amynRi5uCniNdU6eKJY
- zTIY//mXC5XpqdW22w85QY6oFqja38kNq/OhlUK5rwonrj5m+WjMvVPA+XdE+68Spz+VDrc7ab0
- yEpF0CWJJDMVvsSLNiahltcUNmA/PukwcUmNDwOeirVDqqsbKOXX+cgcwUNyr1eoSVnU5tYgCqE
- kYvINw/qGvumv1Xc0xKNGdrZc/lXJdU3EN3yRbK0lOecDTE3UyBC3G/9gaVu1Gu8LijnVf+BdsS
- EoiBKbAY6NJCcsXpsPHxd9ijgYq/SSD60T8I/D3mdVPPZme8T/y6gIfWk/awdCu1wzcecj2QFJV
- hRdujm/3YUrcnkwmQncEKgnOVUCDigDjQip3s6cZcXIJir3NP25KatHwSzLCmeoEzj2Ia7pSsaz
- WMX+jgAJ/oiRcZ4glB94HPTCX2ui51EerzX8TZ7GbbiIp7KGWnUpvkmXg0r68d3ebb4AzOOaSMk
- XLuCV2TWmCkepV/BdCi0afBZYxWVmAnMwhvFgwghuLGIFoWGGkLrCQrhIkcOnTmfOU4bbMAxuKs
- anfGLRxlrvCjOOQG6TMjEJ3nzxqUhgDV6er/0A8tCK9vCmmOeAfVTrXVaMe5ywTRPBpGW4oSHmQ
- eRpx60njybSA=
-X-Received: by 2002:a05:7300:1907:b0:387:435c:c223 with SMTP id
- 5a478bee46e88-38a9a3900d2mr9644366eec.32.1797832161439; 
- Sun, 20 Dec 2026 21:49:21 -0800 (PST)
+ bh=SLTZedwHXSUXEYMPhKnHJdzpJi98wVoqVk8NUDC5klA=;
+ b=yepWFre7Ji5lWJqNCXFbi7HSQBmoc4ejI4ceYH29tQXGNwwlrmH127/x4kuTPW+3a1
+ 7kgxkrNWEFF+Ah0lNIXuc/KvW1S/RymN0PK41P1rO6UVFjN9DOj6njWU+kVnl/RyjRhT
+ lrmofl5P64XAIKDH9yjehBsTCuxCnuV3rvfMFHe7HEmgptnIKwnq2ytmKa9JTZ0K1e8f
+ slzGTr7Or2J+ktETDQw84bpIkPgK4DaIdKMGTkXotpR77HaQRFwNQJA0wno4mtWSzndf
+ 0byCTCaYz22e/q4+e4Kywy7QOkOGLAe3gimdlNiy5KdOj6WgdxFclKJ4ALHx+FaLkbH4
+ 9feA==
+X-Gm-Message-State: AB4q+uGCgAjmmWTZ/+1xEW8Tol54z8b6tlIsbp33U8eBaed0wIz4oPew
+ jkAPNr1Aq9ZsKpsL0FFU6SiqcDl5t0197A7hAEA+Hi5hcWLubaLsJew0DOVnaA==
+X-Gm-Gg: AZFdTZfOQj7vF2Jt/9EkRlu4AdQOs2KPRenf1AZti+JL3h6V85bf2kgnrQVAJsDE3iE
+ QNuJ93k2Xmg9JivSn1SLhqKauLAMhpEBoqMM/2tqMBrugPALBVyZfjyHfTSzF8J4bq0KPa7sbjS
+ jAOyNv1mZZX3lsYgHE8UUENu9kry1LYqa8L5TP4HOzOLFI3YWt/9Hf36wXR6YsLd71AtRz2eF0U
+ g9Lmb3/8Wzpac9+Rb9+aO8h0BZFZLQsbj/v1R4+jIHvde/d8LnBlzex5AhKy10nSbGHkOVMk35r
+ ueANen82DVKyKURFO1swgn5lNQCoALQtAD0y4wq8kf75Y5IVoz6c84dtcfWVp5RseR3o9SgfEyW
+ 9csR1GWf8RSalX5sKiT+5al6RhFCPyHY5lbERnAtkQyEyn7seMKiMN2+Q6QW7YLPoMbDF3bQM/D
+ AeFsHUCFFeaCEKL8EikkMiM2jhsKR/+BY4mFlFyG9/5M16cw2oF+ZOwaNpp8I8Cv8Im3VH8XjGJ
+ 4t6XG/DtOkHbzxyTWbBFlF0ZX+CCRt+wv0u51xwxCnL4ZuKJqDPszLy+hfF9mOkFQKuVI7WRPM8
+ mwBxV+UNkb+veORGfPYVDl8RIlmyEESt+H3F1Gzg1815XOl16wg3CjUgv3kc5xMjnOdRR/prMcb
+ +/8oby+Mgu9g=
+X-Received: by 2002:a05:7300:372b:b0:387:4cfc:7ea0 with SMTP id
+ 5a478bee46e88-38a9cd80bc4mr9098047eec.2.1797832164692; 
+ Sun, 20 Dec 2026 21:49:24 -0800 (PST)
 Received: from jeuk-MS-7D42.. ([211.226.54.223])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a363e7csm21192017eec.17.2026.12.20.21.49.18
+ 5a478bee46e88-38a9a363e7csm21192017eec.17.2026.12.20.21.49.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 21:49:21 -0800 (PST)
+ Sun, 20 Dec 2026 21:49:24 -0800 (PST)
 From: Jeuk Kim <jeuk20.kim@gmail.com>
 To: qemu-devel@nongnu.org,
 	richard.henderson@linaro.org
 Cc: qemu-block@nongnu.org, pierrick.bouvier@oss.qualcomm.com, kwolf@redhat.com,
  hreitz@redhat.com, pbonzini@redhat.com, asrinivasan@oss.tenstorrent.com,
  jeuk20.kim@samsung.com, j-young.choi@samsung.com,
- Trevor Gamblin <tgamblin@baylibre.com>,
- =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?= <aleszlucero@gmail.com>, 
- =?UTF-8?q?Milan=20P=20=2E=20Stani=C4=87?= <mps@arvanta.net>
-Subject: [PULL 1/2] hw/ufs: Make num rx/tx lanes reported to the guest
- configurable
-Date: Mon, 21 Dec 2026 14:49:11 +0900
-Message-ID: <f4e1d07454fc8843896a17b8bb51f0ccb47e4ba6.1797832033.git.jeuk20.kim@samsung.com>
+ =?UTF-8?q?Milan=20P=20=2E=20Stani=C4=87?= <mps@arvanta.net>,
+ =?UTF-8?q?Oscar=20Alejandro=20S=C3=A1nchez=20Lucero?= <aleszlucero@gmail.com>
+Subject: [PULL 2/2] hw/ufs: Add minimal model for M-PHY TX/RX FSM states
+Date: Mon, 21 Dec 2026 14:49:12 +0900
+Message-ID: <370059d1bcc8209bc4f705d0edd40017708249fc.1797832033.git.jeuk20.kim@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797832033.git.jeuk20.kim@samsung.com>
 References: <cover.1797832033.git.jeuk20.kim@samsung.com>
@@ -87,8 +85,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1332;
- envelope-from=jeuk20.kim@gmail.com; helo=mail-dy1-x1332.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::132e;
+ envelope-from=jeuk20.kim@gmail.com; helo=mail-dy1-x132e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -117,142 +115,149 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-Some SoCs have UFS controllers that support more than 1 Tx/Rx
-lane. A property in the DT node for the UFS controller
-"lanes-per-direction" specifies the value, and Linux checks value
-against what the controller returns. This check errors out in QEMU
-because the UFS implementation always returns 1.
+Add a minimal model to track the M-PHY TX/RX_FSM_State so DME reads of
+it return a value other than 0 (DISABLED). The following 3 states (along
+with transitions between then) are modelled: DISABLED, HIBERN8 and STALL.
 
-[    1.644609] scsi host0: ufshcd
-[    1.656590] ufshcd-spacemit c0e00000.ufshc: Tx lane mismatch [config,reported] [2,1]
-[    1.657073] ufshcd-spacemit c0e00000.ufshc: link startup failed -67
-[    1.660505] ufshcd-spacemit c0e00000.ufshc: error -ENOLINK: Initialization failed with error -67
-[    1.661176] ufshcd-spacemit c0e00000.ufshc: probe with driver ufshcd-spacemit failed with error -67
+Some Linux drivers poll TX_FSM_STATE regularly (before/after
+hibernation) and expect to see something other than DISABLED. This
+spams the dmesg logs with prints like this. This patch gets rid of these
+prints.
 
-Add a "num-lanes" qdev property to the ufs controller to make this value
-configurable.
+[   25.827278] ufshcd-spacemit c0e00000.ufshc: ufs_spacemit_check_hibern8: invalid TX_FSM_STATE, lane0 = 0, lane1 = 0
+[   25.827327] ufshcd-spacemit c0e00000.ufshc: ufs_spacemit_check_hibern8 error
 
-Suggested-by: Trevor Gamblin <tgamblin@baylibre.com>
+Tested-by: Milan P. Stanić <mps@arvanta.net>
 Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 Reviewed-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 Reviewed-by: Jeuk Kim <jeuk20.kim@samsung.com>
-Tested-by: Milan P. Stanić <mps@arvanta.net>
 Signed-off-by: Jeuk Kim <jeuk20.kim@samsung.com>
 ---
- docs/system/devices/ufs.rst |  3 +++
- hw/ufs/ufs-pci.c            |  1 +
- hw/ufs/ufs-sysbus.c         |  1 +
- hw/ufs/ufs.c                | 18 +++++++++++++-----
+ docs/system/devices/ufs.rst |  8 +++++---
+ hw/ufs/ufs.c                | 14 ++++++++++++--
  hw/ufs/ufs.h                |  1 +
- 5 files changed, 19 insertions(+), 5 deletions(-)
+ include/block/ufs.h         | 10 ++++++++++
+ 4 files changed, 28 insertions(+), 5 deletions(-)
 
 diff --git a/docs/system/devices/ufs.rst b/docs/system/devices/ufs.rst
-index 7e1fa671ab..c493806d53 100644
+index c493806d53..56478e536a 100644
 --- a/docs/system/devices/ufs.rst
 +++ b/docs/system/devices/ufs.rst
-@@ -63,6 +63,9 @@ Host Controller Properties
-   Maximum and minimum WriteBooster buffer size, in allocation units.
-   ``wb-min-size`` must not exceed ``wb-max-size``.
+@@ -80,9 +80,11 @@ Limitations
+ ===========
  
-+``num-lanes`` (default 1, maximum 2)
-+  Number of Rx/Tx lanes supported by the controller advertised to the guest.
-+
- Logical Unit Properties
- =======================
- 
-diff --git a/hw/ufs/ufs-pci.c b/hw/ufs/ufs-pci.c
-index 8a2268f11f..f582b9baf4 100644
---- a/hw/ufs/ufs-pci.c
-+++ b/hw/ufs/ufs-pci.c
-@@ -79,6 +79,7 @@ static const Property ufs_pci_props[] = {
-                        ufs.params.fault_inject_mode,
-                        UFS_FAULT_INJECT_ABORT_SUCCESS,
-                        ufs_prop_fault_inject_mode, UfsFaultInjectMode),
-+    DEFINE_PROP_UINT8("num-lanes", UfsPciState, ufs.params.num_lanes, 1),
- };
- 
- static const VMStateDescription ufs_pci_vmstate = {
-diff --git a/hw/ufs/ufs-sysbus.c b/hw/ufs/ufs-sysbus.c
-index 7e85d8fc4c..1554cf1cc6 100644
---- a/hw/ufs/ufs-sysbus.c
-+++ b/hw/ufs/ufs-sysbus.c
-@@ -52,6 +52,7 @@ static const Property ufs_sysbus_props[] = {
-                        ufs.params.fault_inject_mode,
-                        UFS_FAULT_INJECT_ABORT_SUCCESS,
-                        ufs_prop_fault_inject_mode, UfsFaultInjectMode),
-+    DEFINE_PROP_UINT8("num-lanes", SysbusUfsState, ufs.params.num_lanes, 1),
- };
- 
- static const VMStateDescription ufs_sysbus_vmstate = {
+ * UniPro and M-PHY are not modelled. Only the UIC commands needed for
+-  link startup, DME attribute access and hibernation are handled; DME
+-  reads return fixed values, and DME writes, power mode changes and
+-  hibernation do not change any link state.
++  link startup, DME attribute access and hibernation are handled. Most
++  DME reads return fixed values; and DME writes, power mode changes do
++  not change any link state. M-PHY FSM state is modelled with 3 simple
++  states (DISABLED, HIBERN8 or STALL) and DME reads for this return
++  the current state.
+ * Only the ``QUERY TASK`` and ``ABORT TASK`` UTP task management
+   requests are supported; other task management functions such as
+   ``LOGICAL UNIT RESET`` return ``TASK MANAGEMENT FUNCTION NOT
 diff --git a/hw/ufs/ufs.c b/hw/ufs/ufs.c
-index 6e441b0c85..b59ead9405 100644
+index b59ead9405..33c827fdff 100644
 --- a/hw/ufs/ufs.c
 +++ b/hw/ufs/ufs.c
-@@ -28,6 +28,7 @@
- #define UFS_MAX_NUTRS 32
- #define UFS_MAX_NUTMRS 8
- #define UFS_MCQ_QCFGPTR 2
-+#define UFS_MAX_NUM_LANES 2
- 
- /* Each value represents the temperature in celsius as (value - 80) */
- #define UFS_TEMPERATURE 120
-@@ -393,17 +394,17 @@ static void ufs_process_db(UfsHc *u, uint32_t val)
+@@ -394,12 +394,16 @@ static void ufs_process_db(UfsHc *u, uint32_t val)
  }
  
  /*
-- * Return canned PA layer attribute values. The emulated link has no PHY,
-- * so these are purely declarative: a single lane in HS-Gear 4, FAST_MODE.
-+ * Return canned PA layer attribute values. The emulated link has no PHY, so
-+ * these are purely declarative: u->params.num_lanes in HS-Gear 4, FAST_MODE.
+- * Return canned PA layer attribute values. The emulated link has no PHY, so
+- * these are purely declarative: u->params.num_lanes in HS-Gear 4, FAST_MODE.
++ * Return canned PA layer attribute values, except for M-PHY FSM state
++ * which is tracked by u->mphy_fsm_state. The emulated link has no PHY,
++ * so these are purely declarative: u->params.num_lanes in HS-Gear 4, FAST_MODE.
   */
--static uint32_t ufs_uic_dme_get_value(uint16_t attr_id)
-+static uint32_t ufs_uic_dme_get_value(UfsHc *u, uint16_t attr_id)
+ static uint32_t ufs_uic_dme_get_value(UfsHc *u, uint16_t attr_id)
  {
      switch (attr_id) {
++    case UFS_ATTR_MPHY_TX_FSM_STATE:
++    case UFS_ATTR_MPHY_RX_FSM_STATE:
++        return u->mphy_fsm_state;
      case UFS_ATTR_PA_AVAILTXDATALANES:
      case UFS_ATTR_PA_AVAILRXDATALANES:
      case UFS_ATTR_PA_CONNECTEDTXDATALANES:
-     case UFS_ATTR_PA_CONNECTEDRXDATALANES:
--        return 1;
-+        return u->params.num_lanes;
-     case UFS_ATTR_PA_MAXRXHSGEAR:
-     case UFS_ATTR_PA_MAXRXPWMGEAR:
-         return 4;
-@@ -434,7 +435,7 @@ static void ufs_process_uiccmd(UfsHc *u, uint32_t val)
-     case UFS_UIC_CMD_DME_GET:
-     case UFS_UIC_CMD_DME_PEER_GET:
-         attr_id = (u->reg.ucmdarg1 >> 16) & 0xFFFF;
--        u->reg.ucmdarg3 = ufs_uic_dme_get_value(attr_id);
-+        u->reg.ucmdarg3 = ufs_uic_dme_get_value(u, attr_id);
+@@ -430,6 +434,7 @@ static void ufs_process_uiccmd(UfsHc *u, uint32_t val)
+         u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, DP, 1);
+         u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UTRLRDY, 1);
+         u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UTMRLRDY, 1);
++        u->mphy_fsm_state = UFS_MPHY_FSM_STALL;
          u->reg.ucmdarg2 = UFS_UIC_CMD_RESULT_SUCCESS;
          break;
-     case UFS_UIC_CMD_DME_SET:
-@@ -3039,6 +3040,13 @@ static bool ufs_check_constraints(UfsHc *u, Error **errp)
-         return false;
-     }
- 
-+    if (u->params.num_lanes > UFS_MAX_NUM_LANES || u->params.num_lanes == 0) {
-+        error_setg(
-+          errp, "num-lanes must be less than or equal to %d and not equal to 0",
-+          UFS_MAX_NUM_LANES);
-+      return false;
-+    }
-+
-     return true;
- }
- 
+     case UFS_UIC_CMD_DME_GET:
+@@ -457,11 +462,13 @@ static void ufs_process_uiccmd(UfsHc *u, uint32_t val)
+     case UFS_UIC_CMD_DME_HIBER_ENTER:
+         u->reg.is = FIELD_DP32(u->reg.is, IS, UHES, 1);
+         u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UPMCRS, UFS_PWR_LOCAL);
++        u->mphy_fsm_state = UFS_MPHY_FSM_HIBERN8;
+         u->reg.ucmdarg2 = UFS_UIC_CMD_RESULT_SUCCESS;
+         break;
+     case UFS_UIC_CMD_DME_HIBER_EXIT:
+         u->reg.is = FIELD_DP32(u->reg.is, IS, UHXS, 1);
+         u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UPMCRS, UFS_PWR_LOCAL);
++        u->mphy_fsm_state = UFS_MPHY_FSM_STALL;
+         u->reg.ucmdarg2 = UFS_UIC_CMD_RESULT_SUCCESS;
+         break;
+     default:
+@@ -1154,11 +1161,13 @@ static void ufs_write_reg(UfsHc *u, hwaddr offset, uint32_t data, unsigned size)
+         if (!FIELD_EX32(u->reg.hce, HCE, HCE) && FIELD_EX32(data, HCE, HCE)) {
+             u->reg.hcs = FIELD_DP32(u->reg.hcs, HCS, UCRDY, 1);
+             u->reg.hce = FIELD_DP32(u->reg.hce, HCE, HCE, 1);
++            u->mphy_fsm_state = UFS_MPHY_FSM_HIBERN8;
+         } else if (FIELD_EX32(u->reg.hce, HCE, HCE) &&
+                    !FIELD_EX32(data, HCE, HCE)) {
+             ufs_hce_reset(u);
+             u->reg.hcs = 0;
+             u->reg.hce = FIELD_DP32(u->reg.hce, HCE, HCE, 0);
++            u->mphy_fsm_state = UFS_MPHY_FSM_DISABLED;
+         }
+         break;
+     case A_UTRLBA:
+@@ -3126,6 +3135,7 @@ static void ufs_init_hc(UfsHc *u)
+     memset(&u->reg, 0, sizeof(u->reg));
+     memset(&u->mcq_reg, 0, sizeof(u->mcq_reg));
+     memset(&u->mcq_op_reg, 0, sizeof(u->mcq_op_reg));
++    u->mphy_fsm_state = UFS_MPHY_FSM_DISABLED;
+     cap = FIELD_DP32(cap, CAP, NUTRS, (u->params.nutrs - 1));
+     cap = FIELD_DP32(cap, CAP, RTT, 2);
+     cap = FIELD_DP32(cap, CAP, NUTMRS, (u->params.nutmrs - 1));
 diff --git a/hw/ufs/ufs.h b/hw/ufs/ufs.h
-index 0014978322..592a428d7f 100644
+index 592a428d7f..0dcd9b00f0 100644
 --- a/hw/ufs/ufs.h
 +++ b/hw/ufs/ufs.h
-@@ -122,6 +122,7 @@ typedef struct UfsParams {
-     uint32_t wb_min_size; /* WB Minimum allocation units */
-     uint32_t fault_inject_tag;
-     UfsFaultInjectMode fault_inject_mode;
-+    uint8_t num_lanes; /* Num Tx/Rx lanes reported to the host */
- } UfsParams;
+@@ -181,6 +181,7 @@ typedef struct UfsHc {
+     UfsParams params;
+     uint32_t reg_size;
+     UfsRequest *req_list;
++    uint8_t mphy_fsm_state; /* Tracks M-PHY FSM State */
  
+     UfsLu *lus[UFS_MAX_LUS];
+     UfsLu report_wlu;
+diff --git a/include/block/ufs.h b/include/block/ufs.h
+index f4a3371bce..5713b7283a 100644
+--- a/include/block/ufs.h
++++ b/include/block/ufs.h
+@@ -656,6 +656,16 @@ enum {
+ #define UFS_ATTR_PA_MAXRXPWMGEAR 0x1586
+ #define UFS_ATTR_PA_MAXRXHSGEAR 0x1587
+ 
++/*
++ * MIPI M-PHY status attribute IDs accessed via DME_GET
++ */
++#define UFS_ATTR_MPHY_TX_FSM_STATE 0x41
++#define UFS_ATTR_MPHY_RX_FSM_STATE 0xC1
++
++#define UFS_MPHY_FSM_DISABLED 0
++#define UFS_MPHY_FSM_HIBERN8 1
++#define UFS_MPHY_FSM_STALL 3
++
  /*
+  * Request Descriptor Definitions
+  */
 -- 
 2.43.0
 
