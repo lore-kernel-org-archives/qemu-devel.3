@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E978606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67245606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkdbzWRO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmZr0myr
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAd-0006lw-Nb; Mon, 21 Dec 2026 19:56:03 -0500
+	id 1xfoBD-0001th-Cz; Mon, 21 Dec 2026 19:56:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9g-00050O-Ot
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:04 -0500
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+ id 1xfoB6-0001WL-PJ
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:32 -0500
+Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9e-0003N3-U0
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:04 -0500
-Received: by mail-pf1-x436.google.com with SMTP id
- d2e1a72fcca58-8eeedbd7ae3so130434b3a.2
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:02 -0800 (PST)
+ id 1xfoB4-0006vr-Sa
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:32 -0500
+Received: by mail-pg1-x529.google.com with SMTP id
+ 41be03b00d2f7-ce1a8387e58so198946a12.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900901; x=1798505701; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900989; x=1798505789; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=F8O8S5HMoC/Lj0gKY1AemLp0w0L3N7u9NcqfynQHzvc=;
- b=zkdbzWROQy8evQKLF+68mG6a47y83aaLpHDBXTLZJLD7LmKaFxs2V5QL71FwuVl50W
- v2CAe9nXo4Z82YoMtgl3jXQf8KnFxQagGe0DQI/u844vyN4+GUE3B0e48ySE5niUpsYq
- YJ4UqLXC45jTOpq4Tj6N9cVJcDknp/tqy4KoaH/+/2csBz/3YwRbfzEYOvGa9Yy6P/Hx
- kSAF4PpYU+zXxPt9pWcO7fLdNZMTgCU+4+TPXrjByS6jDD1WJeSZPxwwZzQdk463GaPb
- wA5Q5nhgybio+uQqVR6Id2O8KdmoK3Ib3wsRwt84c7V0xLJ9icIa/xTxkWSg17j2kLgI
- m+bg==
+ bh=kQd1crRl5FOQE88xEgJPqOt9bDf3aZUCk130jY4fJmY=;
+ b=zmZr0myrPtXK1c/vHx0qQGJXu5hhY9CdkRJzgEv5rMS1qs2Fh5aNVfwstFr0GyYgm0
+ kL4sxRPKfyhDOwVCWDczjC3J9SJ3hUVIezNp9Eg7zyUiy2NkkVHRjzZazD71qVYOgC0A
+ ijvgETkRPtnENWcF0vD/2LS6I3d4XmMEkqACljxJPDedhTsoCMBQfLyaqmnve4oHncQR
+ ySA0hxUU5w+tLc31y/pZxaEHqNmsF/cmZypn4OW4lx6vEzIxgB4Ehi4p8g5723n3MIOg
+ lHpH0hg2oMBOMEvl1uOg4HRCsub+5yzreyNNxAYeAUsqKXwA/8Km3wUQP/HeZ8PEVzPO
+ 0dNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900901; x=1798505701;
+ d=1e100.net; s=20260707; t=1797900989; x=1798505789;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=F8O8S5HMoC/Lj0gKY1AemLp0w0L3N7u9NcqfynQHzvc=;
- b=0FeggtkwFlZ3YeF4VFR+lFGW3Mes4xlMu92gziv23HCBRNxkqiAC7IIWXmWcHT1+IG
- AuHP8kRQkWDP2NWWWZ9fiPDQBdveRSzZq2X57ShtUH3neM2OELM5uTmkAs5VzwfTTfKD
- 26+TX4v7TfetB7TwL+G1EIHx92jLnpa/NwIjcQe7KjLOKkCDmiIpUec2blb+Iy2UV0hv
- kZVx9Noo6UNHv7hluembZaJv9m082JYmKDHfR04W/y4ty5NNMqHDCESC6fhNJWpBx3C5
- jW3OpdN4Lm2eGKJMD/4jYrr9vhBKIUgt9VQxbglVLjN9vHDCYutw6l/e6i0JxXd0Dlp6
- Bw6Q==
-X-Gm-Message-State: AB4q+uFLqvYVwyuZipRuw01kdVQIdZxptJyz+66dx2hPhbA4ZB9htxwV
- tyBiyFl9fJV8BNtxe+ScbuVIf0ySRU1m6v9wTZ8teAh35k0BFHtxUV/O8vSrH/Oa
-X-Gm-Gg: AZFdTZe4Gdd3dOJUUUIjXPlyHG44FXVlUMjlYxSWBfDZLYgcb7DN2BYKdPd6pRCeb/6
- uLB8tV1v49GTOylvJtj1fI4GhzOhr+CuWZ3g/i9gkognzcV6dbgjXDMSRpKLpK+lCc8MH97HuMQ
- SCMb6F1PD1dOu+8UtvkTu6RViNcPhW2loNCRGJl/qw2nWNoToRykPDhmD6jZkH6CmT68hluKpHx
- 7ALpWUPVuB9W7e3D9BxoCHuAztJ5evgfYPn8rmP2Df+PghWx4CwzKdgANLaG7pldsTHUrlYhvWV
- NY5WC1H+88w4o4bU3XL6cI1S6VeEPt06aOQrzV7f474UM7EVklY5Dh50f/bv26TAffQjpmYZanN
- QB7d3Gdme6hx+ly7vfVNFYbVPokQceTkhMLq1ejkOIMClh97QaiIXqcf2U5DL6M/qOKIf237nv1
- EIThTgyfCCNzkviWhDloeT7/F7dK0jd2ZELvZNuGXRAWWm1HKF26OBz7C7XCUzIPw4jodVQWyZo
- vTv020OTZLtXdNZyRyHkjx7t9ZM6G5+HLtWNpucQ1l8vuPtPTWeqEAsVpK2Zf/7YVQ0Kq5Ddsce
- I7aW2Bek+UK1CiZ5ypc84Y4wkN5G3Xpo84R4Igv8vFkpZnC5LkMDV0pJZdOjRuODF6m6
-X-Received: by 2002:a05:6a00:301c:b0:8e3:fef9:e18d with SMTP id
- d2e1a72fcca58-8f274d8a189mr287454b3a.39.1797900901169; 
- Mon, 21 Dec 2026 16:55:01 -0800 (PST)
+ bh=kQd1crRl5FOQE88xEgJPqOt9bDf3aZUCk130jY4fJmY=;
+ b=SSrdVmbI//sDFf6KkwwFdXWXac/lSS8+Zsr0/i1HiNZjWEzcXSnMRIfso6PlGaeecm
+ 61DA2yjFDJKEVHNNM4u5j566QGuVnfaBTxBY4KoHuULa5x0PDjGAEphKGkbEW1FfLjIb
+ 3VtmX8DpzS8tI3Om9ZxalxCskqzHov0gWNLB8Fkd9/C1+7dUvjxExmMMQTrS6RO/ipOu
+ yDcCy4ZwtGiN1LmQwyW2tQTFPsPb1IImfub1ZfyG/eQA5BXkKxZdAahs8wjwG9mxeHKH
+ nIWNuVGLC/A6LHYBrlXOjzxS7x2vGJzYq1eI/XNMw6ghn+8QLyNXiGeYmP0K2AAWp3MF
+ DeVA==
+X-Gm-Message-State: AB4q+uE7xrMvynnX9LOkVPimc+X8HxHglw2uqGZdGPMKhz5yrQElYJ/n
+ IBFfjm5H4aH3Fx08XmDk4xjvVQdGcj6HZHyaVTTJOWvWGd8CiV1fYTnebRaoBw==
+X-Gm-Gg: AZFdTZc0V+wREGlbRIsKA7DbiO+jTFyTVaTQtPWHn03HlMnS9B9/RTkPUOngUA9gxZn
+ piXFcrL3ELFfP9t9G8Nx9z6n3y92sqAAbf1YZgNgJA8QgB49xK7WmfnBTq4FxYUkCVfkjvkGMv6
+ FdssudY2vt4JPBev+biQlfzOhSHPh/y06VvyjoucLKqzGtf3+1w/rtWJd/KKIvjlpXP7i5sI5XL
+ x+RUtJmBViMbPuu/MxsivELaocKkQrCaIJovws9oGDxJMt5yZdlfYqDK59Jr8Ea3LgMBgg+KLKM
+ b8XopGXNToEsIm7mAKxEfLAEqhgS6E0axArgSBL0yXEPQn3LGMc+WFpB+OWf18mjnhE8d6gLsk2
+ CZ6Kt41hBCVeZGJ/V3GjdKXMpyhftdGRSqoSL84cmZXBL3DGPgp05zI6j+UmnC3nnQWtA5BGuCz
+ H13nit601RCsRqOmBYce5MkeaLcHea8wFwc4AV1jWFpYhmTexLOE7yKgTBTTNtO3cO6fTyQ+1ub
+ iIyY141GgcAJp8qs2FSdeG9JS1f42u8aLgpu13kbyA3WcaTjQ6ZO8TzXsYQgsRDQ1TmNx48fGoZ
+ dvgMfJEARrhFV4FPzVK8bHdL8obS/G3m4EiOTyRqcCiKOO//mN1HEqNYjacnAhII5Dv4
+X-Received: by 2002:a17:90b:39af:b0:3bb:7669:2256 with SMTP id
+ 98e67ed59e1d1-3bbbb7dc1eemr370933a91.52.1797900989344; 
+ Mon, 21 Dec 2026 16:56:29 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.59
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:55:00 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:28 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+Cc: Portia Stephens <portias@oss.tenstorrent.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 29/91] target/riscv/kvm: aia mode is an uint32_t
-Date: Tue, 22 Dec 2026 10:50:20 +1000
-Message-ID: <20261222005122.284896-30-alistair.francis@wdc.com>
+Subject: [PULL 62/91] hw/riscv/atlantis: Create CPU cluster for Atlantis cpus
+Date: Tue, 22 Dec 2026 10:50:53 +1000
+Message-ID: <20261222005122.284896-63-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x436.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::529;
+ envelope-from=alistair23@gmail.com; helo=mail-pg1-x529.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -108,52 +108,92 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+From: Portia Stephens <portias@oss.tenstorrent.com>
 
-In Linux' struct kvm_aia the field mode is defined as u32.
-Calling kvm_device_access() only copies these 32bits to the first four
-bytes indicated by the address passed.
+In preparation for adding the RCPU, put the Ascalon harts in a
+CPUCluster. This will allow gdb to properly handle CPUs of different
+types.
 
-Trying to read the mode into uint64_t default_aia_mode will only initialize
-the leading four bytes and leave the rest of the variable as a random value
-from the stack.
-
-* Change the definition of aia_mode and default_aia_mode to match the
-  variable type in the kernel.
-* Adjust the signature of kvm_aia_mode_str().
-
-Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Message-ID: <20261116135102.32508-1-heinrich.schuchardt@canonical.com>
+Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261201015436.3443-5-portias@oss.tenstorrent.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/kvm/kvm-cpu.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/hw/riscv/tt_atlantis.h |  2 ++
+ hw/riscv/tt_atlantis.c         | 13 ++++++++++++-
+ hw/riscv/Kconfig               |  1 +
+ 3 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
-index 786a78012e60..697248141cf7 100644
---- a/target/riscv/kvm/kvm-cpu.c
-+++ b/target/riscv/kvm/kvm-cpu.c
-@@ -2080,9 +2080,9 @@ void kvm_riscv_set_irq(RISCVCPU *cpu, int irq, int level)
-     }
+diff --git a/include/hw/riscv/tt_atlantis.h b/include/hw/riscv/tt_atlantis.h
+index 52b44504aeb6..e5fce1f6755e 100644
+--- a/include/hw/riscv/tt_atlantis.h
++++ b/include/hw/riscv/tt_atlantis.h
+@@ -15,6 +15,7 @@
+ #include "hw/intc/riscv_imsic.h"
+ #include "hw/misc/tt_atlantis_prcm.h"
+ #include "hw/char/dw8250.h"
++#include "hw/cpu/cluster.h"
+ #include "hw/riscv/riscv_hart.h"
+ 
+ #define TYPE_TT_ATLANTIS_MACHINE MACHINE_TYPE_NAME("tt-atlantis")
+@@ -40,6 +41,7 @@ struct TTAscalonClusterState {
+     MemoryRegion memory;
+ 
+     RISCVHartArrayState cpus;
++    CPUClusterState cluster;
+     MemoryRegion bootrom;
+ 
+     uint32_t num_harts;
+diff --git a/hw/riscv/tt_atlantis.c b/hw/riscv/tt_atlantis.c
+index 867d084e26a2..d632125e58ff 100644
+--- a/hw/riscv/tt_atlantis.c
++++ b/hw/riscv/tt_atlantis.c
+@@ -51,6 +51,8 @@ QEMU_BUILD_BUG_ON(TT_IMSIC_STRIDE != (0x1000 << TT_IMSIC_GUEST_BITS));
+ #define TT_ACLINT_MTIMECMP      0x8000
+ #define TT_ACLINT_TIMEBASE_FREQ 1000000000
+ 
++#define ASCALON_CLUSTER_ID     0
++
+ static const MemMapEntry tt_atlantis_memmap[] = {
+     /* Keep sorted with :'<,'>!sort -g -k 4 */
+     [TT_ATL_DDR_LO] =           { 0x00000000,    0x80000000 },
+@@ -552,7 +554,10 @@ static void tt_ascalon_cluster_init(Object *obj)
+ {
+     TTAscalonClusterState *ac = TT_ASCALON_CLUSTER(obj);
+ 
+-    object_initialize_child(obj, "cpus", &ac->cpus, TYPE_RISCV_HART_ARRAY);
++    object_initialize_child(obj, "tt-ascalon.cluster", &ac->cluster,
++                            TYPE_CPU_CLUSTER);
++    object_initialize_child(OBJECT(&ac->cluster), "cpus", &ac->cpus,
++                            TYPE_RISCV_HART_ARRAY);
  }
  
--static int aia_mode;
-+static uint32_t aia_mode;
+ static void tt_ascalon_cluster_realize(DeviceState *dev, Error **errp)
+@@ -590,6 +595,12 @@ static void tt_ascalon_cluster_realize(DeviceState *dev, Error **errp)
+     if (!sysbus_realize(SYS_BUS_DEVICE(&ac->cpus), errp)) {
+         return;
+     }
++
++    qdev_prop_set_uint32(DEVICE(&ac->cluster), "cluster-id", ASCALON_CLUSTER_ID);
++    /* cluster must be realized after the hart array */
++    if (!qdev_realize(DEVICE(&ac->cluster), NULL, errp)) {
++        return;
++    }
+ }
  
--static const char *kvm_aia_mode_str(uint64_t mode)
-+static const char *kvm_aia_mode_str(uint32_t mode)
- {
-     switch (mode) {
-     case KVM_DEV_RISCV_AIA_MODE_EMUL:
-@@ -2138,7 +2138,7 @@ void kvm_riscv_aia_create(const RISCVAIASocket *sockets,
-                           uint64_t guest_num)
- {
-     int ret, i;
--    uint64_t default_aia_mode;
-+    uint32_t default_aia_mode;
-     uint64_t max_hart_per_socket = 0;
-     uint64_t socket, base_hart, hart_count, socket_imsic_base, imsic_addr;
-     uint64_t socket_bits, hart_bits, guest_bits;
+ static const Property tt_ascalon_cluster_props[] = {
+diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
+index 807fcaaf280e..2ae4eca66c7d 100644
+--- a/hw/riscv/Kconfig
++++ b/hw/riscv/Kconfig
+@@ -155,6 +155,7 @@ config TENSTORRENT
+     select DESIGNWARE_I2C
+     select DS1338
+     select TMP105
++    select CPU_CLUSTER
+ 
+ config XIANGSHAN_KUNMINGHU
+     bool
 -- 
 2.56.1
 
