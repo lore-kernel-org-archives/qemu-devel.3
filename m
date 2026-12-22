@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDBD606A6AF
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:01:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B3F606A683
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hagQPHwE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x2a81eAH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAx-0000JQ-8r; Mon, 21 Dec 2026 19:56:23 -0500
+	id 1xfoCH-0005fo-Ol; Mon, 21 Dec 2026 19:57:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAR-0005sQ-8s
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:51 -0500
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+ id 1xfoCE-0005O2-MB
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:42 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAP-0001nq-2y
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:50 -0500
-Received: by mail-pl1-x62a.google.com with SMTP id
- d9443c01a7336-2f717c96531so2167845ad.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:48 -0800 (PST)
+ id 1xfoCC-00080V-IZ
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:42 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8f22973cad1so151759b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900947; x=1798505747; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901059; x=1798505859; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=CIOdmyCuw7wCnb0vwrwNkFqVukmbDPOtn5agDfwdhrg=;
- b=hagQPHwE3UEaBBPYSy9Kw/QaRzeO8mMbUCfAt7UbV0NQjTpDA1SpqhgvInO4Kal6JF
- DeylJj8GwaCD3cJHditgy4CZEsf9F6Z35dsV6vrLlIQ7RdlPe6fdJGj/AKqzyO2t7ng1
- nZOWFznDUUww4P/1wVRr/DT2Sd2/ZWXcKW5X6aAO0Y+66rrGnZKeJo332Tj7aKxTYeFW
- q5K92kErCE/AdkbC7xQK2lA7MLDLh/KL1oB6kWqEPL6k7/qoeaBCVYwL4LoEFf7ukTIR
- 4weS7hF497U1om/AzGid2nXov7q4zQ8O+yXOLdeh3xIUpJs4tRl3Y7+tpoAIJNtkuDGH
- 7JBg==
+ bh=jLeCAZqFip6CgEQsGpdD5YyF8C9MG3IwriMNqGzosVg=;
+ b=x2a81eAH/s/wvhHo0z4LC+8ECFD9O38PyJUUFzTj4YC2Y7fbPluOmBDQ9djCmfNGbI
+ mx3QPl2/HzDtsdSs1xZIdLw2Yt3lQGUE82rNI5vhWIELp//rVb3+dL/QWUTDCBW+I4vl
+ 6pScERvNmVvklJZemtCafr0vJUUorxX0HTvv6X4tEKNsmfVVNgHWhJCtF2tZG6HW320z
+ s/q1ZzxrXJVk0wBnirt2D1csEsx9K9jhktY1WGWcwsS+Pk15KpncJ1zS04ZKvI4fh2Is
+ UiwM/i0KydX/ZtzWBMj4TUU4iNSJpRbqJl4UIiCHcZ/IXUT2CWyaM4LU0d9tH4Hmw4D0
+ yKoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900947; x=1798505747;
+ d=1e100.net; s=20260707; t=1797901059; x=1798505859;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=CIOdmyCuw7wCnb0vwrwNkFqVukmbDPOtn5agDfwdhrg=;
- b=HJoPytWjhOHZqovaZQJvGX8OHOw14jCfSpZdgHDOCrqbIVaWL6lYcmWfqFtlS65Gtn
- 2ex52QjCvpX3SOqvYo5TWCx7fap1swpj1nhkG3SvqgnkEUrvT3TpfCsgn+VhZksOykJ3
- YuNKwURm0oLi5vF4wCyJoH+dq4qDMxFq7jED29WWzcuzX3W4VQMpQivmVdOTiGwG/MxX
- Q8UegEDXo+GGSiTUKUqKRz0H3AZiuZEZ38P7PbPKd0MyL/5t9ofVH4sNqaV3NM//5QGe
- KVtH/0dwuLqY1D04EmoNHbU/ybwahrxp43Npor8c4NCZj+ifRvfQwoitU0aRxJLJsuLb
- H7UQ==
-X-Gm-Message-State: AB4q+uFmju8x/mL5CqVXXnhze61iU+5BmoK3uBmkvTZXgRXM61Rw4Qyz
- jibDvQs0lNbBcmAC7tYvfuj8INrFldRVqC3sAKMKj7x1xxo5m6qqsD07u7rVPi4i
-X-Gm-Gg: AZFdTZdzHrgXp/au+bt1UxiaQz+g6RKe865Z7WJQx3vocSz0xI1YDFDfmdCmKg7JlUX
- 0TJ8gQupS+Iyu205E51VNBTsR6xtbEqpHa2dCN3WuXwTjLyP9pYK2Nss95eXha55EwzKRrZFl/k
- 5IWDQclA2J7haL2kv+vI2OgKdar+N/DvgM0eqmfMEUf54GvGJzkXzoam3UIpk+aLXkrFGugxbBt
- /Wf8ayaKrC7/u4eARGqh4gX6jTYUvHupSoxti8etmsyRXykL8dREkTFtP4ycnHNGGdwa6S6qMvg
- 17sNrm+eKfLW8ZuqQCaya9DlyHxA4LC8ZR5fDoUMU3iU1s5FZlVzb7oYBG2Y6w+jsy2kEImCZhh
- 3CTL9e3xfCbJEmLaxHwF3a4r0tJZhHvx35SBJfLkbzLvqsh8SIyknKjpsq/6X+K3khoC5ub0nHD
- hI+75iFuC8m5bMSmZmuyQD2DtnX9ikpP83XbJoAsrp7P657dDeqh8s5yXJGBdeV5iQfxWm4CqBk
- P25IUH9ReFx3V6fhDHujbaU9/xhMYqKJaepUGU/aNEvk7wgV6ZdQkEnebOPU8j5PkPmCybqwWdu
- xDXlTDWvyii2JKO3SstxfcFPLefvUpU8yOArWM7PKX9rFA7QpetGFLx/I2hOQGZie+u5F62ygiJ
- taHmbkl5bDfaAZg==
-X-Received: by 2002:a17:902:d484:b0:2f5:63ca:fd98 with SMTP id
- d9443c01a7336-2f772266cd0mr2456795ad.65.1797900947421; 
- Mon, 21 Dec 2026 16:55:47 -0800 (PST)
+ bh=jLeCAZqFip6CgEQsGpdD5YyF8C9MG3IwriMNqGzosVg=;
+ b=r7w0XxWECz5picMAgjsmDiPl/daMuHZiqxaRfPC5BAB4Kwemj/cKLaFDGME5nFiziJ
+ GkvHsTT6JUhcHBXbVlSpkGteDRA9Eh7/yhIKg7ElnioZ6gCxZMaoBHMJMa+Xgopu822c
+ gR2v76dtqYEf5cimtF5LEksgnri+RopSKKHV0+aHt0Im+0cm+xZ0iR30EdyOOJjpLpuE
+ jWdQGV8VqS+B6qYlov7nXaaK8TXXDJnPxF+4QkV/vmEIR2WJJ/uq13LJltoXvzf1hZ3F
+ ys4ppxECu/jpc/UKR8lSgX4jp8hY78/ndvDuNF6gs7CNqkug0ca+eoQ40sr6QFZs+uN1
+ qr2w==
+X-Gm-Message-State: AB4q+uFv0O5jO2JWKTuLcxFYW7dI6OOANmJVPDWt2VaM8iisE/Usy7a0
+ /lr4/hGzJRXWwFEJOZnGlBv9bJs84TWGodQfIZC1bcSQdA+taVAqArfs8NZGr9DM
+X-Gm-Gg: AZFdTZcdcWBJTez6kfdLCLrqABO+UWmJcxnoLBmFNSLFKX+yhtnT4u+tegqtiUDN9YI
+ weJlZ3AlTTfJWfzOLzS3u55b7VH+ePgmKO3aYFMsSjyRYYV6djQ+jwgJDTySKyfoquqlzqfMpX0
+ pco4PyMgMRlE9WI+dEwKpzSmKNd+7BTThWkquH6KCyZOmIDyOFtHW5OoQLk6IviaNhocyJAFlKJ
+ 6Ia9+spZriORmqSn5oU6CS5o6N/hMeH0673CzXN7jCf5VQnrO4ax3arBN8pIrGRnXttmwnErbuD
+ ChBp8syAiwImssR3gh1rAOjdWNRzBp5iZGC45EB1K5Qk2Lnw1WfQZGGJNQQ8FXXe6heBYNXqC+L
+ w64u2+F1xeqYESWnLxgYYkZU9mpLc1Dz9oA2PQ2bMDmuhGUuD8e8FCOgeEfb680dFCDtFuvTwV8
+ eTVOiCXhxrjwFf+8CxR6MHVxfY7wsoGeU2+0ZVuAdGuEQltpiTb2xNuCRtolBMjT5HoZflj6zmB
+ R/Hmm7FlFg0QfcwpYpsmx3rlt1TubJWXYqErCrwLqLfDfgzDEjZDJqTcnwwmBsKzPmVUi1u0xGA
+ vOBbAxEu4At6+v+d0tTqpAkNJz/XpVro5xJ2cJTO6N/DtCqnbpfY/SjYdMaaUC4hb5fx9Yrz7nA
+ DBxlvskXw12ZEDQ==
+X-Received: by 2002:a05:6a00:238b:b0:8df:dd76:648 with SMTP id
+ d2e1a72fcca58-8f274dfc5c8mr315961b3a.52.1797901058912; 
+ Mon, 21 Dec 2026 16:57:38 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.45
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:55:46 -0800 (PST)
+ Mon, 21 Dec 2026 16:57:38 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
 Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 46/91] target/riscv/tcg/csr: filter bits when r/w HVIP(H)
-Date: Tue, 22 Dec 2026 10:50:37 +1000
-Message-ID: <20261222005122.284896-47-alistair.francis@wdc.com>
+Subject: [PULL 87/91] target/riscv: accept zfh and zvfh for fli.h
+Date: Tue, 22 Dec 2026 10:51:18 +1000
+Message-ID: <20261222005122.284896-88-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
- envelope-from=alistair23@gmail.com; helo=mail-pl1-x62a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42a.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -111,114 +111,153 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-rmw_hvip64() is not filtering out the bits from mip/sip, hosted in the
-'alias_mask' variable, when dealing with HVIP.  The bug is rather
-straightforward.  Given:
+The Unpriv Spec states, for fli.h:
 
-uint64_t alias_mask = (env->hideleg | ~env->hvien) | VS_MODE_INTERRUPTS;
+"If the Zfh or Zvfh extension is implemented, FLI.H performs the
+analogous operation (...)"
 
-when env->hvien is 0, alias_mask will be a full 1s mask.  This mask is
-then used to retrieve the mip bits (via rmw_mip64) and then later when
-filtering ret_mip.  The end result is that HVIP ends up providing read
-access to bits it can't write.  The spec says:
+So, in contrast with the rest of Zfa half precision instructions, fli.h
+can work with either zfh or zvfh.
 
-"Bits of hvip that are not writable are read-only zeros."
-
-So we're in a direct and trivial spec violation.
-
-Fixes: 40336d5b1d4c ("target/riscv: Add HS-mode virtual interrupt and IRQ filtering support.")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3133
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4684
+Fixes: a47842d16653 ("riscv: Add support for the Zfa extension")
 Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261125132015.229955-4-daniel.barboza@oss.qualcomm.com>
+Message-ID: <20261216003935.8783-12-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/csr.c               |  8 ++++++
- tests/tcg/riscv64/system/meson.build |  5 ++++
- tests/tcg/riscv64/test-hvip-read.S   | 41 ++++++++++++++++++++++++++++
- 3 files changed, 54 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-hvip-read.S
+ target/riscv/tcg/insn_trans/trans_rvzfa.c.inc |  6 +-
+ tests/tcg/riscv64/system/meson.build          |  5 ++
+ tests/tcg/riscv64/test-fli.S                  | 89 +++++++++++++++++++
+ 3 files changed, 99 insertions(+), 1 deletion(-)
+ create mode 100644 tests/tcg/riscv64/test-fli.S
 
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index 0e2ef8530b62..c94ce885945e 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -5139,6 +5139,14 @@ static RISCVException rmw_hvip64(CPURISCVState *env, int csrno,
-     uint64_t wr_mask_hvip;
-     uint64_t wr_mask_mip;
- 
-+    /*
-+     * alias_mask, aka the bits that comes from sip/mip, should be capped
-+     * to just VS_MODE_INTERRUPTS when reading/writing HVIP.
-+     */
-+    if (csrno == CSR_HVIP || csrno == CSR_HVIPH) {
-+        alias_mask = VS_MODE_INTERRUPTS;
-+    }
+diff --git a/target/riscv/tcg/insn_trans/trans_rvzfa.c.inc b/target/riscv/tcg/insn_trans/trans_rvzfa.c.inc
+index fd7e2daebf5c..dd66055ad416 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvzfa.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvzfa.c.inc
+@@ -131,7 +131,11 @@ static bool trans_fli_h(DisasContext *ctx, arg_fli_h *a)
+ {
+     REQUIRE_FPU;
+     REQUIRE_ZFA(ctx);
+-    REQUIRE_ZFH(ctx);
 +
-     /*
-      * Both alias and non-alias mask remain same for vsip except:
-      *  1- For VS* bits if they are zero in hideleg.
++    /* For fli.h we can make it do with either zfh or zvfh.  */
++    if (!ctx->cfg_ptr->ext_zfh && !ctx->cfg_ptr->ext_zvfh) {
++        return false;
++    }
+ 
+     /* Values below are NaN-boxed to avoid a gen_nanbox_h(). */
+     static const uint64_t fli_h_table[] = {
 diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index 6c3de329659f..9754c2a55ae9 100644
+index 4570708af4ed..00f7aa486ce5 100644
 --- a/tests/tcg/riscv64/system/meson.build
 +++ b/tests/tcg/riscv64/system/meson.build
-@@ -126,6 +126,11 @@ tests += {
-     'cflags': cflags + ['-march=rv64gc'],
+@@ -221,6 +221,11 @@ tests += {
+     'cflags': cflags + ['-march=rv64gcvh'],
      'qemu_args': ['-cpu', 'max', qemu_args],
    },
 +
-+  'test-hvip-read.S': {
-+    'cflags': cflags + ['-march=rv64gcv'],
-+    'qemu_args': ['-cpu', 'max,smpmpmt=false,pmu-mask=0xfffffff8,smdbltrp=true,ssdbltrp=true', qemu_args],
++  'test-fli.S': {
++    'cflags': cflags + ['-march=rv64gc_zicsr_zfhmin'],
++    'qemu_args': ['-cpu', 'rv64,v=true,zfa=true,zvfh=true,zfh=false', qemu_args],
 +  },
  }
  
  if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-hvip-read.S b/tests/tcg/riscv64/test-hvip-read.S
+diff --git a/tests/tcg/riscv64/test-fli.S b/tests/tcg/riscv64/test-fli.S
 new file mode 100644
-index 000000000000..20a149292410
+index 000000000000..b362c7da98a1
 --- /dev/null
-+++ b/tests/tcg/riscv64/test-hvip-read.S
-@@ -0,0 +1,41 @@
++++ b/tests/tcg/riscv64/test-fli.S
+@@ -0,0 +1,89 @@
 +/*
-+ * Test if a HVIP read is returning 0 for all bits it can't
-+ * write.  Based on Gitlab 3133 testcase.
++ * fli.h with Zfa and Zvfh but not Zfh. zfa.adoc: "If the Zfh or
++ * Zvfh extension is implemented, FLI.H performs the analogous
++ * operation" (fli.h is listed under Zfa for Zfh or Zvfh).
++ *
++ * Exit codes:
++ *  1 = fli.h raised illegal instruction
++ *  2 = fli.h wrote the wrong value
++ *  0 = success
++ *
++ * Adapted from the attached testcase in:
++ * https://gitlab.com/qemu-project/qemu/-/work_items/4684
 + *
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
-+	.option norvc
-+	.text
 +
++.option norvc
++	.text
 +	.global _start
 +
 +_start:
-+	li    t0, 2
-+	csrs  mip, t0
-+	csrr  t1, hvip
-+	bnez  t1, _fail
++	lla	t0, trap
++	csrw	mtvec, t0
 +
-+	li    a0, 0
-+	j     _exit
++	/* mstatus.FS = Initial */
++	li	t0, 0x2000
++	csrs	mstatus, t0
 +
-+_fail:
-+	li    a0, 1
++	li	a5, 0
 +
-+/* Exit through the semihosting SYS_EXIT_EXTENDED call with a0 as the code. */
++	/* fli.h fa0, 1.0 (rs1 = 16 selects 1.0) */
++	.insn r 0x53, 0, 0x7a, f10, x16, x1
++
++	/* Zfhmin */
++	fmv.x.h a0, fa0
++
++	/* binary16 1.0 */
++	li a1, 0x3c00
++	mv a2, a5
++
++	bnez a2, 1f
++
++	beq a0, a1, 1f
++
++	li a2, 2
++
++1:	slli a0, a2, 16
++	li t2, 0x5555
++	beqz a2, 2f
++	li t2, 0x3333
++
++2:	or a0, a0, t2
++	li t1, 0x100000
++	sw a0, 0(t1)
++
++	j	_exit
++
++trap:
++	/* Record the trap and skip the instruction.  */
++	li a5, 1
++	csrr t1, mepc
++	addi t1, t1, 4
++	csrw mepc, t1
++	mret
++
++/*
++ * Exit code must be in a0 but the original testcase wrote it in
++ * a2. Copy it beforehand.
++ */
 +_exit:
-+	la	a1, semiargs
-+	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
++	mv	a0, a2
++	lla	a1, semiargs
++	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
 +	sd	t0, 0(a1)
 +	sd	a0, 8(a1)
-+	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
-+	.balign	16
++	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
++
++	# Semihosting call sequence
++.balign	16
 +	slli	zero, zero, 0x1f
 +	ebreak
 +	srai	zero, zero, 0x7
 +	j	.
 +
 +	.data
-+	.balign	8
++	.balign	16
 +semiargs:
 +	.space	16
 -- 
