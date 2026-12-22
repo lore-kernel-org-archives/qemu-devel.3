@@ -1,86 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580CE606A685
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:00:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7E4606A69A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFXHgkvK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5MdULjw
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoCL-00063W-W1; Mon, 21 Dec 2026 19:57:50 -0500
+	id 1xfo9R-0004jb-5B; Mon, 21 Dec 2026 19:54:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoCK-0005uD-69
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:48 -0500
-Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
+ id 1xfo8t-0004f9-Oc
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:21 -0500
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoCI-0000GW-48
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:47 -0500
-Received: by mail-pl1-x630.google.com with SMTP id
- d9443c01a7336-2f71330bc20so3081565ad.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:45 -0800 (PST)
+ id 1xfo8s-0000rB-7f
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:15 -0500
+Received: by mail-pf1-x42b.google.com with SMTP id
+ d2e1a72fcca58-8c70c2ab5a2so131759b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797901064; x=1798505864; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900852; x=1798505652; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=HtTcNP1DZYPwdodwUoySCbGJFN8FMTP8yJL6mqNlWKM=;
- b=MFXHgkvKuew5s0j1kPLNS2aymnNMv+N4krpbB0rIZYxrflt08Mwy0Dk/tHxtDXj1Zu
- O1W/yb4+1h27+xd8Qrbtd9krchALmVx8Yx3y3VMZXfp3wMsre3FdMK248cNfhwz4dI1w
- m0Pqv0Z0ACkkCoBk03Bf8JY7WporL3HJ/tQjFYYQM1XwhduwCRB8XOs/nGE73fv0Oo4b
- uIXr0S+0d4iiKRsymZqrvWxJ1Qney2DwiBiuviro2fO/b7FBWZdSsc6kxvg1sQGjWfm9
- SEqXA8LmJ0Q50WCqA4DRxXFwwWACcTghL3li2iF9+2UXYDVX7r1F59KMk9sR9BgyYD0/
- M+4g==
+ bh=XT72m49b+LY9J9boJAdkmDRCpSDr47fFrJGPBrB7SnM=;
+ b=Y5MdULjwQXJ/JSaJZaazj21d5gYenr91lyUppALnc7TBA/oT3wDiiqNqy2VtOWSZ0Y
+ 533jpURI0WlTYDsBFawDhFzP7B0r6hEy2ZfhKpe9d6cyQiSBYvFbJbLPvyvXXAQwtHva
+ DpAJoCVYC9J7+4EJdRooy6yjjUwlqCaVSevGgYP+kDN4/Gz8X+36iyP2LIHKPXAW4xDr
+ 7a5XD0H7Plh6xylwjbWntBp4u8Z+cJk1mnf3/MjxxP/h5WEN650rTePFIqKmzxoTVLRU
+ En1OephM+eSoGdcN6U4SKvjOeM9BpcGCsasKorBwIzY43XABmKedEWLC7/jBzOt49TEt
+ 40ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797901064; x=1798505864;
+ d=1e100.net; s=20260707; t=1797900852; x=1798505652;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=HtTcNP1DZYPwdodwUoySCbGJFN8FMTP8yJL6mqNlWKM=;
- b=kBmrpHYfjkcI3BtEgGgEYkLOurOaV3ve9HG8PTbTsRO2sMtpM1SuTTLNsl+IGa+QHl
- 3kA2yi2vPfnRl3QHbpbE7hyASwJNrRTIOd5XsX8zH+oWLosTUXi8oBkVGTylC3puwbEx
- ks8yuUoHMr1Z5TX+t7dAnmDn1tS0K1UNcN6d2s54YumXSnGDoWQOFSDDXm2Oj/smaJAJ
- PWF310zhGgLvA9/+ndC7LVkNLEUhEYH7bw05fFCpqlTigbuvBaEfioym0pEOtThDffzC
- BrC9x52MYK+c8hSkq7DqMX8evFGCR6rfJOBnAlbFWss77T/3PI2MCHoUYMj8llXeCM2K
- fQFA==
-X-Gm-Message-State: AB4q+uEhjhSR8fwUNo0zF6rXEJV/mr6U3hUqGBpKlVO69/Ua8jj6MRbm
- ajtOTUY+1MePI5W8y+VRGDy4hh4B9ry1LCmNa8fhCYn4q+ftGUUoU6EXdUQDXV41
-X-Gm-Gg: AZFdTZcQ6Syd1zcT+T6uC+DVeoO2DNVkcMu1xo1uPADqiNd8rM9L4Md/zb+AgLkt6jo
- Qzj0SWT+GApeNgrOggu0T9EmwayA/t4J4bsi800eRrV7yiB2pNdeSll9aqh/N4WWOuXggO0UXWg
- X85jhfQ0T9NV4fK3wx8JpZplzQqQktCmqNNri0j0CXiW6Ks2ter0gFYmJKpJ8jFX+G6KvbTmt07
- 4384/sCh+7ZzLDk/aBzsZNqZZqQrSW46YhQ1AmsvxDE6Q0DH7mbzM1Au3krlIRj6XJqXAqB5PaI
- oFLl4YdifuvUhaDHVCbR/CpD76qnYE57/Utbo3Xyv8jzUGMDjCZKQFEYXGTkSv5zMB4FoYjPhkr
- On/qVxsIQg2lo65oJ5Ot3dEulrqLGfpaEaxEupXWqTh2br/T7mKC4cKjyRxeggbP0IR+iu5lGZP
- 4H58NSg69oWWZHcrPLPw0Mr4WqtVZPLVSatNLGIvCL1YS/5RfR/3CIEV8CLZQ3dKB7AbIV4HsGi
- akExUwkyxcv1M3K0oga+Q+nQfHiP/sIBOyw1j+TUEoFTNk0VbS2LfprSIvA7AMtF9OZ7NXqflmg
- YiaukENW2vmi0S5bnRX4tv9/M/610OQF5e9RGSjvLm509U7OyidNlfagcRu0G8uB6nCD
-X-Received: by 2002:a17:90b:5786:b0:3b3:ff66:4097 with SMTP id
- 98e67ed59e1d1-3bbbb5c12a5mr514367a91.26.1797901064297; 
- Mon, 21 Dec 2026 16:57:44 -0800 (PST)
+ bh=XT72m49b+LY9J9boJAdkmDRCpSDr47fFrJGPBrB7SnM=;
+ b=rabPTjWZfQXglLKIWOxx5rFlRNfrCpoSjH8TgkxOwGAId1R4n1J73zTUVU6t5ru4Ea
+ +rT7LC3W7RTpmohw8ZULxAB2dNDi0dKoqZUpYlSIBWD6w/cWdkisN7LK+wONJDQmcRGB
+ 0qQh42ouspExWfLrYLpZXwV/Vpox9uiJNGYaotd/RNHo6yRTLoECV6Zk9yhNWLahcWgq
+ mM7XVSn1iBgaBarw8J3grmf86JK9nyoHK8y4x0HgEf/g443j243Xl2HQD9hvK4S1xC8s
+ iVrFA71pgTBA69CLkcqvrTVTzxe33BF87NrdbBChVvExKw9E4o+h2oXw/iGZrK1jgFcd
+ DYFg==
+X-Gm-Message-State: AB4q+uGo5pXandtXn3nP7A8OGR4KyGJVnEATsvo83SgW/5RGKwt5FKiv
+ pwZyjIxGrAKKt5jFhj9KnB84i1q0GMx0BZ8Ka1PiYCokvMY10vE9ND2ZigIvxxpV
+X-Gm-Gg: AZFdTZcNOcJwIMbTpYezo6zfp+zpZW9dMsQ4trH68ub9hJA2kG7pSJwsxasBUUjhiWY
+ aqOlZppXqKsyWWsDOwMKB6ybF/+cIs/mHVV7PxfqoHnQxag0FHp3s5gpNLipgHJ97I34eruahzR
+ f59w8WdpkWi0xhXDAJDQUJtwHnftCaU6EHvECG6w39BOUogWOxlYTUXWS+hFp3ItG4a6St53j18
+ tzEXTIgFZRUrHBlVO9Ig/loANlgUPK0vuCNot+AFXR/QBJIggcIfYfNLA/nocVR5tPdo76w2mjE
+ VeLO38zqEHQfW6kiqT/DpI/dCy5jPrQlfUh9bNr+KT7prxAdJ8Iddm1pb+l7swodjcRpe4RPx1x
+ k5FW4nQGDilyWQjpqfiRQyF2Ci/xTc+NAhbmUO19s9PENGj8KICEm92HyD7kf10dINxtown6MDu
+ 3b8HlZXJwOcXYOA383zzfH43c1n2Yvn1KQqiTvaDl7pAI/04+eEy4R20EOiBBasue5NY7lqlPdE
+ xLmMT8h3s6Jwgc0dtws/QYDJG9LglvZdXYOKnVNs1y+fgiD3qSgXyvMVghV71npiKCaHYsu+C7h
+ 0LyCuO/fu8T3kCj1NvCTayM3RUy3xwNvJIl98UQ2IWequ5AbbvoroKfEG6xzyNG5FV9r
+X-Received: by 2002:a05:6a00:1797:b0:8e0:bb65:66fc with SMTP id
+ d2e1a72fcca58-8f274c071e8mr329480b3a.4.1797900851567; 
+ Mon, 21 Dec 2026 16:54:11 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.42
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:57:43 -0800 (PST)
+ Mon, 21 Dec 2026 16:54:11 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Subject: [PULL 89/91] tests/tcg/riscv64: Add a sc.w and lr.w test case
-Date: Tue, 22 Dec 2026 10:51:20 +1000
-Message-ID: <20261222005122.284896-90-alistair.francis@wdc.com>
+Cc: Wang Yechao <wang.yechao255@zte.com.cn>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Nutty Liu <nutty.liu@hotmail.com>
+Subject: [PULL 13/91] target/riscv: Fix incorrect MMU_USER_IDX value
+Date: Tue, 22 Dec 2026 10:50:04 +1000
+Message-ID: <20261222005122.284896-14-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::630;
- envelope-from=alistair23@gmail.com; helo=mail-pl1-x630.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42b.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -108,123 +109,36 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alistair Francis <alistair.francis@wdc.com>
+From: Wang Yechao <wang.yechao255@zte.com.cn>
 
-This adds a test case to ensure sc.w and lr.w generate the correct
-faults.
+MMU_USER_IDX is defined as 3, but the RISC-V user-mode MMU index
+is MMUIdx_U, which is 0. This macro is used by the generic
+cpu_mmu_index() for CONFIG_USER_ONLY builds and must match
+riscv_env_mmu_index(), so fix the value to 0.
 
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261216052759.902340-3-alistair.francis@wdc.com>
+Fixes: dc5bd18fa572 ("RISC-V CPU Core Definition")
+Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+Message-ID: <20261027023729.680646-1-wang.yechao255@zte.com.cn>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- tests/tcg/riscv64/system/meson.build |  5 ++
- tests/tcg/riscv64/test-sc-w-traps.S  | 80 ++++++++++++++++++++++++++++
- 2 files changed, 85 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-sc-w-traps.S
+ target/riscv/cpu.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index 00f7aa486ce5..f3e3a90e1fa1 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -226,6 +226,11 @@ tests += {
-     'cflags': cflags + ['-march=rv64gc_zicsr_zfhmin'],
-     'qemu_args': ['-cpu', 'rv64,v=true,zfa=true,zvfh=true,zfh=false', qemu_args],
-   },
-+
-+  'test-sc-w-traps.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max', qemu_args],
-+  },
- }
+diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+index 59de6129a812..10029d6e7092 100644
+--- a/target/riscv/cpu.h
++++ b/target/riscv/cpu.h
+@@ -183,7 +183,7 @@ extern RISCVCPUImpliedExtsRule *riscv_multi_ext_implied_rules[];
  
- if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-sc-w-traps.S b/tests/tcg/riscv64/test-sc-w-traps.S
-new file mode 100644
-index 000000000000..53816b83ce9b
---- /dev/null
-+++ b/tests/tcg/riscv64/test-sc-w-traps.S
-@@ -0,0 +1,80 @@
-+/*
-+ * Test that lr.w and sc.w correctly generate faults.
-+ * Derived from Gitlab 4100.
-+ *
-+ * Copyright (c) 2026 Western Digital
-+ * Author:  Alistair Francis <alistair.francis@wdc.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+.option norvc
-+	.text
-+	.global _start
-+
-+_start:
-+	lla	t0, trap_load_fault
-+	csrw	mtvec, t0
-+
-+	li	x8, 0x100
-+	li	x15, 0xADDEDCAB
-+	li	x14, 0xBAD
-+
-+	lr.w	x14, (x8)       # should raise load access fault
-+
-+_fail_load:
-+	li	a0, 1
-+	j	_exit
-+
-+	addi	x6, x0, -1107
-+
-+	lla	t0, trap_store_fault
-+	csrw	mtvec, t0
-+
-+	sc.w	x6, x15, (x8)   # should raise store/AMO access fault
-+
-+_fail_store:
-+	li	a0, 1
-+	j	_exit
-+
-+trap_load_fault:
-+	csrr	t0, mcause
-+	li	t1, 5		/* Load access fault. */
-+	bne	t0, t1, trap_fail
-+
-+	/* Skip next two instructions in _fail_load */
-+	csrr	t0, mepc
-+	addi	t0, t0, 12
-+	csrw	mepc, t0
-+	mret
-+
-+trap_store_fault:
-+	csrr	t0, mcause
-+	li	t1, 7		/* Store/AMO access fault. */
-+	bne	t0, t1, trap_fail
-+
-+	li	a0, 0
-+	j	_exit
-+
-+trap_fail:
-+	li	a0, 1
-+
-+# Exit code in a0
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
-+
-+	# Semihosting call sequence
-+.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+	.balign	16
-+semiargs:
-+	.space	16
+ #define RISCV_IMPLIED_EXTS_RULE_END -1
+ 
+-#define MMU_USER_IDX 3
++#define MMU_USER_IDX 0   /* MMUIdx_U */
+ 
+ #if !defined(CONFIG_USER_ONLY)
+ #include "tcg/pmp.h"
 -- 
 2.56.1
 
