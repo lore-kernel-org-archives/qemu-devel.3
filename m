@@ -1,79 +1,80 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5FF606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:05:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C104606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izGpJBl4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N5NfrtAX
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAX-00069G-CD; Mon, 21 Dec 2026 19:55:57 -0500
+	id 1xfoC7-0004le-S2; Mon, 21 Dec 2026 19:57:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9R-0004la-9w
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:49 -0500
+ id 1xfoC2-0004Ig-Qz
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:30 -0500
 Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9P-0001z6-Hu
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:49 -0500
+ id 1xfoC0-0006DN-93
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:30 -0500
 Received: by mail-pf1-x42f.google.com with SMTP id
- d2e1a72fcca58-8e9fb9ca464so119672b3a.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:47 -0800 (PST)
+ d2e1a72fcca58-8a4c72951b8so194684b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900886; x=1798505686; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901046; x=1798505846; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=E+0zbevW51vytN/u2w1jJEGDdVZXEJ+by6L0UMgHKPY=;
- b=izGpJBl4FsQ3oAP5PaVMHMa3O7FsGYo4hBdnSi007ouEVnuDyjXgMG6VyuerNJxOuK
- ou+BfaiIsa3qtk/aSnIlubGpW6eO0jUnydaluaztgsYSLrhi5UXEsp2ay2UaTOgXytzQ
- EToZ6jNlTQ8fEr7U9cUp6a8eJP/Jm9ODd0mvSkJR5AcMwoYKFSSTAqfD+Ezgj4a2L0nb
- jGKhvlHz0WyU3SH/v6+47+9/dUuZ/5FxhXHsZdi9PPaowxXiulygr5oTc0pGQ495HS46
- kpuAVwziEVzpIShAsLZ0436t/lbouBez6UmOiki3YgxobLksE9tRqkyIjDuZoQCZQ6lb
- 85Yg==
+ bh=IOU/BZkO668IIqHrTUlnJ+JPHM8X5lclw0WeS5SkAj8=;
+ b=N5NfrtAXssWbsbQkcLZANTV/0+XBGP4/guJMqZDHPgZfmhw6SPxyT+12dJkk1FxFQC
+ 89csypqztQfpGHINT+m5IEO4sLVDZzM25DAR0/I5w8/Yj3l0s0aWTP1r+H3KLDolnhfd
+ RdbYGvAoNFbTjrUWy4KNNhidRx3h0rg/bLdxBThCGZalUL28qEvh/m9BvypqL5BGwBb2
+ Epf9ee51Up1RAJWglR8CdjUZq1ayVWqbVwKA04vsfG68M/XGd46U3f+3WLT29v97rcsj
+ ruwDCNKN3zv7AkLoXWqiP2wWfzonitg7rewItMpqr8XTEnY3VYlgZfIrhWXfycRKWCoY
+ 5KyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900886; x=1798505686;
+ d=1e100.net; s=20260707; t=1797901046; x=1798505846;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=E+0zbevW51vytN/u2w1jJEGDdVZXEJ+by6L0UMgHKPY=;
- b=voUqCv4c9OtB8vkCfMQFQYNi0QLClJ7XxYKZHLjUyfaEV7Wwzm9xNPK6kDK6RLx3DT
- 5YyXuACHmTuGkIN9pENSsHXc+dbd/UfW7sJo2vfmkTUCK6SIQnsgROhybr2d15tudbXF
- s1jJRFidceBL8zuN3wzbURkg+dOgg7RipU4tXo486ruKYRZiYucrnjcWVFtQtQG5s0WQ
- z1kLAtxA319RXn4CRk8x0M8qT/tjv1f481c+3vFDbPRRLDPuZlyzgRal7xoc/q+YYpuF
- 9ypr+5uDm6ZtCLsLE6SKk/ky9l/r2m+nhPk+yA/PG0cDC8sZ0Cpn5lbpiRJSzqWJVpYF
- 8vpQ==
-X-Gm-Message-State: AB4q+uFohmG+tTglO66Hu1vBzduM2FeQ5v89O4+D2scekfX0DJATSKCR
- MQUx5EKhPQ9WoBIOpzxZy8enxEM9PS8BDDAwwN25wz85EkPkdiJNH/XJEw4cgCJH
-X-Gm-Gg: AZFdTZfrmt71K3t0MFGwarxTx8Y4/MyhCzkAavzOWuyhaIwpd0oja1o12wJsaiGV/xd
- 6LLp9eih3peMZmJqZ4QNqdtpnl8xRn6CII4wwdjUTAgzg19xYQ6z3QuO4QnB2A1Ufo8MPPRSG5N
- 59VLOCq9r0Xu8gJsjtkIL8bzWfaImcV+4ZGDn5taCeiwP3hK7Up4f5QJJRspA2Q2bQQkxappdHT
- 6teXxV4zSFwPH9rY8E8cRsnRncOzIf32Y3MCZ9eBB/DL27XGu+2jVkPf8ve77awA/oAWA1iDgJh
- 9g+7u03cAiEX6/P84gjU9aAOhNYtuGQ39ddfIKWWmeYMB4XjUDFwrmeon9eID+60skD9tguhY3B
- KlhqRNKgt2tJmA0mULZrXkS2fE2N4ID3EWIdQWsZMEyUd1u3lFo1OY3U96CVyJP2Op2mWXqMqyz
- CPxu8FFbR40YxOZBuxnQPPzvABREVwthaw8d+S9KPfluzaGxiz+XCdurnSVd6vaiEPae7Sec3hv
- bwaQe7UmnAaQIHETGLgM5j18M+2suVRNiBuTORYZmbhzageiaLEJmL8dzxqaT6nf9FttkFcfyP4
- VlNIz4hC89akNkndeqvTqavCsWkuF/LpAQTOmzixhxuNjSQw4v+Iv4HBTjsbsV/DBLmh
-X-Received: by 2002:a05:6a00:1703:b0:8a0:2580:c43f with SMTP id
- d2e1a72fcca58-8f274d806f8mr363380b3a.20.1797900886237; 
- Mon, 21 Dec 2026 16:54:46 -0800 (PST)
+ bh=IOU/BZkO668IIqHrTUlnJ+JPHM8X5lclw0WeS5SkAj8=;
+ b=ENu34WoVlhM5+6HH1rKX1+f/pnctWfPhQLCIPItTpcq24anc9EtaaoRsogwV+HUBGe
+ Smtsdcj36TqKuCm6C57U0PSg3Wkbcj361Y+rUg5/C9y+Sy7TRxahYULesgSCVSVJhn4Q
+ mAQSQPANUeZkMMz9UwyofLdZuiaX8vwID4vqnMgcCcKZ6Sh8b98iy4EztDFq4KOjkUnY
+ BDMrYBM5Esm5fpluNN+W3AjGU2VXjcSI5wallCaskh1Fa5vG/SUiTVdspLU6gslrahGy
+ FjKrP/PCWylOef8oBOjUYcj4MFQGxK/dB6pMOMKRg8vv6KxIfk5pi20mUhMpsaELEx9x
+ xc1w==
+X-Gm-Message-State: AB4q+uHu/NzVWf5IpHlIMECetSSBvBCA9WSO6Tnp6eWxHjTvoaXRUaxl
+ 0H+LfuuueCj3JdDEKLgQn6LtsKYnjOdSnfGCDTPIYyNS0XxzI6E4KnQRVD/mF11K
+X-Gm-Gg: AZFdTZf2UVh2HhLUHxXzdAKnJAtxf98B1vKWljDRFnNKWnzlXwAP5tQay51fHa+55lT
+ c0w9hdFsBiSoSKHE7Tmqcxg2QK+inpiPSShMiLRjGhQqFe+Kfe49DLNaRaFYPE+fE0sSdC9uW0H
+ UbeWhafyXn8F3unTOISr+r66RenHzQN2Y8l0Mp3SvmzbtvtOlm0CNUTGs1HTPD2mQNa76k7c+yy
+ 8Q3jqljIh1Ugx2dAxlSyHIAUFqenx53M228Fk55eU4mOs671Egtd7BNNRpZmp7qsZdxHJwslYsU
+ SSZFrEH9NqyMpcqefA8ryyZtOdzopNriGaIkJgSa5i0AFZ2/ft+Q29XFisnaGEahEXuDz6vnt3t
+ I7M7PQbLynGVSNzE5mclJ7RrPQ2L7+yosfXb/SaYA7b9ZaHtMGom+M1fqPbBJxOWYRQMMGxOHib
+ HtOzOZWQcL5oSvGCAMY2LiMhfnvgn4lwLX1a1us8160Uk6JCCkNK5coes0lw35JySrqjnQSx0Nz
+ AB9PkPSDjLAQ9XsS+18kLd/BBbPIdBQyhKEaibuAVMhq6thcpD619fYNfJnT+5F4qL5jVVdEYi4
+ i6J2ZiEhEO6W2GGuHVMub3Yhyhy/jALw3Y/GACvbU29fKml7SEGj4Fg1vPxcUNJXla2l
+X-Received: by 2002:a05:6a00:3d44:b0:8e0:cbfa:350d with SMTP id
+ d2e1a72fcca58-8f274d78ccdmr327192b3a.26.1797901046045; 
+ Mon, 21 Dec 2026 16:57:26 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.43
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:54:45 -0800 (PST)
+ Mon, 21 Dec 2026 16:57:25 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Tan Chi <tanchi25@mails.ucas.ac.cn>, Nutty Liu <nutty.liu@hotmail.com>,
+Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 24/91] target/riscv/kvm: Translate MSI addresses through the
- IOMMU
-Date: Tue, 22 Dec 2026 10:50:15 +1000
-Message-ID: <20261222005122.284896-25-alistair.francis@wdc.com>
+Subject: [PULL 82/91] target/riscv: check excp_cause before using
+ env->guest_phys_fault_addr
+Date: Tue, 22 Dec 2026 10:51:13 +1000
+Message-ID: <20261222005122.284896-83-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
@@ -101,129 +102,279 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tan Chi <tanchi25@mails.ucas.ac.cn>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-KVM irqfd bypasses the PCI device's IOMMU AddressSpace, so MSI
-addresses requiring translation may fail to reach the guest IMSIC.
+Gitlab 4955 [1] reports that htval/mtinval2 is being wrongly set in two
+cases:
 
-Translate MSI addresses through the device's IOMMU AddressSpace when
-setting up KVM routes. Only direct mappings to an IMSIC MemoryRegion
-are installed in KVM routes.
+1 - access fault raised during a G-stage page table read that hits a
+physical address with no memory;
 
-Other IOMMU MSI remapping forms are not converted to KVM routes and
-continue to use the existing userspace MSI delivery path.
+2 - after setting htval/mtval2, traps that doesn't go in the tlb_fill
+path ends up retaining the old htval/mtinval2. E.g. an 'ebreak'.
 
-Select PCI for RISCV64 KVM builds, as QEMU currently enables the
-RISC-V KVM target only for riscv64-softmmu builds and the MSI route
-fixup requires PCI support. Also trace translation failures to help
-diagnose route setup failures.
+To fix (1) we could tinker with get_physical_address() and
+riscv_cpu_tlb_fill(), i.e. the two places where we're setting
+guest_phys_fault_addr, and try to not set the value when we're not sure
+we're going to use it.  This isn't trivial because at that point we
+don't know the exact fault we're going to throw. (2) can be fixed by
+going after the ebreak path and clearing guest_phys_fault_addr.
 
-Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261028140122.1560-1-tanchi25@mails.ucas.ac.cn>
+We're going for a more easier and robust solution: set htval/mtinval2
+only for eligible exceptions: (INST/LOAD/STORE_AMO)_GUEST_FAULTs.  For
+all other exceptions htval/mtinval2 are cleared, regardless of the
+current value we're storing in env->guest_phys_fault_addr.
+
+This fixes (1) because we're not setting htval for non-eligible faults
+and, as a bonus, we don't have to worry about address translation
+setting guest_addr when it shouldn't.  It also fixes (2) because paths
+that aren't clearing env->guest_phys_fault_addr never triggers a guest
+fault that sets htval.
+
+[1] https://gitlab.com/qemu-project/qemu/-/work_items/4955
+
+AI-used-for: tests
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
+Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261216003935.8783-7-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/kvm/kvm-cpu.c | 54 ++++++++++++++++++++++++++++++++++++++
- target/riscv/Kconfig       |  2 ++
- target/riscv/trace-events  |  4 +++
- 3 files changed, 60 insertions(+)
+ target/riscv/tcg/cpu_helper.c                 |  24 ++-
+ tests/tcg/riscv64/system/meson.build          |   5 +
+ .../riscv64/test-htval-zero-access-fault.S    | 143 ++++++++++++++++++
+ 3 files changed, 169 insertions(+), 3 deletions(-)
+ create mode 100644 tests/tcg/riscv64/test-htval-zero-access-fault.S
 
-diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
-index 5de996e7b152..786a78012e60 100644
---- a/target/riscv/kvm/kvm-cpu.c
-+++ b/target/riscv/kvm/kvm-cpu.c
-@@ -1654,6 +1654,60 @@ int kvm_arch_release_virq_post(int virq)
- int kvm_arch_fixup_msi_route(struct kvm_irq_routing_entry *route,
-                              uint64_t address, uint32_t data, PCIDevice *dev)
- {
-+    AddressSpace *as;
-+    hwaddr xlat, translated;
-+    MemoryRegionSection section;
-+    MemoryRegion *mr;
-+    Object *owner;
-+
-+    if (!dev) {
-+        return 0;
-+    }
-+
-+    as = pci_device_iommu_address_space(dev);
-+    if (as == &address_space_memory) {
-+        return 0;
-+    }
-+
-+    RCU_READ_LOCK_GUARD();
-+
-+    mr = address_space_translate(as, address, &xlat, NULL, true,
-+                                 MEMTXATTRS_UNSPECIFIED);
-+
-+    if (!mr) {
-+        trace_kvm_riscv_fixup_msi_route_failed(address,
-+                                               "address translation failed",
-+                                               "none");
-+        return 1;
-+    }
-+
-+    /*
-+     * Only direct IMSIC writes can be represented by a KVM MSI route.
-+     * MSI page-table translations instead target the RISC-V IOMMU trap
-+     * region, which requires further BASIC/MRIF processing.
-+     */
-+    owner = memory_region_owner(mr);
-+    if (!owner || !object_dynamic_cast(owner, TYPE_RISCV_IMSIC)) {
-+        trace_kvm_riscv_fixup_msi_route_failed(address,
-+                                               "non-IMSIC target",
-+                                               memory_region_name(mr));
-+        return 1;
-+    }
-+
-+    section = memory_region_find(mr, xlat, 1);
-+    if (!section.mr) {
-+        trace_kvm_riscv_fixup_msi_route_failed(address,
-+                                               "memory region lookup failed",
-+                                               memory_region_name(mr));
-+        return 1;
-+    }
-+
-+    translated = section.offset_within_address_space;
-+    memory_region_unref(section.mr);
-+
-+    route->u.msi.address_lo = translated;
-+    route->u.msi.address_hi = translated >> 32;
-+    trace_kvm_riscv_fixup_msi_route_translated(address, translated);
-     return 0;
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 9382619370ce..79661824b226 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -2152,6 +2152,24 @@ static void riscv_do_nmi(CPURISCVState *env, target_ulong cause, bool virt)
+     riscv_cpu_set_mode(env, PRV_M, false);
  }
  
-diff --git a/target/riscv/Kconfig b/target/riscv/Kconfig
-index 11bc09b4146b..0cf2c8e1c41c 100644
---- a/target/riscv/Kconfig
-+++ b/target/riscv/Kconfig
-@@ -7,3 +7,5 @@ config RISCV64
-     bool
-     select ARM_COMPATIBLE_SEMIHOSTING if TCG
-     select DEVICE_TREE # needed by boot.c
-+    # kvm_arch_fixup_msi_route() needs to access PCIDevice
-+    select PCI if KVM
-diff --git a/target/riscv/trace-events b/target/riscv/trace-events
-index 93837f82a191..50980c031d13 100644
---- a/target/riscv/trace-events
-+++ b/target/riscv/trace-events
-@@ -12,3 +12,7 @@ mseccfg_csr_write(uint64_t mhartid, uint64_t val) "hart %" PRIu64 ": write msecc
- 
- # op_helper.c
- riscv_exception(uint32_t exception, const char *desc, uint64_t epc) "%u (%s) on epc 0x%"PRIx64""
++static uint64_t get_guest_phys_fault_addr(CPURISCVState *env,
++                                          bool async,
++                                          uint32_t excp_cause)
++{
++    if (async) {
++        return 0;
++    }
 +
-+# kvm-cpu.c
-+kvm_riscv_fixup_msi_route_translated(uint64_t iova, uint64_t gpa) "MSI iova = 0x%"PRIx64" is translated into 0x%"PRIx64
-+kvm_riscv_fixup_msi_route_failed(uint64_t iova, const char *reason, const char *region) "MSI iova = 0x%"PRIx64" failed: %s (region=%s)"
++    switch (excp_cause) {
++    case RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT:
++    case RISCV_EXCP_STORE_GUEST_AMO_ACCESS_FAULT:
++    case RISCV_EXCP_INST_GUEST_PAGE_FAULT:
++        return env->guest_phys_fault_addr;
++    default:
++        return 0;
++    }
++}
++
+ /*
+  * Handle Traps
+  *
+@@ -2353,13 +2371,13 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+                                          env->priv);
+                 env->hstatus = set_field(env->hstatus, HSTATUS_SPV, true);
+ 
+-                htval = env->guest_phys_fault_addr;
++                htval = get_guest_phys_fault_addr(env, async, cause);
+ 
+                 virt = false;
+             } else {
+                 /* Trap into HS mode */
+                 env->hstatus = set_field(env->hstatus, HSTATUS_SPV, false);
+-                htval = env->guest_phys_fault_addr;
++                htval = get_guest_phys_fault_addr(env, async, cause);
+             }
+             env->hstatus = set_field(env->hstatus, HSTATUS_GVA, write_gva);
+         }
+@@ -2399,7 +2417,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+                 env->mstatus = set_field(env->mstatus, MSTATUS_GVA, 1);
+             }
+ 
+-            mtval2 = env->guest_phys_fault_addr;
++            mtval2 = get_guest_phys_fault_addr(env, async, cause);
+ 
+             /* Trapping to M mode, virt is disabled */
+             virt = false;
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index 3eec2cc6d0d9..ecf518d27973 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -191,6 +191,11 @@ tests += {
+     'cflags': cflags,
+     'qemu_args': ['-cpu', 'max', qemu_args],
+   },
++
++  'test-htval-zero-access-fault.S': {
++    'cflags': cflags + ['-march=rv64gcvh'],
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
+ }
+ 
+ if 'qemu-system-riscv64' in emulators
+diff --git a/tests/tcg/riscv64/test-htval-zero-access-fault.S b/tests/tcg/riscv64/test-htval-zero-access-fault.S
+new file mode 100644
+index 000000000000..516eab2f3de5
+--- /dev/null
++++ b/tests/tcg/riscv64/test-htval-zero-access-fault.S
+@@ -0,0 +1,143 @@
++/*
++ * Test that htval/mtval2 are zero when a load access fault is raised
++ * because a G-stage page table read hits a physical address with no
++ * memory.  This is not a guest-page fault, so the CSRs must not
++ * carry a guest physical address.
++ *
++ * Reduced from the reproducer attached to
++ * https://gitlab.com/qemu-project/qemu/-/work_items/4955.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#define LOAD_ACCESS_FAULT	5
++
++#define mstatus_MPP_S		(1 << 11)
++#define hstatus_SPV		(1 << 7)
++#define hstatus_SPP		(1 << 8)
++
++#define CSR_MTVAL2		0x34b
++
++/* No memory is mapped here in the virt machine. */
++#define NOMEM			0x2000000000
++
++/* Start of RAM in the virt machine, see semihost.ld. */
++#define RAM_BASE		0x80000000
++
++.option norvc
++	.text
++	.global _start
++
++_start:
++	lla	t0, m_trap
++	csrw	mtvec, t0
++	lla	t0, hs_trap
++	csrw	stvec, t0
++
++	/* Allow S-mode access through PMP (NAPOT, RWX).  */
++	li	t0, -1
++	csrw	pmpaddr0, t0
++	li	t0, 0x1f
++	csrw	pmpcfg0, t0
++
++	/*
++	 * G-stage root table (Sv39x4):
++	 * - entry 0 is a non-leaf PTE (V=1, R=W=X=0) pointing to a page
++	 *   with no memory.
++	 * - entry 2 identity maps the 1 GiB at RAM_BASE (our code) as a
++	 *   leaf with V, R, W, X, U, A, D set.
++	 */
++	lla	t0, gstage_root_pt
++	li	t1, ((NOMEM >> 12) << 10) | 1
++	sd	t1, 0(t0)
++	li	t1, ((RAM_BASE >> 12) << 10) | 0xdf
++	sd	t1, 16(t0)
++
++	srli	t0, t0, 12
++	li	t1, (8 << 60)
++	or	t0, t0, t1
++	csrw	hgatp, t0
++	hfence.gvma
++
++	/* GVA == GPA. */
++	csrw	vsatp, zero
++
++	/* Phase 0: the access fault is taken into M-mode. */
++	li	s0, 0
++	csrw	medeleg, zero
++
++enter_vs:
++	/* sret into VS-mode (SPV=1, SPP=1) */
++	li	t0, hstatus_SPV | hstatus_SPP
++	csrs	hstatus, t0
++	lla	t0, vs_payload
++	csrw	sepc, t0
++	sret
++
++vs_payload:
++	/*
++	 * The VS-stage is Bare, so the G-stage walk starts right away
++	 * and reads the PTE from NOMEM: load access fault.  Use a
++	 * non-zero GPA, otherwise a stale htval could not be told apart
++	 * from zero.
++	 */
++	li	t0, 0x1000
++	ld	t1, 0(t0)
++	j	_fail
++
++m_trap:
++	csrr	t0, mcause
++	li	t1, LOAD_ACCESS_FAULT
++	bne	t0, t1, _fail
++	csrr	t0, CSR_MTVAL2
++	bnez	t0, _fail
++	bnez	s0, _fail
++
++	/* Phase 1: delegate the access fault to HS-mode and try again. */
++	li	s0, 1
++	li	t0, (1 << LOAD_ACCESS_FAULT)
++	csrw	medeleg, t0
++	j	enter_vs
++
++hs_trap:
++	csrr	t0, scause
++	li	t1, LOAD_ACCESS_FAULT
++	bne	t0, t1, _fail
++	csrr	t0, htval
++	bnez	t0, _fail
++	/* We must have gone through the M-mode phase first. */
++	beqz	s0, _fail
++
++	li	a0, 0
++	j	_exit
++
++_fail:
++	li	a0, 1
++
++# Exit code in a0
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
++
++	# Semihosting call sequence
++	.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++
++	.balign	16
++semiargs:
++	.space	16
++
++# Root G-stage page table (16 KiB aligned for Sv39x4)
++.section .bss
++	.align 14
++gstage_root_pt:
++	.space 16384
 -- 
 2.56.1
 
