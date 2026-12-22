@@ -1,82 +1,79 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E2D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B976B606A333
 	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBdb/KPt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ark9vUiB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoA2-0005NQ-1s; Mon, 21 Dec 2026 19:55:30 -0500
+	id 1xfo8z-0004eJ-OD; Mon, 21 Dec 2026 19:54:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9C-0004i8-Rk
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:36 -0500
+ id 1xfo8J-0004cU-V2
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:41 -0500
 Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9A-0000wS-Ik
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:34 -0500
+ id 1xfo8F-000641-Q8
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:39 -0500
 Received: by mail-pf1-x435.google.com with SMTP id
- d2e1a72fcca58-8c4cc85a315so188173b3a.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:32 -0800 (PST)
+ d2e1a72fcca58-8f2468a852dso131722b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:53:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900871; x=1798505671; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900814; x=1798505614; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Dyq6qFFdCWQk7oerWI6Qw5PusaYwUFRxQUy3cBEdyiw=;
- b=lBdb/KPthhUC04uNLp/8mQrxqonNCwYFcsAYcn2tnUUGf6tGGyDR842sO9fxXHU4B8
- rInAhahfvDdxfAQK7HQdILA7fAviJXQ09MbqRPbuMloulqZSJcmPJ5G18prRKSo9qBil
- RMy92PPwcEjkrmwn4aX3sZ5V2yshMHy2TO3G28l90enkX2epN52usGMPvEsPEIQ0i0ov
- mcHp2mLpaxnghIeDr4WGBNoQ7g4vmB8/3uxzptpkDJ9uXlT+XFwTs80nrUuIKFKdnzMM
- O4knFE7x9t1PRdjqK4sHt5xogQpYio3Sg2FPYWm7Rt/pKBhcgAPwNZeC0KEa5bAblDfc
- nmsQ==
+ bh=Nl0XI5a/u7v/Wr396H6iEQRQIARgDhbZGrKJ8noQMTY=;
+ b=ark9vUiBQdJ8B+vx8Q/YLFnzfkY6M+LUY9GpCYPuhkFhXG0YckDBHTn8aWG3LifnOi
+ QWqihxISDLp+tij5D0jh8d8OqzaCcZBMpqZKvNaIRBZPIckXpPsKh0YHdn1iAyq2MJWa
+ k5l6NNOv1jVdd1vOpti8EA6FQt53afFqbC43oPGCRufi7Zrv72MiVWseveE8qe2cCT4V
+ VRVhFUB97XLmXpn0/3H7tKJDfsntlfFJiMLSggMN59lys1l1jQEiUa92Jvfam2y/Nm7G
+ PQjkR08BXuZfmw0FdpPfLZFiI6G9WmdRHeTK+qzwKc3Szp3pce3m/YnftYpeh53MEMKE
+ BnYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900871; x=1798505671;
+ d=1e100.net; s=20260707; t=1797900814; x=1798505614;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Dyq6qFFdCWQk7oerWI6Qw5PusaYwUFRxQUy3cBEdyiw=;
- b=c1rUK+nAFtZKudej4sEH4pq6+41eEa8BVsGU+VkreQTDYXAXy0RKwUNG3DBnA5IAG8
- xmc5V3Dxlori2H7NxX9lWDOCh3xAHrOXSn0w7+WQpbbViX98yG7WADg3P4Go8h+IR8YX
- 5EznArxP13KTwMf9xq+46SHNKcTYeEu6ehSpE5p3mYUw3PLJH7CMdHkIolenDuzvU22g
- +6WFkDBv+auOId3mHZ9HLNN9sYeAcwdaeiyybDyfe+EoOSokkvpbNnq4WDiZQMlif1lc
- B7WYWGvujI99dWGkkkMlvezG+bQPHBAYCXHQ6k+q9Y2JVuTfBtKS68Ue8I1xCFXL4fa7
- Tpgw==
-X-Gm-Message-State: AB4q+uFZ9p8fu011Cpn3iuLoIyAWWhtpdBkAkoXZa0oV3jLe+TWsOR5+
- Y57Z53Jg7dwG9La0OpMs0baAIhVXsvdZdfe2iB3lW1GNCP/8aoW0FEN/rxDwpoHV
-X-Gm-Gg: AZFdTZd8fxp294SFwuzbIWcHzXyzpHHJ/Du2gzVXitjwgvOKJ4mI/vkTR2IVDoQyHym
- //FOJnP5MvFDqGahqDvwJpMmMYfdaO+XAMaEhTmtNyvQ1lDiNPJar+A1WdXkW335Q3L4qK++3dl
- 94KQgNKw8cHKURxlGj3guIEKlgmBBr/wDehEL6iitrv05aab/Fu4Hmc7GIxb8lhtikedeOn6ODz
- S7gEabaK2HoPAYUKL9Z38lCifXtp5n38Ea0AyMy1++j/nYNH5CpYrvJ4OlB/MbdbS76g4UEaBG7
- ouJFQNr2bPcL0wcxRYZPW5MYiWYRwoSakRNohrvMBNqxYL4zw/QLweN8Zwlh6WUC794RHEyupYq
- Ya0xikfgsDoasgiij0LtL28ByLBQFNoETF2sGF4AFM9W4UYHQQ23SRLITqn6H/IOM6WBM62MS2E
- j4yQk6kbwvgmxynfzWivfAKTg1rIsTCYw3YV4xOWeGSE9+k7Dq2lFJyi8VHHUU2fRfNKiVFr1aU
- l5xGxFEHDqWFSYAtX0fHxNIOq3+pP7LYJbpZ86BNGPcOwRnL1p26Aj04a8TTfxJy4iVWJ17K0Gp
- UkvqeUB2fbniN9Qbjavgoa0Jjmsv7EGkOc1KvOB4bSB14ZCUmdScgsoct6ptIFc1To7x
-X-Received: by 2002:a05:6a00:800b:b0:89e:9084:b02c with SMTP id
- d2e1a72fcca58-8f274e38ea8mr285095b3a.48.1797900871050; 
- Mon, 21 Dec 2026 16:54:31 -0800 (PST)
+ bh=Nl0XI5a/u7v/Wr396H6iEQRQIARgDhbZGrKJ8noQMTY=;
+ b=A39p8FhTB0o2fvEZB9H6lkmA5FLJGUkgH/bvSrwieLjtc1oiW3IOQLwShb4o5mu61M
+ rPugdprix59Z7d8N2eLcwJrFkb3XRwOYRkFIiFaYHfK3cIKuy4MRQUpjZRSZg6SZMmz4
+ MAhODYzig/T7p4zt6rFsmhwAbqwfettLHroSoMkuZZHqZJi42VxHozF2C/h6lxDsa7dC
+ GKzO/XbowEFzgOlN9DzKQNiBgKGqSkLIFQRxXU6Q4ykwQsnzF1DOkyBuyCDrH7ec5ZbQ
+ LCvL/MB7+pmENZrmFJakfrjxABgcZv04XBRYuQS1X70AVOZIVEPCPUtnouVRBFSGMrGP
+ ypSQ==
+X-Gm-Message-State: AB4q+uEsUSrDAJybf5OBh2h506JkO8rnupGEJuQgX0ejHZERNd34A2qK
+ vuhhnnVxVNlT7/8OEnjuL25v+oG1ZKDa4jxN/Qd9sFEiXPAHNYKinsCTSWQj57EC
+X-Gm-Gg: AZFdTZd1lOzs+6LREm2FEuQ7KI4jYRheiIFI4NXDmVQxgmIUs85GTrT313PAoscKxDB
+ 4gpYECmrdpZkOIMcEWKZsUZ2DMmTVP3P3C70vvuUSXEQtmkN5XwBW5g5QzzGRW2uiQ6qDVqvz6Z
+ 87o3B8sQCr3T4wywckBLaegWZmm6y3O5wEHFImWmfizE6W9wWGdc0I4HC5lmBi3PrB23FcUwm7k
+ ym022lDu9fOZjJeKQ6Du85cd+OITjixhtCUzrvU/HyMzPDGVh3NXyLRKbnY2W8S2ovzKh780tvC
+ GSnCLEiL9/ho4oWLyHjcFNqGiQvKpHPOlJjhAyar7L5V/NXlkHsrScLtLUBpeU/SAqdM9d6IprV
+ GwpGQ2nZNOYfi2GGwpKKgN3MwIUrCS7TkFQCidgl2CoWYbTtQ4Vxm0sHLnHLk9p6eodvybGOX0m
+ wDGrhAFZ7QyV5y65MEzKwwcUq8ceYZccPRlZM3dGY/j7baPc6Y+cKMpcrPoIOoFTDwYN3UMqwMj
+ P4Sx/MBhZwJ33OqY6PHvBMllWujiRB7LtNLWHXXpVPYnNUYnJ/PyVM3Q2z3CB69g4k7Cfmc4Be+
+ 4C3c81GY3OVUEsdsgRDRJf6q3eP2IDdrdVjEBe/gnZ926WP5gSdIW54/0NWoZYodRBDA
+X-Received: by 2002:a05:6a00:98f:b0:8ef:f4b:c49b with SMTP id
+ d2e1a72fcca58-8f274e27fa0mr294972b3a.45.1797900813896; 
+ Mon, 21 Dec 2026 16:53:33 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.27
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.53.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:54:30 -0800 (PST)
+ Mon, 21 Dec 2026 16:53:33 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Xuemei Liu <liu.xuemei1@zte.com.cn>,
- Wang Yechao <wang.yechao255@zte.com.cn>,
+Cc: Zephyr Li <fritchleybohrer@gmail.com>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Nutty Liu <nutty.liu@hotmail.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 19/91] hw/intc/riscv_aplic: Add in-kernel aplic save and
- restore function
-Date: Tue, 22 Dec 2026 10:50:10 +1000
-Message-ID: <20261222005122.284896-20-alistair.francis@wdc.com>
+Subject: [PULL 01/91] hw/riscv/iommu-sys: honor MSI vector masks
+Date: Tue, 22 Dec 2026 10:49:52 +1000
+Message-ID: <20261222005122.284896-2-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
@@ -104,298 +101,725 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xuemei Liu <liu.xuemei1@zte.com.cn>
+From: Zephyr Li <fritchleybohrer@gmail.com>
 
-Add save and restore function if riscv_use_emulated_aplic return
-false, it is to get and set APLIC irqchip state from KVM kernel.
+The system IOMMU currently sends MSIs without checking the
+corresponding vector mask bit in the MSI configuration table.
 
-Signed-off-by: Xuemei Liu <liu.xuemei1@zte.com.cn>
-Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+Implement per-vector masking and maintain a separate pending flag
+for each vector. Notifications generated while masked are deferred
+and coalesced. Unmasking a vector delivers one pending MSI, if any,
+and reset clears all pending flags.
+
+Keep the pending state separate from msix_pba because the current
+PBA MMIO mapping overlaps the reserved RISC-V IOMMU register space.
+
+Do not release deferred MSIs while FCTL.WSI selects wired interrupt mode.
+When switching back to MSI mode, release unmasked pending vectors and
+retain masked ones until unmask.
+
+Add qtests covering masked and unmasked delivery, vector isolation,
+MSI configuration updates, wired interrupt delivery, mode
+transitions, and reset.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4444
+Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-Message-ID: <20261026024048.630015-3-wang.yechao255@zte.com.cn>
+Message-ID: <20261102081421.31332-1-fritchleybohrer@gmail.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- include/hw/intc/riscv_aplic.h |   4 +
- hw/intc/riscv_aplic.c         | 201 +++++++++++++++++++++++++++++-----
- 2 files changed, 179 insertions(+), 26 deletions(-)
+ hw/riscv/riscv-iommu.h         |   3 +
+ hw/riscv/riscv-iommu-sys.c     |  83 +++++-
+ hw/riscv/riscv-iommu.c         |  12 +
+ tests/qtest/iommu-riscv-test.c | 469 +++++++++++++++++++++++++++++++++
+ 4 files changed, 565 insertions(+), 2 deletions(-)
 
-diff --git a/include/hw/intc/riscv_aplic.h b/include/hw/intc/riscv_aplic.h
-index 62d2b33ade61..de0fed474856 100644
---- a/include/hw/intc/riscv_aplic.h
-+++ b/include/hw/intc/riscv_aplic.h
-@@ -53,6 +53,9 @@ struct RISCVAPLICState {
-     uint32_t *idelivery;
-     uint32_t *iforce;
-     uint32_t *ithreshold;
-+    uint32_t *setip;
-+    uint32_t *clrip;
-+    uint32_t *setie;
+diff --git a/hw/riscv/riscv-iommu.h b/hw/riscv/riscv-iommu.h
+index 403d10b32139..e9c520981a3e 100644
+--- a/hw/riscv/riscv-iommu.h
++++ b/hw/riscv/riscv-iommu.h
+@@ -61,6 +61,9 @@ struct RISCVIOMMUState {
+     /* interrupt notifier */
+     void (*notify)(RISCVIOMMUState *iommu, unsigned vector);
  
-     /* topology */
- #define QEMU_APLIC_MAX_CHILDREN        16
-@@ -66,6 +69,7 @@ struct RISCVAPLICState {
-     uint32_t num_harts;
-     uint32_t iprio_mask;
-     uint32_t num_irqs;
-+    uint32_t nr_words;
-     bool msimode;
-     bool mmode;
- 
-diff --git a/hw/intc/riscv_aplic.c b/hw/intc/riscv_aplic.c
-index b29a22a455a1..af350fa39b7e 100644
---- a/hw/intc/riscv_aplic.c
-+++ b/hw/intc/riscv_aplic.c
-@@ -1005,9 +1005,7 @@ static void riscv_aplic_realize(DeviceState *dev, Error **errp)
-         }
- 
-         aplic->bitfield_words = (aplic->num_irqs + 31) >> 5;
--        aplic->sourcecfg = g_new0(uint32_t, aplic->num_irqs);
-         aplic->state = g_new0(uint32_t, aplic->num_irqs);
--        aplic->target = g_new0(uint32_t, aplic->num_irqs);
-         aplic->idelivery = g_new0(uint32_t, aplic->num_harts);
-         aplic->iforce = g_new0(uint32_t, aplic->num_harts);
-         aplic->ithreshold = g_new0(uint32_t, aplic->num_harts);
-@@ -1019,8 +1017,16 @@ static void riscv_aplic_realize(DeviceState *dev, Error **errp)
-         if (kvm_enabled()) {
-             aplic->kvm_splitmode = true;
-         }
-+    } else {
-+        aplic->nr_words = BITS_TO_U32S(aplic->num_irqs);
-+        aplic->setip = g_new0(uint32_t, aplic->nr_words);
-+        aplic->clrip = g_new0(uint32_t, aplic->nr_words);
-+        aplic->setie = g_new0(uint32_t, aplic->nr_words);
-     }
- 
-+    aplic->sourcecfg = g_new0(uint32_t, aplic->num_irqs);
-+    aplic->target = g_new0(uint32_t, aplic->num_irqs);
++    /* Optional platform callback when FCTL switches from WSI to MSI. */
++    void (*msi_enabled)(RISCVIOMMUState *iommu);
 +
-     /*
-      * Only root APLICs have hardware IRQ lines. All non-root APLICs
-      * have IRQ lines delegated by their parent APLIC.
-@@ -1046,47 +1052,190 @@ static const Property riscv_aplic_properties[] = {
-     DEFINE_PROP_BOOL("mmode", RISCVAPLICState, mmode, 0),
+     /* IOMMU target address space */
+     AddressSpace *target_as;
+     MemoryRegion *target_mr;
+diff --git a/hw/riscv/riscv-iommu-sys.c b/hw/riscv/riscv-iommu-sys.c
+index 258c171efd45..f849b7a7634d 100644
+--- a/hw/riscv/riscv-iommu-sys.c
++++ b/hw/riscv/riscv-iommu-sys.c
+@@ -52,8 +52,66 @@ struct RISCVIOMMUStateSys {
+     MemoryRegion msix_pba_mmio;
+     uint8_t *msix_table;
+     uint8_t *msix_pba;
++    /*
++     * Keep MSI pending state separate from msix_pba.
++     *
++     * The msix_pba MMIO region is mapped at offset 0x400, which is
++     * within the RISC-V IOMMU reserved register space (0x400-0xfff).
++     * Reads from this reserved region must return zero. Using msix_pba
++     * to track pending MSIs would expose non-zero bits through MMIO.
++     *
++     * The specification describes the MSI-X PBA in the context of
++     * PCIe IOMMU integration, while this device is a SysBus device.
++     * Therefore, maintain pending MSIs independently without updating
++     * msix_pba.
++     *
++     * See:
++     * https://docs.riscv.org/reference/iommu/v20260222/iommu_registers.html
++     * https://docs.riscv.org/reference/iommu/v20260222/iommu_hw_guidelines.html
++     */
++    bool msi_pending[RISCV_IOMMU_PCI_MSIX_VECTORS];
  };
  
--static bool riscv_aplic_state_needed(void *opaque)
-+static bool riscv_emulated_aplic_state_needed(void *opaque)
++static void riscv_iommu_sysdev_send_MSI_unmasked(RISCVIOMMUStateSys *s,
++                                                 uint32_t vector);
++
++static bool riscv_iommu_sysdev_msi_masked(RISCVIOMMUStateSys *s,
++                                          uint32_t vector)
++{
++    uint8_t *table_entry;
++
++    g_assert(vector < RISCV_IOMMU_PCI_MSIX_VECTORS);
++    table_entry = s->msix_table + vector * PCI_MSIX_ENTRY_SIZE;
++
++    return pci_get_long(table_entry + PCI_MSIX_ENTRY_VECTOR_CTRL) &
++           PCI_MSIX_ENTRY_CTRL_MASKBIT;
++}
++
++static void riscv_iommu_sysdev_release_pending(RISCVIOMMUStateSys *s,
++                                              uint32_t vector)
++{
++    /* Retain deferred MSI messages until MSI mode is restored. */
++    if (riscv_iommu_reg_get32(&s->iommu, RISCV_IOMMU_REG_FCTL) &
++        RISCV_IOMMU_FCTL_WSI) {
++        return;
++    }
++
++    if (s->msi_pending[vector] &&
++        !riscv_iommu_sysdev_msi_masked(s, vector)) {
++        s->msi_pending[vector] = false;
++        riscv_iommu_sysdev_send_MSI_unmasked(s, vector);
++    }
++}
++
++static void riscv_iommu_sysdev_msi_enabled(RISCVIOMMUState *iommu)
++{
++    RISCVIOMMUStateSys *s = container_of(iommu, RISCVIOMMUStateSys, iommu);
++
++    for (unsigned vector = 0; vector < ARRAY_SIZE(s->msi_pending); vector++) {
++        riscv_iommu_sysdev_release_pending(s, vector);
++    }
++}
++
+ static uint64_t msix_table_mmio_read(void *opaque, hwaddr addr,
+                                      unsigned size)
  {
-     RISCVAPLICState *aplic = opaque;
+@@ -67,9 +125,17 @@ static void msix_table_mmio_write(void *opaque, hwaddr addr,
+                                   uint64_t val, unsigned size)
+ {
+     RISCVIOMMUStateSys *s = opaque;
++    uint32_t vector = addr / PCI_MSIX_ENTRY_SIZE;
++    bool was_masked;
  
-     return riscv_use_emulated_aplic(aplic->msimode);
+     g_assert(addr + size <= RISCV_IOMMU_PCI_MSIX_VECTORS * PCI_MSIX_ENTRY_SIZE);
++
++    was_masked = riscv_iommu_sysdev_msi_masked(s, vector);
+     pci_set_long(s->msix_table + addr, val);
++
++    if (was_masked && !riscv_iommu_sysdev_msi_masked(s, vector)) {
++        riscv_iommu_sysdev_release_pending(s, vector);
++    }
  }
  
-+static const VMStateDescription vmstate_emulated_aplic_state = {
-+    .name = "riscv_aplic/emulated_aplic_state",
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .needed = riscv_emulated_aplic_state_needed,
-+    .fields = (const VMStateField[]) {
-+        VMSTATE_VARRAY_UINT32(state, RISCVAPLICState,
-+                              num_irqs, 0,
-+                              vmstate_info_uint32, uint32_t),
-+        VMSTATE_UINT32(mmsicfgaddr, RISCVAPLICState),
-+        VMSTATE_UINT32(mmsicfgaddrH, RISCVAPLICState),
-+        VMSTATE_UINT32(smsicfgaddr, RISCVAPLICState),
-+        VMSTATE_UINT32(smsicfgaddrH, RISCVAPLICState),
-+        VMSTATE_UINT32(kvm_msicfgaddr, RISCVAPLICState),
-+        VMSTATE_UINT32(kvm_msicfgaddrH, RISCVAPLICState),
-+        VMSTATE_VARRAY_UINT32(idelivery, RISCVAPLICState,
-+                              num_harts, 0,
-+                              vmstate_info_uint32, uint32_t),
-+        VMSTATE_VARRAY_UINT32(iforce, RISCVAPLICState,
-+                              num_harts, 0,
-+                              vmstate_info_uint32, uint32_t),
-+        VMSTATE_VARRAY_UINT32(ithreshold, RISCVAPLICState,
-+                              num_harts, 0,
-+                              vmstate_info_uint32, uint32_t),
-+        VMSTATE_END_OF_LIST()
-+    }
-+};
-+
-+#ifdef CONFIG_KVM
-+static bool kvm_riscv_aplic_state_needed(void *opaque)
-+{
-+    RISCVAPLICState *aplic = opaque;
-+
-+    return !riscv_use_emulated_aplic(aplic->msimode);
-+}
-+
-+static int kvm_riscv_aplic_state_pre_save(void *opaque)
-+{
-+    RISCVAPLICState *aplic = opaque;
-+
-+    for (uint32_t i = 0; i < aplic->nr_words; i++) {
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                 APLIC_SETIP_BASE + i * 4,
-+                                 aplic->setip + i, false);
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                 APLIC_CLRIP_BASE + i * 4,
-+                                 aplic->clrip + i, false);
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                 APLIC_SETIE_BASE + i * 4,
-+                                 aplic->setie + i, false);
-+    }
-+
-+    return 0;
-+}
-+
-+static int kvm_riscv_aplic_state_post_load(void *opaque, int version_id)
-+{
-+    RISCVAPLICState *aplic = opaque;
-+
-+    for (uint32_t i = 0; i < aplic->nr_words; i++) {
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                 APLIC_SETIP_BASE + i * 4,
-+                                 aplic->setip + i, true);
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                 APLIC_CLRIP_BASE + i * 4,
-+                                 aplic->clrip + i, true);
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                 APLIC_SETIE_BASE + i * 4,
-+                                 aplic->setie + i, true);
-+    }
-+
-+    return 0;
-+}
-+
-+static const VMStateDescription vmstate_kvm_aplic_state = {
-+    .name = "riscv_aplic/kvm_aplic_state",
-+    .version_id = 1,
-+    .minimum_version_id = 1,
-+    .needed = kvm_riscv_aplic_state_needed,
-+    .pre_save = kvm_riscv_aplic_state_pre_save,
-+    .post_load = kvm_riscv_aplic_state_post_load,
-+    .fields = (const VMStateField[]) {
-+            VMSTATE_VARRAY_UINT32(setip, RISCVAPLICState,
-+                                  nr_words, 0,
-+                                  vmstate_info_uint32, uint32_t),
-+            VMSTATE_VARRAY_UINT32(clrip, RISCVAPLICState,
-+                                  nr_words, 0,
-+                                  vmstate_info_uint32, uint32_t),
-+            VMSTATE_VARRAY_UINT32(setie, RISCVAPLICState,
-+                                  nr_words, 0,
-+                                  vmstate_info_uint32, uint32_t),
-+            VMSTATE_END_OF_LIST()
-+    }
-+};
-+
-+static int riscv_aplic_pre_save(void *opaque)
-+{
-+    RISCVAPLICState *aplic = opaque;
-+
-+    if (!riscv_use_emulated_aplic(aplic->msimode)) {
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC, APLIC_DOMAINCFG,
-+                                 &aplic->domaincfg, false);
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC, APLIC_GENMSI,
-+                                 &aplic->genmsi, false);
-+
-+        for (uint32_t i = 1; i < aplic->num_irqs; i++) {
-+            kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                     APLIC_SOURCECFG_BASE + (i - 1) * 4,
-+                                     aplic->sourcecfg + i, false);
-+            kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                     APLIC_TARGET_BASE + (i - 1) * 4,
-+                                     aplic->target + i, false);
-+        }
-+    }
-+
-+    return 0;
-+}
-+
-+static int riscv_aplic_post_load(void *opaque, int version_id)
-+{
-+    RISCVAPLICState *aplic = opaque;
-+
-+    if (!riscv_use_emulated_aplic(aplic->msimode)) {
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC, APLIC_DOMAINCFG,
-+                                 &aplic->domaincfg, true);
-+        kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC, APLIC_GENMSI,
-+                                 &aplic->genmsi, true);
-+
-+        for (uint32_t i = 1; i < aplic->num_irqs; i++) {
-+            kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                     APLIC_SOURCECFG_BASE + (i - 1) * 4,
-+                                     aplic->sourcecfg + i, true);
-+            kvm_riscv_aia_access_reg(KVM_DEV_RISCV_AIA_GRP_APLIC,
-+                                     APLIC_TARGET_BASE + (i - 1) * 4,
-+                                     aplic->target + i, true);
-+        }
-+    }
-+
-+    return 0;
-+}
-+
-+#else
-+static int riscv_aplic_pre_save(void *opaque)
-+{
-+    return 0;
-+}
-+
-+static int riscv_aplic_post_load(void *opaque, int version_id)
-+{
-+    return 0;
-+}
-+#endif
-+
- static const VMStateDescription vmstate_riscv_aplic = {
-     .name = "riscv_aplic",
--    .version_id = 3,
--    .minimum_version_id = 3,
--    .needed = riscv_aplic_state_needed,
-+    .version_id = 4,
-+    .minimum_version_id = 4,
-+    .pre_save = riscv_aplic_pre_save,
-+    .post_load = riscv_aplic_post_load,
-     .fields = (const VMStateField[]) {
-             VMSTATE_UINT32(domaincfg, RISCVAPLICState),
--            VMSTATE_UINT32(mmsicfgaddr, RISCVAPLICState),
--            VMSTATE_UINT32(mmsicfgaddrH, RISCVAPLICState),
--            VMSTATE_UINT32(smsicfgaddr, RISCVAPLICState),
--            VMSTATE_UINT32(smsicfgaddrH, RISCVAPLICState),
-             VMSTATE_UINT32(genmsi, RISCVAPLICState),
--            VMSTATE_UINT32(kvm_msicfgaddr, RISCVAPLICState),
--            VMSTATE_UINT32(kvm_msicfgaddrH, RISCVAPLICState),
--            VMSTATE_VARRAY_UINT32(sourcecfg, RISCVAPLICState,
--                                  num_irqs, 0,
--                                  vmstate_info_uint32, uint32_t),
--            VMSTATE_VARRAY_UINT32(state, RISCVAPLICState,
-+            VMSTATE_VARRAY_UINT32(sourcecfg , RISCVAPLICState,
-                                   num_irqs, 0,
-                                   vmstate_info_uint32, uint32_t),
-             VMSTATE_VARRAY_UINT32(target, RISCVAPLICState,
-                                   num_irqs, 0,
-                                   vmstate_info_uint32, uint32_t),
--            VMSTATE_VARRAY_UINT32(idelivery, RISCVAPLICState,
--                                  num_harts, 0,
--                                  vmstate_info_uint32, uint32_t),
--            VMSTATE_VARRAY_UINT32(iforce, RISCVAPLICState,
--                                  num_harts, 0,
--                                  vmstate_info_uint32, uint32_t),
--            VMSTATE_VARRAY_UINT32(ithreshold, RISCVAPLICState,
--                                  num_harts, 0,
--                                  vmstate_info_uint32, uint32_t),
-             VMSTATE_END_OF_LIST()
--        }
-+    },
-+    .subsections = (const VMStateDescription * const []) {
-+        &vmstate_emulated_aplic_state,
-+#ifdef CONFIG_KVM
-+        &vmstate_kvm_aplic_state,
-+#endif
-+        NULL
-+    }
- };
+ static const MemoryRegionOps msix_table_mmio_ops = {
+@@ -134,8 +200,8 @@ static void riscv_iommu_sysdev_init_msi(RISCVIOMMUStateSys *s,
+                                 &s->msix_pba_mmio);
+ }
  
- static void riscv_aplic_class_init(ObjectClass *klass, const void *data)
+-static void riscv_iommu_sysdev_send_MSI(RISCVIOMMUStateSys *s,
+-                                        uint32_t vector)
++static void riscv_iommu_sysdev_send_MSI_unmasked(RISCVIOMMUStateSys *s,
++                                                 uint32_t vector)
+ {
+     uint8_t *table_entry = s->msix_table + vector * PCI_MSIX_ENTRY_SIZE;
+     uint64_t msi_addr = pci_get_quad(table_entry + PCI_MSIX_ENTRY_LOWER_ADDR);
+@@ -160,6 +226,17 @@ static void riscv_iommu_sysdev_send_MSI(RISCVIOMMUStateSys *s,
+     }
+ }
+ 
++static void riscv_iommu_sysdev_send_MSI(RISCVIOMMUStateSys *s,
++                                        uint32_t vector)
++{
++    if (riscv_iommu_sysdev_msi_masked(s, vector)) {
++        s->msi_pending[vector] = true;
++        return;
++    }
++
++    riscv_iommu_sysdev_send_MSI_unmasked(s, vector);
++}
++
+ static void riscv_iommu_sysdev_notify(RISCVIOMMUState *iommu,
+                                       unsigned vector)
+ {
+@@ -194,6 +271,7 @@ static void riscv_iommu_sys_realize(DeviceState *dev, Error **errp)
+     }
+ 
+     s->iommu.notify = riscv_iommu_sysdev_notify;
++    s->iommu.msi_enabled = riscv_iommu_sysdev_msi_enabled;
+ 
+     /* 4 IRQs are defined starting from s->base_irq */
+     for (int i = 0; i < RISCV_IOMMU_INTR_COUNT; i++) {
+@@ -255,6 +333,7 @@ static void riscv_iommu_sys_reset_hold(Object *obj, ResetType type)
+     RISCVIOMMUState *iommu = &sys->iommu;
+ 
+     riscv_iommu_reset(iommu);
++    memset(sys->msi_pending, 0, sizeof(sys->msi_pending));
+ 
+     trace_riscv_iommu_sys_reset_hold(type);
+ }
+diff --git a/hw/riscv/riscv-iommu.c b/hw/riscv/riscv-iommu.c
+index 0e6970773a69..5209ed2c23c0 100644
+--- a/hw/riscv/riscv-iommu.c
++++ b/hw/riscv/riscv-iommu.c
+@@ -2424,6 +2424,7 @@ static MemTxResult riscv_iommu_mmio_write(void *opaque, hwaddr addr,
+     RISCVIOMMUState *s = opaque;
+     uint32_t regb = addr & ~3;
+     uint32_t busy = 0;
++    uint32_t old_fctl = 0;
+     uint64_t val = 0;
+     bool cy_inh = false;
+ 
+@@ -2439,6 +2440,10 @@ static MemTxResult riscv_iommu_mmio_write(void *opaque, hwaddr addr,
+ 
+     /* Track actionable MMIO write. */
+     switch (regb) {
++    case RISCV_IOMMU_REG_FCTL:
++        old_fctl = riscv_iommu_reg_get32(s, RISCV_IOMMU_REG_FCTL);
++        break;
++
+     case RISCV_IOMMU_REG_DDTP:
+     case RISCV_IOMMU_REG_DDTP + 4:
+         process_fn = riscv_iommu_process_ddtp;
+@@ -2515,6 +2520,13 @@ static MemTxResult riscv_iommu_mmio_write(void *opaque, hwaddr addr,
+      */
+     riscv_iommu_write_reg_val(s, &s->regs[addr], addr, size, data);
+ 
++    if (regb == RISCV_IOMMU_REG_FCTL && s->msi_enabled &&
++        (old_fctl & RISCV_IOMMU_FCTL_WSI) &&
++        !(riscv_iommu_reg_get32(s, RISCV_IOMMU_REG_FCTL) &
++          RISCV_IOMMU_FCTL_WSI)) {
++        s->msi_enabled(s);
++    }
++
+     /* Busy flag update, MSB 4-byte register. */
+     if (busy) {
+         uint32_t rw = ldl_le_p(&s->regs[regb]);
+diff --git a/tests/qtest/iommu-riscv-test.c b/tests/qtest/iommu-riscv-test.c
+index 1cd753c4f243..0c05b3bd1b22 100644
+--- a/tests/qtest/iommu-riscv-test.c
++++ b/tests/qtest/iommu-riscv-test.c
+@@ -25,6 +25,28 @@
+ #define DBG_TRANSLATED_PA       0x90000000ull
+ #define DBG_NESTED_GPA          0x200000ull
+ 
++#define RISCV_IOMMU_SYS_MSI_TARGET0  (QRIOMMU_SPACE_OFFS + 0x03000000ull)
++#define RISCV_IOMMU_SYS_MSI_TARGET1  (RISCV_IOMMU_SYS_MSI_TARGET0 + 4)
++#define RISCV_IOMMU_SYS_CQ_BASE      \
++    (QRIOMMU_SPACE_OFFS + QRIOMMU_CQ_BASE_ADDR)
++#define RISCV_IOMMU_SYS_MSI_DATA0    0x12345678
++#define RISCV_IOMMU_SYS_MSI_DATA1    0xa5a55a5a
++
++/* RISC-V virt machine PLIC, hart 0 M-mode context. */
++#define RISCV_PLIC_BASE             0x0c000000
++#define RISCV_PLIC_PENDING          (RISCV_PLIC_BASE + 0x1000)
++#define RISCV_PLIC_ENABLE           (RISCV_PLIC_BASE + 0x2000)
++#define RISCV_PLIC_THRESHOLD        (RISCV_PLIC_BASE + 0x200000)
++#define RISCV_PLIC_CLAIM            (RISCV_PLIC_THRESHOLD + 4)
++#define RISCV_IOMMU_SYS_IRQ_BASE    36
++
++#define PCI_TESTDEV_TEST             0
++#define PCI_TESTDEV_WIDTH            1
++#define PCI_TESTDEV_OFFSET           4
++#define PCI_TESTDEV_DATA             8
++#define PCI_TESTDEV_COUNT            12
++#define PCI_TESTDEV_NO_EVENTFD       0
++
+ /* RISC-V virt machine PCI configuration */
+ #define RISCV_GPEX_PIO_BASE        0x3000000
+ #define RISCV_BUS_PIO_LIMIT        0x10000
+@@ -451,6 +473,432 @@ static void test_riscv_iommu_dbg(gconstpointer data)
+     riscv_iommu_test_teardown(&state);
+ }
+ 
++static void riscv_iommu_sys_set_wsi(QTestState *qts, bool wsi)
++{
++    uint64_t base = VIRT_RISCV_IOMMU_BASE;
++    uint32_t fctl;
++
++    /* Feature changes require Off mode and all in-memory queues disabled. */
++    g_assert_cmphex(qtest_readq(qts, base + RISCV_IOMMU_REG_DDTP) &
++                    (RISCV_IOMMU_DDTP_MODE | RISCV_IOMMU_DDTP_BUSY),
++                    ==, RISCV_IOMMU_DDTP_MODE_OFF);
++    g_assert_cmphex(qtest_readl(qts, base + RISCV_IOMMU_REG_CQCSR) &
++                    (RISCV_IOMMU_CQCSR_CQEN | RISCV_IOMMU_CQCSR_CQON |
++                     RISCV_IOMMU_CQCSR_BUSY), ==, 0);
++    g_assert_cmphex(qtest_readl(qts, base + RISCV_IOMMU_REG_FQCSR) &
++                    (RISCV_IOMMU_FQCSR_FQEN | RISCV_IOMMU_FQCSR_FQON |
++                     RISCV_IOMMU_FQCSR_BUSY), ==, 0);
++    g_assert_cmphex(qtest_readl(qts, base + RISCV_IOMMU_REG_PQCSR) &
++                    (RISCV_IOMMU_PQCSR_PQEN | RISCV_IOMMU_PQCSR_PQON |
++                     RISCV_IOMMU_PQCSR_BUSY), ==, 0);
++
++    fctl = qtest_readl(qts, base + RISCV_IOMMU_REG_FCTL);
++    fctl = (fctl & ~RISCV_IOMMU_FCTL_WSI) |
++           (wsi ? RISCV_IOMMU_FCTL_WSI : 0);
++    qtest_writel(qts, base + RISCV_IOMMU_REG_FCTL, fctl);
++    g_assert_cmphex(qtest_readl(qts, base + RISCV_IOMMU_REG_FCTL) &
++                    RISCV_IOMMU_FCTL_WSI, ==, fctl & RISCV_IOMMU_FCTL_WSI);
++}
++
++static QTestState *riscv_iommu_sys_test_init(const char *extra_args)
++{
++    QTestState *qts;
++    uint64_t cap;
++    uint32_t igs;
++
++    if (!qtest_has_machine("virt")) {
++        g_test_skip("virt machine not available");
++        return NULL;
++    }
++
++    qts = qtest_initf("-machine virt,aia=none,acpi=off,iommu-sys=on "
++                      "-cpu max -smp 1 -m 512 -net none -nodefaults %s",
++                      extra_args ? extra_args : "");
++
++    cap = qtest_readq(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CAP);
++    igs = (cap & RISCV_IOMMU_CAP_IGS) >> 28;
++    g_assert_cmpuint(igs, <=, RISCV_IOMMU_CAP_IGS_BOTH);
++    g_assert_cmpuint(igs, !=, RISCV_IOMMU_CAP_IGS_WSI);
++
++    riscv_iommu_sys_set_wsi(qts, false);
++
++    return qts;
++}
++
++static QPCIDevice *riscv_iommu_sys_init_msi_sink(QTestState *qts,
++                                                  QGenericPCIBus *gbus,
++                                                  QPCIBar *bar,
++                                                  uint64_t *target,
++                                                  uint32_t *data)
++{
++    QPCIDevice *dev = NULL;
++    uint32_t offset;
++
++    qpci_init_generic(gbus, qts, NULL, false);
++    riscv_config_qpci_bus(gbus);
++    qpci_device_foreach(&gbus->bus, PCI_VENDOR_ID_REDHAT,
++                        PCI_DEVICE_ID_REDHAT_TEST, save_fn, &dev);
++    g_assert(dev);
++
++    qpci_device_enable(dev);
++    *bar = qpci_iomap(dev, 0, NULL);
++    g_assert_false(bar->is_io);
++
++    qpci_io_writeb(dev, *bar, PCI_TESTDEV_TEST, PCI_TESTDEV_NO_EVENTFD);
++    g_assert_cmpuint(qpci_io_readb(dev, *bar, PCI_TESTDEV_WIDTH), ==, 1);
++    offset = qpci_io_readl(dev, *bar, PCI_TESTDEV_OFFSET);
++    *data = qpci_io_readl(dev, *bar, PCI_TESTDEV_DATA);
++    *target = bar->addr + offset;
++    g_assert_cmpuint(qpci_io_readl(dev, *bar, PCI_TESTDEV_COUNT), ==, 0);
++
++    return dev;
++}
++
++static void riscv_iommu_sys_program_msi(QTestState *qts, unsigned vector,
++                                        uint64_t target, uint32_t data,
++                                        bool masked)
++{
++    uint64_t entry = VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_MSI_CONFIG +
++                     vector * PCI_MSIX_ENTRY_SIZE;
++
++    qtest_writeq(qts, entry + PCI_MSIX_ENTRY_LOWER_ADDR, target);
++    qtest_writel(qts, entry + PCI_MSIX_ENTRY_DATA, data);
++    qtest_writel(qts, entry + PCI_MSIX_ENTRY_VECTOR_CTRL,
++                 masked ? PCI_MSIX_ENTRY_CTRL_MASKBIT : 0);
++}
++
++static void riscv_iommu_sys_set_mask(QTestState *qts, unsigned vector,
++                                     bool masked)
++{
++    uint64_t entry = VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_MSI_CONFIG +
++                     vector * PCI_MSIX_ENTRY_SIZE;
++
++    qtest_writel(qts, entry + PCI_MSIX_ENTRY_VECTOR_CTRL,
++                 masked ? PCI_MSIX_ENTRY_CTRL_MASKBIT : 0);
++}
++
++static void riscv_iommu_sys_setup_cq(QTestState *qts)
++{
++    uint64_t cqb = (RISCV_IOMMU_SYS_CQ_BASE >> 12) << 10;
++    uint32_t cqcsr;
++
++    qtest_writeq(qts, RISCV_IOMMU_SYS_CQ_BASE, UINT64_MAX);
++    qtest_writeq(qts, RISCV_IOMMU_SYS_CQ_BASE + 8, 0);
++    qtest_writeq(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQB, cqb);
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQT, 0);
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR,
++                 RISCV_IOMMU_CQCSR_CQEN | RISCV_IOMMU_CQCSR_CIE);
++
++    cqcsr = qtest_readl(qts,
++                        VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR);
++    g_assert_cmphex(cqcsr & RISCV_IOMMU_CQCSR_CQON,
++                    ==, RISCV_IOMMU_CQCSR_CQON);
++}
++
++static void riscv_iommu_sys_trigger_cq_irq(QTestState *qts)
++{
++    uint32_t cqcsr;
++
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQT, 1);
++    cqcsr = qtest_readl(qts,
++                        VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR);
++    g_assert_cmphex(cqcsr & RISCV_IOMMU_CQCSR_CMD_ILL,
++                    ==, RISCV_IOMMU_CQCSR_CMD_ILL);
++}
++
++static void riscv_iommu_sys_rearm_cq_irq(QTestState *qts)
++{
++    uint32_t cqcsr;
++
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQT, 0);
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR,
++                 RISCV_IOMMU_CQCSR_CQEN | RISCV_IOMMU_CQCSR_CIE |
++                 RISCV_IOMMU_CQCSR_CMD_ILL);
++    cqcsr = qtest_readl(qts,
++                        VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR);
++    g_assert_cmphex(cqcsr & RISCV_IOMMU_CQCSR_CMD_ILL, ==, 0);
++
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_IPSR,
++                 RISCV_IOMMU_IPSR_CIP);
++    g_assert_cmphex(qtest_readl(qts, VIRT_RISCV_IOMMU_BASE +
++                               RISCV_IOMMU_REG_IPSR) & RISCV_IOMMU_IPSR_CIP,
++                    ==, 0);
++}
++
++static void test_riscv_iommu_sys_msi_unmasked(void)
++{
++    QTestState *qts = riscv_iommu_sys_test_init(NULL);
++
++    if (!qts) {
++        return;
++    }
++
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET0, 0);
++    riscv_iommu_sys_program_msi(qts, 0, RISCV_IOMMU_SYS_MSI_TARGET0,
++                                RISCV_IOMMU_SYS_MSI_DATA0, false);
++    riscv_iommu_sys_setup_cq(qts);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0),
++                    ==, RISCV_IOMMU_SYS_MSI_DATA0);
++    qtest_quit(qts);
++}
++
++static void test_riscv_iommu_sys_msi_masked(void)
++{
++    QGenericPCIBus gbus;
++    QPCIBar sink_bar;
++    QPCIDevice *sink;
++    QTestState *qts = riscv_iommu_sys_test_init("-device pci-testdev");
++    uint64_t sink_target;
++    uint32_t sink_data;
++
++    if (!qts) {
++        return;
++    }
++
++    sink = riscv_iommu_sys_init_msi_sink(qts, &gbus, &sink_bar,
++                                         &sink_target, &sink_data);
++    riscv_iommu_sys_program_msi(qts, 0, sink_target, sink_data, true);
++    riscv_iommu_sys_setup_cq(qts);
++
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 0);
++
++    /*
++     * Pending MSIs must not be exposed through the reserved
++     * MSI-X PBA MMIO region.
++     */
++    g_assert_cmphex(qtest_readl(qts, VIRT_RISCV_IOMMU_BASE + 0x400),
++                    ==, 0);
++
++    riscv_iommu_sys_rearm_cq_irq(qts);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 0);
++
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 1);
++
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 1);
++    g_free(sink);
++    qtest_quit(qts);
++}
++
++static void test_riscv_iommu_sys_msi_config_update(void)
++{
++    QTestState *qts = riscv_iommu_sys_test_init(NULL);
++
++    if (!qts) {
++        return;
++    }
++
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET0, 0);
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET1, 0);
++    riscv_iommu_sys_program_msi(qts, 0, RISCV_IOMMU_SYS_MSI_TARGET0,
++                                RISCV_IOMMU_SYS_MSI_DATA0, true);
++    riscv_iommu_sys_setup_cq(qts);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++
++    /* Updating a masked entry must not release the deferred message. */
++    riscv_iommu_sys_program_msi(qts, 0, RISCV_IOMMU_SYS_MSI_TARGET1,
++                                RISCV_IOMMU_SYS_MSI_DATA1, true);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET1), ==, 0);
++
++    /* Release uses the current address and data, rather than a snapshot. */
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET1),
++                    ==, RISCV_IOMMU_SYS_MSI_DATA1);
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET1, 0);
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET1), ==, 0);
++    qtest_quit(qts);
++}
++
++static void test_riscv_iommu_sys_msi_vector_isolation(void)
++{
++    QTestState *qts = riscv_iommu_sys_test_init(NULL);
++
++    if (!qts) {
++        return;
++    }
++
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET0, 0);
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET1, 0);
++    riscv_iommu_sys_program_msi(qts, 0, RISCV_IOMMU_SYS_MSI_TARGET0,
++                                RISCV_IOMMU_SYS_MSI_DATA0, true);
++    riscv_iommu_sys_program_msi(qts, 1, RISCV_IOMMU_SYS_MSI_TARGET1,
++                                RISCV_IOMMU_SYS_MSI_DATA1, false);
++    riscv_iommu_sys_setup_cq(qts);
++
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET1), ==, 0);
++
++    riscv_iommu_sys_rearm_cq_irq(qts);
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_ICVEC, 1);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET1),
++                    ==, RISCV_IOMMU_SYS_MSI_DATA1);
++
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0),
++                    ==, RISCV_IOMMU_SYS_MSI_DATA0);
++    qtest_quit(qts);
++}
++
++static void test_riscv_iommu_sys_msi_wsi_switch(const void *opaque)
++{
++    bool unmask_in_wsi = GPOINTER_TO_INT(opaque);
++    QGenericPCIBus gbus;
++    QPCIBar sink_bar;
++    QPCIDevice *sink;
++    QTestState *qts = riscv_iommu_sys_test_init("-device pci-testdev");
++    uint64_t sink_target;
++    uint32_t sink_data;
++
++    if (!qts) {
++        return;
++    }
++
++    g_assert_cmpuint((qtest_readq(qts, VIRT_RISCV_IOMMU_BASE +
++                                 RISCV_IOMMU_REG_CAP) &
++                      RISCV_IOMMU_CAP_IGS) >> 28,
++                     ==, RISCV_IOMMU_CAP_IGS_BOTH);
++    sink = riscv_iommu_sys_init_msi_sink(qts, &gbus, &sink_bar,
++                                         &sink_target, &sink_data);
++    riscv_iommu_sys_program_msi(qts, 0, sink_target, sink_data, true);
++    riscv_iommu_sys_setup_cq(qts);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 0);
++
++    /* Stop the CQ before changing FCTL, preserving the deferred message. */
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR, 0);
++    riscv_iommu_sys_set_wsi(qts, true);
++    if (unmask_in_wsi) {
++        riscv_iommu_sys_set_mask(qts, 0, false);
++    }
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 0);
++
++    riscv_iommu_sys_set_wsi(qts, false);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT),
++                     ==, unmask_in_wsi ? 1 : 0);
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 1);
++
++    /* Repeated mode changes and unmask writes must not replay the MSI. */
++    riscv_iommu_sys_set_wsi(qts, true);
++    riscv_iommu_sys_set_wsi(qts, false);
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 1);
++    g_free(sink);
++    qtest_quit(qts);
++}
++
++static void test_riscv_iommu_sys_wsi_delivery(void)
++{
++    const unsigned vector = 1;
++    const unsigned irq = RISCV_IOMMU_SYS_IRQ_BASE + vector;
++    const uint32_t irq_bit = 1U << (irq % 32);
++    const unsigned irq_word = (irq / 32) * 4;
++    QGenericPCIBus gbus;
++    QPCIBar sink_bar;
++    QPCIDevice *sink;
++    QTestState *qts = riscv_iommu_sys_test_init("-device pci-testdev");
++    uint64_t sink_target;
++    uint32_t sink_data;
++
++    if (!qts) {
++        return;
++    }
++
++    sink = riscv_iommu_sys_init_msi_sink(qts, &gbus, &sink_bar,
++                                         &sink_target, &sink_data);
++    riscv_iommu_sys_set_wsi(qts, true);
++    /* The MSI vector mask must not suppress delivery through the wire. */
++    riscv_iommu_sys_program_msi(qts, vector, sink_target, sink_data, true);
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_ICVEC, vector);
++
++    qtest_writel(qts, RISCV_PLIC_BASE + irq * 4, 1);
++    qtest_writel(qts, RISCV_PLIC_ENABLE + irq_word, irq_bit);
++    qtest_writel(qts, RISCV_PLIC_THRESHOLD, 0);
++    g_assert_cmphex(qtest_readl(qts, RISCV_PLIC_PENDING + irq_word), ==, 0);
++    g_assert_cmpuint(qtest_readl(qts, RISCV_PLIC_CLAIM), ==, 0);
++
++    riscv_iommu_sys_setup_cq(qts);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    /* The PLIC latches the pulse after the device's wire returns low. */
++    g_assert_cmphex(qtest_readl(qts, RISCV_PLIC_PENDING + irq_word),
++                    ==, irq_bit);
++    g_assert_cmpuint(qtest_readl(qts, RISCV_PLIC_CLAIM), ==, irq);
++    g_assert_cmphex(qtest_readl(qts, RISCV_PLIC_PENDING + irq_word), ==, 0);
++    qtest_writel(qts, RISCV_PLIC_CLAIM, irq);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 0);
++
++    /* A WSI event must not become a deferred MSI after switching modes. */
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR, 0);
++    riscv_iommu_sys_set_wsi(qts, false);
++    riscv_iommu_sys_set_mask(qts, vector, false);
++    g_assert_cmpuint(qpci_io_readl(sink, sink_bar, PCI_TESTDEV_COUNT), ==, 0);
++    g_free(sink);
++    qtest_quit(qts);
++}
++
++static void test_riscv_iommu_sys_msi_wsi_reset(void)
++{
++    QTestState *qts = riscv_iommu_sys_test_init(NULL);
++
++    if (!qts) {
++        return;
++    }
++
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET0, 0);
++    riscv_iommu_sys_program_msi(qts, 0, RISCV_IOMMU_SYS_MSI_TARGET0,
++                                RISCV_IOMMU_SYS_MSI_DATA0, true);
++    riscv_iommu_sys_setup_cq(qts);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    qtest_writel(qts, VIRT_RISCV_IOMMU_BASE + RISCV_IOMMU_REG_CQCSR, 0);
++    riscv_iommu_sys_set_wsi(qts, true);
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++
++    qtest_system_reset(qts);
++    /* Reprogram valid MSI state without depending on table reset values. */
++    riscv_iommu_sys_set_wsi(qts, true);
++    riscv_iommu_sys_program_msi(qts, 0, RISCV_IOMMU_SYS_MSI_TARGET0,
++                                RISCV_IOMMU_SYS_MSI_DATA1, false);
++    riscv_iommu_sys_set_wsi(qts, false);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++    riscv_iommu_sys_set_mask(qts, 0, true);
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++    qtest_quit(qts);
++}
++
++static void test_riscv_iommu_sys_msi_reset(void)
++{
++    QTestState *qts = riscv_iommu_sys_test_init(NULL);
++
++    if (!qts) {
++        return;
++    }
++
++    qtest_writel(qts, RISCV_IOMMU_SYS_MSI_TARGET0, 0);
++    riscv_iommu_sys_program_msi(qts, 0, RISCV_IOMMU_SYS_MSI_TARGET0,
++                                RISCV_IOMMU_SYS_MSI_DATA0, true);
++    riscv_iommu_sys_setup_cq(qts);
++    riscv_iommu_sys_trigger_cq_irq(qts);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++
++    qtest_system_reset(qts);
++    riscv_iommu_sys_set_mask(qts, 0, false);
++    g_assert_cmphex(qtest_readl(qts, RISCV_IOMMU_SYS_MSI_TARGET0), ==, 0);
++    qtest_quit(qts);
++}
++
+ int main(int argc, char **argv)
+ {
+     g_test_init(&argc, &argv, NULL);
+@@ -468,5 +916,26 @@ int main(int argc, char **argv)
+ 
+         qtest_add_data_func(path, &debug_tests[i], test_riscv_iommu_dbg);
+     }
++
++    qtest_add_func("/riscv-iommu-sys/msi/unmasked",
++                   test_riscv_iommu_sys_msi_unmasked);
++    qtest_add_func("/riscv-iommu-sys/msi/masked",
++                   test_riscv_iommu_sys_msi_masked);
++    qtest_add_func("/riscv-iommu-sys/msi/config-update",
++                   test_riscv_iommu_sys_msi_config_update);
++    qtest_add_func("/riscv-iommu-sys/msi/vector-isolation",
++                   test_riscv_iommu_sys_msi_vector_isolation);
++    qtest_add_data_func("/riscv-iommu-sys/msi/wsi-switch-unmasked",
++                        GINT_TO_POINTER(true),
++                        test_riscv_iommu_sys_msi_wsi_switch);
++    qtest_add_data_func("/riscv-iommu-sys/msi/wsi-switch-masked",
++                        GINT_TO_POINTER(false),
++                        test_riscv_iommu_sys_msi_wsi_switch);
++    qtest_add_func("/riscv-iommu-sys/wsi/delivery",
++                   test_riscv_iommu_sys_wsi_delivery);
++    qtest_add_func("/riscv-iommu-sys/msi/wsi-reset",
++                   test_riscv_iommu_sys_msi_wsi_reset);
++    qtest_add_func("/riscv-iommu-sys/msi/reset",
++                   test_riscv_iommu_sys_msi_reset);
+     return g_test_run();
+ }
 -- 
 2.56.1
 
