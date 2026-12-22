@@ -1,87 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBD0606A6A9
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F4B606A687
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ul2TDIwK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NOihAMPx
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBY-0003Wt-Ey; Mon, 21 Dec 2026 19:57:00 -0500
+	id 1xfoAp-0007sS-J9; Mon, 21 Dec 2026 19:56:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBE-00024F-QN
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:40 -0500
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+ id 1xfo9y-0005QX-Vr
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:26 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBC-0007wI-Hk
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:40 -0500
-Received: by mail-pf1-x42c.google.com with SMTP id
- d2e1a72fcca58-8d1aec63541so106018b3a.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:38 -0800 (PST)
+ id 1xfo9x-00060x-2g
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:22 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8e23e2f6fb2so121777b3a.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900997; x=1798505797; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900920; x=1798505720; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8R1VWXnkzks0WbtlBbMXH3lgAwm/gGLDCq+SMVN0LpE=;
- b=ul2TDIwKxMpjyHnSrLiCtkipoeqNgGtz4ObdOD0xR+/krrXdJ9Uo0WdSNZa0uNWFDD
- YzuxkWxB7TWvMNPQ3apqMRBwCciOhlAmdi+gfoIBWBfT5zzjEPf/U7IN/zPhgd5mk247
- +kt2tsxb6wX+Cz6OOAqeR+CsJwgFgohMS1ijQplI4tt2WJ+R8Klflsjl79yS7z2kNk1q
- Xj9HMJMAjFzlbKsL7JeqxumfQhxWuk1mlIsQ6jbAR/fKgQPiLEt3qVFwVQPF6Mzo33xV
- Onuyc6RNQxAOb7RQdhhLm6ljJ9MQMdrGXr49wbnMEStqB46XlqbxS2SNTiZY1xVSo/f0
- CnJw==
+ bh=Q0n9Df1WNkSYW26RXWx7AyYV2TIe0gd1Nw10H4ePuG0=;
+ b=NOihAMPxEpxEaWb30B47bOPyCm7ZC2B106u8N0Bi1tLZULdQFsLMab6+1JO7gs/dwM
+ /LWC9mNRn7nzZ4McJOk2os4HcWQHrcHOiunyHROMN7Iajx+/PElPzPzN5V4KmuJs8RR2
+ CWvogekU6FcbSCKFw/7+uMv07sSGKJT9ziw2sXbpHGzjE+JQTZH6fgxCEh6qqrvh+kd0
+ 6Pd3nMyrRdOJuPoPKPZRJ7z61YCrVxYfxLWxnKSc9rGSZQcBoTjaEPxNkpCHviRPA+Tz
+ NT7ggMbn7DbhXgMzv7KMXhrMUKaYFiCtEs8eaSIlIZLRXUQyvWJ3NVey9v0wdTz0PJOh
+ BH7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900997; x=1798505797;
+ d=1e100.net; s=20260707; t=1797900920; x=1798505720;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8R1VWXnkzks0WbtlBbMXH3lgAwm/gGLDCq+SMVN0LpE=;
- b=ErJOuoWP4SaMgQyz1noxSIW8FRSUnDLlXOP4C3j1Q+rp8we0eokq0MJCbr/RcLpLgf
- ZGYlp1i9wjSCaamkwdKvo2ySDzNzYt4Rkf1FgPIXi/oIejXyUaDL/BYCjfDwKiyin4Bm
- nKRokjZYCvbnAhQcSaE0uk9hG6M8iooUTa2jwdcnPI9Kho7hbV4Ex2PAm7LpHduuclWO
- MjGczUlIwaRESopc7bgfWijRQqjKlU+29aOHtKi3RSyphRiOK/VU6QMlg6Nzq1owh93V
- DIN/xBbjmVCW127C1dNzMovDAtALLNVN+1urYYtCx+WEa/IMoEjXh9/7wwpIsgzMsTlR
- 23vg==
-X-Gm-Message-State: AB4q+uGXZPKPbQBhVB5C2vlWyoY/iSbLmaXgGVGJQAsN0DCovn7hX+fS
- DBTvpTk++XF2dZ1xNGQ0WUYw/N7DSvcZHO2hbRK4fv/on1Y6ng+sfRWmIy+Dndyi
-X-Gm-Gg: AZFdTZdd9m972MBF2nqWtb7sMCofzqFPPoSGi8DQExiGHMe9jAXzJg1O/AnKMoOD6RP
- y5UeiY2M75fNl6fQ1/7Y3djUrYxOFvjNRfq6ktiWrqCZ15j0JAcSp3zP3wRtG6hyPVQnqh5YwgG
- loMmCrqhpXLbXWdkMz/cP+I5EFLH0N7NNlY5Lm9LnXqYw0Hiif0nx8b4QIziXxGjAEzLDPKyYCk
- yeuYQ8p8Iu6ywwXS6MKZ0U/3kT7ehYxLz1PD3hRUI0ADALw//Mf+ucjOQ9qsWjgRuX/B1493K8c
- LwohNeE/0ZNR5fTjiBaepwnqDm/+gOJKJOnhrumZmJBm4OF1ZY1NHrZgAnDbNCmnoEMk9pIuv1d
- fwvXpz+zJc4Lp2xcLZW9qJ3hdl+k5aPDLBgctdLxbyTm86iOjiBXeWJMgPKu/72ArFoLseR8I7G
- MvId7TkNmpH6gtJNexzG4k8Dl8hyoApU5vewFza/km4jeOCabma641C0/LFf0PicnZIwA6HQt1y
- tJgkh8OfxeDMNeDQDacMIT1tuA8whm1a0qosZFKaBTBar0NvIpvlOmVTYW4o9wZopfjt/zT2Yk/
- vyKNmZB+TQwU+c+ouxiz163LcGJP3Ay/aYW/YHFEacgj+LzaZ/iv4KC+K93eySXSKC3zF7YTJ3E
- yvXeIYm4CkTMFKg==
-X-Received: by 2002:a05:6a00:9289:b0:8e3:873e:ccb5 with SMTP id
- d2e1a72fcca58-8f274e02524mr329338b3a.41.1797900997097; 
- Mon, 21 Dec 2026 16:56:37 -0800 (PST)
+ bh=Q0n9Df1WNkSYW26RXWx7AyYV2TIe0gd1Nw10H4ePuG0=;
+ b=xFFyRhO0k2VJuLtAxE3DthDEgLwK9xjOmh3jgb89Hjr6BszWupYkwfQxrGPwAZmCjs
+ sOn3a15NSpPLNcL0xqqTFxtFjB9/j+h56R17YHy8pHeFnO65kODelH//gBaPkgdz1hUN
+ gGqSQap7cD/ZREb3B0pC6/COilswk+94vuLXGeIjDRTfLuJrBwyENPV444T9UwqcDeZd
+ MGAPk8wDTmF2JIGHG/5Z5qPOq6vKzhiLyZ8UhkVCzanEHon9Rhb4nK7jSBiS9DEktkwB
+ YKH8uQ+pN8uf0FMVYs+2XdeoJmaynG+hMx5SRm0YytU9Ew8y/glMSVZ2SkSUutRP/UzV
+ dgSQ==
+X-Gm-Message-State: AB4q+uFX1BVsU8H1UJPGhjZKBd3KGGbDEKkPyuwqzqHBJU8tBRl5bC5k
+ YddnUgUrpBWm8jdoSi7aMBwrW7q9X2ergyHbTucy+PcRIu96aZflF3EL409CWgs4
+X-Gm-Gg: AZFdTZfl8KbzDkJEiuIj3XCW3OdqxwfnjpkorLYE9pTvaZDA9HMj6b4P1ENP02O5Xgs
+ yrA5RTdL212sOfxn9Vh8+K4H5F5OT1Lhqz5vlIl60HCrCyBDFks1kZqPjSeYf4AEMGM7jf9LKjD
+ JjoWkJnM0tD/+gauc+gw8JDdKf8Gpmlz5GiUp7CZxGf1La+w2fs/l6x6+Vo0tIonyYiexxffinr
+ O68avzY2V6/lfBvzH0YnQe2BoEW8zZffdnvpuAjaHhFm7g30xLWGPGNlF9L9f1qOLLNGPUVZX9s
+ AbKUH1MxrTo+47nTJzytafv9AQbtIbRDvRll4tdYHMT9AeoVU+T0rYE3YYys92LbAPVYihqcKZ9
+ aohKND7jIY8KSvCDJrzErGyolbUSK3gDnSbbh+qmRhIzpZjRwxTgUkTfQnm6LmddiZRu6tY7SF0
+ m3JGmL4177F764GSJ2mm1Q9YZeov3MKJjtpvTdcNRBevZlqrVy8iQYK4YLh4MFFsKloxb+k3USD
+ Dx0BzSF97rP0QvOu8pt1LkpeZKplCqSLPdnqJwxSoNFlEB/ACWaazB3xeU/Amh9SvFSbawP5sk9
+ Z6kK4ZfSXDVzeYuibjjdgbe8KaNuV/Eo/VxALeGLMYuhoZAHYl5kE3dcUEkysBBgfBy0
+X-Received: by 2002:a05:6a00:2d04:b0:8e1:8b:5138 with SMTP id
+ d2e1a72fcca58-8f274c64eb4mr299219b3a.13.1797900919752; 
+ Mon, 21 Dec 2026 16:55:19 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.35
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:56:36 -0800 (PST)
+ Mon, 21 Dec 2026 16:55:19 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Portia Stephens <portias@oss.tenstorrent.com>,
+Cc: "Christian S. Lima" <christianslima@proton.me>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 65/91] tests/functional/riscv64: Add RCPU to tt-atlantis tests
-Date: Tue, 22 Dec 2026 10:50:56 +1000
-Message-ID: <20261222005122.284896-66-alistair.francis@wdc.com>
+Subject: [PULL 36/91] target/riscv: change mstatus bits for read-only if S or
+ U unsupported
+Date: Tue, 22 Dec 2026 10:50:27 +1000
+Message-ID: <20261222005122.284896-37-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x42c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42a.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -109,81 +110,94 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Portia Stephens <portias@oss.tenstorrent.com>
+From: "Christian S. Lima" <christianslima@proton.me>
 
-This updates the tt_atlantis tests to test Ascalon boot with the RCPU
-enabled and disabled, to ensure the RCPU modeling or firmware does not
-break Ascalon. It also adds a test that the RCPU boots the bootrom image.
-Both tests pull in the bootrom image built from HILT[1], the firmware
-project for the RCPU on Atlantis.
+The risc v privileged architecture says that mstatus.SXL, UXL, TSR,
+TVM and MPRV should be read-only when S-mode or U-mode are not
+present.
 
-[1] https://github.com/tenstorrent-riscv-software/hilt
-
-Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
-Message-ID: <20261201015436.3443-8-portias@oss.tenstorrent.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4456
+Signed-off-by: Christian S. Lima <christianslima@proton.me>
+Suggested-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261113214854.40425-2-christianslima@proton.me>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- tests/functional/riscv64/test_tt_atlantis.py | 36 ++++++++++++++++++--
- 1 file changed, 34 insertions(+), 2 deletions(-)
+ target/riscv/cpu.c     | 12 ++++++++++--
+ target/riscv/tcg/csr.c | 17 ++++++++++++-----
+ 2 files changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/tests/functional/riscv64/test_tt_atlantis.py b/tests/functional/riscv64/test_tt_atlantis.py
-index 7cd5234432d9..81c786d1123d 100755
---- a/tests/functional/riscv64/test_tt_atlantis.py
-+++ b/tests/functional/riscv64/test_tt_atlantis.py
-@@ -21,9 +21,33 @@ class TTAtlantis(LinuxKernelTest):
-          '9819da19e6eef291686fdd7b029ea00e764dc62f/rootfs/riscv64/'
-          'rootfs.ext2.gz'),
-         'b6ed95610310b7956f9bf20c4c9c0c05fea647900df441da9dfe767d24e8b28b')
-+    ASSET_HILT = Asset(
-+        ('https://github.com/tenstorrent-riscv-software/hilt/releases/'
-+         'download/v0.0.1-alpha/hilt-rom.elf'),
-+        'e5d645b70681993f23fae4ef8bdb89b59501d310934adf781e90877874bb094b')
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 84e8589b77bb..44348ed2e700 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -1011,8 +1011,16 @@ static void riscv_cpu_reset_hold(Object *obj, ResetType type)
+          * The reset status of SXL/UXL is undefined, but mstatus is WARL
+          * and we must ensure that the value after init is valid for read.
+          */
+-        env->mstatus = set_field(env->mstatus, MSTATUS64_SXL, env->misa_mxl);
+-        env->mstatus = set_field(env->mstatus, MSTATUS64_UXL, env->misa_mxl);
++        if (riscv_has_ext(env, RVS)) {
++            env->mstatus = set_field(env->mstatus,
++                                     MSTATUS64_SXL, env->misa_mxl);
++        }
++
++        if (riscv_has_ext(env, RVU)) {
++            env->mstatus = set_field(env->mstatus,
++                                     MSTATUS64_UXL, env->misa_mxl);
++        }
++
+         if (riscv_has_ext(env, RVH)) {
+             env->vsstatus = set_field(env->vsstatus,
+                                       MSTATUS64_SXL, env->misa_mxl);
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index e73455d021db..fb31be181716 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -2081,18 +2081,24 @@ static RISCVException write_mstatus(CPURISCVState *env, int csrno,
+         tlb_flush(env_cpu(env));
+     }
+     mask = MSTATUS_SIE | MSTATUS_SPIE | MSTATUS_MIE | MSTATUS_MPIE |
+-        MSTATUS_SPP | MSTATUS_MPRV | MSTATUS_SUM |
+-        MSTATUS_MPP | MSTATUS_MXR | MSTATUS_TVM | MSTATUS_TSR |
+-        MSTATUS_TW;
++        MSTATUS_SPP | MSTATUS_SUM | MSTATUS_MPP | MSTATUS_MXR | MSTATUS_TW;
  
--    def do_test_riscv64_tt_atlantis(self, connect_disk):
-+    def do_test_riscv64_tt_rcpu(self):
-         self.set_machine('tt-atlantis')
-+
-+        hilt_path = self.ASSET_HILT.fetch()
-+        self.machine += ',x-rcpu=on'
-+        self.vm.add_args('-smp', '9')
-+        self.vm.add_args('-device', f'loader,file={hilt_path},cpu-num=8')
-+
-+        self.vm.set_console(console_index=1)
-+        pattern = 'HILT bootrom'
-+
-+        self.vm.launch()
-+        self.wait_for_console_pattern(pattern)
-+
-+    def do_test_riscv64_tt_atlantis(self, connect_disk, rcpu):
-+        self.set_machine('tt-atlantis')
-+        if rcpu:
-+            hilt_path = self.ASSET_HILT.fetch()
-+            self.machine += ',x-rcpu=on'
-+            self.vm.add_args('-smp', '9')
-+            self.vm.add_args('-device', f'loader,file={hilt_path},cpu-num=8')
-+
-         kernel_path = self.ASSET_KERNEL.fetch()
-         rootfs_path = self.uncompress(self.ASSET_ROOTFS)
+     if (riscv_has_ext(env, RVF)) {
+         mask |= MSTATUS_FS;
+     }
  
-@@ -48,9 +72,17 @@ def do_test_riscv64_tt_atlantis(self, connect_disk):
-         self.vm.launch()
-         self.wait_for_console_pattern(pattern)
- 
-+    def test_riscv64_tt_atlantis_rcpu(self):
-+        # test Ascalon with the rcpu enabled
-+        self.do_test_riscv64_tt_atlantis(False, True)
++    if (riscv_has_ext(env, RVS) || riscv_has_ext(env, RVU)) {
++        mask |= MSTATUS_MPRV;
++    }
 +
-     def test_riscv64_tt_atlantis(self):
-         # tt-atlantis machine has no PCI host yet, so no disk
--        self.do_test_riscv64_tt_atlantis(False)
-+        self.do_test_riscv64_tt_atlantis(False, False)
+     if (riscv_cpu_cfg(env)->ext_zve32x) {
+         mask |= MSTATUS_VS;
+     }
+ 
++    if (riscv_has_ext(env, RVS)) {
++        mask |= MSTATUS_TSR | MSTATUS_TVM;
++    }
 +
-+    def test_riscv64_tt_rcpu(self):
-+        # Test the RCPU console
-+        self.do_test_riscv64_tt_rcpu()
+     if (riscv_env_smode_dbltrp_enabled(env, env->virt_enabled)) {
+         mask |= MSTATUS_SDT;
+         if ((val & MSTATUS_SDT) != 0) {
+@@ -2111,12 +2117,13 @@ static RISCVException write_mstatus(CPURISCVState *env, int csrno,
+         if (riscv_has_ext(env, RVH)) {
+             mask |= MSTATUS_MPV | MSTATUS_GVA;
+         }
+-        if ((val & MSTATUS64_SXL) != 0) {
++
++        if (riscv_has_ext(env, RVS) && (val & MSTATUS64_SXL) != 0) {
+             mask |= MSTATUS64_SXL;
+             val = riscv_write_uxl(env, val, MSTATUS64_SXL);
+         }
  
- 
- if __name__ == '__main__':
+-        if ((val & MSTATUS64_UXL) != 0) {
++        if (riscv_has_ext(env, RVU) && (val & MSTATUS64_UXL) != 0) {
+             mask |= MSTATUS64_UXL;
+             val = riscv_write_uxl(env, val, MSTATUS64_UXL);
+         }
 -- 
 2.56.1
 
