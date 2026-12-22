@@ -1,86 +1,93 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A88E606A33A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327F8606A688
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GinOMIMt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dFbqbR48
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBj-0003zE-5P; Mon, 21 Dec 2026 19:57:11 -0500
+	id 1xfoAv-00006V-Ed; Mon, 21 Dec 2026 19:56:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBU-0003PC-8F
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:57 -0500
-Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
+ id 1xfoAD-0005h6-5M
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:42 -0500
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBQ-0001Eo-Ep
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:55 -0500
-Received: by mail-pf1-x433.google.com with SMTP id
- d2e1a72fcca58-8c70c2ab5a2so132537b3a.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:52 -0800 (PST)
+ id 1xfoAB-00088G-DD
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:36 -0500
+Received: by mail-pf1-x42b.google.com with SMTP id
+ d2e1a72fcca58-8f24950ad78so145697b3a.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797901011; x=1798505811; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=70Y3tSlLFkxGHjh6owk6DiU2tpt/qha9C8/kfH9cDZc=;
- b=GinOMIMtxfoigpD8Z6cTshJQXtjSS7A20GSuxaoWXa7Oa472Zo0pXNXhoTI1keBZli
- L1UYgskaqTiDuYNSWvBBSvdEfFuHjSQi9DG+IjTwOEv5LutUBIKQTWyK6syafaJ6rw6P
- JQSK6w2fc+o+XMtrC9NeMRbtQ/1U/SbmdlzmEVj3YCYyfxqram1Q2B7vQft5s3Gn1Hg3
- U1uIn8MHykES0xX40/RYh7KlnnAadtHKD0/zG+VRrQUFnCoyBtlnktYNIPp5zLXQpLI2
- WW/bWx45sUaQKPdAI7aZ9htXcvv4s4hlEnGcGiBpkzthdVEodn4alK4K8WRoYxscYnZ3
- Kedw==
+ d=gmail.com; s=20260707; t=1797900934; x=1798505734; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=HasFU3hNpx6y1kcz4DqOkw+95KMwnBkoEO4PM0kjrsg=;
+ b=dFbqbR484SIH2ktAN1EQorncWF26EOODtmx+L/tQh1uSMiE/T4FGtnaZH5hrHZlY8A
+ UQX4QbohPGSJOHO1txZXj+sby/US4AD6sykEX/FUeRGP3b49Dd+Ch0QOkTpWtFZmYllA
+ uDwXewfcLu1zaovE58kR0a0bgsPB2kWHM4RM/4Id8+JdncgQxcgHLNQT62ZZ0qKe8jC2
+ Tsb5WCsbI+hXjuK1iP31wq3Ha9E50ZBUmcYq1FPbGhh6G2DM2PdSGbC7cFBvb0qMCxDD
+ 2kQEFpQ02c2587hvR3Qswk1cJAws40YtJUxxjCWwOgXZl5OzQQjgnHaoiSjeUro0crdI
+ mxYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797901011; x=1798505811;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=70Y3tSlLFkxGHjh6owk6DiU2tpt/qha9C8/kfH9cDZc=;
- b=rmEqEUeJN6p9rjaeyErA15a6m3/w34cjWPXJ969oBUwxziWAOdMwXHn7ZXSQlo8Ig8
- Z72hEPGlJii811jBohm2DMUCl77I2VAZSestXqr8fHhYXNJ3znpu4hNK5SFO65i96Dqt
- +s1NtZgCwovNrQfT2o4Q+9Vn6Psqyk3O6yXXGbV94Tp8n04qAT8hLGMudQo5TbfRy5Z2
- zSNS55tyBm9TAdqr7AcnE4ePjHYT8rCo3mNCXj/0O7gjaXz3epNLCUVywrJvyErnyTki
- T+B+crN9MaUZmFCjXPTMqv4ofLxv30MIGQwR7AGlLb2dbaGxIeBYMFcqJ5mMEwoX3ohP
- 2iHw==
-X-Gm-Message-State: AB4q+uFw97KVFIGNt2Ua2C901LkcT3dFyH2X7gRqq8BYMLCwVUFIXQqh
- PeczwpTdgZx6EFLoJ84oBgZ7Ebpdxn8HEGlmZW+nk++ozK8Y4CIIPwugGlDv3wrn
-X-Gm-Gg: AZFdTZfce/l8kxmSd//pYMwdZbYi+0sQ+46xkRsBYso1KV+E9msu8Eo+B2k5W5xcHJV
- uQz7vEZ9PlTwEVX0yL3ZhpL2UED2XaNzpS5RjxunfLWKrVi9LymX2YGlJjzCj0OZSQeC6w1kcRV
- EtPcrhBf2h1HXk7Bmcc26ealY1tOOlInTX6DDHTWPVxwm5gj+FaH+iRxSD2oQKBRMiAslYYWksB
- vvedl1lwzusyHZjFBZraVz68FfNC9f4nxgMqNT2D8nvTB6UShAO6IfUQghbKVECd4plnCtPhzYd
- PrFhAehT8IMfURzIoaVW0SAsPQmPiJy3JWWe/BP93TaSnUuLkqyQsAejjZo+25mRuelcGlpHvre
- PMhayBBvM0pfB3R5wkbPDyp5N/qIRTPJmRZmRDkm8vs4EUueEp/6wIwSYbmtatCITON0RW7tmEN
- inI6ZwZOSRShVEuvTIqD6OLW2BVEkYSdpCtH+muExyFTxE7iw0hIl00uK8gu5cbonxMXPIf7DpT
- I2lKxWT1fHxnoN1W4ccD8vWf0UIDq/q45VJu9PO0ZJ6xQUkQfdd6foBxIw9jrnRWFtGPG40Y3hV
- yyV/WENdgMJ0SqrsXckX8MF4zuKtPzdbT3Y2pnbsZsAk0fY66LU3kV1E2RiruVjpaoJw
-X-Received: by 2002:a05:6a00:1c84:b0:8f1:5f8e:3dc3 with SMTP id
- d2e1a72fcca58-8f274dc8560mr307270b3a.28.1797901010874; 
- Mon, 21 Dec 2026 16:56:50 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797900934; x=1798505734;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=HasFU3hNpx6y1kcz4DqOkw+95KMwnBkoEO4PM0kjrsg=;
+ b=tA7/pXYVwdTJdXqVp0J04EDsHUu5jVuAejj/lwrH9VhQeVJEIwr/UcjOGqjZe/csJq
+ t285ZoHwBPKMVrozESMx68SOh2MSJaMYzndNjlieydpb1QKAi1TT6qIVxVYKfUEIh/ny
+ tIeQYdfF4cRJ3vlzYbbFOiv+s7wttGrNa7qXos7P10AO2DSW5IV7xjHkpuGriW0RtWxi
+ 1ZZ0PyQeEOz4c2XZRCNGc8zRNNzPQXeciho5zZMaO2e718EHnU1g5mNnTHiJ5BLSMgEq
+ z+GWPElXzDXoY+zVwoeks1bhak0og78dRefGF4xoNGAU97/aEfGeHKrDSSjO3cqOhWkM
+ nKZg==
+X-Gm-Message-State: AB4q+uGaaXDltbCeqyZg+sFICXF8dMcsPKHjISDu9AyNhAI3ANELFJuv
+ fCBfXE0fHTb80buhmhWRjGXPw/NKaSuMUxciHbVVN1bEiS22v86YXKp4XQNZ5l/B
+X-Gm-Gg: AZFdTZdvxc89dNKqyYriPnIBKs8NTbHWJHqcJiQiR0x6Xx2RnEuFtH9YevdjvLYBkvg
+ tNJxcY7JXCfUoTDMxDDb/3KAMz+eUSU4F/9eAtArMPSQl0rAMC1IodzO6OTWbq0HPiCInnO3/eZ
+ AxGSW/3JSg4l739CZg7tJOC8gx9A1MzacWE9SQw5WOHBujAmNYm6nUWui6HTARcRBrX+ogV7raK
+ qOqOHnXXdVJzWQmJrPUXJst4uCKxHNozrBAMHcN6VIfOEzENlvqRS9VL89WKMG5KuJwSK3WlR4H
+ LrbjI+xQ3AoZaV4NUJ5c0wcNp0iAJ4Y9zNM9qhz4R1n6o/LW4cZ1RVOMpQeEs5RsLs5txSln3wK
+ uHsHBlItb7KxabixIqkBqSlJl0avhjIxMi3z6OavNZkI90HoROQ73ljHNPCU0TLqMI175XhSK2j
+ peolW0D3pmzT72tB4qgPVP7fXv1UYDnCMRf9PY+laW953sW6mZhITo9QfTAOPD6eodEoKvUEgoa
+ RpFYvnslGlV/knZkXK1tpxx4GmNTPQZodj8LVMRtI5ldYhlieAfTG0RjuXowRraHePhFpw6N+xl
+ Sb7+CGtmSry62V96TydiAm1p8QfeFrDJgJJBMLcqZIrUaPGSnqEAEC18F4Ok/hBllL0DKw==
+X-Received: by 2002:a05:6a00:3409:b0:8e2:eb7:35b3 with SMTP id
+ d2e1a72fcca58-8f274d98b14mr288381b3a.28.1797900934051; 
+ Mon, 21 Dec 2026 16:55:34 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.48
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:56:50 -0800 (PST)
+ Mon, 21 Dec 2026 16:55:33 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Zixin Wang <w1355457260@gmail.com>,
+Cc: ZhengXiang Qin <qinzhengxiang@foxmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Chao Liu <chao.liu.zevorn@gmail.com>,
+ =?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ Nutty Liu <nutty.liu@hotmail.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 70/91] tests/qtest: add a RISC-V mip regression test
-Date: Tue, 22 Dec 2026 10:51:01 +1000
-Message-ID: <20261222005122.284896-71-alistair.francis@wdc.com>
+Subject: [PULL 41/91] target/riscv: raise access fault for Zicbom MMIO-like
+ accesses
+Date: Tue, 22 Dec 2026 10:50:32 +1000
+Message-ID: <20261222005122.284896-42-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::433;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x433.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42b.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -100,122 +107,64 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zixin Wang <w1355457260@gmail.com>
+From: ZhengXiang Qin <qinzhengxiang@foxmail.com>
 
-Drive the ACLINT MSIP and MTIMER inputs under the qtest accelerator and
-check mip through the qtest "csr" command.  The test fails while the
-architectural pending state is not updated and passes with the
-corresponding fix.
+check_zicbom_access() currently treats any probe_access_flags() result
+other than TLB_INVALID_MASK as a successful access. However, a result
+with TLB_MMIO means that the target is MMIO-like and should not be
+treated as a normal cache block management target.
 
-The "csr" command is only registered in CONFIG_TCG builds, so register
-this test only when TCG is enabled.
+Raise a store/AMO access fault for Zicbom accesses to MMIO-like regions
+so that cbo.clean, cbo.flush and cbo.inval do not silently succeed on
+non-cacheable/MMIO-like memory.
 
-Signed-off-by: Zixin Wang <w1355457260@gmail.com>
-Message-ID: <20261123104909.197758-3-w1355457260@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3501
+Fixes: e05da09b7cfd ("target/riscv: implement Zicbom extension")
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu.zevorn@gmail.com>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: ZhengXiang Qin <qinzhengxiang@foxmail.com>
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261111065815.167869-3-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- tests/qtest/riscv-mip-test.c | 71 ++++++++++++++++++++++++++++++++++++
- tests/qtest/meson.build      |  1 +
- 2 files changed, 72 insertions(+)
- create mode 100644 tests/qtest/riscv-mip-test.c
+ target/riscv/tcg/op_helper.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/tests/qtest/riscv-mip-test.c b/tests/qtest/riscv-mip-test.c
-new file mode 100644
-index 000000000000..0ecfaaedc95f
---- /dev/null
-+++ b/tests/qtest/riscv-mip-test.c
-@@ -0,0 +1,71 @@
-+/*
-+ * QTest testcase for RISC-V interrupt-pending state under qtest
-+ *
-+ * Copyright (c) 2026 Zixin Wang <w1355457260@gmail.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#include "qemu/osdep.h"
-+#include "libqtest.h"
-+
-+#define ACLINT_MSWI_BASE     0x2000000
-+#define ACLINT_MTIMECMP_BASE 0x2004000
-+#define CSR_MIP              0x344
-+#define MIP_MSIP             (1ULL << 3)
-+#define MIP_MTIP             (1ULL << 7)
-+#define NS_PER_MS            1000000
-+
-+#define QEMU_ARGS "-M virt,aia=none,aclint=on -cpu rv64 -smp 1 -bios none"
-+
-+static uint64_t read_mip(QTestState *qts)
-+{
-+    uint64_t val = 0;
-+
-+    qtest_csr_call(qts, "get_csr", 0, CSR_MIP, &val);
-+    return val;
-+}
-+
-+static void test_msip(void)
-+{
-+    QTestState *qts = qtest_init(QEMU_ARGS);
-+
-+    /* Program a far-future MTIMECMP so MTIP stays clear. */
-+    qtest_writeq(qts, ACLINT_MTIMECMP_BASE, UINT64_MAX);
-+    g_assert_cmphex(read_mip(qts), ==, 0);
-+
-+    qtest_writel(qts, ACLINT_MSWI_BASE, 1);
-+    g_assert_cmphex(read_mip(qts), ==, MIP_MSIP);
-+
-+    qtest_writel(qts, ACLINT_MSWI_BASE, 0);
-+    g_assert_cmphex(read_mip(qts), ==, 0);
-+
-+    qtest_quit(qts);
-+}
-+
-+static void test_mtip(void)
-+{
-+    QTestState *qts = qtest_init(QEMU_ARGS);
-+
-+    /*
-+     * MTIMECMP=1 is in the future at reset (MTIME is 0), so MTIP is
-+     * raised by the timer callback once the clock steps past it.
-+     */
-+    qtest_writeq(qts, ACLINT_MTIMECMP_BASE, 1);
-+    qtest_clock_step(qts, NS_PER_MS);
-+    g_assert_cmphex(read_mip(qts), ==, MIP_MTIP);
-+
-+    qtest_quit(qts);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+    g_test_init(&argc, &argv, NULL);
-+
-+    if (qtest_has_machine("virt")) {
-+        qtest_add_func("/riscv/mip/msip", test_msip);
-+        qtest_add_func("/riscv/mip/mtip", test_mtip);
-+    }
-+
-+    return g_test_run();
-+}
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 7a96b49cd551..4bd1c3e63a62 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -323,6 +323,7 @@ qtests_riscv32 = \
-   (config_all_devices.has_key('CONFIG_SIFIVE_E_AON') ? ['sifive-e-aon-watchdog-test'] : [])
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index d7af56ef6172..52aa545eecad 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -231,6 +231,7 @@ static void check_zicbom_access(CPURISCVState *env,
+ {
+     uint16_t cbomlen = riscv_cpu_cfg(env)->cbom_blocksize;
+     int mmu_idx = riscv_env_mmu_index(env, false);
++    uint64_t fault_addr = address;
+     void *phost;
+     int ret;
  
- qtests_riscv64 = ['riscv-csr-test'] + \
-+  (config_all_accel.has_key('CONFIG_TCG') ? ['riscv-mip-test'] : []) + \
-   (unpack_edk2_blobs ? ['bios-tables-test'] : []) + \
-   (config_all_devices.has_key('CONFIG_IOMMU_TESTDEV') and
-    config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
+@@ -251,7 +252,10 @@ static void check_zicbom_access(CPURISCVState *env,
+      */
+     ret = probe_access_flags(env, address, cbomlen, MMU_DATA_LOAD,
+                              mmu_idx, true, &phost, ra);
+-    if (ret != TLB_INVALID_MASK) {
++    if (ret & TLB_MMIO) {
++        env->badaddr = fault_addr;
++        riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
++    } else if (ret != TLB_INVALID_MASK) {
+         /* Success: readable */
+         return;
+     }
 -- 
 2.56.1
 
