@@ -1,88 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D498606A6AC
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763C4606A333
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PvW1DlBh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQMGjVx7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoC6-0004eM-Ks; Mon, 21 Dec 2026 19:57:34 -0500
+	id 1xfoBi-0003w1-5J; Mon, 21 Dec 2026 19:57:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBv-00049v-Kl
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:24 -0500
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+ id 1xfoBQ-0003Iw-Lr
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:54 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBt-0005NY-Kz
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:23 -0500
-Received: by mail-pj1-x102e.google.com with SMTP id
- 98e67ed59e1d1-3b970c6b56eso95759a91.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:21 -0800 (PST)
+ id 1xfoBN-0000tL-QB
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:51 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8e1602a5d15so115654b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797901040; x=1798505840; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901008; x=1798505808; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=EG1hOsjn6YiyLJ5f5u9owPjmugNrDcZiqj8PeUVRZnU=;
- b=PvW1DlBhxw96OlNONJoorOloV1i1wWbh97FW2ITxiX1qXtRkzRx8aZzsKhe1cJOX/n
- lruvDGvfCJuxghMQsnwMXatu28+Z+QUSp9NXJnLJSOzxF2wZXalinn/EG9I7hczdIuOZ
- l3KcNbTN2TQsCB/sL1fYKIVqgV/ckKgsBqtY2vwvSDKKUsscR5nwwLRXOVuOn9H/er5Q
- 2L4frmWgrZFJU1T0NsQ/wyblfAnXTSyJtRW7rQXDTp10if+5cRSfSuODgAAxeilp222Q
- pSNYOjkG/96tNRgdMAPF15Zno2WN8ZbvuVnt7bAFhuv++T4AfbDdEnh5uuPF4Gqk/vTX
- Xrqg==
+ bh=KC8TAeOfb17eGMhIZx6A/9RpWws1ZhE4KbWi/UE7kng=;
+ b=AQMGjVx7QE8+AhIcFDF5aVV8F09TXr1UHQ+05YyxzLmAF109rbS/nkdIOrHHWmaDem
+ bee++AHPZM2aedIFy9h32wgcBrJ2iwDR0pJkm0iR6h1rxWPZvxHlfozvH+RBR48ag15u
+ O/zCadnxhBG8FoE1vF7a7m9SrQHv+0Affxq7L5FFzRAcl6RRVrEppSrzRErvZ9Q3eit2
+ Cnu0GJNFmmh6g1WAvSWnW94mQtNh6c9YnzD4z9AfCQQPhAwwH51IDZtGO0eCPRus/SAl
+ uP93rFr2F4G04zgU5CQ+ndXlYiyhPramTJrzCRb5bsm7phbF/osy40z+yjYszlQgaEtc
+ 9J9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797901040; x=1798505840;
+ d=1e100.net; s=20260707; t=1797901008; x=1798505808;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=EG1hOsjn6YiyLJ5f5u9owPjmugNrDcZiqj8PeUVRZnU=;
- b=i/LSrYTgVYfKXwYiPMg0jbTZOcAiqWstHjmK/2UjI35jrNrgdlZFIG0AjkAjicVIq/
- DJOTRW6JpQJomAIFRhyf+2A/efuDVLQzEbUGokbELIo6QRGMUaIY4YZ90EdKAmoBWzAi
- FGMWBaADnVUZobNzNfkWNNJvbwSxC0zEL6Befwx33ch9/RRY010Ck7SDtBQRs+jAGkYR
- lNttRpWaU5D/rnPp18gNmgFHdly4QxacUOz6BjFwUS5Cl4FmvsM2B+vZZW1FzTVG1vDK
- CIGRxWwTvGALz939ogqcNHz24ddD5VuY+L7xFbGtB1mGgPMpmU7Q1oae+6xHU8j5jbxw
- Coqw==
-X-Gm-Message-State: AB4q+uERRt6MF1aMle9HigmNi2p1XZJo4qOoKE0ea/i9aRPZeEyvyO8J
- nRWDrjn/uxkwE5oflr/oPCZP3NY9jeJljVeEdSCNCA10K+PBxdkxaNZKQBkvF+5N
-X-Gm-Gg: AZFdTZfY76tdOPnp2rjAmcjY7X7/fLMtk/lvT2BB0xIk/0RyFb6ql4jvBBYNc9Pp/7w
- NjjfLMJsk9EaZ+//cEyXdOWF329ASOgZ+PoEWiu6zuMh33ck63S8keMz502T7qELIYPR3UmJ4Q1
- vQ/T/zz9mpIIT5/IL/ZKmfcnT+L8h5RraBYmCdCMRYOqU6YYMbAfPvKBWaz1m40jWkeyslzuhrq
- XBMLf5bgymamdHWDH/1sfWKCZ07/djb96gMpKpbJqvnEgeeNL9EomCvCwUdSTsNQT5oigHnNyKu
- 8MhopMkidjf4q6BipC9q3lEwD7rr02rPBuFCyzMMKbDZh+s2RMru07bgnf57t1gTtOV6hu7/cST
- 05WjPHMSL9/4TpBSoETyXR78HUqv/TtCd08GQFtCHNB4tveyywkbMly8yhULRVaWwfHAN3oEEkE
- 7n2RsKU/ngu8BnJ1ZAQ/ZcZK4hyyTR5n1QbpdOAV1jK7H/RfN5xPygjYdjAmvpVdBK4UjRZIjyv
- Il8lwZqMh2TwBP/K0AKFBW90XndPpsx0JHc0/F4l9eDK0dHEeNLoRonfcMyUgmy4oZebAiFb8B3
- xqCUsFCOclono9Z6T52FLWj0xvHD7pRgyiTwx5OjdBRubkfqLqj+GtTHiSYIB5LEzL18
-X-Received: by 2002:a17:90b:55c8:b0:3b9:bd48:3322 with SMTP id
- 98e67ed59e1d1-3bbbb6bdc45mr344629a91.51.1797901040103; 
- Mon, 21 Dec 2026 16:57:20 -0800 (PST)
+ bh=KC8TAeOfb17eGMhIZx6A/9RpWws1ZhE4KbWi/UE7kng=;
+ b=PctwaGX27pen11LHpKiD0rzART281p2LMcJLipQ/ZD9/SCimaWleZLx/as7hL5M/tQ
+ 78sTJsojxvo/X4QfLxnwCf+x1fP50YwDeSW6PGmF+Pb8LMUrxbJWEH5QtLWWgjOrX+A9
+ n/yqZEb21wVNUtX7KaMJwXRqHgebL/lelOKuagVzaz0aFHf4CY3j9qz04Rr35ywyqBlO
+ pXzM4KASGjkN1l78wm/frCk4tDZ1vHcK4UX9eXkr2I5YS0Sjnpq/rgt5uIzFHxyZ+Hw4
+ h71JWl/idc4OO26/aGtnmO78eEK/pcF8jldQv0jAN1xaNEVhkUaSZXhpXC9WRrlzzfXE
+ fHEQ==
+X-Gm-Message-State: AB4q+uG7a3ZpK6j+HHi8vzUppOAwVatgF+oqHayLxCnAoLTVjzXHMF5W
+ sbgLtasLegmSY+w5hJs5Uhfx/vgZhAcM5oUXq4M1Bz7ItFjhBHMsoNCEuWOZHSaP
+X-Gm-Gg: AZFdTZdHdUT4ZSxBudAxd6cIHB2x3J0UAScMGF/o5XN6Qfpy3H5NYl6F07RbqtPY9nc
+ lpZPz9A28j/PMP9zILzrsHOeznNvZ8JfBfimFTj4OdKGeDo64Mm1jt77U/n5ub3lwr9iVjEOzUs
+ U5uT6UW/UYK9jst95xtDIuprgx4E6/2cXPgPozUMaRNpjZ2bQZkKD6NjO5KGsSvX1ojdEh2rU3O
+ LNyK7gxMCVGkNhW7gsTlyUfbnqWV9rlDeuFKGuYv71Tnt0SxrE9qfHGLTfB1EVQwQQgn7mQLIu8
+ xz8HNJMJFtDyVjGaJg68Wm84SBpel25pmZu2G4X7yCeU+Ee1sKBii8jOiY85HzIS9QG8pkgr6OB
+ XbWokOwc+CxRMLtehUcbMZjKyTFheVRQ5vGyQ/QqMZ1Fwq0fdx2N7HgYOVL2QLwx+2PkmIhNckM
+ oR2VIU4F89FG+xi9m/FlWxD1WY25JfjBiEkOL2MCEtkMQc1xFpej/cHleaYXVEtAeDF97fwg4fq
+ 3vFS4NjJoDE+7tG/6eiIXLQgj4iTDxfyH7+AJTGydTNdGupmc1kxMFKLKWo8/kPH9LBaRxau89L
+ T1YYv4TEBRem0ErDxRAFrx3Jxyi0iqUfzXyPQwyFDI9Op0tUJCbXlEOOTByHPdGzJnFg
+X-Received: by 2002:a05:6a00:3d56:b0:8e0:8606:43cf with SMTP id
+ d2e1a72fcca58-8f274c071f3mr290834b3a.5.1797901008311; 
+ Mon, 21 Dec 2026 16:56:48 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.17
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:57:19 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:47 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Chao Liu <chao.liu@processmission.com>,
+Cc: Zixin Wang <w1355457260@gmail.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 80/91] target/riscv/tcg/pmp.c: mask WARL zero bits in
- pmpaddr_csr_write()
-Date: Tue, 22 Dec 2026 10:51:11 +1000
-Message-ID: <20261222005122.284896-81-alistair.francis@wdc.com>
+Subject: [PULL 69/91] target/riscv: preserve interrupt-pending state under
+ qtest
+Date: Tue, 22 Dec 2026 10:51:00 +1000
+Message-ID: <20261222005122.284896-70-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102e;
- envelope-from=alistair23@gmail.com; helo=mail-pj1-x102e.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42a.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -110,146 +109,111 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+From: Zixin Wang <w1355457260@gmail.com>
 
-We're not ignoring the WARL zero bits 63:54 from PMPADDR registers.
-Filter them out right at the start of the function to avoid using these
-bits in the address calculation algorithm later on.
+The qtest accelerator is neither TCG nor KVM, so the mip updates gated
+by tcg_enabled() in commit 6c91b423a9a4 are skipped even though device
+models still inject interrupts.  Treat qtest like TCG for the
+architectural pending-state updates in TCG-enabled builds, where the
+qtest csr command is available.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4965
-Fixes: 65c5b75c38b3 ("RISC-V Physical Memory Protection")
-Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Chao Liu <chao.liu@processmission.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261216003935.8783-5-daniel.barboza@oss.qualcomm.com>
+The update blocks are additionally wrapped in #ifdef CONFIG_TCG because
+riscv_cpu_update_mip() is only built with TCG.  Without this guard, the
+runtime qtest_enabled() check keeps the reference in the link and breaks
+--disable-tcg builds.
+
+Fixes: 6c91b423a9a4 ("target/riscv: gate riscv_cpu_update_mip with tcg_enabled()")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4929
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+Message-ID: <20261123104909.197758-2-w1355457260@gmail.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/pmp.c                    | 15 +++++
- tests/tcg/riscv64/system/meson.build      |  5 ++
- tests/tcg/riscv64/test-pmpaddr-reserved.S | 72 +++++++++++++++++++++++
- 3 files changed, 92 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-pmpaddr-reserved.S
+ target/riscv/cpu.c         | 13 ++++++++++---
+ target/riscv/time_helper.c |  5 ++++-
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
-index cdcdea64d8dd..79332e5503b1 100644
---- a/target/riscv/tcg/pmp.c
-+++ b/target/riscv/tcg/pmp.c
-@@ -603,6 +603,21 @@ void pmpaddr_csr_write(CPURISCVState *env, uint32_t addr_index,
-     bool is_next_cfg_tor = false;
-     uint8_t pmp_regions = riscv_cpu_cfg(env)->pmp_regions;
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 3b64fab0d760..13cc131e0aea 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -39,6 +39,7 @@
+ #include "fpu/softfloat-helpers.h"
+ #include "system/device_tree.h"
+ #include "system/kvm.h"
++#include "system/qtest.h"
+ #include "system/tcg.h"
+ #include "kvm/kvm_riscv.h"
+ #include "tcg/tcg-cpu.h"
+@@ -1481,20 +1482,24 @@ static void riscv_cpu_set_irq(void *opaque, int irq, int level)
+                 kvm_riscv_set_irq(cpu, irq, level);
+             }
  
-+     /*
-+      * For RV64, bits 54-63 of the address registers
-+      * PMPAADDR(0-63) is a WARL zero field (priv spec,
-+      * section "Physical Memory Protection CSRs").
-+      *
-+      * Similar to what we're doing in pmpaddr_csr_read() we need to
-+      * check for TARGET_RISCV64 to avoid compiler warnings with
-+      * the target_ulong 'val' being a 32 bit variable.
-+      */
-+#ifdef TARGET_RISCV64
-+    if (riscv_cpu_mxl(env) == MXL_RV64) {
-+        val &= PMPADDR_RV64_RWMASK;
-+    }
+-            if (tcg_enabled()) {
++#ifdef CONFIG_TCG
++            if (tcg_enabled() || qtest_enabled()) {
+                 riscv_cpu_update_mip(env, 1 << irq, BOOL_TO_MASK(level));
+             }
 +#endif
-+
-     if (addr_index < pmp_regions) {
-         if (env->pmp_state.pmp[addr_index].addr_reg == val) {
-             /* no change */
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index 44b6994281f8..3eec2cc6d0d9 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -186,6 +186,11 @@ tests += {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-   },
-+
-+  'test-pmpaddr-reserved.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max', qemu_args],
-+  },
+              break;
+         case IRQ_S_EXT:
+             if (kvm_enabled()) {
+                 kvm_riscv_set_irq(cpu, irq, level);
+             }
+ 
+-            if (tcg_enabled()) {
++#ifdef CONFIG_TCG
++            if (tcg_enabled() || qtest_enabled()) {
+                 env->external_seip = level;
+                 riscv_cpu_update_mip(env, 1 << irq,
+                                      BOOL_TO_MASK(level | env->software_seip));
+             }
++#endif
+             break;
+         default:
+             g_assert_not_reached();
+@@ -1520,11 +1525,13 @@ static void riscv_cpu_set_irq(void *opaque, int irq, int level)
+         if (kvm_enabled()) {
+             kvm_riscv_set_irq(cpu, irq, level);
+         }
+-        if (tcg_enabled()) {
++#ifdef CONFIG_TCG
++        if (tcg_enabled() || qtest_enabled()) {
+             /* Update mip.SGEIP bit */
+             riscv_cpu_update_mip(env, MIP_SGEIP,
+                                  BOOL_TO_MASK(!!(env->hgeie & env->hgeip)));
+         }
++#endif
+     } else {
+         g_assert_not_reached();
+     }
+diff --git a/target/riscv/time_helper.c b/target/riscv/time_helper.c
+index 29bbebb96fc8..579e05f7eecd 100644
+--- a/target/riscv/time_helper.c
++++ b/target/riscv/time_helper.c
+@@ -23,6 +23,7 @@
+ #include "hw/intc/riscv_aclint.h"
+ #include "kvm/kvm_riscv.h"
+ #include "system/kvm.h"
++#include "system/qtest.h"
+ #include "system/tcg.h"
+ 
+ static void riscv_accel_set_irq(RISCVCPU *cpu,
+@@ -35,12 +36,14 @@ static void riscv_accel_set_irq(RISCVCPU *cpu,
+         kvm_riscv_set_irq(cpu, irq, level);
+     }
+ 
+-    if (tcg_enabled()) {
++#ifdef CONFIG_TCG
++    if (tcg_enabled() || qtest_enabled()) {
+         uint64_t mask = irq_or_mask;
+         uint64_t value = level_or_value;
+ 
+         riscv_cpu_update_mip(&cpu->env, mask, value);
+     }
++#endif
  }
  
- if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-pmpaddr-reserved.S b/tests/tcg/riscv64/test-pmpaddr-reserved.S
-new file mode 100644
-index 000000000000..d71ec95f4da4
---- /dev/null
-+++ b/tests/tcg/riscv64/test-pmpaddr-reserved.S
-@@ -0,0 +1,72 @@
-+/*
-+ * Test if reserved pmpaddr bits are zero on read and write.
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+.option norvc
-+	.text
-+	.global _start
-+
-+_start:
-+	lla	t0, trap
-+	csrw	mtvec, t0
-+
-+	la	x8, dpage
-+
-+        /* A=TOR, RWX */
-+	li	t0, 0x0f
-+	csrw	pmpcfg0, t0
-+	srli	x9, x8, 2
-+
-+	/* Reserved bits [63:54].  */
-+	li	t0, 0xffc0000000000000
-+	or	x9, x9, t0
-+	csrw	pmpaddr0, x9
-+
-+	csrr	t1, pmpaddr0
-+	and	t1, t1, t0
-+	bnez	t1, _fail
-+
-+	li	a0, 0
-+	j	_exit
-+
-+_fail:
-+	li	a0, 1
-+	j	_exit
-+
-+trap:
-+	# Any trap is a fail code 1
-+	li	a0, 1
-+
-+# Exit code in a0
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
-+
-+	# Semihosting call sequence
-+	.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+
-+	.balign	64
-+cbo_step:
-+	.word 0
-+buffer:
-+	.fill 64, 1, 0xa5
-+
-+	.balign	16
-+semiargs:
-+	.space	16
-+
-+	.p2align 12
-+dpage:
-+	.fill 4096, 1, 0x5a
+ static void riscv_vstimer_cb(void *opaque)
 -- 
 2.56.1
 
