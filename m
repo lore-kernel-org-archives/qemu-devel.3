@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016D9606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4202606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7HD7sMi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chiiEpZh
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfo9E-0004iG-Dp; Mon, 21 Dec 2026 19:54:38 -0500
+	id 1xfo9E-0004i2-C1; Mon, 21 Dec 2026 19:54:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8Z-0004dw-JQ
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:59 -0500
-Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+ id 1xfo8i-0004eQ-U3
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:13 -0500
+Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8V-0007P5-Ak
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:52 -0500
-Received: by mail-pg1-x534.google.com with SMTP id
- 41be03b00d2f7-ce3ecf37de5so181679a12.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:53:50 -0800 (PST)
+ id 1xfo8f-0008Ls-T1
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:04 -0500
+Received: by mail-pf1-x42f.google.com with SMTP id
+ d2e1a72fcca58-8f156ce1844so153025b3a.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900830; x=1798505630; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900839; x=1798505639; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=R4H1Kmeodrc0LZyVA4LIMTcsKQBDQ/dzDT0IeaxxKPM=;
- b=E7HD7sMil9OatOm45nm4u8GmZyM9Kh9P4a+5cuOr3KXiZuYVoCa5/2dQ2eVUBF+OUk
- YE/YaSU4q5RbDDSGVDLpujPhRN5+Rh0FcdpvRXNzFLxEnEnSNpgdIVznSsK9doLMVYT1
- eXXaL2Q+Nh5W8z4NhTgAL573EiMIaWzZye8Gx28AlSshqkBeFJxB9tcWTLbMNA2OoVIt
- nVPwvni+ZF3LVeOWamXeFMD+LEuRcKM8tH2lp71/kIY61e1LacmCU17uSm0mnXLktWoZ
- pOUzmuoz/N3Bc6DshljUQem77eLGfbdny9kEEh8gq+mA59LK5MgDCXIM+fu9xRFlWqRj
- jlZQ==
+ bh=LR+AXmU66j2qhMUauley4/xKHubI6wuGIH7UQtG12fs=;
+ b=chiiEpZheLKSwxj4R47FfA1qju40ePYwKlFSBMY18rAjXL5ZXEbJmvcsqj2lIqqGwn
+ sQgbyvytixvC2UBSBxTeWfFVHUdG+1uePXl+Ve2k+vEBWDgtkfjZDjZUKsibBMETm/bN
+ G8y8QZjJ9okEfi+8aRkWMrpTEnuJaTd9GGWKDLi+yxmgH0nqX8xOzN/tLrKwXmQKb7Qv
+ zePzRJm4NslVcP9aiE/23rbBqjJ8h4HybrX3vUtuHz4I5cw8OPBDxDiAJ/UJIqXzoOcT
+ iObw3gufWZvw8DguPLDyUrTVLCF5C0OCUo31xYiqVNemyWUkmY0rVw8514RDc9Fe10u6
+ /aBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900830; x=1798505630;
+ d=1e100.net; s=20260707; t=1797900839; x=1798505639;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=R4H1Kmeodrc0LZyVA4LIMTcsKQBDQ/dzDT0IeaxxKPM=;
- b=nJalJqTlzE5ykWdHpV3lfivzc37knv+NBNR3QA0fhFBhAef77k1kQpj3DPXHsR7Gl0
- AnRFv6YyYYVH86kCUq1ZyyafNYgYj7q4Lo76AbVFQDL98BP08DX+W6L35k1M4lDTmbN6
- ajO1wKv0sWtGaGuRD6PI5ymJsZHT+reca274VU0ObXOxdIVOseAGYL/6zHoc8/xWa/ls
- 8eh92CXPmbGtatkaCCNMPEeaGZBZC5x1oUVokfmQ/Dw+PTun+kQAuh2C1ZzkBpane+FB
- ZdRu0cWi+qaKFjfIZGgHD9XDX7pYozpGoO0laLkZMXlAAsE1ea0mpw22nEZKU/79e9lD
- EACQ==
-X-Gm-Message-State: AB4q+uHUcxOICFO50zc9aqfNfzHf2d5Ws0k9v0PvcU3JR+Stte3Pjiwc
- 0WIy9VxfoRFtE1TkyvZWyIADJkrb559XJDqwt2TvaWVa0MsLo9UhruIZDL/ZTK+d
-X-Gm-Gg: AZFdTZcmSHuT1VaEnmc76Frp6JNeMSS6OWGegsP8x5UdZLreSJGhEX7rnrF7X0rYjId
- sNBVQ3OW9dG6gG5aU1W5dmVc/hCvszjGDF3sayETNxOLcmmdPKmLu0YQ0u7qqvga/LsixAMtda0
- 9CKzHzDo8o5LcHuS9tQLotpCSTdv77FbLuZnt8WScOyIGtTeRQH7M0myj6O408E/06uCF+0ppqO
- TY2XaqcWI/sIep/0xJtksZdGJI5feiif1MHC6jNDHXYVfUdia7JBVX28IllHJwm4hpycZGSN4T/
- 5KuPpaG50a92niSIRX4eHdwB6Qz/lqtpk9TI740vkRRdhef2FYK/+lxMGKwJ5DZQnFgp6LdtgnF
- aL1zH9on2VHZwzhDgDB72cEoRN5QgQImDeYi21/laN0hAcauUxJznt0vmLW8c8Of281CX5Lr7fM
- n/Cn+WG8SFn/hLeNT8BE8nUMKNB3FnzABrdAE7JtntH5hZGvKqeete/UFFnlTxC4i+24TEm55px
- EshOWWj4MXlso4NeCgfTPeO/V2NavU6y5Fo9nCASZW2KFUEjpuX94HOZPseWruVQKuAIPPcgJLS
- OhbgfHMuL+i9sqntvBXBAFl30HJ5UL1nzysFOgeLSbiySbqs+EjHsA4dYNft5SHGaiTTKg==
-X-Received: by 2002:a17:90b:3c41:b0:3b0:9a0d:b825 with SMTP id
- 98e67ed59e1d1-3bbbb7c283amr408944a91.45.1797900829790; 
- Mon, 21 Dec 2026 16:53:49 -0800 (PST)
+ bh=LR+AXmU66j2qhMUauley4/xKHubI6wuGIH7UQtG12fs=;
+ b=xtC7tw+F4HpfMkI6XnyGCT5/SzodOgaqgQwbSsa7AAL7v3whUo8PuNcFYNpD6HHc6y
+ +nvmMVOFn6nqV+Xyww0PxS/hXoqp+z42ATkWxvY8my9Y3OEz83Iz+j8vX0gwST5at9rP
+ WFRkccHSpemJXz+JjPwCCIeMndyfmt7L25mJoLzOzyFiLQ2Bfc/Ik70H32q87FLAAyLs
+ uAp0CEvGhWG0+tcBb+ZfiOGv0x4cYcAbfSa4TJZLPcH7xbqwzmCEwRcVkmiz1k3A0Y9r
+ epq9YzrrSCI1bj4PSeEik5hDXov6YJZmob6qJZbW8KU8yjQFUoiXR6uaCXTnPMp1KQqI
+ 0qUQ==
+X-Gm-Message-State: AB4q+uF9ghlaUZstNSdCQ10D4CP5eA2vtUK71VUg0Gfz4zgFEWpYfFVy
+ jBr/SXXOr3F6dKXLjwwqgHMeRZVbFu5aMEixK46SQxToy6RYiVPKPEjiaHI9Ltkr
+X-Gm-Gg: AZFdTZfVqY5TwHTM1IFsTfQDsg/9ZR2EzcYtg7TA7P8s4m3rxpZnmBk4ewUKgE+BvcD
+ PE4uUXGfihGOfTGfn0V+ZtLmdtqj03yvkghk0PLVhdxphHjSD2UEvmZHJz/MZUoqpMycZffpMjD
+ datgpfnfPINuZRSJC3Tky20Tddy9sDRmFkeWwtU/P5TBceQgqDx+KExoaRS6+CLxm9M3pSDKw1r
+ 1EIrViahuTxxeigXTTX6OOOOU5n/++N5/fmkLBwM0GgfubWT5YImH9YrOFSNBwhBQLY4XOoK0wb
+ RAfDQZhA0sfYB1/bvxVMZoiq9iO5ffFvs/2NPwxPLfo3Pdc+DJqxSZG2mq1HOArARR5FYwKHRCL
+ 09dTF/kLV+TVnI8nSyFGK2NaRcs+AlYatuHYESEYsrsfCIEtrbiitNWQNsl69xc3nlX+MLz2Yw1
+ MEMjHiw014n4zFjSLYZ/OqaWTV4EyW1ZcCNusgcWvQATab5o5uk53qtACvdGkyW76Y015sg0GWB
+ cyzzt/cP4+heOOM+KNapKAA5MCHqnZuDC7IbjDuW4WTXeBn644fWpH/ADsPiSrx7zrj3+VqF/cD
+ 1kLZ3opfenRQ6zX6/LgbfWhUY3ftNyRsobVGDXJCqXhj9SMFQFEh0dbQvK22ZN+oBlk0
+X-Received: by 2002:a05:6a00:2e09:b0:8e2:1452:25f5 with SMTP id
+ d2e1a72fcca58-8f274d9e0c0mr303498b3a.11.1797900839467; 
+ Mon, 21 Dec 2026 16:53:59 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.53.47
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.53.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:53:49 -0800 (PST)
+ Mon, 21 Dec 2026 16:53:58 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
 Cc: Jay Chang <jay.chang@sifive.com>, Frank Chang <frank.chang@sifive.com>,
  Jim Shu <jim.shu@sifive.com>, Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 06/91] hw/dma/xilinx_axidma: Fix DMASR register handling
-Date: Tue, 22 Dec 2026 10:49:57 +1000
-Message-ID: <20261222005122.284896-7-alistair.francis@wdc.com>
+Subject: [PULL 09/91] hw/net/xilinx_axienet: Fix packet double-buffering issue
+Date: Tue, 22 Dec 2026 10:50:00 +1000
+Message-ID: <20261222005122.284896-10-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
- envelope-from=alistair23@gmail.com; helo=mail-pg1-x534.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42f.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -110,76 +110,81 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jay Chang <jay.chang@sifive.com>
 
-This patch fixes two register handling issues in the Xilinx AXI DMA
-controller:
+In the Xilinx AXI Ethernet device model, U-Boot network commands
+(ping, dhcp, tftp) all fail due to a packet duplication bug.
 
-1. DMACR Start Processing Logic:
-   When the guest writes to R_DMACR to start DMA processing, the
-   original code cleared both DMASR_HALTED and DMASR_IDLE flags.
-   However, DMASR_IDLE should only be cleared when TAILDESC is written
-   (indicating actual work is queued). Incorrectly clearing IDLE on
-   DMACR write can cause the DMA state machine to behave incorrectly.
+The original implementation had a packet duplication issue where the same
+packet could exist in both the internal buffer and the incoming queue:
 
-2. DMASR W1C (Write-1-to-Clear) IRQ Bits:
-   The original implementation had incorrect W1C logic:
-       value &= ~(value & DMASR_IRQ_MASK);
-       s->regs[addr] = value; // write R/O bit
+Problem Flow:
+1. eth_rx() receives a packet from the network layer.
+2. Packet is processed and stored in s->rxmem buffer.
+3. axienet_eth_rx_notify() is called to push data to DMA.
+4. If DMA cannot accept data immediately, the rxpos is 0 and wth_rx
+will return 0
+5. Because eth_rx callback returns 0, the network layer queues this
+packet again in the incoming queue.
+6. Now the same packet exists in TWO places:
+   - Already copied in s->rxmem buffer
+   - Queued in the incoming packet queue
+7. This causes duplicate packets to be delivered to the guest
+8. Network protocols fail due to receiving identical packets twice
 
-   This would clear the entire register instead of just the IRQ bits.
-   The correct W1C implementation should clear only the bits that are
-   both set in the register AND written as 1 by the guest:
-       s->regs[addr] &= ~(value & DMASR_IRQ_MASK);
+Root Cause:
+eth_rx() did not check if the DMA stream could accept data before
+copying the packet into the internal buffer. This caused unnecessary
+buffering and potential double-processing.
 
-3. Enhanced Error Logging:
-   Added qemu_log_mask(LOG_GUEST_ERROR) when the DMA engine encounters
-   a descriptor that is already marked COMPLETE. This indicates a guest
-   driver error (reusing descriptors without proper reset) and helps
-   debugging network issues.
+Fix:
+1. Check stream_can_push() at the beginning of eth_rx()
+   - If DMA cannot accept data, set need_flush and return 0 immediately
+   - This prevents packet buffering when DMA is not ready
+   - The packet will be redelivered by QEMU's network layer
+
+2. Move need_flush check outside the while loop in axienet_eth_rx_notify()
+   - Ensures flush happens even when rxsize == 0
+   - Handles edge cases where the buffer is already empty but flush is needed
 
 Signed-off-by: Jay Chang <jay.chang@sifive.com>
 Reviewed-by: Frank Chang <frank.chang@sifive.com>
 Reviewed-by: Jim Shu <jim.shu@sifive.com>
 Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261015033733.35116-4-jay.chang@sifive.com>
+Message-ID: <20261015033733.35116-7-jay.chang@sifive.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- hw/dma/xilinx_axidma.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ hw/net/xilinx_axienet.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/hw/dma/xilinx_axidma.c b/hw/dma/xilinx_axidma.c
-index 282f92867d97..6892d494c0f5 100644
---- a/hw/dma/xilinx_axidma.c
-+++ b/hw/dma/xilinx_axidma.c
-@@ -385,6 +385,10 @@ static size_t stream_process_s2mem(struct Stream *s, unsigned char *buf,
- 
-         if (s->desc.status & SDESC_STATUS_COMPLETE) {
-             s->regs[R_DMASR] |= DMASR_HALTED;
-+            qemu_log_mask(LOG_GUEST_ERROR,
-+                          "xilinx_axidma: HALT: curdesc=0x%016lx already"
-+                          " COMPLETE status=0x%x\n",
-+                          (unsigned long)curdesc, s->desc.status);
-             break;
+diff --git a/hw/net/xilinx_axienet.c b/hw/net/xilinx_axienet.c
+index d35f4a847d6f..cb9aa47707a0 100644
+--- a/hw/net/xilinx_axienet.c
++++ b/hw/net/xilinx_axienet.c
+@@ -699,6 +699,12 @@ static void axienet_eth_rx_notify(void *opaque)
+             }
          }
+     }
++
++    /* Check need_flush outside the loop for an empty RX buffer. */
++    if (!s->rxsize && s->need_flush) {
++        s->need_flush = false;
++        qemu_flush_queued_packets(qemu_get_queue(s->nic));
++    }
+     enet_update_irq(s);
+ }
  
-@@ -555,15 +559,14 @@ static void axidma_writel(XilinxAXIDMA *d, struct Stream *s, hwaddr addr,
+@@ -722,6 +728,12 @@ static ssize_t eth_rx(NetClientState *nc, const uint8_t *buf, size_t size)
+         return 0;
+     }
  
-         if ((value & 1) && !stream_resetting(s)) {
-             /* Start processing.  */
--            s->regs[R_DMASR] &= ~(DMASR_HALTED | DMASR_IDLE);
-+            s->regs[R_DMASR] &= ~DMASR_HALTED;
-         }
-         stream_reload_complete_cnt(s);
-         break;
- 
-     case R_DMASR:
--        /* Mask away write to clear irq lines.  */
--        value &= ~(value & DMASR_IRQ_MASK);
--        s->regs[R_DMASR] = value;
-+        /* Clear W1C IRQ bits.  */
-+        s->regs[R_DMASR] &= ~(value & DMASR_IRQ_MASK);
-         break;
- 
-     case R_CURDESC:
++    /* Check if DMA can accept data before processing packet */
++    if (!stream_can_push(s->tx_data_dev, axienet_eth_rx_notify, s)) {
++        s->need_flush = true;
++        return 0;
++    }
++
+     unicast = ~buf[0] & 0x1;
+     broadcast = memcmp(buf, sa_bcast, 6) == 0;
+     multicast = !unicast && !broadcast;
 -- 
 2.56.1
 
