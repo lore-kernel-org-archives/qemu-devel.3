@@ -1,88 +1,90 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD418606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2151606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SP+mOg9Y
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VmRlt3pT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAr-00081c-4C; Mon, 21 Dec 2026 19:56:17 -0500
+	id 1xfoAb-0006bh-KJ; Mon, 21 Dec 2026 19:56:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAL-0005lS-Og
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:47 -0500
-Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
+ id 1xfo9a-0004oD-LU
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:00 -0500
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAJ-0000Ct-5D
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:45 -0500
-Received: by mail-pf1-x431.google.com with SMTP id
- d2e1a72fcca58-8e9cec84da4so189856b3a.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:38 -0800 (PST)
+ id 1xfo9W-0002V5-PF
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:57 -0500
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8b4c8b51b58so194176b3a.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900937; x=1798505737; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900892; x=1798505692; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8Ou0dNSUqTjFcPxR0dPj2tFTDdLi91utKOJ+KVRAn9M=;
- b=SP+mOg9YYJjqDF7kl4Wj5BwGQNONseZalrRW19mGt6lO6F51finNmBu7ElC9MPhy4q
- 3CCUMP8IID8Nk+jGH/71n8kz56ZyLvl9ye8lH+3JZ4z++E+6e6ev8kPEjdN6UTgVzC8i
- eNwVMH4Ogre1177ENIuiCiE0RagLI6jPJQ1sLhuFz9gh6HvufM0kTD2XCTIsE4O5vqcs
- XwGNAI9CRVa+s7H/vksJaiNae3DK5hU53bTCw1cA9po6iKoTh50UGFBKZ7BDMjo0dTfF
- gMzAH2VMiZGCRDimIuowo73vm7Le0RwdRDtTQ3r+jtsPqf+4Z/+ueY5Ot1rocNJTg8m+
- l4Hw==
+ bh=LKhZOOMvQLMPIwnvfJbRN51HQzs9z7vOpPLCGceNYyo=;
+ b=VmRlt3pTxGAuRqrWuPS6XvnLxxswMgJAginlzRXFUHlPy0NLmfCNMWAprgdc4rXorP
+ VQaG+KWyPZnrIOSUzHbDpCVE4wESxBp/okyclZL5BAgLM0YJjUgc7dyjWW3I5oi3kAUh
+ 60JnuzxWa5irYdxKzen2XUyoQF9tks8bY7Pf12YNDdqiBXznGYkiC0UXdYbbaOmAEHyO
+ a/uHJh4S/GfkOMG287rWI37wGf7uNtidDL3L00R7uUfiJNomIL17VCBFoEMNAty234Fp
+ SCyVJ+DW6ELH0iX+kumcEXM8tqnBJJZoRFDb3aHSjHi5dQH7V/OMP54h8h9P0TV0uzCn
+ PD3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900937; x=1798505737;
+ d=1e100.net; s=20260707; t=1797900892; x=1798505692;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8Ou0dNSUqTjFcPxR0dPj2tFTDdLi91utKOJ+KVRAn9M=;
- b=J9djI575I0Ggc+vPwi3rqMbX77imuGcmfRGp7cmqiexvlt1by75XPYbtbu+XuKzH35
- 6hnUkmvUhOrimuPFr9AKe7Gf0CcASFbDu7K2r9E6ZR15avxy529geOvuKIHr82rBFaj8
- n8JjNbhtYvtOxv/KVrnOhbTm1hVIJ2Zm6dqdK5olYPYJU2BmLLA3rjFjxQwYfrTn4Qcw
- RtSLF/CWPfh3RteAShjHEFQIoK8BvH+WqWuFo9JypOQkVAv/qmSAxr+sWNHPKbAKRRMs
- eY2xDB2ypOGo1bM5R4YCalsmXZyx8bB+egHl4WQLqKjRNvvIWK1ehVluz61yxFVdRgU/
- tg1w==
-X-Gm-Message-State: AB4q+uFgVZjeNGH0QlhStrwXI73XDbplDwDeOV74jpdP/kfFWRGNypRS
- pkHurXhfiltVErRuCeU5i9jbvGmqexy6uJmn15T5dV2Tuw5DaqdK1RPdOBaoqB1l
-X-Gm-Gg: AZFdTZf1XPinrE9SKreLonHUEj70Khfgb+ywPleAbRMcKaBvtxOiaLigVcFfFu4SSst
- IRZKx6BeGfuR3lCxNXps5MAIMifMaAU3KOSGysUFJu7uUjJ0QZlgAPyypeGpJ36QJhgmELLlnA3
- g9J0Y5JuoyBCKbJmEtwqDMaLUW+//y66s+4Wji0N3TNqJ0nKd40580VonZ0x8gQ+7qpqOFmQs8X
- Q7L0yfS2L1ALjApIuzQVvyoGssGq7qd+kjKOwc6CszxfDEAosIvkV7RGwMSk0cqs97hJllXuqeE
- A2xv4HQ/0EeFV/xJyxMwLELQXvmrahDgG3yN5ybTaLT0WYxKTqrTLfGYOnHF7xjECpjGyqmFX4B
- MBC2zMxMzOTkSuuu9WU7Mv2sXqNcLXK/Bf6++IndWDT8fGfTuV5pRI5RmYgkbdY3eUO5Hvsih2i
- nI25Muzb+dNC6LQ8FZbBADHRaToZ7gpuRvjBXdYuQL1n0YD3+PpKw/MWiNqZV3OOa1pwZr9erL+
- nR96jG4cL196mZL5m9S+m7HfsBUbzHSj6n1XDtly1cNI3PITA7yyTJPEMRg4qXY0Dh4w4nGnn/a
- L9wwUfKBOEyGpJSnJNA4LEB01Z1YWs5IGnjAwIwWR4HZLOBOt0XBdFNcO/Qyfx5nKRgs
-X-Received: by 2002:a05:6a00:3cc6:b0:8e2:37b3:cb5 with SMTP id
- d2e1a72fcca58-8f274c092dfmr337655b3a.4.1797900937165; 
- Mon, 21 Dec 2026 16:55:37 -0800 (PST)
+ bh=LKhZOOMvQLMPIwnvfJbRN51HQzs9z7vOpPLCGceNYyo=;
+ b=xykG6SsQnCKzlcvAiVX1VRgmbGAGjwyi1VwoF3Dgx22OUQ33wHj0y/+MNrPoeOsVTK
+ boiop/SZnP+NnR6GPpKSG1gnDiKAR/q/8GM5raURzKfONNkPZibDeIuzMyB8cMJzf6wC
+ 7hgPiMufazpJ4NCy98ICIJsDJbM9VC2SmwBRDqj2hW4ZipK2gv1z0IdRQI9sRkCuv3xY
+ xsz0fBE2sFuXTv4gW/HBD8bmvO2Ohq1htYwixrS6qylnP2/OKVNxRmd9ZML0H7C/YPOT
+ nQvNFQ86XKunUOXv/qxhcMcyaG18DYOMjhkOpdl1ITbGuElnHEx2Y8fUm/q0obzKLgzW
+ 2sHA==
+X-Gm-Message-State: AB4q+uFYZXTZUnLI1wXS9aiSYzzsVxLZPdLoXz+OKTahbQk7WkTTgDw8
+ 9iq+YZ0M2OnObYsOoMiWfDQirST0f3eYZSDcM8aB6ipW2VDBFzrO4FYlCHEh1ze2
+X-Gm-Gg: AZFdTZcbom6mbY7Bm6IfKDdPiszSoJckobNCXfSOpwUpYSvmT3VkTo3S+2cTqKVHqAM
+ XuAqOqbJ5fvMluihCSIlsShaPIRtiWUcTF4QF12wLoHuVGnJYDfAqs7DzR2HC/6QEZGS0CP+0hD
+ Ksh/VWc/AR7BhrWYkebqcqXr4HsXSkeG4Rt36tnHULK83Q71Hmcyt+TgBdMyrpF4ZfmF9EZdIzx
+ wim+DXzhrd6yONIpNB5VA0b4atmu+KiF0QFFX8ra6gK8HhdrBTF6Js+lsGJPescjISsm4mQo/TX
+ y55hc9juXjmak3RjYDhBdLMKA1sWY0wIcGm9OyUe49FE2HyyDfp47xL/lmXS9IRfcgdVCKj5J1O
+ wrsn5ZmQofbqb9Z8LuzbGEQETI83ofDeikwnxgZkt1eEobA1LOvtqEYK6hQGJmggMKb2gRDOVIa
+ UjB+D9ndivZ/k/1eLuiUF3SCOxxmpzlTPzgikJHFViph0mgOWHsVgkIh8Qq5puIRwjNH7a7j4gv
+ 4btr+Si1gevhDmH7vxj/CZ1vW2bcNihAYXMPBGmfEK3XbMbjbRvfhLPOPzutrpzwGnpNLk8ySob
+ HqwTJTR1alAfnb8HPB0EomHEZpCMb/340S2hiqzayzU50Z50Jcz4tcH61Phjm7Di8Lnd
+X-Received: by 2002:a05:6a00:f97:b0:8f2:458c:4995 with SMTP id
+ d2e1a72fcca58-8f274e39607mr330949b3a.52.1797900892499; 
+ Mon, 21 Dec 2026 16:54:52 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.34
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:55:36 -0800 (PST)
+ Mon, 21 Dec 2026 16:54:52 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: BillXiang <xiangwencheng@lanxincomputing.com>,
- Nutty Liu <nutty.liu@hotmail.com>,
+Cc: Rishab Pradeep <rishab@rispop.dev>,
+ Tarun Patanjali <tarun.patanjali@utexas.edu>,
+ Chris Elwood <christopher.elwood2024@gmail.com>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 42/91] hw/intc/aplic: Fix msicfgaddrH in split mode
-Date: Tue, 22 Dec 2026 10:50:33 +1000
-Message-ID: <20261222005122.284896-43-alistair.francis@wdc.com>
+Subject: [PULL 26/91] target/riscv: Factor out pointer-masking address
+ adjustment
+Date: Tue, 22 Dec 2026 10:50:17 +1000
+Message-ID: <20261222005122.284896-27-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x431.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x429.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -110,159 +112,73 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: BillXiang <xiangwencheng@lanxincomputing.com>
+From: Rishab Pradeep <rishab@rispop.dev>
 
-Add hart_bits and guest_bits to msicfgaddrH in KVM irqchip
-split mode.
-Also remove the redundant left shift when loading
-kvm_msicfgaddrH in riscv_aplic_msi_send().
+Move the addr_xl/addr_signed extract, which applies address-width
+truncation and the pointer-masking ignore transformation, out of
+get_address() and get_address_indexed() into a new helper,
+gen_pm_adjust_addr(), so it can be applied to addresses that are not
+formed from a GPR. No functional change.
 
-Rationale:
-static void riscv_aplic_msi_send(RISCVAPLICState *aplic,
-                                  uint32_t hart_idx, uint32_t guest_idx,
-                                  uint32_t eiid)
-{
-     uint64_t addr;
-     MemTxResult result;
-     RISCVAPLICState *aplic_m;
-     uint32_t lhxs, lhxw, hhxs, hhxw, group_idx, msicfgaddr, msicfgaddrH;
-
-     ...
-
-     if (aplic->kvm_splitmode) {
-         msicfgaddr = aplic->kvm_msicfgaddr;
-1.        msicfgaddrH = ((uint64_t)aplic->kvm_msicfgaddrH << 32);
-     }
-     ...
-
-     lhxs = (msicfgaddrH >> APLIC_xMSICFGADDRH_LHXS_SHIFT) &
-             APLIC_xMSICFGADDRH_LHXS_MASK;
-     lhxw = (msicfgaddrH >> APLIC_xMSICFGADDRH_LHXW_SHIFT) &
-             APLIC_xMSICFGADDRH_LHXW_MASK;
-     hhxs = (msicfgaddrH >> APLIC_xMSICFGADDRH_HHXS_SHIFT) &
-             APLIC_xMSICFGADDRH_HHXS_MASK;
-     hhxw = (msicfgaddrH >> APLIC_xMSICFGADDRH_HHXW_SHIFT) &
-             APLIC_xMSICFGADDRH_HHXW_MASK;
-     ...
-
-     group_idx = hart_idx >> lhxw;
-
-     addr = msicfgaddr;
-2.    addr |= ((uint64_t)(msicfgaddrH & APLIC_xMSICFGADDRH_BAPPN_MASK))
-<< 32;
-     addr |= ((uint64_t)(group_idx &
-APLIC_xMSICFGADDR_PPN_HHX_MASK(hhxw))) <<
-              APLIC_xMSICFGADDR_PPN_HHX_SHIFT(hhxs);
-3.    addr |= ((uint64_t)(hart_idx &
-APLIC_xMSICFGADDR_PPN_LHX_MASK(lhxw))) <<
-              APLIC_xMSICFGADDR_PPN_LHX_SHIFT(lhxs);
-4.    addr |= (uint64_t)(guest_idx & APLIC_xMSICFGADDR_PPN_HART(lhxs));
-     addr <<= APLIC_xMSICFGADDR_PPN_SHIFT;
-     ...
-}
-
-Since msicfgaddrH is left-shifted at (2), the left shift at (1) is
-redundant.
-
-At (3) and (4), hart_idx and guest_idx are masked/shifted using lhxw and
-lhxs, which are extracted from the LHXW/LHXS fields of msicfgaddrH.
-However, riscv_aplic_set_kvm_msicfgaddr() did not program the LHXW/LHXS
-fields into kvm_msicfgaddrH, so lhxs/lhxw always read as zero, and the
-hart/guest idxs were never encoded into the MSI address. Fix this by
-programming hart_bits (LHXW) and guest_bits (LHXS) into kvm_msicfgaddrH
-in riscv_aplic_set_kvm_msicfgaddr().
-
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+Co-developed-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+Signed-off-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+Co-developed-by: Chris Elwood <christopher.elwood2024@gmail.com>
+Signed-off-by: Chris Elwood <christopher.elwood2024@gmail.com>
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Signed-off-by: BillXiang <xiangwencheng@lanxincomputing.com>
-Message-ID: <20261111062823.328813-1-xiangwencheng@lanxincomputing.com>
+Signed-off-by: Rishab Pradeep <rishab@rispop.dev>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261108064641.179764-2-rishab@rispop.dev>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- include/hw/intc/riscv_aplic.h |  3 ++-
- hw/intc/riscv_aplic.c         | 16 ++++++++++++----
- hw/riscv/aia.c                |  6 +++++-
- 3 files changed, 19 insertions(+), 6 deletions(-)
+ target/riscv/tcg/translate.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/include/hw/intc/riscv_aplic.h b/include/hw/intc/riscv_aplic.h
-index de0fed474856..19344ca5b07a 100644
---- a/include/hw/intc/riscv_aplic.h
-+++ b/include/hw/intc/riscv_aplic.h
-@@ -82,7 +82,8 @@ struct RISCVAPLICState {
- void riscv_aplic_add_child(DeviceState *parent, DeviceState *child);
- bool riscv_is_kvm_aia_aplic_imsic(bool msimode);
- bool riscv_use_emulated_aplic(bool msimode);
--void riscv_aplic_set_kvm_msicfgaddr(RISCVAPLICState *aplic, hwaddr addr);
-+void riscv_aplic_set_kvm_msicfgaddr(RISCVAPLICState *aplic, hwaddr addr,
-+                                    uint32_t hart_bits, uint32_t guest_bits);
- 
- DeviceState *riscv_aplic_create(MemoryRegion *container,
-     hwaddr addr, hwaddr size, uint32_t hartid_base, uint32_t num_harts,
-diff --git a/hw/intc/riscv_aplic.c b/hw/intc/riscv_aplic.c
-index af350fa39b7e..3b513491086e 100644
---- a/hw/intc/riscv_aplic.c
-+++ b/hw/intc/riscv_aplic.c
-@@ -182,8 +182,12 @@ bool riscv_use_emulated_aplic(bool msimode)
-     return kvm_kernel_irqchip_split();
+diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
+index 79b0f444efbd..72d36764d879 100644
+--- a/target/riscv/tcg/translate.c
++++ b/target/riscv/tcg/translate.c
+@@ -654,6 +654,15 @@ static void gen_jal(DisasContext *ctx, int rd, target_ulong imm)
+     ctx->base.is_jmp = DISAS_NORETURN;
  }
  
--void riscv_aplic_set_kvm_msicfgaddr(RISCVAPLICState *aplic, hwaddr addr)
-+void riscv_aplic_set_kvm_msicfgaddr(RISCVAPLICState *aplic, hwaddr addr,
-+                                    uint32_t hart_bits, uint32_t guest_bits)
- {
-+    assert(hart_bits  <= APLIC_xMSICFGADDRH_LHXW_MASK);
-+    assert(guest_bits <= APLIC_xMSICFGADDRH_LHXS_MASK);
++static void gen_pm_adjust_addr(DisasContext *ctx, TCGv dest, TCGv src)
++{
++    if (ctx->addr_signed) {
++        tcg_gen_sextract_tl(dest, src, 0, ctx->addr_xl);
++    } else {
++        tcg_gen_extract_tl(dest, src, 0, ctx->addr_xl);
++    }
++}
 +
-     if (!kvm_enabled()) {
-         return;
-     }
-@@ -191,8 +195,12 @@ void riscv_aplic_set_kvm_msicfgaddr(RISCVAPLICState *aplic, hwaddr addr)
-     if (riscv_use_emulated_aplic(aplic->msimode)) {
-         addr >>= APLIC_xMSICFGADDR_PPN_SHIFT;
-         aplic->kvm_msicfgaddr = extract64(addr, 0, 32);
--        aplic->kvm_msicfgaddrH = extract64(addr, 32, 32) &
--                                 APLIC_MMSICFGADDRH_VALID_MASK;
-+        aplic->kvm_msicfgaddrH =
-+            ((hart_bits & APLIC_xMSICFGADDRH_LHXW_MASK) <<
-+             APLIC_xMSICFGADDRH_LHXW_SHIFT) |
-+            ((guest_bits & APLIC_xMSICFGADDRH_LHXS_MASK) <<
-+             APLIC_xMSICFGADDRH_LHXS_SHIFT) |
-+            (extract64(addr, 32, 32) & APLIC_xMSICFGADDRH_BAPPN_MASK);
-     }
- }
- 
-@@ -404,7 +412,7 @@ static void riscv_aplic_msi_send(RISCVAPLICState *aplic,
- 
-     if (aplic->kvm_splitmode) {
-         msicfgaddr = aplic->kvm_msicfgaddr;
--        msicfgaddrH = ((uint64_t)aplic->kvm_msicfgaddrH << 32);
-+        msicfgaddrH = aplic->kvm_msicfgaddrH;
-     } else {
-         msicfgaddr = aplic_m->mmsicfgaddr;
-         msicfgaddrH = aplic_m->mmsicfgaddrH;
-diff --git a/hw/riscv/aia.c b/hw/riscv/aia.c
-index 4463ea2be887..d33c97d0479b 100644
---- a/hw/riscv/aia.c
-+++ b/hw/riscv/aia.c
-@@ -27,6 +27,7 @@ DeviceState *riscv_create_aia(MemoryRegion *container,
+ /* Compute a canonical address from a register plus offset. */
+ static TCGv get_address(DisasContext *ctx, int rs1, int imm)
  {
-     int i;
-     hwaddr addr = 0;
-+    uint32_t hart_bits, guest_bits;
-     DeviceState *aplic_s_dev = NULL;
-     DeviceState *aplic_m_dev = NULL;
+@@ -661,11 +670,7 @@ static TCGv get_address(DisasContext *ctx, int rs1, int imm)
+     TCGv src1 = get_gpr(ctx, rs1, EXT_NONE);
  
-@@ -82,7 +83,10 @@ DeviceState *riscv_create_aia(MemoryRegion *container,
-                                  msimode, false, aplic_m_dev);
+     tcg_gen_addi_tl(addr, src1, imm);
+-    if (ctx->addr_signed) {
+-        tcg_gen_sextract_tl(addr, addr, 0, ctx->addr_xl);
+-    } else {
+-        tcg_gen_extract_tl(addr, addr, 0, ctx->addr_xl);
+-    }
++    gen_pm_adjust_addr(ctx, addr, addr);
  
-     if (kvm_enabled() && msimode) {
--        riscv_aplic_set_kvm_msicfgaddr(RISCV_APLIC(aplic_s_dev), addr);
-+        hart_bits = imsic_num_bits(hart_count);
-+        guest_bits = imsic_num_bits(aia_guests + 1);
-+        riscv_aplic_set_kvm_msicfgaddr(RISCV_APLIC(aplic_s_dev), addr,
-+                                    hart_bits, guest_bits);
-     }
+     return addr;
+ }
+@@ -677,11 +682,7 @@ static TCGv get_address_indexed(DisasContext *ctx, int rs1, TCGv offs)
+     TCGv src1 = get_gpr(ctx, rs1, EXT_NONE);
  
-     return kvm_enabled() ? aplic_s_dev : aplic_m_dev;
+     tcg_gen_add_tl(addr, src1, offs);
+-    if (ctx->addr_signed) {
+-        tcg_gen_sextract_tl(addr, addr, 0, ctx->addr_xl);
+-    } else {
+-        tcg_gen_extract_tl(addr, addr, 0, ctx->addr_xl);
+-    }
++    gen_pm_adjust_addr(ctx, addr, addr);
+ 
+     return addr;
+ }
 -- 
 2.56.1
 
