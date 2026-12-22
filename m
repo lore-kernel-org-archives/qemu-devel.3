@@ -1,86 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67245606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914A1606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmZr0myr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWM3yc6a
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBD-0001th-Cz; Mon, 21 Dec 2026 19:56:39 -0500
+	id 1xfoCD-0005HC-QD; Mon, 21 Dec 2026 19:57:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoB6-0001WL-PJ
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:32 -0500
-Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
+ id 1xfoC7-0004nF-VE
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:36 -0500
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoB4-0006vr-Sa
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:32 -0500
-Received: by mail-pg1-x529.google.com with SMTP id
- 41be03b00d2f7-ce1a8387e58so198946a12.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:30 -0800 (PST)
+ id 1xfoC5-0006yG-4E
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:35 -0500
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8e0aee413c2so87694b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900989; x=1798505789; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901051; x=1798505851; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=kQd1crRl5FOQE88xEgJPqOt9bDf3aZUCk130jY4fJmY=;
- b=zmZr0myrPtXK1c/vHx0qQGJXu5hhY9CdkRJzgEv5rMS1qs2Fh5aNVfwstFr0GyYgm0
- kL4sxRPKfyhDOwVCWDczjC3J9SJ3hUVIezNp9Eg7zyUiy2NkkVHRjzZazD71qVYOgC0A
- ijvgETkRPtnENWcF0vD/2LS6I3d4XmMEkqACljxJPDedhTsoCMBQfLyaqmnve4oHncQR
- ySA0hxUU5w+tLc31y/pZxaEHqNmsF/cmZypn4OW4lx6vEzIxgB4Ehi4p8g5723n3MIOg
- lHpH0hg2oMBOMEvl1uOg4HRCsub+5yzreyNNxAYeAUsqKXwA/8Km3wUQP/HeZ8PEVzPO
- 0dNQ==
+ bh=e512jte7Ybe2+xlY4Cj4yC4VQuYgXGmANvHc6Mzm6B4=;
+ b=zWM3yc6awuUiWSP+sXQUFcnZFTKCP2vC1jJ63kVL/P/jhO0v5IYYGBUZsZBK6+Rwhh
+ 2OlkLl8MsbfD16HazaKNguP+cuAotlEoLjshB6oy4q/CRvoBTyyc5jaDHDjMRmXgTQlG
+ bfSJGSGeDnO1wqVf37SUlqqEeAaAj42ZURFUYuIPi2aZ9a6iL5ZQ64NadjV5x//ww5ku
+ Pej1C9FBXC0hsxQlmbEXP4Al44/ooPOjsXxyknf7G0UWzlSOrWRhKDPtye6oKQQ4ONQ6
+ jHaoV1ECJ3NF4nnDnqFhw8xBvK/jMNwbXCPTTQha4yhmy26bqV9BqQg54FVOv8bWKa9y
+ fTgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900989; x=1798505789;
+ d=1e100.net; s=20260707; t=1797901051; x=1798505851;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kQd1crRl5FOQE88xEgJPqOt9bDf3aZUCk130jY4fJmY=;
- b=SSrdVmbI//sDFf6KkwwFdXWXac/lSS8+Zsr0/i1HiNZjWEzcXSnMRIfso6PlGaeecm
- 61DA2yjFDJKEVHNNM4u5j566QGuVnfaBTxBY4KoHuULa5x0PDjGAEphKGkbEW1FfLjIb
- 3VtmX8DpzS8tI3Om9ZxalxCskqzHov0gWNLB8Fkd9/C1+7dUvjxExmMMQTrS6RO/ipOu
- yDcCy4ZwtGiN1LmQwyW2tQTFPsPb1IImfub1ZfyG/eQA5BXkKxZdAahs8wjwG9mxeHKH
- nIWNuVGLC/A6LHYBrlXOjzxS7x2vGJzYq1eI/XNMw6ghn+8QLyNXiGeYmP0K2AAWp3MF
- DeVA==
-X-Gm-Message-State: AB4q+uE7xrMvynnX9LOkVPimc+X8HxHglw2uqGZdGPMKhz5yrQElYJ/n
- IBFfjm5H4aH3Fx08XmDk4xjvVQdGcj6HZHyaVTTJOWvWGd8CiV1fYTnebRaoBw==
-X-Gm-Gg: AZFdTZc0V+wREGlbRIsKA7DbiO+jTFyTVaTQtPWHn03HlMnS9B9/RTkPUOngUA9gxZn
- piXFcrL3ELFfP9t9G8Nx9z6n3y92sqAAbf1YZgNgJA8QgB49xK7WmfnBTq4FxYUkCVfkjvkGMv6
- FdssudY2vt4JPBev+biQlfzOhSHPh/y06VvyjoucLKqzGtf3+1w/rtWJd/KKIvjlpXP7i5sI5XL
- x+RUtJmBViMbPuu/MxsivELaocKkQrCaIJovws9oGDxJMt5yZdlfYqDK59Jr8Ea3LgMBgg+KLKM
- b8XopGXNToEsIm7mAKxEfLAEqhgS6E0axArgSBL0yXEPQn3LGMc+WFpB+OWf18mjnhE8d6gLsk2
- CZ6Kt41hBCVeZGJ/V3GjdKXMpyhftdGRSqoSL84cmZXBL3DGPgp05zI6j+UmnC3nnQWtA5BGuCz
- H13nit601RCsRqOmBYce5MkeaLcHea8wFwc4AV1jWFpYhmTexLOE7yKgTBTTNtO3cO6fTyQ+1ub
- iIyY141GgcAJp8qs2FSdeG9JS1f42u8aLgpu13kbyA3WcaTjQ6ZO8TzXsYQgsRDQ1TmNx48fGoZ
- dvgMfJEARrhFV4FPzVK8bHdL8obS/G3m4EiOTyRqcCiKOO//mN1HEqNYjacnAhII5Dv4
-X-Received: by 2002:a17:90b:39af:b0:3bb:7669:2256 with SMTP id
- 98e67ed59e1d1-3bbbb7dc1eemr370933a91.52.1797900989344; 
- Mon, 21 Dec 2026 16:56:29 -0800 (PST)
+ bh=e512jte7Ybe2+xlY4Cj4yC4VQuYgXGmANvHc6Mzm6B4=;
+ b=xx+3F7hJUnW2uG/ZI8P79P9yXFscKVb3jcj2KyB0yKLUSGJ4VX/YCNvWFwrZnLzX72
+ CqpE/Z6DEkdkVCFRVCTWdWurBCCYDh/TMoKTTSqPO493f8GpTRfXpxth02VdLKen1HBA
+ CEuAtXyQCZJ4GQsUXO+rxZZYdctfVZi9m0Z/UuBb0xDrK5qkcibllotZTQIKKGPGGVWK
+ aJeo51wKPVw4y1elSm2q6M9ebNJvWnJV9bCypPGSI+btvnY4yJcV/F2HgsV8W+1nwByw
+ NSg1EQx5p82QKN2ba34UUlEd+IopJFkVEjn8IlnPQcx/0ziaXeJfTMfo0Q/bi2F14uxG
+ 8keQ==
+X-Gm-Message-State: AB4q+uEHZ/EUKvMSUGuCwv6YfQkK/1sLKNMbMrWBVxrIa79+9ryQc1e+
+ B5akumVgi3yeZNc0YnkAzpV7PRBjuGZAi9aCb3A/upZxPDpdZL+HI1w3FDbWvcQF
+X-Gm-Gg: AZFdTZe7Uk5mjpWEooFhSf9kcYZqluV0QHB9OJxzWGR/CQ5bm1XM23vzDUXodVdE5bm
+ VDL4cCvD3LE2pC+43NGn3PGo8OvbFE0CnBt7D/6UDHxs+MbHpXli4Qce3LLDnU8+PKCpz0p50L2
+ 1BrF1ZaOeNNVkHTN9xhUdneE6ZaNZw2evlPG9fPhejeZ6qNg4fiCahdRtI0+e/Xto+AvErWH+j9
+ 1GjIktab6iokiJjbrIXzakQqOjx+3pzK3DqWXFFj03tKPi97Mhmm1sz7oyOYhN+ow8r/vc/+bzz
+ UnrL3y9w8Kg4XHC3NVch6gN+0Qb8y2gebbAuQbS3xaeH+fCehYUYDSzIpq/KuIw2a5I5/zY7meD
+ 7eidTxhgRwni72YSyCEEjCCeO7NdTe2Zj6ufGmX6BbxM4olH9qBRegUtnYQbvgBLH3Q7edb7mAj
+ 2mosJEyorWycAUr+Ibqzf+1SQpaDbmwMFrVTT6zaITPeRvL7OUdJHGwfRIrcGZ+Tt/6ekIfCsmJ
+ q/bue2BzRFJpBO5clZ7n6aa/UZo2zVHEttogcCVDaogfIIjTn5M5QQ077nVIs9CPT31HXzAbnBF
+ a0B9OIuoWiF9MxoYMj/5+JBB45yB6F8VlzPxRvX14LzzZx7gNX0/mPg9/KY+J033hyTg
+X-Received: by 2002:a05:6a00:181c:b0:8f2:3911:f08e with SMTP id
+ d2e1a72fcca58-8f274e08315mr284084b3a.41.1797901051200; 
+ Mon, 21 Dec 2026 16:57:31 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.27
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:56:28 -0800 (PST)
+ Mon, 21 Dec 2026 16:57:30 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Portia Stephens <portias@oss.tenstorrent.com>,
+Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 62/91] hw/riscv/atlantis: Create CPU cluster for Atlantis cpus
-Date: Tue, 22 Dec 2026 10:50:53 +1000
-Message-ID: <20261222005122.284896-63-alistair.francis@wdc.com>
+Subject: [PULL 84/91] target/riscv/tcg: use 'write_gva' to write mstatus.GVA
+Date: Tue, 22 Dec 2026 10:51:15 +1000
+Message-ID: <20261222005122.284896-85-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::529;
- envelope-from=alistair23@gmail.com; helo=mail-pg1-x529.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x429.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -100,100 +100,319 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Portia Stephens <portias@oss.tenstorrent.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-In preparation for adding the RCPU, put the Ascalon harts in a
-CPUCluster. This will allow gdb to properly handle CPUs of different
-types.
+We're doing some things we shouldn't w.r.t mstatus.GVA:
 
-Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
+1 - we're setting it if we think GVA needs to be 1 but we're not
+  clearing it otherwise.  This causes GVA to retain its value from a
+  previous exception;
+
+2 - there are cases where, with M-mode and V=0, we're still writing a
+  guest virtual address in tval.  HLV insns are one case where that
+  happens.  In the current logic, (env->virt_enabled && tval) is the
+  only condition that GVA is set.  We're not considering the 'write_gva'
+  flag that, in this case, is being set correctly;
+
+3 - there are other cases where (env->virt_enabled && tval) can be true
+  but GVA shouldn't be set.  An example is an illegal insn exception
+  taken into VS-mode into M: we're setting "tval = env->bins;" and
+  env->virt_enabled will be 'true' but the spec says that, for this
+  case, GVA will be zero.  Note that in that same label we're not
+  setting 'write_gva'.
+
+Note that 'write_gva' is correct for both (2) and (3).  It seems to
+be the case that this flag knows more about mstatus.GVA than the current
+existing (env->virt_enabled && tval) check and we should rely on it
+instead.
+
+Always write mstatus.GVA with 'write_gva' if we're trapping into M-mode
+and we have RVH.  This will ensure that we have the best guess available
+about GVA, either clearing it or setting it.
+
+Note: a small comment in 'mtval2' was added to clarify that it is
+independent of mstatus.GVA.
+
+Fixes: 9034e90ad995 ("target/riscv: Convert MSTATUS MTL to GVA")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4594
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261201015436.3443-5-portias@oss.tenstorrent.com>
+Message-ID: <20261216003935.8783-9-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- include/hw/riscv/tt_atlantis.h |  2 ++
- hw/riscv/tt_atlantis.c         | 13 ++++++++++++-
- hw/riscv/Kconfig               |  1 +
- 3 files changed, 15 insertions(+), 1 deletion(-)
+ target/riscv/tcg/cpu_helper.c                |   8 +-
+ tests/tcg/riscv64/system/meson.build         |  10 ++
+ tests/tcg/riscv64/test-mstatus-gva-hlv.S     |  91 +++++++++++++++
+ tests/tcg/riscv64/test-mstatus-gva-illegal.S | 113 +++++++++++++++++++
+ 4 files changed, 219 insertions(+), 3 deletions(-)
+ create mode 100644 tests/tcg/riscv64/test-mstatus-gva-hlv.S
+ create mode 100644 tests/tcg/riscv64/test-mstatus-gva-illegal.S
 
-diff --git a/include/hw/riscv/tt_atlantis.h b/include/hw/riscv/tt_atlantis.h
-index 52b44504aeb6..e5fce1f6755e 100644
---- a/include/hw/riscv/tt_atlantis.h
-+++ b/include/hw/riscv/tt_atlantis.h
-@@ -15,6 +15,7 @@
- #include "hw/intc/riscv_imsic.h"
- #include "hw/misc/tt_atlantis_prcm.h"
- #include "hw/char/dw8250.h"
-+#include "hw/cpu/cluster.h"
- #include "hw/riscv/riscv_hart.h"
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 5fbaeda061eb..1a250d0f7145 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -2418,10 +2418,12 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+             }
+             env->mstatus = set_field(env->mstatus, MSTATUS_MPV,
+                                      env->virt_enabled);
+-            if (env->virt_enabled && tval) {
+-                env->mstatus = set_field(env->mstatus, MSTATUS_GVA, 1);
+-            }
++            env->mstatus = set_field(env->mstatus, MSTATUS_GVA, write_gva);
  
- #define TYPE_TT_ATLANTIS_MACHINE MACHINE_TYPE_NAME("tt-atlantis")
-@@ -40,6 +41,7 @@ struct TTAscalonClusterState {
-     MemoryRegion memory;
++            /*
++             * Note that mtval2 can be set even if mstatus.GVA is zero
++             * (e.g. double trap exceptions) so this is fine.
++             */
+             mtval2 = get_guest_phys_fault_addr(env, async, cause);
  
-     RISCVHartArrayState cpus;
-+    CPUClusterState cluster;
-     MemoryRegion bootrom;
- 
-     uint32_t num_harts;
-diff --git a/hw/riscv/tt_atlantis.c b/hw/riscv/tt_atlantis.c
-index 867d084e26a2..d632125e58ff 100644
---- a/hw/riscv/tt_atlantis.c
-+++ b/hw/riscv/tt_atlantis.c
-@@ -51,6 +51,8 @@ QEMU_BUILD_BUG_ON(TT_IMSIC_STRIDE != (0x1000 << TT_IMSIC_GUEST_BITS));
- #define TT_ACLINT_MTIMECMP      0x8000
- #define TT_ACLINT_TIMEBASE_FREQ 1000000000
- 
-+#define ASCALON_CLUSTER_ID     0
+             /* Trapping to M mode, virt is disabled */
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index d14a6871c020..c3b9d8a86829 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -201,6 +201,16 @@ tests += {
+     'cflags': cflags + ['-march=rv64gcvh'],
+     'qemu_args': ['-cpu', 'max', qemu_args],
+   },
 +
- static const MemMapEntry tt_atlantis_memmap[] = {
-     /* Keep sorted with :'<,'>!sort -g -k 4 */
-     [TT_ATL_DDR_LO] =           { 0x00000000,    0x80000000 },
-@@ -552,7 +554,10 @@ static void tt_ascalon_cluster_init(Object *obj)
- {
-     TTAscalonClusterState *ac = TT_ASCALON_CLUSTER(obj);
- 
--    object_initialize_child(obj, "cpus", &ac->cpus, TYPE_RISCV_HART_ARRAY);
-+    object_initialize_child(obj, "tt-ascalon.cluster", &ac->cluster,
-+                            TYPE_CPU_CLUSTER);
-+    object_initialize_child(OBJECT(&ac->cluster), "cpus", &ac->cpus,
-+                            TYPE_RISCV_HART_ARRAY);
++  'test-mstatus-gva-hlv.S': {
++    'cflags': cflags + ['-march=rv64gcvh'],
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
++
++  'test-mstatus-gva-illegal.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
  }
  
- static void tt_ascalon_cluster_realize(DeviceState *dev, Error **errp)
-@@ -590,6 +595,12 @@ static void tt_ascalon_cluster_realize(DeviceState *dev, Error **errp)
-     if (!sysbus_realize(SYS_BUS_DEVICE(&ac->cpus), errp)) {
-         return;
-     }
+ if 'qemu-system-riscv64' in emulators
+diff --git a/tests/tcg/riscv64/test-mstatus-gva-hlv.S b/tests/tcg/riscv64/test-mstatus-gva-hlv.S
+new file mode 100644
+index 000000000000..f5fbe7df7f44
+--- /dev/null
++++ b/tests/tcg/riscv64/test-mstatus-gva-hlv.S
+@@ -0,0 +1,91 @@
++/*
++ * Test that a hlv fault will set mstatus.GVA.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
 +
-+    qdev_prop_set_uint32(DEVICE(&ac->cluster), "cluster-id", ASCALON_CLUSTER_ID);
-+    /* cluster must be realized after the hart array */
-+    if (!qdev_realize(DEVICE(&ac->cluster), NULL, errp)) {
-+        return;
-+    }
- }
- 
- static const Property tt_ascalon_cluster_props[] = {
-diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
-index 807fcaaf280e..2ae4eca66c7d 100644
---- a/hw/riscv/Kconfig
-+++ b/hw/riscv/Kconfig
-@@ -155,6 +155,7 @@ config TENSTORRENT
-     select DESIGNWARE_I2C
-     select DS1338
-     select TMP105
-+    select CPU_CLUSTER
- 
- config XIANGSHAN_KUNMINGHU
-     bool
++#define MSTATUS_GVA                             (1 << 38)
++#define RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT      21
++
++.option norvc
++	.text
++	.global _start
++
++_start:
++	/*
++	 * hlv accesses are done with the effective privilege of the
++	 * guest, so PMP applies even in M-mode.  Allow all memory.
++	 */
++	li	t0, -1
++	csrw	pmpaddr0, t0
++	/* NAPOT, RWX.  */
++	li	t0, 0x1f
++	csrw	pmpcfg0, t0
++
++	lla	t0, trap
++	csrw mtvec, t0
++
++	/*
++	 * Enable two-stage translation (Sv39x4 in hgatp) pointing to an
++	 * empty (all zeroes) root page table in .data.  Sv39x4 root tables
++	 * are 16KiB and must be 16KiB aligned.
++	 */
++	lla		t0, gstage_root_pt
++	srli		t0, t0, 12
++	/* Mode = 8 (Sv39x4).  */
++	li		t1, 8 << 60
++	or		t0, t0, t1
++	csrw		hgatp, t0
++	hfence.gvma	zero, zero
++
++	/* Set vsatp to Bare, i.e. guest virtual == guest physical.  */
++	csrw		vsatp, zero
++	hfence.vvma	zero, zero
++
++	/* This should trigger a load guest page fault into M-mode. */
++	li      a0, 0x1000
++	hlv.w   a1, (a0)
++
++	/* hlv must fault; reaching this point is an error. */
++	li	a0, 1
++	j	_exit
++
++trap:
++	/* Assert that we got ourselves a load guest-page fault.  */
++	csrr	t0, mcause
++	li	t1, RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT
++	li	a0, 2
++	bne	t0, t1, _exit
++
++	csrr	t0, mstatus
++	li      t1, MSTATUS_GVA
++	and	t0, t0, t1
++	li	a0, 3
++	beqz	t0, _exit
++
++	li	a0, 0
++
++/* Exit code in a0. */
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
++
++	/* Semihosting call sequence. */
++	.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++	.balign	16384
++gstage_root_pt:
++	.space	16384
++
++	.balign	16
++semiargs:
++	.space	16
+diff --git a/tests/tcg/riscv64/test-mstatus-gva-illegal.S b/tests/tcg/riscv64/test-mstatus-gva-illegal.S
+new file mode 100644
+index 000000000000..091443594c2d
+--- /dev/null
++++ b/tests/tcg/riscv64/test-mstatus-gva-illegal.S
+@@ -0,0 +1,113 @@
++/*
++ * Test that an illegal instruction from VS mode into M mode
++ * does not set mstatus.GVA.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#define MSTATUS_MPP		(0b11 << 11)
++#define MSTATUS_MPV		(1 << 39)
++#define MSTATUS_GVA		(1 << 38)
++#define RISCV_EXCP_ILLEGAL_INST	2
++
++.option norvc
++	.text
++	.global _start
++
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
++
++	/* All traps go to M-mode.  */
++	csrw	medeleg, zero
++
++	/*
++	 * We need to set PMP to avoid that 'mret' to lower priv
++	 * cause an insn access fault ...
++	 */
++	li      t0, -1
++	csrw    pmpaddr0, t0
++	/* NAPOT, RWX */
++	li	t0, 0x1F
++	csrw	pmpcfg0, t0
++
++	/*
++	 * Set mstatus to drop into VS-mode:
++	 * - MPP (12:11) = 01 (S-mode)
++	 * - MPV (39) = 1 (V mode enabled)
++	 */
++	li	t1, MSTATUS_MPP | MSTATUS_MPV
++	csrc	mstatus, t1
++	li	t1, (1 << 11) | MSTATUS_MPV
++	csrs	mstatus, t1
++
++	lla	t0, vs_mode
++	csrw    mepc, t0
++	mret
++
++vs_mode:
++	/*
++	 * This should always throw an illegal insn excp
++	 * if we're not on machine mode.  In other words,
++	 * we'll go to 'trap'.
++	 */
++	csrr	t0, mstatus
++
++	/* If we're here we failed.  */
++	li	a0, 1
++	j	_exit
++
++trap:
++	/* Check for illegal insn cause.  */
++	csrr	t0, mcause
++	li	a0, 2
++	li	t1, RISCV_EXCP_ILLEGAL_INST
++	bne	t0, t1, _exit
++
++	/*
++	 * In theory we could skip checks for MPP and MPV to
++	 * assert we came from VS-mode (what else could happen?).
++	 * Alas, life is hard, writing ASM tests is harder and
++	 * all sorts of weird stuff happens.
++	 */
++	csrr	t0, mstatus
++	li	a0, 3
++	srli	t1, t0, 11
++	andi	t1, t1, 0b11
++	li	t2, 1
++	bne	t1, t2, _exit
++
++	li	a0, 4
++	srli	t1, t0, 39
++	andi	t1, t1, 1
++	li	t2, 1
++	bne	t1, t2, _exit
++
++	/* Finally, check if GVA is zero.  */
++	li	a0, 5
++	li	t1, MSTATUS_GVA
++	and	t1, t1, t0
++	bnez	t1, _exit
++
++	/* We made it.  */
++	li	a0, 0
++
++/* Exit code in a0. */
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
++
++	/* Semihosting call sequence. */
++	.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++semiargs:
++	.space	16
 -- 
 2.56.1
 
