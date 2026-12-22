@@ -1,87 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 973B7606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A88E606A33A
 	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:02:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESzXKGkw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GinOMIMt
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBD-0001uP-Ic; Mon, 21 Dec 2026 19:56:39 -0500
+	id 1xfoBj-0003zE-5P; Mon, 21 Dec 2026 19:57:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAX-0006Au-AR
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:57 -0500
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
+ id 1xfoBU-0003PC-8F
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:57 -0500
+Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAT-0002Yz-S1
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:56 -0500
-Received: by mail-pf1-x42b.google.com with SMTP id
- d2e1a72fcca58-8f22cb83019so153448b3a.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:53 -0800 (PST)
+ id 1xfoBQ-0001Eo-Ep
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:55 -0500
+Received: by mail-pf1-x433.google.com with SMTP id
+ d2e1a72fcca58-8c70c2ab5a2so132537b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900952; x=1798505752; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901011; x=1798505811; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=VKXKhpYDL228PFPlwlxJrbtJtOThImFcZaWwp7ksUNQ=;
- b=ESzXKGkw6GXFZ9MYwIr2EdVUbx0lcqvsdBbJdGI6TIkvzXiB/f0jyg3UzXNjUIHWnd
- DPY+xTcKDJipzuVL8d2hEW50Il+1+tKKCFAi/yzZ0i9ocBhME1kNpR2y1gcY4j+SdO1y
- a44/kzTajxo/Z9eRy0f5PLG85JAL9RKNB+gVtWGUWj4WRSTUYMk+CaMzkdu5wEevXgwp
- iZuBGQcoVeh9zTyUoZ0fpvIHSvCakAVH5Ik14qoSL3P3zp6njuwDXhrnOoCI7CGJ5u/x
- toGG+wNnuYaPFlZvCM7/dARwAb399RsG3NJEbhhXO8BJvbmdgpziHQ5O5TsJxuQ7fFGE
- kGkA==
+ bh=70Y3tSlLFkxGHjh6owk6DiU2tpt/qha9C8/kfH9cDZc=;
+ b=GinOMIMtxfoigpD8Z6cTshJQXtjSS7A20GSuxaoWXa7Oa472Zo0pXNXhoTI1keBZli
+ L1UYgskaqTiDuYNSWvBBSvdEfFuHjSQi9DG+IjTwOEv5LutUBIKQTWyK6syafaJ6rw6P
+ JQSK6w2fc+o+XMtrC9NeMRbtQ/1U/SbmdlzmEVj3YCYyfxqram1Q2B7vQft5s3Gn1Hg3
+ U1uIn8MHykES0xX40/RYh7KlnnAadtHKD0/zG+VRrQUFnCoyBtlnktYNIPp5zLXQpLI2
+ WW/bWx45sUaQKPdAI7aZ9htXcvv4s4hlEnGcGiBpkzthdVEodn4alK4K8WRoYxscYnZ3
+ Kedw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900952; x=1798505752;
+ d=1e100.net; s=20260707; t=1797901011; x=1798505811;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=VKXKhpYDL228PFPlwlxJrbtJtOThImFcZaWwp7ksUNQ=;
- b=UGmUuy9e7Q7PgDHwQF0jW3pdfxAr2xQFYLpewjpkaGeJO2aw7dBlsM7G1AE0UOWp0+
- N0YZhpYK7eCdO61mGD6KfCv+ueEPUaGmH+mK1Vl1jh6YtHO9pHAEQpmJSxHuHpNxTFeZ
- GzmsZUgSvnXjlxW7yNxWpIM+dF3dxhecgJEjHHgHpU0/1hRDXEL2fp+KDico+dj3Qam9
- STf/TAERtS8JH4nBrWskG+2oLdHQXNyKGNleQZwV8SOqeqH1Utp9Q/hLtUkZ6OvSpmKT
- YMbuuYwtPODUgcQzGQ4+n5RqjN77L+zdRxTZH+dU96D1ndr5PPyDPYBlYVqpbn+8T8qr
- JU1w==
-X-Gm-Message-State: AB4q+uHd/gDa0qkbTwMlQr7peNAHb6ZeoLawSpHocrlwurYWb1YHV21S
- JH6GF9AspPnB1ecDUfsfHYE+PzDl5D/t/XD3zVIPQfnHLww8u6b8TVtwfopxmpa3
-X-Gm-Gg: AZFdTZegqZ+7lbCoVQ27cQ7Ai5NBVdvljkFXP7LJhs9/MJGUurd/6BwJaNEHL/4FRKd
- tbjOdD8mya+zhT3G9+gfT27BXEklkKQhISJ07SLLPXHkGEqaBZnLq42pxrYs4NZPfQJZudFCfu4
- uI9T35LkEl+rRfoeYXX9OHpsnyUNcXaUpBedZMH3JzxhUB4soK85ThmJwxKs4u3BlAvdfVKAvVB
- /IDYeIvIrXqgRDzJLzFnVZ3As59LIvvTK67ZREWeqU1KB9oYFyc413akKS7DFE302rPDYTq2QJI
- /fmLQQdmiC0VBGKt+QCMj2/15vlW6EwvjU55BluneQN/o2xaEuHHMZyksmqtCY+n1rpX1n5cwcc
- 9on/+FffQnv4fepl5au1UfemawAHrd5OHn6xa3XfWJG0VIwCMK0Q7rWkUSf1ppaTpKovfelgPxf
- XhQYsxS6NXO/GWJvrzP22mhqO8A3udXc49uvk2FLREA1fp6W0LP540MFfQUh+3STXvabDPFE41p
- 9aLTDPnLvvHGaikepd6f13mWxLpginJHAVg3dIvTBHE5rfFmw2pcyLkTmowELfRW9E6c3/PiAka
- bftFJoVnQRQAHYdiHxs5g/xogfTrz7dXwYTrbFEwMFHbkgO1WE8K17oQHCcJ19H6i+YqX5Caot+
- 6BYoo6UY1M09SWQ==
-X-Received: by 2002:a05:6a00:2e92:b0:8e0:9bf5:186b with SMTP id
- d2e1a72fcca58-8f274db36e9mr288189b3a.56.1797900952558; 
- Mon, 21 Dec 2026 16:55:52 -0800 (PST)
+ bh=70Y3tSlLFkxGHjh6owk6DiU2tpt/qha9C8/kfH9cDZc=;
+ b=rmEqEUeJN6p9rjaeyErA15a6m3/w34cjWPXJ969oBUwxziWAOdMwXHn7ZXSQlo8Ig8
+ Z72hEPGlJii811jBohm2DMUCl77I2VAZSestXqr8fHhYXNJ3znpu4hNK5SFO65i96Dqt
+ +s1NtZgCwovNrQfT2o4Q+9Vn6Psqyk3O6yXXGbV94Tp8n04qAT8hLGMudQo5TbfRy5Z2
+ zSNS55tyBm9TAdqr7AcnE4ePjHYT8rCo3mNCXj/0O7gjaXz3epNLCUVywrJvyErnyTki
+ T+B+crN9MaUZmFCjXPTMqv4ofLxv30MIGQwR7AGlLb2dbaGxIeBYMFcqJ5mMEwoX3ohP
+ 2iHw==
+X-Gm-Message-State: AB4q+uFw97KVFIGNt2Ua2C901LkcT3dFyH2X7gRqq8BYMLCwVUFIXQqh
+ PeczwpTdgZx6EFLoJ84oBgZ7Ebpdxn8HEGlmZW+nk++ozK8Y4CIIPwugGlDv3wrn
+X-Gm-Gg: AZFdTZfce/l8kxmSd//pYMwdZbYi+0sQ+46xkRsBYso1KV+E9msu8Eo+B2k5W5xcHJV
+ uQz7vEZ9PlTwEVX0yL3ZhpL2UED2XaNzpS5RjxunfLWKrVi9LymX2YGlJjzCj0OZSQeC6w1kcRV
+ EtPcrhBf2h1HXk7Bmcc26ealY1tOOlInTX6DDHTWPVxwm5gj+FaH+iRxSD2oQKBRMiAslYYWksB
+ vvedl1lwzusyHZjFBZraVz68FfNC9f4nxgMqNT2D8nvTB6UShAO6IfUQghbKVECd4plnCtPhzYd
+ PrFhAehT8IMfURzIoaVW0SAsPQmPiJy3JWWe/BP93TaSnUuLkqyQsAejjZo+25mRuelcGlpHvre
+ PMhayBBvM0pfB3R5wkbPDyp5N/qIRTPJmRZmRDkm8vs4EUueEp/6wIwSYbmtatCITON0RW7tmEN
+ inI6ZwZOSRShVEuvTIqD6OLW2BVEkYSdpCtH+muExyFTxE7iw0hIl00uK8gu5cbonxMXPIf7DpT
+ I2lKxWT1fHxnoN1W4ccD8vWf0UIDq/q45VJu9PO0ZJ6xQUkQfdd6foBxIw9jrnRWFtGPG40Y3hV
+ yyV/WENdgMJ0SqrsXckX8MF4zuKtPzdbT3Y2pnbsZsAk0fY66LU3kV1E2RiruVjpaoJw
+X-Received: by 2002:a05:6a00:1c84:b0:8f1:5f8e:3dc3 with SMTP id
+ d2e1a72fcca58-8f274dc8560mr307270b3a.28.1797901010874; 
+ Mon, 21 Dec 2026 16:56:50 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.50
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:55:52 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:50 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+Cc: Zixin Wang <w1355457260@gmail.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 48/91] target/riscv: clear hgatp bits from write mask
-Date: Tue, 22 Dec 2026 10:50:39 +1000
-Message-ID: <20261222005122.284896-49-alistair.francis@wdc.com>
+Subject: [PULL 70/91] tests/qtest: add a RISC-V mip regression test
+Date: Tue, 22 Dec 2026 10:51:01 +1000
+Message-ID: <20261222005122.284896-71-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42b;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x42b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::433;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x433.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -101,163 +100,122 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+From: Zixin Wang <w1355457260@gmail.com>
 
-We're allowing writes on bits that the ISA demands to be zeroed.
+Drive the ACLINT MSIP and MTIMER inputs under the qtest accelerator and
+check mip through the qtest "csr" command.  The test fails while the
+architectural pending state is not updated and passes with the
+corresponding fix.
 
-In theory we could let PPN[1:0] be writable for Bare modes.  In the
-'hgatp' section the spec says:
+The "csr" command is only registered in CONFIG_TCG builds, so register
+this test only when TCG is enabled.
 
-"An implementation that supports only the defined paged virtual-memory
-schemes and/or Bare may make PPN[1:0] read-only zero."
-
-This is our case since we only support sv32, sv39, sv48 and sv57 and
-Bare, thus let's make our lives easier and zero these bits all the time.
-
-Fixes: 1349f9695208 ("target/riscv: UPDATE xATP write CSR")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4591
-Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261125132015.229955-6-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+Message-ID: <20261123104909.197758-3-w1355457260@gmail.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/cpu_bits.h              |  9 ++++
- target/riscv/tcg/csr.c               |  8 ++++
- tests/tcg/riscv64/system/meson.build |  5 +++
- tests/tcg/riscv64/test-hgatp-rw.S    | 61 ++++++++++++++++++++++++++++
- 4 files changed, 83 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-hgatp-rw.S
+ tests/qtest/riscv-mip-test.c | 71 ++++++++++++++++++++++++++++++++++++
+ tests/qtest/meson.build      |  1 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 tests/qtest/riscv-mip-test.c
 
-diff --git a/target/riscv/cpu_bits.h b/target/riscv/cpu_bits.h
-index 3579789a1f56..dcd3f239fe44 100644
---- a/target/riscv/cpu_bits.h
-+++ b/target/riscv/cpu_bits.h
-@@ -744,6 +744,15 @@ typedef enum {
- #define SATP64_ASID         0x0FFFF00000000000ULL
- #define SATP64_PPN          0x00000FFFFFFFFFFFULL
- 
-+/*
-+ * Priv spec, hgatp section: "An implementation that supports only the
-+ * defined paged virtual-memory schemes and/or Bare may make PPN[1:0]
-+ * read-only zero.".  This is our case so we're choosing to clear
-+ * PPN[1:0] all the time.
-+ */
-+#define HGATP32_ZERO        (MAKE_64BIT_MASK(29, 2) | 0b11)
-+#define HGATP64_ZERO        (MAKE_64BIT_MASK(58, 2) | 0b11)
-+
- /* RNMI mnstatus CSR mask */
- #define MNSTATUS_NMIE       0x00000008
- #define MNSTATUS_MNPV       0x00000080
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index e132690389be..6989393bac90 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -5355,6 +5355,14 @@ static RISCVException write_hgatp(CPURISCVState *env, int csrno,
-                                   target_ulong val, uintptr_t ra)
- {
-     env->hgatp = legalize_xatp(env, env->hgatp, val);
-+
-+    /* Clear HGATP zero fields.  */
-+    if (riscv_cpu_mxl(env) == MXL_RV32) {
-+        env->hgatp &= ~HGATP32_ZERO;
-+    } else {
-+        env->hgatp &= ~HGATP64_ZERO;
-+    }
-+
-     return RISCV_EXCP_NONE;
- }
- 
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index e176587d1de8..9684628014e3 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -136,6 +136,11 @@ tests += {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-   },
-+
-+  'test-hgatp-rw.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max', qemu_args],
-+  },
- }
- 
- if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-hgatp-rw.S b/tests/tcg/riscv64/test-hgatp-rw.S
+diff --git a/tests/qtest/riscv-mip-test.c b/tests/qtest/riscv-mip-test.c
 new file mode 100644
-index 000000000000..4bda3c38f560
+index 000000000000..0ecfaaedc95f
 --- /dev/null
-+++ b/tests/tcg/riscv64/test-hgatp-rw.S
-@@ -0,0 +1,61 @@
++++ b/tests/qtest/riscv-mip-test.c
+@@ -0,0 +1,71 @@
 +/*
-+ * Test for writable hgatp bits.  See Gitlab 4591 for reference.
++ * QTest testcase for RISC-V interrupt-pending state under qtest
 + *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * Copyright (c) 2026 Zixin Wang <w1355457260@gmail.com>
++ *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +
-+.option norvc
-+	.text
-+	.global _start
++#include "qemu/osdep.h"
++#include "libqtest.h"
 +
-+_start:
-+	lla	t0, trap
-+	csrw	mtvec, t0
++#define ACLINT_MSWI_BASE     0x2000000
++#define ACLINT_MTIMECMP_BASE 0x2004000
++#define CSR_MIP              0x344
++#define MIP_MSIP             (1ULL << 3)
++#define MIP_MTIP             (1ULL << 7)
++#define NS_PER_MS            1000000
 +
-+	/*
-+	 * Write in HGATP the same value written in Gitlab 4591
-+	 * testcase (0x8c00000000000003).
-+	 */
-+	li	t0, 0x8c
-+	slli	t0, t0, 56
-+	addi	t0, t0, 3
-+	csrw	hgatp, t0
++#define QEMU_ARGS "-M virt,aia=none,aclint=on -cpu rv64 -smp 1 -bios none"
 +
-+	/* hgatp expected is 0x8000000000000000. */
-+	li	t0, 0x8
-+	slli	t0, t0, 60
-+	csrr	t1, hgatp
++static uint64_t read_mip(QTestState *qts)
++{
++    uint64_t val = 0;
 +
-+	bne	t0, t1, _fail
-+	li	a0, 0
-+	j	_exit
++    qtest_csr_call(qts, "get_csr", 0, CSR_MIP, &val);
++    return val;
++}
 +
-+_fail:
-+	li	a0, 1
-+	j	_exit
++static void test_msip(void)
++{
++    QTestState *qts = qtest_init(QEMU_ARGS);
 +
-+trap:
-+	# Any trap is a fail code 1
-+	li	a0, 1
++    /* Program a far-future MTIMECMP so MTIP stays clear. */
++    qtest_writeq(qts, ACLINT_MTIMECMP_BASE, UINT64_MAX);
++    g_assert_cmphex(read_mip(qts), ==, 0);
 +
-+# Exit code in a0
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
++    qtest_writel(qts, ACLINT_MSWI_BASE, 1);
++    g_assert_cmphex(read_mip(qts), ==, MIP_MSIP);
 +
-+	# Semihosting call sequence
-+	.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
++    qtest_writel(qts, ACLINT_MSWI_BASE, 0);
++    g_assert_cmphex(read_mip(qts), ==, 0);
 +
-+	.data
-+	.balign	16
-+semiargs:
-+	.space	16
++    qtest_quit(qts);
++}
 +
++static void test_mtip(void)
++{
++    QTestState *qts = qtest_init(QEMU_ARGS);
++
++    /*
++     * MTIMECMP=1 is in the future at reset (MTIME is 0), so MTIP is
++     * raised by the timer callback once the clock steps past it.
++     */
++    qtest_writeq(qts, ACLINT_MTIMECMP_BASE, 1);
++    qtest_clock_step(qts, NS_PER_MS);
++    g_assert_cmphex(read_mip(qts), ==, MIP_MTIP);
++
++    qtest_quit(qts);
++}
++
++int main(int argc, char **argv)
++{
++    g_test_init(&argc, &argv, NULL);
++
++    if (qtest_has_machine("virt")) {
++        qtest_add_func("/riscv/mip/msip", test_msip);
++        qtest_add_func("/riscv/mip/mtip", test_mtip);
++    }
++
++    return g_test_run();
++}
+diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
+index 7a96b49cd551..4bd1c3e63a62 100644
+--- a/tests/qtest/meson.build
++++ b/tests/qtest/meson.build
+@@ -323,6 +323,7 @@ qtests_riscv32 = \
+   (config_all_devices.has_key('CONFIG_SIFIVE_E_AON') ? ['sifive-e-aon-watchdog-test'] : [])
+ 
+ qtests_riscv64 = ['riscv-csr-test'] + \
++  (config_all_accel.has_key('CONFIG_TCG') ? ['riscv-mip-test'] : []) + \
+   (unpack_edk2_blobs ? ['bios-tables-test'] : []) + \
+   (config_all_devices.has_key('CONFIG_IOMMU_TESTDEV') and
+    config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
 -- 
 2.56.1
 
