@@ -1,89 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A02C606A333
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:04:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24070606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:04:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSconb1p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1t0zoom
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBt-00042k-SE; Mon, 21 Dec 2026 19:57:24 -0500
+	id 1xfoBH-0002JG-6S; Mon, 21 Dec 2026 19:56:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBe-0003ra-En
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:07 -0500
-Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
+ id 1xfoAv-0000AO-KJ
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:21 -0500
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBa-0002UH-AO
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:06 -0500
-Received: by mail-pf1-x42f.google.com with SMTP id
- d2e1a72fcca58-8f22973cad1so151599b3a.2
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:01 -0800 (PST)
+ id 1xfoAr-0005aC-WD
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:21 -0500
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8c4cc85a315so188770b3a.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797901021; x=1798505821; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900977; x=1798505777; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=/Pd+ViRBMzKTraR2qvQD0hmL+XzPjRJh2UPbt+DCUA0=;
- b=KSconb1pQtzAp1D+DXHqayMUunS4wusqvI26morjCDbHpGK8N2J9dl3fXPIIvo3k4S
- JWrnIxN3DyvVVU6iG+4/94TaP/qJmdcgFD41yfPxKTTqSTEvHNrv6d43EcjJPgHkPjdu
- ys/ht1f1DilmJPC1flsc1sodw2FgbW/bTZSTDS0THprFkCgYzVBpH4GPhuyc9IP2IoFj
- ozOFXMsyGo4dBmAxw5hgMxyapAPKs5YOr0E0qifXJ7TtbJ+HiXR3hK/am/DrQYcKW1Gu
- qpZs0JxiJu2bcfIEzDo7uwCMI5thqqIOmnVELzrac+izEEgQq1QRTV/z5lTfu+uxIKPO
- cVKw==
+ bh=9SmfuYDVr/nlQRJGCEXAlXmHbOAEuvl8WhmCU26gXFU=;
+ b=Z1t0zoom9K8qzyr/6VoCfG/jOdbhELcbz3MandDUL1f42oNJZflxqEPt7zqcliWXI7
+ AarzVW8wmvON/vlClSp3V7rZuX6EkllelbzeCnf3ZGWODn/xrZc+0LqcwhxS8zO15suu
+ lMMfiaXB8dzSOih++SVLEEeAVxhO6dQ4JHam/AcDDagKnDrUjGfmuoNAYR92CfGqjYCP
+ LDR8+XW65FpVPbVi4JUwCyIKJw80Ng7KXbRp5+fx9q6nRNO1E7it8NR86EGJqdbIcfeY
+ oBr+haNbamu2uDArkjf4c3P+RVH8vyNJjh3xFKf9QNj2ctJd+fXaByV8x7wsYlfBxFFy
+ +lKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797901021; x=1798505821;
+ d=1e100.net; s=20260707; t=1797900977; x=1798505777;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=/Pd+ViRBMzKTraR2qvQD0hmL+XzPjRJh2UPbt+DCUA0=;
- b=t/R1UV4le1BS1QkRnMBMDWkXKIUuBpzv42yp78O5liPM3KuRfDu1NiaxFWdE3JPvOj
- vs/bpt4BPzTL1mbDEzwk3eaxGqyhMuzbyGkVYNdzHNqjFWRKNLCIeYahbQo8p8rLr+G/
- k+viL2dKey25F2GPuAB6quNwP8TFTYwuM1dJC7dOzVI3zVSJkcAkc5epviXa1MrDW7dW
- s7wh4z1qBXpT5o8K+MgJcusyeqvTzrJOhbsTZkV1MM/aIHR2JCBKsU6UXCXE7ufF7yh4
- d+lZSZ97lYDYRqusiiLha7r1GY54oy2dMVwDMNCjWXI8u1vRo2iRf+Fm/r5AWqyy4Dsw
- FT+w==
-X-Gm-Message-State: AB4q+uE5JN67gLlLdNo6gVKbl12HexVjZsTEqYYCVYCVteTZQbGOq5fl
- ZQSjUgxkNMoZsvFXYUDw2luuAXAS+9RPbvzewj17y1rFigVV3Lq1M8zY/454LF6b
-X-Gm-Gg: AZFdTZfj1AhyicewGE2DKZgzhhYF9FZYDLK8ezF6YBXhCAi8+9Q7QW3EO2wydJ2qRAl
- kK68PRumEsJkn8VjqwPCybHoUZAwb7DQviPlIcJpJhb1DZ6PWXU1p8/pn20b7bRXxRpnOG9KwH+
- IxpoAt1FrX/juwvLQ1uZ/99jVWJ3CNEIeZR3NUbeXOUDTyttSZn02mmvOU2yplczu+22mCKwgN8
- 7b+AeCy1QFjhahnqLks/skKg6rs5WY/XTQY+CRL3Z+5gxmXGMKFi8Lu1Xcq9kP6DqbSiN1lvnOi
- M7ImU2RXYaw2njoMhKzgcOVCCpjcIARkllXAW5oFSU6UR3nkuZ3KojyYkyqsB2sIRktJZh9J1iz
- t2ITS9PT7x+yL66uVzdO3rfgVVOE54fbkIBZ8Cf0Bx+QYOu96aPBYzgbyiSVpZoswD/Q4DvYquH
- Py3tbZ+TvJ0P1dbewyr0LtEoWKM7O4pmVwkXnepp1MVRqTs5/OFdVwD41ASvWNIoQWCZZ+nmoI2
- mjisxVbY/NWA00YlOyNS+g1CHsFIp6NIziaoeRbqynO0EI2qFN247b9vYbNjnMxPagGvl2arxsH
- 2S+06fkD/xf67I8Y/Uk2GY1bEm31AjS+afLrD3rl0Tqqu6CkxBYTslrNpmMV2H20U8OW8f9e2o6
- djqfAlAMGbdt8nQ==
-X-Received: by 2002:a05:6a00:3d44:b0:8b5:c1f1:e94b with SMTP id
- d2e1a72fcca58-8f274dfbacemr303806b3a.49.1797901020665; 
- Mon, 21 Dec 2026 16:57:00 -0800 (PST)
+ bh=9SmfuYDVr/nlQRJGCEXAlXmHbOAEuvl8WhmCU26gXFU=;
+ b=kZOyVBL2bj6hukQlvWvQNUrXIrDnehr1ic0t3GA2L1BESW9tZdtGCxXrx58t9uNKNN
+ 6TSTOALnlgoZjeGlpSx8xWF2j02ydtRuPgngWxBYQCqtad3Y/t0wVF8ji3U5SuAF6vus
+ 1vB80ucQAINGm8BBzlBp097wQJmzzIR7Kh7rebVwIyU8U+qTRAHhpe3dYTgI8KG4047A
+ 25+WImrE3yawworNDYj0Uddg5ex6SbrEmkjPyvk+Q6/8QzfZNwaBb8ZsmOialdEaVnqy
+ n0So9yoD5k9uj9Sb+87oAcNLNeiZpuF6AYszJXscK5QWzdBnUT6+JVsNNoKk5ORStNz+
+ NJgA==
+X-Gm-Message-State: AB4q+uFBUT/bZWeUVfoK4zHRI99Cx4nZPLfzuodgdhksQOzDkyxckKdx
+ Q0P0K/oh0npn13Up3Ke4TQGkXiWbrpnJoPoxUu1hUFCI9vzg4zpoq6nw+FJxj/SY
+X-Gm-Gg: AZFdTZeGlk4wFVa/1cdOYnDJCEg3wkwD0rQjmEFEqzKkex321wUk1FY2oNDjCzI1qZ+
+ q0WTWXZe+J8nl+M0RJzNoARjfqt6E8xyB6TI8dfuNe3x9Hs5f+X6+Lf9itJbSgM1ab8ikbMMaKD
+ CM9jsXZgcYHpaOvJhd1vCuoE8bnnkr2/ZmXq1gicZv0dCYuhXHV8PoMwiInXJ2w9V03za7M4tAE
+ Qa9baNZHVafCtqxM1m7WXo2JrmtpkBRdQDH9d9O8gpYAqAyywy/woXB/xFxdVrAiitPhm5wYa6A
+ u/IdW6bN48PWND74vekY+8LPqa0jAUdZZTyFaqJqBlkY7P+er63NrYFYQY/tTPvrKJ8gycK19ft
+ gLEYMTqd5BMGh4nBEck9cfJO+CP3p2GwpU3EFB6q+zCTligu3DYyYFzPf/wYRdFb9+hqQpK/Wzr
+ YbB09PlKvAqHyPaVgm4OHCjXffd4SMvBPRgWjdvicNWYpq6+GP5QbvFXNlgJ9zJUfdi2eitzndK
+ Ozg8au0ltiVo1ORlu/GIEPIaUMzQK3vTFQmZK0pFLYLVQ+Gtr5L7u/6reZ94treLeUJFlNJTPRn
+ OiQOukvpGWvvj83mP92TLS3OTmVhPHWhMhaRlbOha2uOECFrFN/SwmA7CCp/TjJjjYMx
+X-Received: by 2002:a05:6a00:9507:b0:8e0:d2ac:6ecd with SMTP id
+ d2e1a72fcca58-8f274dd33e6mr339641b3a.15.1797900976396; 
+ Mon, 21 Dec 2026 16:56:16 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.58
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:57:00 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:15 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Kangjie Huang <flamboyant.h.01@gmail.com>,
- Chao Liu <chao.liu@processmission.com>,
+Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 73/91] hw/riscv/k230: Instantiate DWC SSI controllers and route
- IRQs to PLIC
-Date: Tue, 22 Dec 2026 10:51:04 +1000
-Message-ID: <20261222005122.284896-74-alistair.francis@wdc.com>
+Subject: [PULL 57/91] target/riscv/tcg: refactor mseccfg_csr_write()
+Date: Tue, 22 Dec 2026 10:50:48 +1000
+Message-ID: <20261222005122.284896-58-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x42f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42a.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -103,914 +100,600 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNWANTED_LANGUAGE_BODY,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kangjie Huang <flamboyant.h.01@gmail.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-Instantiate the three DWC SSI profiles used on the K230 and map each
-controller's MMIO region at the documented address.
+We have a couple of Gitlab issues that lands on mseccfg_csr_write().
+Both are related to bits that are WPRI/read-only being written, bits
+that are supposed to behave as usual being considered sticky and so on.
 
-Configure the chip-select count, FIFO depth and master-mode setting used
-to derive the IMR reset value for the QSPI0, QSPI1 and SPI-OPI
-instances.
+mseccfg_csr_write() is in a weird shape.  We have a 'mask' variable that in
+theory is a write mask like write_mstatus() and others use, but then
+we're clearing 'val' directly using 'mask' in certain conditions.  The
+sticky bits check is also using 'mask', which includes bits that aren't
+sticky, and then all sorts of fun and games happen (see [1]).  And in
+the end we're doing 'env->mseccfg = val' and writing whatever is left in
+'val',  which can and will include WPRI bits.
 
-Wire the nine interrupt outputs of each K230 DWC SSI controller to the
-PLIC source range given in the documentation. The TXU, DONE and AXIE
-lines are wired to preserve the physical K230 interrupt topology but
-remain inactive until their transfer engines are modelled.
+The function was introduced by 2582a95c3c46 and it already had problems
+with the WPRI bits being written since there were no write mask concept in
+it.  Commit 33ca99a111b4 introduced a 'mask' variable that isn't exactly
+a write mask, or even a clear mask, and it has sticky bits mixed in
+middle.
 
-Add a K230 SSI qtest covering the three instance profiles, interrupt
-routing and instance isolation.
+I tried to do minimal code changes to address these bugs, but with the
+current structure it can't be done without making things even weirder.
+So I decided to rewrite it as follows:
 
-Signed-off-by: Kangjie Huang <flamboyant.h.01@gmail.com>
-Reviewed-by: Chao Liu <chao.liu@processmission.com>
-Message-ID: <20260831-t_v4_spi_patch-v4-2-370d416f26b5@gmail.com>
+- 'mask' is now a classic write mask variable, like write_mstatus() and
+  others use;
+- a new 'sticky_bits_mask' variable is added.  Sticky bits aren't
+  handled the same as regular bits and we're now making a clear
+  distinction between them;
+- env->mseccfg is calculated by writing the writable mask and
+  IORing the sticky bits;
+- there are no bit clearing of 'val' if there's no smepmp present.
+
+These changes are enough to fix GL4818.  Tests for a second gitlab bug
+(GL4680) are added as support for the refactory.  We'll solve the latter
+in the next patch.
+
+Fixes: 2582a95c3c46 ("target/riscv: Add ePMP CSR access functions")
+Fixes: 33ca99a111b4 ("target/riscv: Add new CSR fields for S{sn, mn, m}pm extensions as part of Zjpm v1.0")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4818
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261125132015.229955-15-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- MAINTAINERS                     |   1 +
- docs/system/riscv/k230.rst      |   1 +
- include/hw/riscv/k230.h         |   5 +
- hw/riscv/k230.c                 |  99 ++++-
- tests/qtest/k230-dwc-ssi-test.c | 637 ++++++++++++++++++++++++++++++++
- hw/riscv/Kconfig                |   1 +
- tests/qtest/meson.build         |   3 +-
- 7 files changed, 737 insertions(+), 10 deletions(-)
- create mode 100644 tests/qtest/k230-dwc-ssi-test.c
+ target/riscv/tcg/pmp.c                        | 61 ++++++++++++------
+ tests/tcg/riscv32/system/meson.build          | 20 ++++++
+ tests/tcg/riscv32/test-mseccfg-bits-1.S       | 56 +++++++++++++++++
+ tests/tcg/riscv32/test-mseccfg-bits-2.S       | 56 +++++++++++++++++
+ tests/tcg/riscv32/test-mseccfg-bits-3.S       | 56 +++++++++++++++++
+ tests/tcg/riscv32/test-mseccfg-bits-4.S       | 55 ++++++++++++++++
+ tests/tcg/riscv64/system/meson.build          | 10 +++
+ tests/tcg/riscv64/test-mseccfg-pmm-clear.S    | 63 +++++++++++++++++++
+ tests/tcg/riscv64/test-mseccfg-pmm-reserved.S | 63 +++++++++++++++++++
+ 9 files changed, 421 insertions(+), 19 deletions(-)
+ create mode 100644 tests/tcg/riscv32/test-mseccfg-bits-1.S
+ create mode 100644 tests/tcg/riscv32/test-mseccfg-bits-2.S
+ create mode 100644 tests/tcg/riscv32/test-mseccfg-bits-3.S
+ create mode 100644 tests/tcg/riscv32/test-mseccfg-bits-4.S
+ create mode 100644 tests/tcg/riscv64/test-mseccfg-pmm-clear.S
+ create mode 100644 tests/tcg/riscv64/test-mseccfg-pmm-reserved.S
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7fd57d074350..0215b232c581 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1912,6 +1912,7 @@ F: tests/qtest/k230-ddr-test.c
- F: tests/qtest/k230-wdt-test.c
- F: tests/qtest/k230-gsdma-test.c
- F: tests/qtest/k230-decomp-gzip-test.c
-+F: tests/qtest/k230-dwc-ssi-test.c
- 
- Milk-V Duo
- M: Kuan-Wei Chiu <visitorckw@gmail.com>
-diff --git a/docs/system/riscv/k230.rst b/docs/system/riscv/k230.rst
-index a65cf02932c5..0c28d24e123a 100644
---- a/docs/system/riscv/k230.rst
-+++ b/docs/system/riscv/k230.rst
-@@ -23,6 +23,7 @@ The ``k230`` machine supports the following devices:
- * K230 DDRC CFG and DDR PHY
- * System Direct Memory Access (SDMA)
- * GZIP Decompress Engine (Decomp_gzip)
-+* 3 DWC SSI controllers (Standard SPI mode)
- 
- Boot options
- ------------
-diff --git a/include/hw/riscv/k230.h b/include/hw/riscv/k230.h
-index 8679d09891c4..fdabf454be01 100644
---- a/include/hw/riscv/k230.h
-+++ b/include/hw/riscv/k230.h
-@@ -18,6 +18,7 @@
- #include "hw/core/boards.h"
- #include "hw/misc/k230_ddr.h"
- #include "hw/riscv/riscv_hart.h"
-+#include "hw/ssi/dwc_ssi.h"
- #include "hw/watchdog/k230_wdt.h"
- #include "hw/dma/k230_gsdma.h"
- #include "hw/misc/k230_decomp_gzip.h"
-@@ -40,6 +41,7 @@ typedef struct K230SoCState {
-     K230WdtState wdt[2];
-     K230GSDMAState gsdma;
-     K230DecompGzipState decomp_gzip;
-+    DwcSsiState dwc_ssi[3];
-     MemoryRegion sram;
-     MemoryRegion bootrom;
- 
-@@ -138,6 +140,9 @@ enum {
-     K230_WDT0_IRQ   = 107,
-     K230_WDT1_IRQ   = 108,
-     K230_GSDMA_IRQ  = 140,
-+    K230_SPI0_IRQ_BASE = 146,
-+    K230_SPI1_IRQ_BASE = 155,
-+    K230_SPI2_IRQ_BASE = 164,
- };
- 
- #define K230_UART_COUNT 5
-diff --git a/hw/riscv/k230.c b/hw/riscv/k230.c
-index 1e4ca3857992..ceab4fe559e7 100644
---- a/hw/riscv/k230.c
-+++ b/hw/riscv/k230.c
-@@ -102,6 +102,55 @@ static const MemMapEntry memmap[] = {
-     [K230_DEV_CLINT] =        { 0xF04000000, 0x00400000 },
- };
- 
-+typedef struct K230SsiRoute {
-+    unsigned int ssi_index;
-+    unsigned int irq_base;
-+} K230SsiRoute;
-+
-+/*
-+ * SDK numbering follows the address map: spi0 is the SPI-OPI instance,
-+ * while spi1 and spi2 are QSPI0 and QSPI1.
-+ */
-+static const K230SsiRoute k230_ssi_routes[] = {
-+    { .ssi_index = 2, .irq_base = K230_SPI0_IRQ_BASE },
-+    { .ssi_index = 0, .irq_base = K230_SPI1_IRQ_BASE },
-+    { .ssi_index = 1, .irq_base = K230_SPI2_IRQ_BASE },
-+};
-+
-+typedef struct K230DwcSsiProfile {
-+    uint32_t num_cs;
-+    uint32_t fifo_depth;
-+    bool master_mode;
-+} K230DwcSsiProfile;
-+
-+static const K230DwcSsiProfile k230_dwc_ssi_profiles[] = {
-+    [0] = { /* QSPI0, SDK spi1 */
-+        .num_cs = 5,
-+        .fifo_depth = 256,
-+        .master_mode = true,
-+    },
-+    [1] = { /* QSPI1, SDK spi2 */
-+        .num_cs = 5,
-+        .fifo_depth = 256,
-+        .master_mode = true,
-+    },
-+    [2] = { /* SPI-OPI/FMC, SDK spi0 */
-+        .num_cs = 1,
-+        .fifo_depth = 256,
-+        .master_mode = true,
-+    },
-+};
-+
-+static void k230_configure_dwc_ssi(DwcSsiState *ssi,
-+                                   const K230DwcSsiProfile *profile)
-+{
-+    DeviceState *dev = DEVICE(ssi);
-+
-+    qdev_prop_set_uint32(dev, "num-cs", profile->num_cs);
-+    qdev_prop_set_uint32(dev, "fifo-depth", profile->fifo_depth);
-+    qdev_prop_set_bit(dev, "master-mode", profile->master_mode);
-+}
-+
- static void k230_soc_init(Object *obj)
+diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
+index 17ec81f02816..5ea52d55a84b 100644
+--- a/target/riscv/tcg/pmp.c
++++ b/target/riscv/tcg/pmp.c
+@@ -687,9 +687,11 @@ target_ulong pmpaddr_csr_read(CPURISCVState *env, uint32_t addr_index)
+  */
+ void mseccfg_csr_write(CPURISCVState *env, uint64_t val)
  {
-     K230SoCState *s = RISCV_K230_SOC(obj);
-@@ -118,6 +167,12 @@ static void k230_soc_init(Object *obj)
-     object_initialize_child(obj, "k230-gsdma", &s->gsdma, TYPE_K230_GSDMA);
-     object_initialize_child(obj, "k230-decomp-gzip", &s->decomp_gzip,
-                             TYPE_K230_DECOMP_GZIP);
-+    object_initialize_child(obj, "k230-qspi0", &s->dwc_ssi[0],
-+                            TYPE_DWC_SSI);
-+    object_initialize_child(obj, "k230-qspi1", &s->dwc_ssi[1],
-+                            TYPE_DWC_SSI);
-+    object_initialize_child(obj, "k230-spi-opi", &s->dwc_ssi[2],
-+                            TYPE_DWC_SSI);
- 
-     qdev_prop_set_uint32(DEVICE(cpu0), "hartid-base", 0);
-     qdev_prop_set_string(DEVICE(cpu0), "cpu-type", TYPE_RISCV_CPU_THEAD_C908);
-@@ -160,6 +215,25 @@ static void k230_create_uart(MemoryRegion *sys_mem, DeviceState *plic,
-                    399193, serial_hd(index), DEVICE_LITTLE_ENDIAN);
- }
- 
-+static void k230_connect_ssi_irqs(K230SoCState *s)
-+{
-+    for (size_t route_idx = 0;
-+         route_idx < ARRAY_SIZE(k230_ssi_routes); route_idx++) {
-+        const K230SsiRoute *route = &k230_ssi_routes[route_idx];
-+        SysBusDevice *ssi;
+-    int i;
+-    uint64_t mask = MSECCFG_MMWP | MSECCFG_MML;
+-    uint8_t pmp_regions = riscv_cpu_cfg(env)->pmp_regions;
++    uint64_t sticky_bits_mask = 0;
++    uint64_t mask = 0;
 +
-+        g_assert(route->ssi_index < ARRAY_SIZE(s->dwc_ssi));
-+        g_assert(route->irq_base + DWC_SSI_IRQ_COUNT <=
-+                 K230_PLIC_NUM_SOURCES);
++    trace_mseccfg_csr_write(env->mhartid, val);
 +
-+        ssi = SYS_BUS_DEVICE(&s->dwc_ssi[route->ssi_index]);
-+        for (unsigned int i = 0; i < DWC_SSI_IRQ_COUNT; i++) {
-+            sysbus_connect_irq(ssi, i,
-+                qdev_get_gpio_in(DEVICE(s->c908_plic), route->irq_base + i));
-+        }
-+    }
-+}
-+
- static void k230_soc_realize(DeviceState *dev, Error **errp)
- {
-     K230SoCState *s = RISCV_K230_SOC(dev);
-@@ -219,6 +293,15 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
-         }
+     /* Update PMM field only if the value is valid according to Zjpm v1.0 */
+     if (riscv_cpu_cfg(env)->ext_smmpm &&
+         riscv_cpu_mxl(env) == MXL_RV64 &&
+@@ -697,30 +699,51 @@ void mseccfg_csr_write(CPURISCVState *env, uint64_t val)
+         mask |= MSECCFG_PMM;
      }
  
-+    for (int i = 0; i < ARRAY_SIZE(s->dwc_ssi); i++) {
-+        k230_configure_dwc_ssi(&s->dwc_ssi[i], &k230_dwc_ssi_profiles[i]);
-+        if (!sysbus_realize(SYS_BUS_DEVICE(&s->dwc_ssi[i]), errp)) {
-+            return;
+-    trace_mseccfg_csr_write(env->mhartid, val);
++    if (riscv_cpu_cfg(env)->ext_smepmp) {
++        bool rlb_writable = true;
++
++        /*
++         * RLB cannot be enabled if it's already 0 and
++         * if any regions are locked.
++         */
++        if (!MSECCFG_RLB_ISSET(env)) {
++            uint8_t pmp_regions = riscv_cpu_cfg(env)->pmp_regions;
+ 
+-    /* RLB cannot be enabled if it's already 0 and if any regions are locked */
+-    if (!MSECCFG_RLB_ISSET(env)) {
+-        for (i = 0; i < pmp_regions; i++) {
+-            if (pmp_is_locked(env, i)) {
+-                val &= ~MSECCFG_RLB;
+-                break;
++            for (int i = 0; i < pmp_regions; i++) {
++                if (pmp_is_locked(env, i)) {
++                    rlb_writable = false;
++                    break;
++                }
+             }
+         }
+-    }
+ 
+-    if (riscv_cpu_cfg(env)->ext_smepmp) {
+-        /* Sticky bits */
+-        val |= (env->mseccfg & mask);
+-        if ((val ^ env->mseccfg) & mask) {
++        if (rlb_writable) {
++            mask |= MSECCFG_RLB;
++        }
++
++        sticky_bits_mask |= MSECCFG_MMWP | MSECCFG_MML;
++        val |= (env->mseccfg & sticky_bits_mask);
++
++        if ((val ^ env->mseccfg) & sticky_bits_mask) {
+             tlb_flush(env_cpu(env));
+         }
+-    } else {
+-        mask |= MSECCFG_RLB;
+-        val &= ~(mask);
+     }
+ 
+-    env->mseccfg = val;
++    if (riscv_cpu_cfg(env)->ext_zicfilp) {
++        mask |= MSECCFG_MLPE;
++    }
++
++    if (riscv_cpu_cfg(env)->ext_zkr) {
++        if (riscv_has_ext(env, RVS)) {
++            mask |= MSECCFG_SSEED;
++        }
++
++        if (riscv_has_ext(env, RVU)) {
++            mask |= MSECCFG_USEED;
 +        }
 +    }
 +
-+    k230_connect_ssi_irqs(s);
++    env->mseccfg = (env->mseccfg & ~mask) | (val & (mask | sticky_bits_mask));
+ }
+ 
+ /*
+diff --git a/tests/tcg/riscv32/system/meson.build b/tests/tcg/riscv32/system/meson.build
+index 79ad7b89ac0e..44388af101a1 100644
+--- a/tests/tcg/riscv32/system/meson.build
++++ b/tests/tcg/riscv32/system/meson.build
+@@ -37,6 +37,26 @@ tests += {
+     'cflags': cflags,
+     'qemu_args': ['-cpu', 'max,smdbltrp=on', qemu_args],
+   },
 +
-     sysbus_mmio_map(SYS_BUS_DEVICE(&s->wdt[0]), 0, memmap[K230_DEV_WDT0].base);
-     sysbus_connect_irq(SYS_BUS_DEVICE(&s->wdt[0]), 0,
-                        qdev_get_gpio_in(DEVICE(s->c908_plic), K230_WDT0_IRQ));
-@@ -255,6 +338,13 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
-     /* Noc stub, the k230 decomp_gzip driver in uboot will access this region */
-     create_unimplemented_device("noc-stub", 0x91302000, 0x1000);
- 
-+    sysbus_mmio_map(SYS_BUS_DEVICE(&s->dwc_ssi[0]), 0,
-+                    memmap[K230_DEV_QSPI0].base);
-+    sysbus_mmio_map(SYS_BUS_DEVICE(&s->dwc_ssi[1]), 0,
-+                    memmap[K230_DEV_QSPI1].base);
-+    sysbus_mmio_map(SYS_BUS_DEVICE(&s->dwc_ssi[2]), 0,
-+                    memmap[K230_DEV_SPI].base);
++  'test-mseccfg-bits-1.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'rv32,u=off,h=off,s=off,zkr=on,zicfilp=off', qemu_args],
++  },
 +
-     /* unimplemented devices */
-     create_unimplemented_device("kpu.l2-cache",
-                                 memmap[K230_DEV_KPU_L2_CACHE].base,
-@@ -391,15 +481,6 @@ static void k230_soc_realize(DeviceState *dev, Error **errp)
-     create_unimplemented_device("sd1", memmap[K230_DEV_SD1].base,
-                                 memmap[K230_DEV_SD1].size);
++  'test-mseccfg-bits-2.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'rv32,smepmp=true,zkr=false,zicfilp=false', qemu_args],
++  },
++
++  'test-mseccfg-bits-3.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'rv32,zkr=false,zicfilp=true', qemu_args],
++  },
++
++  'test-mseccfg-bits-4.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'rv32,zkr=true', qemu_args],
++  },
+ }
  
--    create_unimplemented_device("qspi0", memmap[K230_DEV_QSPI0].base,
--                                memmap[K230_DEV_QSPI0].size);
--
--    create_unimplemented_device("qspi1", memmap[K230_DEV_QSPI1].base,
--                                memmap[K230_DEV_QSPI1].size);
--
--    create_unimplemented_device("spi", memmap[K230_DEV_SPI].base,
--                                memmap[K230_DEV_SPI].size);
--
-     create_unimplemented_device("hi_sys_cfg", memmap[K230_DEV_HI_SYS_CFG].base,
-                                 memmap[K230_DEV_HI_SYS_CFG].size);
- 
-diff --git a/tests/qtest/k230-dwc-ssi-test.c b/tests/qtest/k230-dwc-ssi-test.c
+ if 'qemu-system-riscv32' in emulators
+diff --git a/tests/tcg/riscv32/test-mseccfg-bits-1.S b/tests/tcg/riscv32/test-mseccfg-bits-1.S
 new file mode 100644
-index 000000000000..42e3190cb414
+index 000000000000..ffa88f5f2f7c
 --- /dev/null
-+++ b/tests/qtest/k230-dwc-ssi-test.c
-@@ -0,0 +1,637 @@
++++ b/tests/tcg/riscv32/test-mseccfg-bits-1.S
+@@ -0,0 +1,56 @@
 +/*
-+ * QTest for the Kendryte K230 DWC SSI
++ * Verify mseccfg bits USEED, SSEED, MLPE and WPRI.
 + *
-+ * Copyright (c) 2026 Kangjie Huang <flamboyant.h.01@gmail.com>
++ * With "rv32,u=off,h=off,s=off,zkr=on,zicfilp=off" we expect no
++ * bits being written in mseccfg.
 + *
++ * Based on Gitlab 4680 testcase.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +
-+#include "qemu/osdep.h"
-+#include "libqtest.h"
-+#include "qemu/bitops.h"
-+#include "qemu/units.h"
++#define CSR_MSECCFG 0x747
 +
-+#define K230_SPI0_BASE          0x91584000ULL
-+#define K230_SPI1_BASE          0x91582000ULL
-+#define K230_SPI2_BASE          0x91583000ULL
-+#define K230_PLIC_BASE          0xf00000000ULL
-+#define K230_PLIC_PENDING_BASE  0x1000
-+#define K230_SSI_CTRLR0          0x000
-+#define K230_SSI_CTRLR1          0x004
-+#define K230_SSI_SSIENR          0x008
-+#define K230_SSI_MWCR            0x00c
-+#define K230_SSI_SER             0x010
-+#define K230_SSI_BAUDR           0x014
-+#define K230_SSI_TXFTLR          0x018
-+#define K230_SSI_TXFLR           0x020
-+#define K230_SSI_RXFLR           0x024
-+#define K230_SSI_SR              0x028
-+#define K230_SSI_IMR             0x02c
-+#define K230_SSI_ISR             0x030
-+#define K230_SSI_RISR            0x034
-+#define K230_SSI_RXUICR          0x040
-+#define K230_SSI_IDR             0x058
-+#define K230_SSI_VERSION_ID      0x05c
-+#define K230_SSI_DR0             0x060
-+#define K230_SSI_SPI_CTRLR0      0x0f4
-+#define K230_SSI_AXIECR          0x130
-+#define K230_SSI_DONECR          0x134
++.option norvc
++	.text
++	.global _start
 +
-+#define K230_SSI_CTRLR0_RESET           0x00004007U
-+#define K230_SSI_IDR_RESET              0xa1b2c3d5U
-+#define K230_SSI_VERSION_RESET          0x3130332aU
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
 +
-+#define K230_SSI_CTRLR0_WRITABLE_MASK   0x000f7f1fU
-+#define K230_SSI_BAUDR_WRITABLE_MASK    0x0000fffeU
++	li	t0, -8		// all ones except bits 2:0
++	csrs	CSR_MSECCFG, t0	// mseccfg
++	csrr	t1, CSR_MSECCFG
 +
-+#define K230_SSI_CTRLR0_DFS_MASK        0x1fU
-+#define K230_SSI_CTRLR0_TMOD_SHIFT      10
-+#define K230_SSI_CTRLR0_SRL             BIT(13)
-+#define K230_SSI_CTRLR0_SPI_FRF_MASK    (3U << 22)
-+#define K230_SSI_MWCR_WRITABLE_MASK     0x00000007U
-+#define K230_SSI_TXFTLR_TXFTHR_SHIFT     16
-+#define K230_SSI_TMOD_TR                0
-+#define K230_SSI_TMOD_TO                1
-+#define K230_SSI_TMOD_RO                2
-+#define K230_SSI_TMOD_EEPROM_READ       3
++	/* WPRI fields are always read-only zero.  */
++	li	t2, 0xfffff8f8	// WPRI bits 31:11 and 7:3 (RV32 low half)
++	and	t3, t1, t2
++	bnez	t3, _fail
 +
-+#define K230_SSI_SR_BUSY                BIT(0)
-+#define K230_SSI_SR_TFNF                BIT(1)
-+#define K230_SSI_SR_TFE                 BIT(2)
-+#define K230_SSI_SR_RFNE                BIT(3)
++	/*
++	 * USEED: read-only zero if not zkr or no U-mode.
++	 * SSEED: read-only zero if not zkr or no S-mode.
++	 * MLPE: read-only zero if no Zifilp present.
++	 */
++	srli	t3, t1, 8
++	andi	t3, t3, 7	// USEED, SSEED, MLPE -> bits 1, 2, 3
++	bnez	t3, _fail
 +
-+#define K230_SSI_INT_TXE                BIT(0)
-+#define K230_SSI_INT_TXO                BIT(1)
-+#define K230_SSI_INT_RXO                BIT(3)
-+#define K230_SSI_INT_RXU                BIT(2)
-+#define K230_SSI_INT_RXF                BIT(4)
-+#define K230_SSI_INT_DONE               BIT(11)
-+#define K230_SSI_INT_AXIE               BIT(8)
-+#define K230_SSI_IRQ_TXE                0
-+#define K230_SSI_IRQ_RXU                5
-+#define K230_SSI_IRQ_DONE               7
-+#define K230_SSI_IRQ_AXIE               8
++	j	_pass
 +
-+#define K230_SSI_RXFTLR                 0x01c
-+#define K230_SSI_RXOICR                 0x03c
-+#define K230_SSI_TXEICR                 0x038
-+#define K230_SSI_ICR                    0x048
-+#define K230_SSI_DMACR                  0x04c
-+#define K230_SSI_XIP_MODE_BITS          0x0fc
++trap:
++	j	_fail
 +
-+#define K230_SSI_FIFO_DEPTH             256
++_pass:
++	li	t0, 0x100000
++	li	t1, 0x5555	/* FINISHER_PASS */
++	sw	t1, 0(t0)
++	j	.
 +
-+typedef struct K230SsiInstance {
-+    uint64_t base;
-+    uint32_t num_cs;
-+    uint32_t imr_reset;
-+    uint32_t first_irq;
-+} K230SsiInstance;
-+
-+static const K230SsiInstance k230_ssi_instances[3] = {
-+    {
-+        .base = K230_SPI0_BASE,
-+        .num_cs = 1,
-+        .imr_reset = 0x0000003fU,
-+        .first_irq = 146,
-+    }, {
-+        .base = K230_SPI1_BASE,
-+        .num_cs = 5,
-+        .imr_reset = 0x0000003fU,
-+        .first_irq = 155,
-+    }, {
-+        .base = K230_SPI2_BASE,
-+        .num_cs = 5,
-+        .imr_reset = 0x0000003fU,
-+        .first_irq = 164,
-+    },
-+};
-+
-+static QTestState *k230_ssi_start(void)
-+{
-+    return qtest_init("-machine k230");
-+}
-+
-+static uint32_t k230_ssi_readl(QTestState *qts, uint64_t base,
-+                               uint32_t offset)
-+{
-+    return qtest_readl(qts, base + offset);
-+}
-+
-+static void k230_ssi_writel(QTestState *qts, uint64_t base,
-+                            uint32_t offset, uint32_t value)
-+{
-+    qtest_writel(qts, base + offset, value);
-+}
-+
-+static bool k230_ssi_plic_pending(QTestState *qts, uint32_t irq)
-+{
-+    uint64_t addr = K230_PLIC_BASE + K230_PLIC_PENDING_BASE +
-+                    (irq / 32) * sizeof(uint32_t);
-+
-+    return qtest_readl(qts, addr) & BIT(irq % 32);
-+}
-+
-+static void k230_ssi_disable(QTestState *qts, uint64_t base)
-+{
-+    k230_ssi_writel(qts, base, K230_SSI_SSIENR, 0);
-+}
-+
-+static void k230_ssi_configure(QTestState *qts, uint64_t base,
-+                               uint32_t tmod, uint32_t dfs_bits,
-+                               uint32_t ndf)
-+{
-+    uint32_t ctrlr0;
-+
-+    g_assert_cmpuint(dfs_bits, >=, 4);
-+    g_assert_cmpuint(dfs_bits, <=, 32);
-+    g_assert_cmpuint(tmod, <=, K230_SSI_TMOD_EEPROM_READ);
-+
-+    k230_ssi_disable(qts, base);
-+    ctrlr0 = (dfs_bits - 1) & K230_SSI_CTRLR0_DFS_MASK;
-+    ctrlr0 |= tmod << K230_SSI_CTRLR0_TMOD_SHIFT;
-+    k230_ssi_writel(qts, base, K230_SSI_CTRLR0, ctrlr0);
-+    k230_ssi_writel(qts, base, K230_SSI_CTRLR1, ndf);
-+    k230_ssi_writel(qts, base, K230_SSI_BAUDR, 2);
-+}
-+
-+static void k230_ssi_enable_cs(QTestState *qts, uint64_t base, uint32_t ser)
-+{
-+    k230_ssi_writel(qts, base, K230_SSI_SER, ser);
-+    k230_ssi_writel(qts, base, K230_SSI_SSIENR, 1);
-+}
-+
-+static void k230_ssi_write_frame(QTestState *qts, uint64_t base,
-+                                 uint32_t value)
-+{
-+    k230_ssi_writel(qts, base, K230_SSI_DR0, value);
-+}
-+
-+static uint32_t k230_ssi_read_frame(QTestState *qts, uint64_t base)
-+{
-+    return k230_ssi_readl(qts, base, K230_SSI_DR0);
-+}
-+
-+static void k230_ssi_wait_mask(QTestState *qts, uint64_t base,
-+                               uint32_t offset, uint32_t mask,
-+                               uint32_t expected)
-+{
-+    for (int i = 0; i < 1000; i++) {
-+        uint32_t value = k230_ssi_readl(qts, base, offset);
-+
-+        if ((value & mask) == expected) {
-+            return;
-+        }
-+        qtest_clock_step(qts, 1000);
-+    }
-+
-+    g_assert_cmphex(k230_ssi_readl(qts, base, offset) & mask,
-+                    ==, expected);
-+}
-+
-+static void configure_loopback(QTestState *qts, uint32_t tmod,
-+                               uint32_t ndf)
-+{
-+    uint32_t ctrlr0;
-+
-+    k230_ssi_configure(qts, K230_SPI1_BASE, tmod, 8, ndf);
-+    ctrlr0 = k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0,
-+                    ctrlr0 | K230_SSI_CTRLR0_SRL);
-+}
-+
-+static void test_register_contract(void)
-+{
-+    QTestState *qts = k230_ssi_start();
-+
-+    for (int i = 0; i < ARRAY_SIZE(k230_ssi_instances); i++) {
-+        const K230SsiInstance *inst = &k230_ssi_instances[i];
-+
-+        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_CTRLR0),
-+                        ==, K230_SSI_CTRLR0_RESET);
-+        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_SSIENR),
-+                        ==, 0);
-+        g_assert_cmphex(k230_ssi_readl(qts, inst->base,
-+                                      K230_SSI_SPI_CTRLR0),
-+                        ==, 0);
-+        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_IMR),
-+                        ==, inst->imr_reset);
-+        k230_ssi_writel(qts, inst->base, K230_SSI_SER, UINT32_MAX);
-+        g_assert_cmphex(k230_ssi_readl(qts, inst->base, K230_SSI_SER),
-+                        ==, MAKE_64BIT_MASK(0, inst->num_cs));
-+    }
-+
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI0_BASE, K230_SSI_IDR),
-+                    ==, K230_SSI_IDR_RESET);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI0_BASE,
-+                                  K230_SSI_VERSION_ID),
-+                    ==, K230_SSI_VERSION_RESET);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0, UINT32_MAX);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0),
-+                    ==, K230_SSI_CTRLR0_WRITABLE_MASK);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0,
-+                    K230_SSI_CTRLR0_RESET | K230_SSI_CTRLR0_SPI_FRF_MASK);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0) &
-+                    K230_SSI_CTRLR0_SPI_FRF_MASK, ==, 0);
-+    /* SSTE is R/W per TRM; the frame-boundary toggle is not modelled. */
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_CTRLR0,
-+                    K230_SSI_CTRLR0_RESET & ~BIT(14));
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_CTRLR0) &
-+                    BIT(14), ==, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_BAUDR, UINT32_MAX);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_BAUDR),
-+                    ==, K230_SSI_BAUDR_WRITABLE_MASK);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_MWCR, UINT32_MAX);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_MWCR),
-+                    ==, K230_SSI_MWCR_WRITABLE_MASK);
-+
-+    qtest_system_reset(qts);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI0_BASE, K230_SSI_CTRLR0),
-+                    ==, K230_SSI_CTRLR0_RESET);
-+    qtest_quit(qts);
-+}
-+
-+static void test_pio_data_path(void)
-+{
-+    QTestState *qts = k230_ssi_start();
-+    uint32_t status;
-+
-+    configure_loopback(qts, K230_SSI_TMOD_TR, 0);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-+    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_SR,
-+                       K230_SSI_SR_RFNE, K230_SSI_SR_RFNE);
-+    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-+
-+    configure_loopback(qts, K230_SSI_TMOD_RO, 3);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-+    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-+                       UINT32_MAX, 4);
-+    for (int i = 0; i < 4; i++) {
-+        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-+    }
-+
-+    k230_ssi_disable(qts, K230_SPI1_BASE);
-+    status = k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR);
-+    g_assert_cmpuint(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                     ==, 0);
-+    g_assert_cmphex(status & (K230_SSI_SR_BUSY | K230_SSI_SR_TFNF |
-+                              K230_SSI_SR_TFE | K230_SSI_SR_RFNE),
-+                    ==, K230_SSI_SR_TFNF | K230_SSI_SR_TFE);
-+    qtest_quit(qts);
-+}
-+
-+static void test_interrupt_controller(void)
-+{
-+    QTestState *qts = k230_ssi_start();
-+
-+    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_TR, 8, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_IMR, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_TXE, ==, K230_SSI_INT_TXE);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-+                    K230_SSI_INT_TXE, ==, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_IMR,
-+                    K230_SSI_INT_TXE);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-+                    K230_SSI_INT_TXE, ==, K230_SSI_INT_TXE);
-+
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_IMR,
-+                    K230_SSI_INT_RXU);
-+    (void)k230_ssi_read_frame(qts, K230_SPI1_BASE);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXU, ==, K230_SSI_INT_RXU);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-+                    K230_SSI_INT_RXU, ==, K230_SSI_INT_RXU);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXUICR),
-+                    ==, 1);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXU, ==, 0);
-+    qtest_quit(qts);
-+}
-+
-+static void test_plic_routing(void)
-+{
-+    QTestState *qts = k230_ssi_start();
-+    const K230SsiInstance *target = &k230_ssi_instances[1];
-+
-+    for (int i = 0; i < ARRAY_SIZE(k230_ssi_instances); i++) {
-+        const K230SsiInstance *inst = &k230_ssi_instances[i];
-+
-+        g_assert_true(k230_ssi_plic_pending(qts,
-+                                           inst->first_irq +
-+                                           K230_SSI_IRQ_TXE));
-+        k230_ssi_writel(qts, inst->base, K230_SSI_IMR, 0);
-+        g_assert_false(k230_ssi_plic_pending(qts, inst->first_irq +
-+                                              K230_SSI_IRQ_DONE));
-+        g_assert_false(k230_ssi_plic_pending(qts, inst->first_irq +
-+                                              K230_SSI_IRQ_AXIE));
-+    }
-+
-+    k230_ssi_writel(qts, target->base, K230_SSI_IMR, K230_SSI_INT_RXU);
-+    (void)k230_ssi_read_frame(qts, target->base);
-+    g_assert_true(k230_ssi_plic_pending(qts,
-+                                       target->first_irq +
-+                                       K230_SSI_IRQ_RXU));
-+    for (int i = 0; i < ARRAY_SIZE(k230_ssi_instances); i++) {
-+        if (&k230_ssi_instances[i] != target) {
-+            g_assert_false(k230_ssi_plic_pending(
-+                qts, k230_ssi_instances[i].first_irq + K230_SSI_IRQ_RXU));
-+        }
-+    }
-+    qtest_quit(qts);
-+}
-+
-+static void test_tx_only_mode(void)
-+{
-+    QTestState *qts = k230_ssi_start();
-+
-+    configure_loopback(qts, K230_SSI_TMOD_TO, 0);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x55);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-+                    K230_SSI_SR_TFE, ==, K230_SSI_SR_TFE);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-+                    ==, 0);
-+
-+    configure_loopback(qts, K230_SSI_TMOD_TO, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR,
-+                    (K230_SSI_FIFO_DEPTH - 1) <<
-+                    K230_SSI_TXFTLR_TXFTHR_SHIFT);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-+    for (int i = 0; i < K230_SSI_FIFO_DEPTH; i++) {
-+        k230_ssi_write_frame(qts, K230_SPI1_BASE, i);
-+    }
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-+                    ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-+                    K230_SSI_SR_BUSY, ==, 0);
-+    qtest_quit(qts);
-+}
-+
++_fail:
++	li	t0, 0x100000
++	li	t1, 0x13333	/* status = FINISHER_FAIL, code = 1 */
++	sw	t1, 0(t0)
++	j	.
+diff --git a/tests/tcg/riscv32/test-mseccfg-bits-2.S b/tests/tcg/riscv32/test-mseccfg-bits-2.S
+new file mode 100644
+index 000000000000..acc022784d4f
+--- /dev/null
++++ b/tests/tcg/riscv32/test-mseccfg-bits-2.S
+@@ -0,0 +1,56 @@
 +/*
-+ * An interrupt-driven guest waits for TXE without reading TXFLR or SR.
-+ * The transfer must already be complete by the time the last frame is
-+ * queued, since the FIFO drains synchronously on DR writes.
++ * Verify mseccfg bits USEED, SSEED, MLPE and WPRI.
++ *
++ * With "rv32,smepmp=true,zkr=false,zicfilp=false" we expect no bits
++ * being written in mseccfg.
++ *
++ * Based on Gitlab 4680 testcase.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
 + */
-+static void test_tx_only_irq_ready(void)
-+{
-+    QTestState *qts = k230_ssi_start();
 +
-+    configure_loopback(qts, K230_SSI_TMOD_TO, 0);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    for (int i = 0; i < 8; i++) {
-+        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x11 * (i + 1));
-+    }
++#define CSR_MSECCFG 0x747
 +
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-+                    ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_ISR) &
-+                    K230_SSI_INT_TXE, ==, K230_SSI_INT_TXE);
-+    qtest_quit(qts);
-+}
++.option norvc
++	.text
++	.global _start
 +
-+static void test_eeprom_read_contract(void)
-+{
-+    QTestState *qts = k230_ssi_start();
-+    const int frames = K230_SSI_FIFO_DEPTH + 4;
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
 +
-+    configure_loopback(qts, K230_SSI_TMOD_EEPROM_READ, 3);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x03);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-+    /* EEPROM data must start without a status read driving the engine. */
-+    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_ISR,
-+                       K230_SSI_INT_RXF, K230_SSI_INT_RXF);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, 4);
-+    for (int i = 0; i < 4; i++) {
-+        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
-+    }
++	li	t0, -8		// all ones except bits 2:0
++	csrs	CSR_MSECCFG, t0	// mseccfg
++	csrr	t1, CSR_MSECCFG
 +
-+    configure_loopback(qts, K230_SSI_TMOD_EEPROM_READ, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x03);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-+    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-+                       UINT32_MAX, 1);
-+    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
++	/* WPRI fields are always read-only zero.  */
++	li	t2, 0xfffff8f8	// WPRI bits 31:11 and 7:3 (RV32 low half)
++	and	t3, t1, t2
++	bnez	t3, _fail
 +
-+    configure_loopback(qts, K230_SSI_TMOD_EEPROM_READ, frames - 1);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SSIENR, 1);
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x03);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-+    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-+                       UINT32_MAX, K230_SSI_FIFO_DEPTH);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXO, ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-+                    K230_SSI_SR_BUSY, ==, K230_SSI_SR_BUSY);
-+    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, K230_SSI_FIFO_DEPTH);
-+    for (int i = 1; i < frames; i++) {
-+        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0);
-+    }
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXO, ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-+                    K230_SSI_SR_BUSY, ==, 0);
-+    qtest_quit(qts);
-+}
++	/*
++	 * USEED: read-only zero if not zkr or no U-mode.
++	 * SSEED: read-only zero if not zkr or no S-mode.
++	 * MLPE: read-only zero if no Zifilp present.
++	 */
++	srli	t3, t1, 8
++	andi	t3, t3, 7	// USEED, SSEED, MLPE -> bits 1, 2, 3
++	bnez	t3, _fail
 +
-+static void test_rx_fifo_overflow(void)
-+{
-+    QTestState *qts = k230_ssi_start();
++	j	_pass
 +
-+    configure_loopback(qts, K230_SSI_TMOD_TR, 0);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    for (int i = 0; i < K230_SSI_FIFO_DEPTH; i++) {
-+        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-+    }
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR,
-+                    (K230_SSI_FIFO_DEPTH - 1) <<
-+                    K230_SSI_TXFTLR_TXFTHR_SHIFT);
-+    for (int i = 0; i < K230_SSI_FIFO_DEPTH; i++) {
-+        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-+    }
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXO, ==, K230_SSI_INT_RXO);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-+                    ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-+                    K230_SSI_SR_BUSY, ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, K230_SSI_FIFO_DEPTH);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE,
-+                                  K230_SSI_RXOICR), ==, 1);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXO, ==, 0);
++trap:
++	j	_fail
 +
-+    configure_loopback(qts, K230_SSI_TMOD_RO, K230_SSI_FIFO_DEPTH + 3);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR, 0);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXO, ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-+                    K230_SSI_SR_BUSY, ==, K230_SSI_SR_BUSY);
-+    g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, K230_SSI_FIFO_DEPTH);
-+    for (int i = 1; i < K230_SSI_FIFO_DEPTH + 4; i++) {
-+        g_assert_cmphex(k230_ssi_read_frame(qts, K230_SPI1_BASE), ==, 0xa5);
-+    }
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXO, ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_SR) &
-+                    K230_SSI_SR_BUSY, ==, 0);
-+    qtest_quit(qts);
-+}
++_pass:
++	li	t0, 0x100000
++	li	t1, 0x5555	/* FINISHER_PASS */
++	sw	t1, 0(t0)
++	j	.
 +
-+static void test_txfthr_start_gate(void)
-+{
-+    QTestState *qts = k230_ssi_start();
++_fail:
++	li	t0, 0x100000
++	li	t1, 0x13333	/* status = FINISHER_FAIL, code = 1 */
++	sw	t1, 0(t0)
++	j	.
+diff --git a/tests/tcg/riscv32/test-mseccfg-bits-3.S b/tests/tcg/riscv32/test-mseccfg-bits-3.S
+new file mode 100644
+index 000000000000..2c0501bf9649
+--- /dev/null
++++ b/tests/tcg/riscv32/test-mseccfg-bits-3.S
+@@ -0,0 +1,56 @@
++/*
++ * Verify mseccfg bits USEED, SSEED, MLPE and WPRI.
++ *
++ * with "rv32,zkr=false,zicfilp=true" only MLPE should be set.
++ *
++ * Based on Gitlab 4680 testcases.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
 +
-+    /* TXFTHR=4: transfer starts only once 5+ frames are queued. */
-+    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_TR, 8, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_TXFTLR, 4 << 16);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
++#define CSR_MSECCFG 0x747
 +
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x11);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-+                    ==, 1);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, 0);
++.option norvc
++	.text
++	.global _start
 +
-+    for (int i = 0; i < 4; i++) {
-+        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0x22 + i);
-+    }
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-+                    ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, 5);
-+    qtest_quit(qts);
-+}
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
 +
-+static void test_baudr_zero(void)
-+{
-+    QTestState *qts = k230_ssi_start();
++	li	t0, -8		// all ones except bits 2:0
++	csrs	CSR_MSECCFG, t0	// mseccfg
++	csrr	t1, CSR_MSECCFG
 +
-+    /* SCKDV=0 disables sclk_out: queued frames must not be shifted out. */
-+    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_TR, 8, 0);
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_BAUDR, 0);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
++	/* WPRI fields are always read-only zero.  */
++	li	t2, 0xfffff8f8	// WPRI bits 31:11 and 7:3 (RV32 low half)
++	and	t3, t1, t2
++	bnez	t3, _fail
 +
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_TXFLR),
-+                    ==, 1);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, 0);
-+    qtest_quit(qts);
-+}
++	/*
++	 * USEED: read-only zero if not zkr or no U-mode.
++	 * SSEED: read-only zero if not zkr or no S-mode.
++	 * MLPE: must be enabled since we have Zifilp present.
++	 */
++	srli	t3, t1, 8
++	andi	t3, t3, 7	// USEED, SSEED, MLPE -> bits 1, 2, 3
++	li	t2, 4
++	bne	t3, t2, _fail
 +
-+static void test_ser_terminates_ro(void)
-+{
-+    QTestState *qts = k230_ssi_start();
++	j	_pass
 +
-+    /*
-+     * RO transfer with NDF larger than the RX FIFO: after the FIFO
-+     * fills, SER=0 must terminate the pending transaction.  Re-selecting
-+     * the slave must not resume receiving the stale remaining frames
-+     * without a new dummy word.
-+     */
-+    k230_ssi_configure(qts, K230_SPI1_BASE, K230_SSI_TMOD_RO, 8, 0xffff);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    k230_ssi_write_frame(qts, K230_SPI1_BASE, 0);
-+    k230_ssi_wait_mask(qts, K230_SPI1_BASE, K230_SSI_RXFLR,
-+                       UINT32_MAX, K230_SSI_FIFO_DEPTH);
++trap:
++	j	_fail
 +
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, 0);
-+    (void)k230_ssi_read_frame(qts, K230_SPI1_BASE);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, K230_SSI_FIFO_DEPTH - 1);
++_pass:
++	li	t0, 0x100000
++	li	t1, 0x5555	/* FINISHER_PASS */
++	sw	t1, 0(t0)
++	j	.
 +
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(0));
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, K230_SSI_FIFO_DEPTH - 1);
++_fail:
++	li	t0, 0x100000
++	li	t1, 0x13333	/* status = FINISHER_FAIL, code = 1 */
++	sw	t1, 0(t0)
++	j	.
+diff --git a/tests/tcg/riscv32/test-mseccfg-bits-4.S b/tests/tcg/riscv32/test-mseccfg-bits-4.S
+new file mode 100644
+index 000000000000..952c4bb96465
+--- /dev/null
++++ b/tests/tcg/riscv32/test-mseccfg-bits-4.S
+@@ -0,0 +1,55 @@
++/*
++ * Verify mseccfg bits USEED, SSEED, MLPE and WPRI.
++ *
++ * with "rv32,zkr=true" we expect USEED and SSEED to be set.
++ *
++ * Based on Gitlab 4680 testcases.
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
 +
-+    /* A direct BIT(0) -> BIT(1) switch must also terminate the tx. */
-+    k230_ssi_writel(qts, K230_SPI1_BASE, K230_SSI_SER, BIT(1));
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RXFLR),
-+                    ==, K230_SSI_FIFO_DEPTH - 1);
-+    qtest_quit(qts);
-+}
++#define CSR_MSECCFG 0x747
 +
-+static void test_icr_total_clear(void)
-+{
-+    QTestState *qts = k230_ssi_start();
++.option norvc
++	.text
++	.global _start
 +
-+    configure_loopback(qts, K230_SSI_TMOD_TR, 0);
-+    k230_ssi_enable_cs(qts, K230_SPI1_BASE, BIT(0));
-+    (void)k230_ssi_read_frame(qts, K230_SPI1_BASE); /* latch RXU */
-+    for (int i = 0; i < K230_SSI_FIFO_DEPTH + 1; i++) {
-+        k230_ssi_write_frame(qts, K230_SPI1_BASE, 0xa5);
-+    }
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXU, ==, K230_SSI_INT_RXU);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE,
-+                                  K230_SSI_ICR), ==, 1);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXU, ==, 0);
-+    g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, K230_SSI_RISR) &
-+                    K230_SSI_INT_RXO, ==, 0);
-+    qtest_quit(qts);
-+}
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
 +
++	li	t0, -8		// all ones except bits 2:0
++	csrs	CSR_MSECCFG, t0	// mseccfg
++	csrr	t1, CSR_MSECCFG
 +
++	/* WPRI fields are always read-only zero.  */
++	li	t2, 0xfffff8f8	// WPRI bits 31:11 and 7:3 (RV32 low half)
++	and	t3, t1, t2
++	bnez	t3, _fail
 +
-+static void test_unsupported_registers(void)
-+{
-+    QTestState *qts = k230_ssi_start();
-+    static const uint32_t unsupported[] = {
-+        K230_SSI_DMACR, K230_SSI_XIP_MODE_BITS, K230_SSI_SPI_CTRLR0,
-+    };
++	/*
++	 * USEED and SSEED: present.
++	 * MLPE: read-only since we don't have Zifilp.
++	 */
++	srli	t3, t1, 8
++	andi	t3, t3, 7	// USEED, SSEED, MLPE -> bits 1, 2, 3
++	li	t2, 3
++	bne	t3, t2, _fail
 +
-+    for (size_t i = 0; i < ARRAY_SIZE(unsupported); i++) {
-+        uint32_t off = unsupported[i];
++	j	_pass
 +
-+        g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, off), ==, 0);
-+        k230_ssi_writel(qts, K230_SPI1_BASE, off, UINT32_MAX);
-+        g_assert_cmphex(k230_ssi_readl(qts, K230_SPI1_BASE, off), ==, 0);
-+    }
-+    qtest_quit(qts);
-+}
++trap:
++	j	_fail
 +
-+int main(int argc, char **argv)
-+{
-+    g_test_init(&argc, &argv, NULL);
++_pass:
++	li	t0, 0x100000
++	li	t1, 0x5555	/* FINISHER_PASS */
++	sw	t1, 0(t0)
++	j	.
 +
-+    qtest_add_func("/k230-dwc-ssi/register-contract", test_register_contract);
-+    qtest_add_func("/k230-dwc-ssi/pio-data-path", test_pio_data_path);
-+    qtest_add_func("/k230-dwc-ssi/interrupt-controller",
-+                   test_interrupt_controller);
-+    qtest_add_func("/k230-dwc-ssi/plic-routing", test_plic_routing);
-+    qtest_add_func("/k230-dwc-ssi/tx-only-mode", test_tx_only_mode);
-+    qtest_add_func("/k230-dwc-ssi/tx-only-irq-ready",
-+                   test_tx_only_irq_ready);
-+    qtest_add_func("/k230-dwc-ssi/eeprom-read-contract",
-+                   test_eeprom_read_contract);
-+    qtest_add_func("/k230-dwc-ssi/rx-fifo-overflow", test_rx_fifo_overflow);
-+    qtest_add_func("/k230-dwc-ssi/txfthr-start-gate", test_txfthr_start_gate);
-+    qtest_add_func("/k230-dwc-ssi/baudr-zero", test_baudr_zero);
-+    qtest_add_func("/k230-dwc-ssi/ser-terminates-ro", test_ser_terminates_ro);
-+    qtest_add_func("/k230-dwc-ssi/icr-total-clear", test_icr_total_clear);
-+    qtest_add_func("/k230-dwc-ssi/unsupported-registers",
-+                   test_unsupported_registers);
-+    return g_test_run();
-+}
-diff --git a/hw/riscv/Kconfig b/hw/riscv/Kconfig
-index a62260b033b3..a7769887010f 100644
---- a/hw/riscv/Kconfig
-+++ b/hw/riscv/Kconfig
-@@ -189,6 +189,7 @@ config K230
-     select K230_WDT
-     select K230_GSDMA
-     select K230_DECOMP_GZIP
-+    select DWC_SSI
++_fail:
++	li	t0, 0x100000
++	li	t1, 0x13333	/* status = FINISHER_FAIL, code = 1 */
++	sw	t1, 0(t0)
++	j	.
+diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
+index d91e28a4d213..c6968dc37a07 100644
+--- a/tests/tcg/riscv64/system/meson.build
++++ b/tests/tcg/riscv64/system/meson.build
+@@ -166,6 +166,16 @@ tests += {
+     'cflags': cflags,
+     'qemu_args': ['-cpu', 'max', qemu_args],
+   },
++
++  'test-mseccfg-pmm-clear.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
++
++  'test-mseccfg-pmm-reserved.S': {
++    'cflags': cflags,
++    'qemu_args': ['-cpu', 'max', qemu_args],
++  },
+ }
  
- config SOPHGO_CV1800B
-     bool
-diff --git a/tests/qtest/meson.build b/tests/qtest/meson.build
-index 4bd1c3e63a62..0b2b27a052ef 100644
---- a/tests/qtest/meson.build
-+++ b/tests/qtest/meson.build
-@@ -329,7 +329,8 @@ qtests_riscv64 = ['riscv-csr-test'] + \
-    config_all_devices.has_key('CONFIG_RISCV_IOMMU') ?
-    ['iommu-riscv-test'] : []) + \
-   (config_all_devices.has_key('CONFIG_K230') ?
--   ['k230-ddr-test', 'k230-wdt-test', 'k230-gsdma-test', 'k230-decomp-gzip-test'] : []) + \
-+   ['k230-ddr-test', 'k230-wdt-test', 'k230-gsdma-test',
-+    'k230-decomp-gzip-test', 'k230-dwc-ssi-test'] : []) + \
-    ['milkv-duo-test']
- 
- qtests_hexagon = ['boot-serial-test', 'hexagon-config-test', 'l2vic-test',
+ if 'qemu-system-riscv64' in emulators
+diff --git a/tests/tcg/riscv64/test-mseccfg-pmm-clear.S b/tests/tcg/riscv64/test-mseccfg-pmm-clear.S
+new file mode 100644
+index 000000000000..c03dbb01ffce
+--- /dev/null
++++ b/tests/tcg/riscv64/test-mseccfg-pmm-clear.S
+@@ -0,0 +1,63 @@
++/*
++ * Test if mseccfg.PMM is cleared correctly.  From Gitlab 4818:
++ *
++ * "Smmpm: mseccfg.PMM (bits 33:32) is a WARL field whose legal
++ *  values are 00, 10 and 11.  Write 11, then clear it with csrc:
++ *  it must read 00 (00 is the reset value, so it is supported).
++ *  Pass (exit 0): PMM reads 00 after the clear."
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#define CSR_MSECCFG 0x747
++
++.option norvc
++	.text
++	.global _start
++
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
++
++	/* Write (11) to PMM (bits 33:32).  */
++	li	t0, 3
++	slli	t0, t0, 32
++	csrs	CSR_MSECCFG, t0
++
++	csrr	s0, CSR_MSECCFG
++
++	/* Clear PMM.  */
++	csrc	CSR_MSECCFG, t0
++
++	/* Read mseccfg again.  PMM must read 00.  */
++	csrr	s1, CSR_MSECCFG
++	srli	t1, s1, 32
++	andi	t1, t1, 3
++	snez	a0, t1
++
++	j	_exit
++
++trap:
++	# Any trap is a fail code 1
++	li	a0, 1
++
++# Exit code in a0
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
++
++	# Semihosting call sequence
++.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++	.balign	16
++semiargs:
++	.space	16
+diff --git a/tests/tcg/riscv64/test-mseccfg-pmm-reserved.S b/tests/tcg/riscv64/test-mseccfg-pmm-reserved.S
+new file mode 100644
+index 000000000000..88764f24fb43
+--- /dev/null
++++ b/tests/tcg/riscv64/test-mseccfg-pmm-reserved.S
+@@ -0,0 +1,63 @@
++/*
++ * Test if writing a reserved mseccfg.PMM value reads back a
++ * legal value. From Gitlab 4818:
++ *
++ * "Smmpm: write the reserved value 01 to mseccfg.PMM. It must
++ *  read back a legal value (00, 10 or 11),  and an M-mode load
++ *  must then work. Pass (exit 0)."
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#define CSR_MSECCFG 0x747
++
++.option norvc
++	.text
++	.global _start
++
++_start:
++	lla	t0, trap
++	csrw	mtvec, t0
++
++	li	t0, 1
++	slli	t0, t0, 32
++	csrs	CSR_MSECCFG, t0
++	csrr	s0, CSR_MSECCFG
++
++	srli	s1, s0, 32
++	andi	s1, s1, 3
++
++	li	t0, 1
++	beq	s1, t0, _fail	// 01 stored: fail
++
++	li	a0, 0
++	j	_exit
++
++_fail:
++	li	a0, 1
++	j	_exit
++
++trap:
++	# Any trap is a fail code 1
++	li	a0, 1
++
++# Exit code in a0
++_exit:
++	lla	a1, semiargs
++	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
++	sd	t0, 0(a1)
++	sd	a0, 8(a1)
++	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
++
++	# Semihosting call sequence
++.balign	16
++	slli	zero, zero, 0x1f
++	ebreak
++	srai	zero, zero, 0x7
++	j	.
++
++	.data
++	.balign	16
++semiargs:
++	.space	16
 -- 
 2.56.1
 
