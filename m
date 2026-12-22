@@ -1,87 +1,91 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D0F606A334
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971A6606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNlM8j5/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ksn4p+Xe
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAZ-0006MQ-HE; Mon, 21 Dec 2026 19:55:59 -0500
+	id 1xfoAV-0005v5-DX; Mon, 21 Dec 2026 19:55:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9U-0004mR-UO
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:53 -0500
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+ id 1xfo9b-0004oF-Ao
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:00 -0500
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9S-0002BT-M0
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:52 -0500
-Received: by mail-pf1-x42c.google.com with SMTP id
- d2e1a72fcca58-8f2468a852dso132100b3a.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:50 -0800 (PST)
+ id 1xfo9Z-0002la-C5
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:59 -0500
+Received: by mail-pj1-x102b.google.com with SMTP id
+ 98e67ed59e1d1-3bb73409ab1so129976a91.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900889; x=1798505689; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900896; x=1798505696; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=iTLKNYY3VkgJHBLKKI9tCtHRORn3ACd29+5gcRxKtdk=;
- b=kNlM8j5/52Qy5ybkKoQ1/j8Fd+YmT2KVJZOmEp5GjQtApDqWKFpcFNZnUIxfDldFYe
- T1UKFNwYrco+4ffqxwEa1J9sPmWj9ufdazQ8eQvSGae40xMsIq7n50r/NiFd0zXIh5gB
- Fga5NY42QF+3c0tRdVZVAvjnhR7IpMHP8JHaFeeX3iF3Z1K/mvHx07ZCumjorxcmHSzY
- ksqKKEmIvKneQNE0PHueGQx7upuPdVR4bDPREtO1V1eYsML+3sfht3VYGcZXr/lVoPwO
- zf/HMJDzODBZ/W+tTOBZWCpSqnFOkNCgdbiCHPNNTdNYaDf3EmOAdAC+uYttYoc8cg+9
- EseA==
+ bh=XmWrfBlbYI5h68uo85tFTzCL470cXYEFKXcnzghIt9o=;
+ b=Ksn4p+Xen4WqOGx3gf08hm2Zs96Cff531nBrQAWEktpl78YRvSWNhDNGz3qsfqjLcL
+ 2pTMGhAoxPoYMhg4kWVJgnnBM32LZRiz69aZboHzrKQH6DL1UIxY/LGDuuZjUGYwi6Z5
+ HTFlvaQaJMoXOM7SaXmtntkA6LlS2uv0S0zGc6cJ5B068AKB5qiv29j/HDH5l3jzwv3r
+ POLekkYa9G8WDAt50hiBYbdEwYxTY8SP8QBWm00KoIWRBASaIl4HZPwo+wkLomtW5BTq
+ 02pO6m18F/OrHy4KKuSn165CtuetdhEKiYZZibENlo0HWRGJHbHlAGQPDI6Ne6OCNhjw
+ cTGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900889; x=1798505689;
+ d=1e100.net; s=20260707; t=1797900896; x=1798505696;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=iTLKNYY3VkgJHBLKKI9tCtHRORn3ACd29+5gcRxKtdk=;
- b=sDZWfw/48uuq68mv/jGbbuosdxlKEVgoIN6rtWi667SwNA1iuWy6tesfDnhQmfXCtO
- C32uvn+XJg284NwlgfwSaA3zqjtbiB4BGEQ4qvhWGZ2MjSVwgllkpzQU4kCFu591LcT6
- 8+UhIsOX+DO0y/RFW1AvTXSBEm3gHot3pN7nm744PWDnm11bmMfw12F/qTH93P2Rb1Tj
- aAXjo+jd4Qx987k8qn+9fEVW5oi2Ex/do3iApZmOVHYAj/B+uEX82SztdC9Sei4yqoiK
- c3z3LqdwcMElbvJ9Uc6qdfEBVqaiiwWDLZZq20+oky2Qi1kyKQacaynQeWIcEvH3HlBM
- RRkg==
-X-Gm-Message-State: AB4q+uEYQoJNDk60Q4V+4Xr2KK6nDe9z6+YvHXpWm0Z51RyvPBLvrev/
- 0KhIR5tl7FqmZyA29bLYkhy7dV4P8+GKXQ/TV9onOEPdAUjDwqL3pLKnl/A8LG27
-X-Gm-Gg: AZFdTZfDWb7GMdwswIiXaQUFVrmoAaKV+0wel+qOp8vzyriucQh/2SQ3J/GREE3sS1q
- rKg56yVsuacuIpKcFY1a9Er04PR20niU/Znl09VNV+5MJ1IjO4ZsVRn1Qddj9VJkQEZjiSIfh4R
- ljjEf/3dnd3J5npWo+y8L/Q/7yYghlz/qLtiqi2VMwBogw/OIVuNJzZEwO1PrYDDHppYXiw0Zug
- WpLOEczR2nTA1xVM6XQ8vZYjfZolrLirx9o74zoPXwGd8O84JtUH9ijnIWDSpbo+ijB4ojLbfqv
- QOhzq3G6J52LjBEhijJh1chl6mbMssJt/5sxPM5MW6uaib/bjT3XYqEnG8RrJSisjPyeYLCqzI4
- bYHjeIXkUO8BTZtEMKloLR9EGwT7Oo5YkLwIkEcn3zVFduoKfKzFdniUxqe6bThfPwNpc/BZWTt
- SMCLBYvExACs8hFPyS4mFgzi9zPGAGg5u6dZ0nCXYcajqgVF2o6kjj2KB7emGAsrCXXCmWqDuBe
- hxY/n1tgOHW+66f4aHvHKvpjuMfpHCl7fWQAZ10Fxa3oZQniquZeXN/BFcbSTnBqFTKmNY/h6/I
- ouNo8GNt1OcPpmdh3rFIXhy4Att4vUX2eC/5ySWxDggesBRSgLbcz806Wqtf4FaGIMBC
-X-Received: by 2002:a05:6a00:190a:b0:8f2:4a4b:2112 with SMTP id
- d2e1a72fcca58-8f274e281e8mr281673b3a.48.1797900889092; 
- Mon, 21 Dec 2026 16:54:49 -0800 (PST)
+ bh=XmWrfBlbYI5h68uo85tFTzCL470cXYEFKXcnzghIt9o=;
+ b=bojKwrdnU3NGoMqAF+5j0a4hf8v/lg8w7dhMIrUJpX6lSiXVmxU/wIlaoUecf5lYPm
+ Qz40ME6lSYfso/IRu8SQ6jTUTyqkYmxblMao6fthBpbdc1M20Uqq/jo/UJ7VXAr8oXy9
+ sId0zoM/vIaT/WT8+8fZdGzyuiye8pMgmg5dzh4R1Orzifak6+87pGtFCg0tFj23VW5c
+ GjFD9qrFfxzDihE8e1JLWdTM/QuK35pd8CO3/KQ190PkRV7uqzzJ8LEbwm7332NMTv1S
+ OvHp+XWfflyVtsRildq1sQpZylbWfq/SCSyonr4HQaFVLZo7SZp1OfC/m0Jx3ZUUyemZ
+ 3cYg==
+X-Gm-Message-State: AB4q+uFTlHrU2T02YE2VLoJQQ/GZiP384xAmLOJbZXJzY0IAeuuLG+GZ
+ 1Ew2fLWzaZe1e4uT2+0xIvtf9dV6noFCWtT0EZ7d1LeBmLyIvlj1OG1z0xpYljvL
+X-Gm-Gg: AZFdTZeRjID3elfn3itF+MVMrdGuMsq6jHAdEpwNCG7BOV4OSFSyCMCkfZmUKPBqlRY
+ zJw9EeKKKXKPzi0qFak8aRg18H7JDvGUId0VYnluBgwL+qAQ2OaVZUGQCyuGdeNkb2kRz+3fKVZ
+ htkXIeN0HRezy381KvUtZsCkaL8ZuzU0RQilUadlxYX9c47wL4R/6AmnEud1UYF4V55V9au4p2c
+ LcKBwNqcSt5R090w8o7XhJhzqrdAgHORM1MIJa3jvP6HCPPNDsQ/WjU6QxfsOs5+qZUAwQObgr2
+ rGUOyx47/SnxHQ9MyE+kg9ViR3gvHw4AnqhF7whWP9aliaIFgXdYDFTGGKUjs3UlwcX4rJsp57G
+ 8xqiW7fdvV5F1bRG915Qqm8pbXIJro32lU239Gb4d/rb7WzApsuJgIAiT5URENbm+bwz1Lg5V6S
+ 7vz+qStKQ4oVuo41NpkTJ6U2zvx/7sXYMgxgkHreQCASe1x2uBzq1HdU4dmLIAo5VtiEDz8KtK5
+ OKSAZRZwuahJu6QQB1v6aOWVpxbQ1LKPokjx98UxVdVRXAybNN4qvLTaOV200k6llDdrqNLMDpv
+ YEZwQKwcH1u0AdU2aH4M4BurwyTsXnvc6LwAiOM1O5jCXf4rPENBqwcpWl9PF8klsoavvCD2bV7
+ UuCqFhRsPxmgrZw==
+X-Received: by 2002:a17:90b:442c:b0:3bb:96e5:4cc5 with SMTP id
+ 98e67ed59e1d1-3bbbb7d8c67mr421698a91.45.1797900895867; 
+ Mon, 21 Dec 2026 16:54:55 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.46
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:54:48 -0800 (PST)
+ Mon, 21 Dec 2026 16:54:55 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Zephyr Li <fritchleybohrer@gmail.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 25/91] target/riscv: save ELP in MPELP for NMIE=0 exceptions
-Date: Tue, 22 Dec 2026 10:50:16 +1000
-Message-ID: <20261222005122.284896-26-alistair.francis@wdc.com>
+Cc: Rishab Pradeep <rishab@rispop.dev>,
+ Tarun Patanjali <tarun.patanjali@utexas.edu>,
+ Chris Elwood <christopher.elwood2024@gmail.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Subject: [PULL 27/91] target/riscv: Apply pointer masking to SSPUSH/SSPOPCHK
+ addresses
+Date: Tue, 22 Dec 2026 10:50:18 +1000
+Message-ID: <20261222005122.284896-28-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x42c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
+ envelope-from=alistair23@gmail.com; helo=mail-pj1-x102b.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -109,214 +113,80 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zephyr Li <fritchleybohrer@gmail.com>
+From: Rishab Pradeep <rishab@rispop.dev>
 
-The Smrnmi specification, section 8.5, "RNMI Operation", states:
+SSPUSH and SSPOPCHK form their effective address from ssp rather than
+a GPR, so they bypass get_address() and the pointer-masking ignore
+transformation is never applied. With pointer masking enabled, a
+tagged ssp raises a store/AMO page fault, while SSAMOSWAP through the
+same tagged pointer succeeds.
 
-  If the hart encounters an exception while executing in M-mode with the
-  mnstatus.NMIE bit clear, the exception is an RNMI exception. Trap state
-  is still saved in the regular M-mode CSRs and the handler returns with
-  MRET.
+The Privileged Architecture Specification, Section 17.1.2.6 ("Memory
+Accesses Subject to Pointer Masking"), applies the ignore
+transformation to the effective address of explicit memory accesses.
+SSPUSH and SSPOPCHK perform explicit store and load accesses at ssp,
+so that address must be masked.
 
-riscv_cpu_do_interrupt() instead saves ELP in mnstatus.MNPELP on this
-path. MRET restores ELP from mstatus.MPELP, so the expected landing-pad
-state is lost.
+Apply gen_pm_adjust_addr() to the ssp-derived address. ssp itself is
+still written back unmasked, and the SSPOPCHK comparison of the loaded
+value against rs1 is unchanged.
 
-Always save ELP in mstatus.MPELP for M-mode exceptions. Keep MNPELP for
-the actual RNMI interrupt path, which returns with MNRET.
-
-Add a TCG test that checks ELP preservation across an NMIE=0 M-mode
-exception and MRET.
-
-Fixes: 0266fd8b56a4 ("target/riscv: Add Zicfilp support for Smrnmi")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4223
+Fixes: 4d501a7a7fb4 ("target/riscv: Update address modify functions to take into account pointer masking")
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4758
+Co-developed-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+Signed-off-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
+Co-developed-by: Chris Elwood <christopher.elwood2024@gmail.com>
+Signed-off-by: Chris Elwood <christopher.elwood2024@gmail.com>
+Signed-off-by: Rishab Pradeep <rishab@rispop.dev>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
-Message-ID: <20261106044306.90168-1-fritchleybohrer@gmail.com>
+Message-ID: <20261108064641.179764-3-rishab@rispop.dev>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/cpu_helper.c           |  18 +---
- tests/tcg/riscv64/system/meson.build    |  12 +++
- tests/tcg/riscv64/test-zicfilp-smrnmi.S | 117 ++++++++++++++++++++++++
- 3 files changed, 131 insertions(+), 16 deletions(-)
- create mode 100644 tests/tcg/riscv64/test-zicfilp-smrnmi.S
+ target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index 58e98e975c29..33d6b41ceb25 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -2386,23 +2386,9 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+diff --git a/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc b/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
+index d47a9f9c7d22..c2dddcc8bb20 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
+@@ -29,6 +29,7 @@ static bool trans_sspopchk(DisasContext *ctx, arg_sspopchk *a)
+     }
  
-         src = env->sepc;
-     } else {
--        /*
--         * If the hart encounters an exception while executing in M-mode
--         * with the mnstatus.NMIE bit clear, the exception is an RNMI exception.
--         */
--        nnmi_excep = cpu->cfg.ext_smrnmi &&
--                     !get_field(env->mnstatus, MNSTATUS_NMIE) &&
--                     !async;
--
--        /* handle the trap in M-mode */
--        /* save elp status */
-+        /* Save ELP for MRET. */
-         if (cpu_get_fcfien(env)) {
--            if (nnmi_excep) {
--                env->mnstatus = set_field(env->mnstatus, MNSTATUS_MNPELP,
--                                          env->elp);
--            } else {
--                env->mstatus = set_field(env->mstatus, MSTATUS_MPELP, env->elp);
--            }
-+            env->mstatus = set_field(env->mstatus, MSTATUS_MPELP, env->elp);
-         }
+     TCGv addr = tcg_temp_new();
++    TCGv maddr = tcg_temp_new();
+     TCGLabel *skip = gen_new_label();
+     uint32_t tmp = (get_xl(ctx) == MXL_RV64) ? 8 : 4;
+     TCGv data = tcg_temp_new();
+@@ -36,8 +37,9 @@ static bool trans_sspopchk(DisasContext *ctx, arg_sspopchk *a)
+     TCGv_i64 wide_addr = tcg_temp_new_i64();
+     tcg_gen_ld_i64(wide_addr, tcg_env, offsetof(CPURISCVState, ssp));
+     tcg_gen_trunc_i64_tl(addr, wide_addr);
++    gen_pm_adjust_addr(ctx, maddr, addr);
+     decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
+-    tcg_gen_qemu_ld_tl(data, addr, SS_MMU_INDEX(ctx),
++    tcg_gen_qemu_ld_tl(data, maddr, SS_MMU_INDEX(ctx),
+                        mxl_memop(ctx) | MO_ALIGN);
+     TCGv rs1 = get_gpr(ctx, a->rs1, EXT_NONE);
+     tcg_gen_brcond_tl(TCG_COND_EQ, data, rs1, skip);
+@@ -60,6 +62,7 @@ static bool trans_sspush(DisasContext *ctx, arg_sspush *a)
+     }
  
-         if (riscv_has_ext(env, RVH)) {
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index 9edab1fd7ad0..4c7f7589711b 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -88,6 +88,18 @@ tests += {
-   }
- }
- 
-+tests += {
-+  'test-zicfilp-smrnmi.S': setup + {
-+    # Keep .org 0x100 at the configured RNMI exception vector.
-+    'cflags': cflags + ['-Wl,--build-id=none'],
-+    'qemu_args': [
-+      '-cpu', 'rv64,zicsr=true,zicfilp=true,smrnmi=true',
-+      '-global', 'rv64-riscv-cpu.rnmi-exception-vector=0x80000100',
-+      qemu_args,
-+    ],
-+  },
-+}
-+
- if 'qemu-system-riscv64' in emulators
-   tcg_tests += {
-     'riscv64-softmmu': {
-diff --git a/tests/tcg/riscv64/test-zicfilp-smrnmi.S b/tests/tcg/riscv64/test-zicfilp-smrnmi.S
-new file mode 100644
-index 000000000000..1dcd01200c79
---- /dev/null
-+++ b/tests/tcg/riscv64/test-zicfilp-smrnmi.S
-@@ -0,0 +1,117 @@
-+/*
-+ * Test that an M-mode exception taken with mnstatus.NMIE clear saves ELP in
-+ * mstatus.MPELP, so that it is restored by MRET.  MNPELP is reserved for the
-+ * actual RNMI path, which returns with MNRET.
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+	.option	norvc
-+
-+	.equ	CSR_MNSTATUS, 0x744
-+	.equ	CSR_MSECCFG, 0x747
-+	.equ	MNSTATUS_NMIE, 1 << 3
-+	.equ	MNSTATUS_MNPELP, 1 << 9
-+	.equ	MSECCFG_MLPE, 1 << 10
-+	.equ	MSTATUS_MPELP, 1 << 41
-+	.equ	EXCP_INST_ACCESS_FAULT, 1
-+	.equ	EXCP_SW_CHECK, 18
-+	.equ	SW_CHECK_FCFI_TVAL, 2
-+
-+	.text
-+	.global	_start
-+_start:
-+	/* Verify that NMIE is clear before exercising the exception path. */
-+	csrr	t0, CSR_MNSTATUS
-+	andi	t0, t0, MNSTATUS_NMIE
-+	bnez	t0, fail_nmie
-+
-+	/* Enable landing-pad checks in M-mode, then start a new TB. */
-+	li	t0, MSECCFG_MLPE
-+	csrs	CSR_MSECCFG, t0
-+	j	tracked_jump
-+
-+tracked_jump:
-+	/* Make a Zicfilp-tracked indirect jump to an address that faults. */
-+	li	t1, 0
-+	jalr	zero, 0(t1)
-+
-+	/*
-+	 * The instruction access fault should have redirected to the handler.
-+	 */
-+	li	a0, 1
-+	j	_exit
-+
-+fail_nmie:
-+	li	a0, 6
-+	j	_exit
-+
-+	/* Must match rnmi-exception-vector in system/meson.build. */
-+	.org	0x100
-+rnmi_exception:
-+	csrr	t0, mcause
-+	li	t1, EXCP_INST_ACCESS_FAULT
-+	beq	t0, t1, handle_fetch_fault
-+	li	t1, EXCP_SW_CHECK
-+	beq	t0, t1, handle_sw_check
-+
-+	li	a0, 4
-+	j	_exit
-+
-+handle_fetch_fault:
-+	/* This is an M-mode exception and will return with MRET. */
-+	csrr	t0, mstatus
-+	li	t1, MSTATUS_MPELP
-+	and	t0, t0, t1
-+	beqz	t0, fail_mpelp
-+
-+	csrr	t0, CSR_MNSTATUS
-+	andi	t0, t0, MNSTATUS_MNPELP
-+	bnez	t0, fail_mnpelp
-+
-+	lla	t0, resume_non_lpad
-+	csrw	mepc, t0
-+	mret
-+
-+resume_non_lpad:
-+	/* MRET must restore ELP, so this instruction must not retire. */
-+	li	a0, 1
-+	j	_exit
-+
-+handle_sw_check:
-+	csrr	t0, mtval
-+	li	t1, SW_CHECK_FCFI_TVAL
-+	bne	t0, t1, fail_tval
-+
-+	li	a0, 0
-+	j	_exit
-+
-+fail_mpelp:
-+	li	a0, 2
-+	j	_exit
-+
-+fail_mnpelp:
-+	li	a0, 3
-+	j	_exit
-+
-+fail_tval:
-+	li	a0, 5
-+
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
-+
-+	/* Semihosting call sequence. */
-+	.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+	.balign	16
-+semiargs:
-+	.space	16
+     TCGv addr = tcg_temp_new();
++    TCGv maddr = tcg_temp_new();
+     int tmp = (get_xl(ctx) == MXL_RV64) ? -8 : -4;
+     TCGv data = get_gpr(ctx, a->rs2, EXT_NONE);
+     TCGv_i64 wide_addr = tcg_temp_new_i64();
+@@ -67,7 +70,8 @@ static bool trans_sspush(DisasContext *ctx, arg_sspush *a)
+     tcg_gen_ld_i64(wide_addr, tcg_env, offsetof(CPURISCVState, ssp));
+     tcg_gen_trunc_i64_tl(addr, wide_addr);
+     tcg_gen_addi_tl(addr, addr, tmp);
+-    tcg_gen_qemu_st_tl(data, addr, SS_MMU_INDEX(ctx),
++    gen_pm_adjust_addr(ctx, maddr, addr);
++    tcg_gen_qemu_st_tl(data, maddr, SS_MMU_INDEX(ctx),
+                        mxl_memop(ctx) | MO_ALIGN);
+     tcg_gen_ext_tl_i64(wide_addr, addr);
+     tcg_gen_st_i64(wide_addr, tcg_env, offsetof(CPURISCVState, ssp));
 -- 
 2.56.1
 
