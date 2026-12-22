@@ -1,90 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A8A606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D684D606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFYmVFLX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xdNMsGNF
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoC6-0004d1-82; Mon, 21 Dec 2026 19:57:34 -0500
+	id 1xfoBd-0003pm-LZ; Mon, 21 Dec 2026 19:57:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBy-0004CD-GS
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:30 -0500
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+ id 1xfoBW-0003SJ-5P
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:59 -0500
+Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBw-0005nw-LG
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:26 -0500
-Received: by mail-pf1-x436.google.com with SMTP id
- d2e1a72fcca58-8e0bcaeed37so248796b3a.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:24 -0800 (PST)
+ id 1xfoBT-0001h9-Bc
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:57 -0500
+Received: by mail-pf1-x42c.google.com with SMTP id
+ d2e1a72fcca58-8f2384e6587so117309b3a.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797901043; x=1798505843; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901014; x=1798505814; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=k1GUf6QBcptN5iu25O1VAF2j3zkUlCLUCSCIVdIkeQA=;
- b=iFYmVFLXy1g3Au7+G1X6CMHw+/gDolj/iPf2b86mRFQ6hRtxiFtfI66dKX9UftCJwO
- FYChouEpHir/dlYy9m/i4SjUWyBicxsTO6HLntYwTz4T3Io/r6extsimEMfgIyg2pr0I
- FJqx7RAkt42I6SkaD4cjaDFG/IEDgOgOrQRD7NxeEH3lnApqZ2CsM2YTqCqaNTxs/DxR
- pPScXyQ8PM1N00IQvTE3yRT2kLkbjsTFsyAjowWRN4y+0wuPjcAWEGT2uIH1aVxBFAlD
- zMBJAk7ng0kfgssRZmHnYH6rimasK9EQV8UtjvHkS+3A0DQt+P5B1N5l/nb+NipvXbzo
- UwqA==
+ bh=Zbl59/q8wrHXC+Kzz4DkGCyasQalR7fKGFVa8LXVszo=;
+ b=xdNMsGNFBxmDNqu8hMKSBGhP7lP/LVwgDWirGguSCIsNK6QuZ9aaL9xND4P2latyS+
+ AHaWQomkr4oKbyZvFmYB41sMznsgARvzP9kIWolW/1NANqv1HoWmySK9z1fHkpy/2JX4
+ 6jTEPJMCY4dEeLTJ4LxW5/prUCGxkLefu9mlAR2rjEXKN/88To43l1zy7jHWNkJTgNrm
+ XeK1YdNFv6U5X+6NKX63sV9WTJldZKO5T1XLWq52mX6ws3ivBcHWkWnmNeEtKY5ZugSp
+ yvQvxlP+g9whp/yASTpJSA5YQIaVm4Lbno4+UmXmGdH7lVEZhZd4VL0I8gZRsKYKI3Uo
+ HJ6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797901043; x=1798505843;
+ d=1e100.net; s=20260707; t=1797901014; x=1798505814;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=k1GUf6QBcptN5iu25O1VAF2j3zkUlCLUCSCIVdIkeQA=;
- b=OOJfPrg7aglm4uCUF9fNkcTo+yNdyH30jGag/oTSm/NkKlturLCcHnXmT9BZmzJJvA
- JjiEbvaLOn5+xwzdl3JHpvB1TAgHHhg+vz0LunAo5P21DzmXoHsPwdcLMqsEgeQX3UXI
- yGuthbYP2m2ZTPYr/oBDiiQxH81oX36VHuVb3axxMFT7lSrptbLKE7KlCY/CrS7Sbz4f
- UeN33WlXaTayCuN+uUFSdG3BuW7Beprt7nB0PtUF91y2MdGizhYrcT6udUCg9Z4LFWZL
- osNgEawIeaaiQidCa/rLL7+I7x7vQoD6lVqUsam1XdY+L0arl/EQGLbWZ1HWnFNCnvkB
- x9ng==
-X-Gm-Message-State: AB4q+uE551/3oaNKEz4gKbi+VsGq8UolEUrfEX7jXhdLtwTIKvH3h97m
- WIpD696PXNOUnv2U75N2K+Yf2PEEigrK5dAZnqTNKJ73YhpoT2VU1q8hImUJG8YX
-X-Gm-Gg: AZFdTZdF7rZFamMaCrjUV8G6jx5hSAMeFoF/p9VsPyQarKNtZ9x4mkT9Al0u7cfcWME
- DWw4VNClLIpeslWWEZ7Do5F03eHGZUzt4mu2QZmF8M9zRrvtfFDsKRt1NA0mgWPjsUCBvyyQZL5
- AFhhkQOe2J9HEw4MVwZkK7GO1yTk8S53CgvrL6tovPpkQ0ZKYBFdey4rh7Us7bA6DQKi0ci2k3Y
- l3YeP2PwyxJhGxpaIqI7qlT8rihjOXOOt17qPyVWPBfxx4nddL80ffovctoXr6AVT/0ZgFVx2N3
- ylJC5EOErUy4zIsR+qQrY4F/17xFcBwDqYxajJhJ1oU6uMd/lyq0vBrN4IrrWtWnSt+PRW0n60v
- fyYynXoVdeWr8grJesvEr6OxS/20QoYElCFGXj1q5FO7A5vMswGSNickQB4QQr4rdS5Br5WTsS7
- CPzpY03/CdroPP9CUTNuyHw09moV1EFAVe4vIEwUluCuUthFtLoQromUTSgaLg6eEsNAU7RdN8S
- 4IZYaN9GwqwY+UTqEOc9bEH+G72E1/afYBYamXvyYLuimI4rNNLE9nqlfStiWzsi+/Xsf/nJuEt
- aVjjwr6tfncMNKe6xuhpVCPIRT1dAd33mFo5mQZfy6+hAK9f3sKkTHb/xkssgyke41NIEnI2TO6
- RB9XDT2pDAN1AUA==
-X-Received: by 2002:a05:6a00:ae1b:b0:8f2:2769:31ba with SMTP id
- d2e1a72fcca58-8f274dd6145mr325132b3a.28.1797901043176; 
- Mon, 21 Dec 2026 16:57:23 -0800 (PST)
+ bh=Zbl59/q8wrHXC+Kzz4DkGCyasQalR7fKGFVa8LXVszo=;
+ b=ldGaOMU+9zTWhfQ+XaP2LZUpOyTYjPPgnGAx1hhUUk+vhMX3tq2EntJI52zERsn3eh
+ 8bFOJxfAv8H5j2RTJ3u+IaCOWrTt4CP51bN/mIJDTDT6S+Ysbaa3yC7lUhjJybLbo7Y/
+ G4GThD9Icg8qjIkMqsYDjvV8HAZHy3Jy/QsDsPTyL6LqAPe7ycpTRCClnZpaOMzwuRoJ
+ Fn4lptwFRJdVkKUge0MBata5Py13VBjkbo/N1XTUQc3KuAmK/IcV7jVU8XT6lmgP8FSv
+ ntWECMP9FChi9HloLYrXiSyhlEdFtnt90Teo7DbCUrGiitMPvgJqGetn6lvMkd3rOlN4
+ JoIw==
+X-Gm-Message-State: AB4q+uGMQTrCkAZHVlaxC8Svig/5M+ik60SzLEVSThbbCn39kwkz57bF
+ QFV3aM/XjpX7glTH5/WwU+p0QgN4hTgxcFboS5L7/gidjIg2wL6MMiAGJ9yDUVmt
+X-Gm-Gg: AZFdTZe1uNfrMuQZ0o+8OCAcguBCEN9gNVx7rQtMvsjDWUmujWicHZf9mVXtvdylvyZ
+ 4+YuGSq5BBBL9vxF5A0mwYW7El2iw+D6cGBqyYVBZ/znfHXOjEhRuza5fokDG2unsZ55bKyl0IL
+ 4vngjNruuMeiBtmExoVUajZH1xNIPjQMQLbNeB2WOPgXfy27W/Tk5rIlAlBOP35nlprIVG5FFBw
+ 9Ez4jPIKueTqIwu36WeXSKWU3g7XU12uFfoUYowFj6hjL4OEH6JFpBMtN4c6GmHLoo5HGWnqZbl
+ K5KS++GLQlLETQZ61vjWngP6/vjZSVLMWgwuSUfiupMnvAnCYyM1MSyQePoevoS6RhEnEwitVOk
+ jd9+gNcu+tQi/5wQp0+YQ9hEOPoWJ2eSQPdo8X/2y121FDFdh9nglJOSuUbe7xWRMozGQsUMfAU
+ r7KhFbCpHbxMxbWwXmry4jOJ3EyqkLYVZhw6Jb+Ji4KoEzwOlSsy1tIAdGN4RgGBhck88bgZe3i
+ hFgRUrvxEcoTKe+M+sWUST++5I6QCFq71c0sPp+VgDSHKzFE8yh1p7nH17IGcRQmhvUGm0rP9sb
+ Y4CmyWGHo14vMtqG7gwdd5msAFQEntrsG54+zcvz1Rm8C9B8JSbi+p/pGjQt2qU4Rg0D
+X-Received: by 2002:a05:6a00:98d:b0:8f2:3e59:6fb6 with SMTP id
+ d2e1a72fcca58-8f274db0378mr373704b3a.20.1797901013968; 
+ Mon, 21 Dec 2026 16:56:53 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.20
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:57:22 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:53 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+Cc: Gary Zancanelli <quic_gzancane@quicinc.com>,
  Alistair Francis <alistair.francis@wdc.com>,
- Chao Liu <chao.liu@processmission.com>,
- LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
-Subject: [PULL 81/91] target/riscv: remove fault_pte_addr from
- get_physical_address()
-Date: Tue, 22 Dec 2026 10:51:12 +1000
-Message-ID: <20261222005122.284896-82-alistair.francis@wdc.com>
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Subject: [PULL 71/91] target/riscv: Add SiFive S7-AD CPU model
+Date: Tue, 22 Dec 2026 10:51:02 +1000
+Message-ID: <20261222005122.284896-72-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x436.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x42c.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -112,124 +110,73 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+From: Gary Zancanelli <quic_gzancane@quicinc.com>
 
-The fault_pte_addr is a parameter used exclusively to write
-env->guest_phys_fault_addr, a field that is used to write mtval2/htval
-during guest pague faults.  There's no other use for it.
+Add the 'sifive-s7-ad' vendor CPU: RV64IMAC with S and U modes
+(privileged spec 1.12), Zba, Zbb, Zkt, Zihintpause, Sscofpmf, 8 PMP
+regions and no paged virtual memory (satp Bare mode only).
 
-Remove it. get_physical_address() now uses env->guest_phys_fault_addr
-directly.  This simplification makes it clearer to see when and how
-guest_phys_fault_addr is set.
+See https://www.sifive.com/cores/automotive-s7-ad for more details.
 
-Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Acked-by: Alistair Francis <alistair.francis@wdc.com>
+Signed-off-by: Gary Zancanelli <quic_gzancane@quicinc.com>
+Signed-off-by: Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Reviewed-by: Chao Liu <chao.liu@processmission.com>
-Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
-Message-ID: <20261216003935.8783-6-daniel.barboza@oss.qualcomm.com>
+Message-ID: <20261202213357.10067-1-pierrick.bouvier@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/cpu_helper.c | 26 +++++++++-----------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+ target/riscv/cpu-qom.h |  1 +
+ target/riscv/cpu.c     | 24 ++++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index cc10fc5a2acd..9382619370ce 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -1081,9 +1081,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
-  * @physical: This will be set to the calculated physical address
-  * @prot: The returned protection attributes
-  * @addr: The virtual address or guest physical address to be translated
-- * @fault_pte_addr: If not NULL, this will be set to fault pte address
-- *                  when a error occurs on pte address translation.
-- *                  This will already be shifted to match htval.
-  * @access_type: The type of MMU access
-  * @mmu_idx: Indicates current privilege level
-  * @first_stage: Are we in first stage translation?
-@@ -1093,7 +1090,6 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
-  */
- static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-                                 int *ret_prot, vaddr addr,
--                                hwaddr *fault_pte_addr,
-                                 int access_type, int mmu_idx,
-                                 bool first_stage, bool two_stage,
-                                 bool is_debug, bool is_probe)
-@@ -1258,14 +1254,12 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+diff --git a/target/riscv/cpu-qom.h b/target/riscv/cpu-qom.h
+index 72570ed47e96..e3e3db30ebba 100644
+--- a/target/riscv/cpu-qom.h
++++ b/target/riscv/cpu-qom.h
+@@ -49,6 +49,7 @@
+ #define TYPE_RISCV_CPU_SIFIVE_E31       RISCV_CPU_TYPE_NAME("sifive-e31")
+ #define TYPE_RISCV_CPU_SIFIVE_E34       RISCV_CPU_TYPE_NAME("sifive-e34")
+ #define TYPE_RISCV_CPU_SIFIVE_E51       RISCV_CPU_TYPE_NAME("sifive-e51")
++#define TYPE_RISCV_CPU_SIFIVE_S7_AD     RISCV_CPU_TYPE_NAME("sifive-s7-ad")
+ #define TYPE_RISCV_CPU_SIFIVE_U         RISCV_CPU_TYPE_NAME("sifive-u")
+ #define TYPE_RISCV_CPU_SIFIVE_U34       RISCV_CPU_TYPE_NAME("sifive-u34")
+ #define TYPE_RISCV_CPU_SIFIVE_U54       RISCV_CPU_TYPE_NAME("sifive-u54")
+diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
+index 13cc131e0aea..68ccd67acd6d 100644
+--- a/target/riscv/cpu.c
++++ b/target/riscv/cpu.c
+@@ -3667,6 +3667,30 @@ static const TypeInfo riscv_cpu_type_infos[] = {
+         .misa_mxl_max = MXL_RV64
+     ),
  
-             /* Do the second stage translation on the base PTE address. */
-             int vbase_ret = get_physical_address(env, &vbase, &vbase_prot,
--                                                 base, NULL, MMU_DATA_LOAD,
-+                                                 base, MMU_DATA_LOAD,
-                                                  MMUIdx_U, false, true,
-                                                  is_debug, false);
- 
-             if (vbase_ret != TRANSLATE_SUCCESS) {
--                if (fault_pte_addr) {
--                    *fault_pte_addr = (base + idx * ptesize) >> 2;
--                }
-+                env->guest_phys_fault_addr = (base + idx * ptesize) >> 2;
-                 return TRANSLATE_G_STAGE_FAIL;
-             }
- 
-@@ -1543,13 +1537,11 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-             int gpa_prot;
-             hwaddr gpa_paddr;
-             int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
--                                               pte_gpa, NULL, MMU_DATA_STORE,
-+                                               pte_gpa, MMU_DATA_STORE,
-                                                MMUIdx_U, false, true,
-                                                is_debug, false);
-             if (gpa_ret != TRANSLATE_SUCCESS) {
--                if (fault_pte_addr) {
--                    *fault_pte_addr = pte_gpa >> 2;
--                }
-+                env->guest_phys_fault_addr = pte_gpa >> 2;
-                 return TRANSLATE_G_STAGE_FAIL;
-             }
-         }
-@@ -1674,13 +1666,13 @@ bool riscv_cpu_translate_for_debug(CPUState *cs, vaddr addr,
-     int prot;
-     int mmu_idx = riscv_env_mmu_index(&cpu->env, false);
- 
--    if (get_physical_address(env, &phys_addr, &prot, addr, NULL, 0, mmu_idx,
-+    if (get_physical_address(env, &phys_addr, &prot, addr, 0, mmu_idx,
-                              true, env->virt_enabled, true, false)) {
-         return false;
-     }
- 
-     if (env->virt_enabled) {
--        if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL,
-+        if (get_physical_address(env, &phys_addr, &prot, phys_addr,
-                                  0, MMUIdx_U, false, true, true, false)) {
-             return false;
-         }
-@@ -1799,7 +1791,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-     if (two_stage_lookup) {
-         /* Two stage lookup */
-         ret = get_physical_address(env, &pa, &prot, address,
--                                   &env->guest_phys_fault_addr, access_type,
-+                                   access_type,
-                                    mmu_idx, true, true, false, probe);
-         /*
-          * A G-stage exception may be triggered during two state lookup.
-@@ -1820,7 +1812,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-             /* Second stage lookup */
-             im_address = pa;
- 
--            ret = get_physical_address(env, &pa, &prot2, im_address, NULL,
-+            ret = get_physical_address(env, &pa, &prot2, im_address,
-                                        access_type, MMUIdx_U, false, true,
-                                        false, probe);
- 
-@@ -1858,7 +1850,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
-         }
-     } else {
-         /* Single stage lookup */
--        ret = get_physical_address(env, &pa, &prot, address, NULL,
-+        ret = get_physical_address(env, &pa, &prot, address,
-                                    access_type, mmu_idx, true, false, false,
-                                    probe);
- 
++    DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_S7_AD, TYPE_RISCV_VENDOR_CPU,
++        .misa_mxl_max = MXL_RV64,
++        .misa_ext = RVI | RVM | RVA | RVC | RVS | RVU,
++        .priv_spec = PRIV_VERSION_1_12_0,
++
++        .cfg.mmu = true,
++        .cfg.ext_zifencei = true,
++        .cfg.ext_zicsr = true,
++        .cfg.pmp = true,
++        .cfg.pmp_regions = 8,
++        .cfg.ext_zihintpause = true,
++        .cfg.ext_zba = true,
++        .cfg.ext_zbb = true,
++        .cfg.ext_zkt = true,
++        .cfg.ext_sscofpmf = true,
++        .cfg.ext_svadu = false,
++        .cfg.pmu_mask = MAKE_64BIT_MASK(3, 29),
++        .cfg.max_satp_mode = VM_1_10_MBARE,
++
++        .cfg.mvendorid = 0x489,
++        .cfg.marchid = UINT64_C(0x8000000000000d07),
++        .cfg.mimpid = UINT64_C(0x0a231123),
++    ),
++
+     DEFINE_RISCV_CPU(TYPE_RISCV_CPU_SIFIVE_U54, TYPE_RISCV_CPU_SIFIVE_U,
+         .misa_mxl_max = MXL_RV64,
+     ),
 -- 
 2.56.1
 
