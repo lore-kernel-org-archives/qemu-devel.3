@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E333C606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D47D606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ent0SAbg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MU1VQac8
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfo9L-0004j0-LA; Mon, 21 Dec 2026 19:54:43 -0500
+	id 1xfo9K-0004il-0O; Mon, 21 Dec 2026 19:54:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8m-0004eZ-K3
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:15 -0500
-Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
+ id 1xfo8p-0004eq-U8
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:19 -0500
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8i-0008W5-Cd
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:06 -0500
-Received: by mail-pf1-x429.google.com with SMTP id
- d2e1a72fcca58-8e1cd45e26dso183733b3a.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:03 -0800 (PST)
+ id 1xfo8o-0000bz-08
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:11 -0500
+Received: by mail-pf1-x432.google.com with SMTP id
+ d2e1a72fcca58-8dc85e3adb1so115962b3a.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900842; x=1798505642; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900849; x=1798505649; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=MPyCy30Od3CKcK6rysEpB4+TdkN4vvH7FA+lCqYe/sw=;
- b=Ent0SAbgRyJIgC4oPfreP/AeQ0b4WgGKxl/3AO6czyIo/Z1OSTGAgwKiuX07yK4CVh
- hgzojvUoyRhPVaPblvyVsG355l4KA26DYKLZI1qysMCk7zKb1bH/T7YXLObYNv9So3Nd
- pQltXeasqdWNDJusOqZiXY0vOEL/1aoRTma0rVg4XlirO0rLOkwfx0WNX0ZfRfDV9GN7
- vGkqIf2C9YDjiWFjm9SpmUEaslMr9EGIvFZ0mbooY65rzZDr7rMKD3F+L77gI6odeLmh
- u666n5if4tmRoeq63gpvs9ac1CPIovl4otNEqIB9Giy5xBFVDhRoErQcXa8lIVWD0gR8
- 3byg==
+ bh=PKtUjTLCa84sMRv1Lcr2XefzuQ98/RA9e9ocA9tRwe8=;
+ b=MU1VQac8pWJdutqLDhZy/2kpBfjJNh3Vl1oAuHKP2wDsCIChpgqEKcl908asAtYNAD
+ 1zwrKwjR6GNoqbM76Q96/Y2fwAKRIhanRhTeVSZl2YMq/U6CFe4ZXNr5DRMePxmpZczC
+ OJhJx+cy3+ryC1++gOTwwTSaRd+/rV9rj182iimCI34ZB6D63408Fjr0UY/9hvDnMQ11
+ Ub5wb1IiraGjziW/MzlSLCsQeBUIaedjyev7lj3mtrDbzhQZl0Ty0fEbNUQxzAAa2fCT
+ UNSj56XKh6h7OoV9kzeL/kLZyw9yu5cqNb12nqpFU7GkGecd1gQBE6MKUXVXsysIUWub
+ LNqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900842; x=1798505642;
+ d=1e100.net; s=20260707; t=1797900849; x=1798505649;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=MPyCy30Od3CKcK6rysEpB4+TdkN4vvH7FA+lCqYe/sw=;
- b=V72oSNDEicj1vt0H0UMI+/k5EKd2ygZ+kAmCym9GA/LGW0HwUSv0zimWaF2RYbkJN9
- 1q7ovrxq3iRgEoCfAyHEBhGXw8pBALrrsEkM5oV+mtTIFlHdLHLc409r2LGRs0R/oZ2J
- amDPMR6OdMmVUYfEcfFBovvlT6VwBOW0AVP5zbnUrvsfCs+YR+Te/C8I2S2FuQpi6Wzf
- Gv2LOPchPN0hWriRvoORg+WUrMTgpU5DBVDpyNH97SmCNJCcenTXP3IvQ1sgAJk13qpD
- 6gEmbeP52cjKIapfofWH8Rsz7T5AQeBPhJI5eBRWOLIU4yRUKZQ8P69lpvJiOqRPUFTa
- pjwA==
-X-Gm-Message-State: AB4q+uGr7Ove6gqbXIXDQQ30dX0zrjtuHD4aAlR8g5vMWR0O+i1U9gDN
- P8uvBR+7kUV47/n7l62+tRQh3RL/XO4T8pcy+FbFrpgW0y2a968B5hg+eLJ9TcTY
-X-Gm-Gg: AZFdTZe9KGLW+TR4fkX5eN57693A8kdx+e+ms7IwTQdK4LUHTJ+WpGXxIQ7AJphZk9Y
- ujTs+QSLvaqrDOMZunCZcH6KLGZT2hG0HdUSVDlYF19SMjc77vGvTNLLZlRLm//6ncAldece5Pf
- NEK/wD6pP1QhEDV63jBuHAI+Rqixu6KdIHM4Azw4QJvE2DZi5pY5QTMInkMeknLS3OIK3GUFryY
- DVhsD8LANq0eQNr2KbV6AyKtBLzjIi4kyFbeGGdqZsGE9dJQD+iyb+0R3Bw8xXtKo54SLmdZ1Sc
- 1Yy8pusg/1BgTuZU2T4gG/sO6an9Wui4hfTH8UDveG6T7umLrDlCNiRNiUWhYmzICehYhZgauV3
- G7J2W+TfmmwJV58WHchMEZiQUbPrktyP0dNgUWXlWI1EVEsEEdQSZKbm42rRKWHWFPDJTT1IINg
- pzLGCYHV7YmyiT6YgKjjfddwiGYdbpvYJpOKd/JGPtc+lD0wd1nUIwSCK+RM5K2kzITu5tYUTfN
- uFn7FUsUnuOmUEQ/oFy2IdW8kCFQnLd09++idDJ/sWfDpvDyEroKJ1gAqyLlAmgZGGwI5Wg/UvK
- wAHbG78WsrIycM6lk+ME5FQxs1Gn5m+oYSUs2gBEJP1Hg1VgGV0fIv7Cfmc0NtrVzDC9
-X-Received: by 2002:a05:6a00:3d55:b0:878:34d7:697b with SMTP id
- d2e1a72fcca58-8f274d92650mr301642b3a.41.1797900842316; 
- Mon, 21 Dec 2026 16:54:02 -0800 (PST)
+ bh=PKtUjTLCa84sMRv1Lcr2XefzuQ98/RA9e9ocA9tRwe8=;
+ b=LyOPkJ6ZWX+5xQG6M/j7L622JCCTWNTHSbkdK/woJpzL2MCA8lz9PAtLazHSaSaQ3w
+ O/DUMalY2Xmp3fJXnO6ZRKTF9b1tIF5DAJSkaCKDytg13eXFXKiCaL+K+hK/fKfbaVrF
+ BeN18ODmKcVceQ/Z57flPKBSg0fmW5+iGv/Ya01JYfEtr9YrsXdwyTWW3GGwLYPXEiN7
+ Lb2leNbQ1B36mYBnO4oIz84l+ShXTVbY5Wf1AlEe3ltz0aYsrHG4JUxZQW4/J6DZORvF
+ TcIOgQ0yoZ82kIokrNKrhbiilWkp/RRfeDo25BRu8HuIAgZtKbOtqcZD/C2HE0q0C6HI
+ zKAg==
+X-Gm-Message-State: AB4q+uG6vysP3P6qucgWl+474G/OIYN76Gmv8556r5bjeeSxV+hntegb
+ NC/ycZQgR6vW+lq9aOz32i3ny2h2Hr/nMmh3p4EtAC/2QIdAtrguhH+8dgqpOVaO
+X-Gm-Gg: AZFdTZffZJhvWKSUrtcZ4ILutvHcxeBoZgI6WTBGmG6Dr+1MGcSo9cPZUcuSZYqMZWK
+ cgb7eKi8dXGPmHwRnMMKvk96AxF8T36a50lBGPhJ+zOV4E7HFQHSpIf9BTAPIziucSvmOyj4qtW
+ 4HN8uSLqbiHOVtVd3f6ORyV2FrBdGNi3tD9bgBh0gJ+WqKN3UecN7Q1B52RJPDGw9g6d/RJAK6m
+ T2Xtp4cfYp/ydzeUS+HP7U1oz2T0/qvHe/U8wO3HQK09GmqhUndMWkUef3SjMubXiSC8PIB6UKZ
+ /mbG1ay7oEiIoYXq9rTS30ZqdbPeE/YxhbOe5BJUNQeMiyBacx6SW9yU7NQiovqoZsTqxhOvuW3
+ JLz8K1cgz2QCBLxy/zf8kFmGToR2O5FSJXfcP/tetIY+UysWLRFL5p9eFFEEIHdubY6GEfON0qC
+ 77qzGyA+j6+jp5Po0VWyTQaxQFRIAT72i5ddZtLRBPwwkzbgDD7dPJtfWHNAhSPBtFI6CSl41kN
+ 4BkEoNVlEmv1EC9HEPhXz8CpGQevufyvfgA9ev+QrHZUjvIschA/i3Xj3ggiTDFtw4MmPhfzm9p
+ bXLJ1fc7QAr9fovIJCRqdUB24a3QqdwAzFYsQZtNTLXbjtqw+E5QIvbvmrMs3f4SoSV6
+X-Received: by 2002:a05:6a00:288c:b0:8f2:50bc:d284 with SMTP id
+ d2e1a72fcca58-8f274dadf44mr296067b3a.52.1797900848728; 
+ Mon, 21 Dec 2026 16:54:08 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.53.59
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:54:01 -0800 (PST)
+ Mon, 21 Dec 2026 16:54:08 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
 Cc: Wang Yechao <wang.yechao255@zte.com.cn>,
  Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 10/91] target/riscv/kvm: Detect SBI STA extension support
-Date: Tue, 22 Dec 2026 10:50:01 +1000
-Message-ID: <20261222005122.284896-11-alistair.francis@wdc.com>
+Subject: [PULL 12/91] target/riscv: Add SBI STA state to vmstate
+Date: Tue, 22 Dec 2026 10:50:03 +1000
+Message-ID: <20261222005122.284896-13-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x429.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x432.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -111,68 +111,85 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Wang Yechao <wang.yechao255@zte.com.cn>
 
-Probe for the SBI STA extension by searching for a one-reg id built
-from KVM_REG_RISCV_SBI_EXT and KVM_RISCV_SBI_EXT_STA in the register
-list returned by KVM, following the existing SBI DBCN pattern, and
-record the result in kvm_sbi_sta.supported.
-
-This patch only adds capability detection; nothing consumes
-kvm_sbi_sta.supported yet. The register synchronization that uses it
-is added by a subsequent patch.
+Save and restore the KVM SBI state as a vmstate subsection, so that
+a guest using SBI STA keeps working after live migration. Only the
+STA shmem address (shmem_lo and shmem_hi) is saved for now; other
+SBI state can be appended to kvm_sbi_state as it is added.
 
 Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
 Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Message-ID: <20261022022535.437892-2-wang.yechao255@zte.com.cn>
+Message-ID: <20261022022535.437892-4-wang.yechao255@zte.com.cn>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/kvm/kvm-cpu.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ target/riscv/kvm/kvm_riscv.h |  1 +
+ target/riscv/kvm/kvm-cpu.c   |  5 +++++
+ target/riscv/machine.c       | 18 ++++++++++++++++++
+ 3 files changed, 24 insertions(+)
 
+diff --git a/target/riscv/kvm/kvm_riscv.h b/target/riscv/kvm/kvm_riscv.h
+index bad78e28f453..87e1a9fd0d6f 100644
+--- a/target/riscv/kvm/kvm_riscv.h
++++ b/target/riscv/kvm/kvm_riscv.h
+@@ -38,6 +38,7 @@ void kvm_riscv_aia_create(const RISCVAIASocket *sockets,
+                           uint64_t guest_num);
+ void riscv_kvm_aplic_request(void *opaque, int irq, int level);
+ bool kvm_riscv_has_mp_state(void);
++bool kvm_riscv_has_sbi_sta_state(void);
+ int kvm_riscv_check_timer_frequency(RISCVCPU *cpu);
+ void riscv_kvm_cpu_finalize_features(RISCVCPU *cpu, Error **errp);
+ uint64_t kvm_riscv_get_timebase_frequency(RISCVCPU *cpu);
 diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
-index b3291bb2ae0f..01642c6b49ce 100644
+index 7c9c7f04f756..a17c618bd532 100644
 --- a/target/riscv/kvm/kvm-cpu.c
 +++ b/target/riscv/kvm/kvm-cpu.c
-@@ -475,6 +475,12 @@ static KVMCPUConfig kvm_sbi_dbcn = {
-                   KVM_REG_RISCV_SBI_EXT | KVM_RISCV_SBI_EXT_DBCN
- };
- 
-+static KVMCPUConfig kvm_sbi_sta = {
-+    .name = "sbi_sta",
-+    .kvm_reg_id = KVM_REG_RISCV | KVM_REG_SIZE_U64 |
-+                  KVM_REG_RISCV_SBI_EXT | KVM_RISCV_SBI_EXT_STA
-+};
-+
- static void kvm_riscv_update_cpu_cfg_isa_ext(RISCVCPU *cpu, CPUState *cs)
- {
-     uint64_t id, reg;
-@@ -1235,6 +1241,19 @@ static void kvm_riscv_check_sbi_dbcn_support(RISCVCPU *cpu,
-     }
+@@ -1017,6 +1017,11 @@ static int kvm_riscv_put_regs_vector(CPUState *cs)
+     return ret;
  }
  
-+static void kvm_riscv_check_sbi_sta_support(RISCVCPU *cpu,
-+                                            struct kvm_reg_list *reglist)
++bool kvm_riscv_has_sbi_sta_state(void)
 +{
-+    struct kvm_reg_list *reg_search;
-+
-+    reg_search = bsearch(&kvm_sbi_sta.kvm_reg_id, reglist->reg, reglist->n,
-+                         sizeof(uint64_t), uint64_cmp);
-+
-+    if (reg_search) {
-+        kvm_sbi_sta.supported = true;
-+    }
++     return kvm_sbi_sta.supported;
 +}
 +
- static void kvm_riscv_read_vlenb(RISCVCPU *cpu, KVMScratchCPU *kvmcpu,
-                                  struct kvm_reg_list *reglist)
+ static int kvm_riscv_get_regs_sbi_sta(CPUState *cs)
  {
-@@ -1367,6 +1386,7 @@ static void kvm_riscv_init_cfg(RISCVCPU *cpu, KVMScratchCPU *kvmcpu)
+     RISCVCPU *cpu = RISCV_CPU(cs);
+diff --git a/target/riscv/machine.c b/target/riscv/machine.c
+index 0de06e958809..9fc699a4826f 100644
+--- a/target/riscv/machine.c
++++ b/target/riscv/machine.c
+@@ -318,6 +318,23 @@ static const VMStateDescription vmstate_kvm_mp_state = {
+         VMSTATE_END_OF_LIST()
      }
+ };
++
++static bool kvm_sbi_state_needed(void *opaque)
++{
++    return kvm_enabled() && kvm_riscv_has_sbi_sta_state();
++}
++
++static const VMStateDescription vmstate_kvm_sbi_state = {
++    .name = "cpu/kvm-sbi-state",
++    .version_id = 1,
++    .minimum_version_id = 1,
++    .needed = kvm_sbi_state_needed,
++    .fields = (const VMStateField[]) {
++        VMSTATE_UINT64(env.kvm_sbi_sta.shmem_lo, RISCVCPU),
++        VMSTATE_UINT64(env.kvm_sbi_sta.shmem_hi, RISCVCPU),
++        VMSTATE_END_OF_LIST()
++    }
++};
+ #endif
  
-     kvm_riscv_check_sbi_dbcn_support(cpu, reglist);
-+    kvm_riscv_check_sbi_sta_support(cpu, reglist);
-     kvm_riscv_read_csr_cfg(reglist);
- }
- 
+ static bool debug_needed(void *opaque)
+@@ -645,6 +662,7 @@ const VMStateDescription vmstate_riscv_cpu = {
+         &vmstate_kvm_timer_frequency,
+         &vmstate_kvmtimer,
+         &vmstate_kvm_mp_state,
++        &vmstate_kvm_sbi_state,
+ #endif
+         &vmstate_envcfg,
+         &vmstate_debug,
 -- 
 2.56.1
 
