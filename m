@@ -1,87 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D57D606A338
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E978606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJNy9Dbr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkdbzWRO
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBj-00040L-OC; Mon, 21 Dec 2026 19:57:11 -0500
+	id 1xfoAd-0006lw-Nb; Mon, 21 Dec 2026 19:56:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBh-0003u6-Ij
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:09 -0500
-Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
+ id 1xfo9g-00050O-Ot
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:04 -0500
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoBf-0003F8-J9
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:09 -0500
-Received: by mail-pj1-x1031.google.com with SMTP id
- 98e67ed59e1d1-3b59eb092f9so141805a91.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:07 -0800 (PST)
+ id 1xfo9e-0003N3-U0
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:04 -0500
+Received: by mail-pf1-x436.google.com with SMTP id
+ d2e1a72fcca58-8eeedbd7ae3so130434b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797901026; x=1798505826; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900901; x=1798505701; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sB5vKsqxGQLfadp9QSMQoYz7lkBiNlpCzILPMFCKZ4A=;
- b=jJNy9DbrvD+QCYPrVaKklcRmGamoeg9Rv9wrtHGZOBUlxLFZ2wEH/rkGhIEPAFhGg+
- kHnO+6YCppoNkfwH07N+DJt4om4suMe6nwjIrYfNAKpEaJZVU6jaKzgn8A6zDqSyFJll
- 6Wbm594otjG7T8Pcq5NOQn7TB/STQ+vqUSNtyPnYlzTtT6c7MlvUggpkN2GcoJrimFG1
- KIXmYni4XRxeKkD/rfWilm6uFFHPhGZjRLK/os0mf24JC0I/Sj86eLFJVsdQ4J+UrVGm
- vluzX1m/vkzMEZhu2X6mHpMOvHafcFS91J2HRnGwxgiI+i8uaHct940FuLg5G6Eweh+D
- //iQ==
+ bh=F8O8S5HMoC/Lj0gKY1AemLp0w0L3N7u9NcqfynQHzvc=;
+ b=zkdbzWROQy8evQKLF+68mG6a47y83aaLpHDBXTLZJLD7LmKaFxs2V5QL71FwuVl50W
+ v2CAe9nXo4Z82YoMtgl3jXQf8KnFxQagGe0DQI/u844vyN4+GUE3B0e48ySE5niUpsYq
+ YJ4UqLXC45jTOpq4Tj6N9cVJcDknp/tqy4KoaH/+/2csBz/3YwRbfzEYOvGa9Yy6P/Hx
+ kSAF4PpYU+zXxPt9pWcO7fLdNZMTgCU+4+TPXrjByS6jDD1WJeSZPxwwZzQdk463GaPb
+ wA5Q5nhgybio+uQqVR6Id2O8KdmoK3Ib3wsRwt84c7V0xLJ9icIa/xTxkWSg17j2kLgI
+ m+bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797901026; x=1798505826;
+ d=1e100.net; s=20260707; t=1797900901; x=1798505701;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=sB5vKsqxGQLfadp9QSMQoYz7lkBiNlpCzILPMFCKZ4A=;
- b=Puto+9WupvCU83cEGx8sGtCWfDkC9fdW7Ff4EZziIAagTmyjNQibwt9I1AZHtRt0iE
- ozdW99YtYmGLexOPhrdGVmb54sPDXaganwfkNEqZTi70a0dZc3iGKhqs3LbLOBkDqVG+
- +5iaQP3PnnVSQK0RQ2h/hBGwSsohsvrvIRNa2KmADUqNMznNgO+8bCebZJ1sv4cjwxzB
- Uk1p1e6wbJbK0xAoochVm95s6lKRINx75Q07CIlsOlTTSp880RhBBSDCf7heOC9wQrPH
- mdUHqmusrDj6fYer36FAUw/gcpfUlVqJemuHHSpb6PEfhiPxMtLVsrXlaa71DReSPVhi
- umAA==
-X-Gm-Message-State: AB4q+uEUjrxvxfxe5wqkhKGoee5golFZ+ribOpnXTcStCkp7oIXYuAUa
- gquENC5DWOb8gBoM8Qj5RPnApbdfVNYRCXigvVUA/Vphw/fEjXPN7iYunNEkCcpX
-X-Gm-Gg: AZFdTZdrY/2TAdkGuKHOnRKaYsa21QPxJHkNY/nJeObIXYlQmkc4F77iOvBX/R+wLT/
- YSZYmFZdBBfkSnNqu/kGCFfnzmrlO7fMVlJkRp572+hP9MrsokL8uLfEOzrrPPyaSyBB74vmVWi
- Qop8ooMcx5h0enqW3TXO9u8+dkaWMQUyy3WqqTCYlSUwhj3bi9uuTTjpWDWumjzVFwXG7vFeE5W
- ooDVZe8mKzVB86prI854+dczpcVqQXbrFNmQh8Xh/6MMF0fr3JYnTzKBLkCdWLU+CHlHbUgyiJ7
- IfmnGiQGB6lRkrmeLuMKjop0MzSCPs2u/o5U0z5ZSUVmyASiwmrZCm4wL6V8+sA0Ml9Wa+VhQyC
- BgNvSGKkr/HBiu5oPSQy+F1qXM8NNNkWF7BSfVIYNmv09RJQkiB7G1/dmc9QgeStvgyrX86u4DK
- SrDaHCRgz/CqUA2CC3a0DAlZK5v2XIT5DNwHza7Zv1R/l8/ree1NwmIRzS3iDd56lUIBGvPdC8w
- ErbHuzO2LfGGb6mqP5x0pbdowR5z35D1xS4VCshmhDabPiwKxAlRoXtZdTtBxMjjzghzrnFoqxK
- h5Ubdj48Ih2qiwhXNjIhMcgkepnPGjnQQMc2D+QDh3Nrtf6P3y+0hnweQTCxTsAvhywW
-X-Received: by 2002:a17:90b:4d04:b0:3b9:2fe2:2bd with SMTP id
- 98e67ed59e1d1-3bbadd46845mr835062a91.52.1797901026026; 
- Mon, 21 Dec 2026 16:57:06 -0800 (PST)
+ bh=F8O8S5HMoC/Lj0gKY1AemLp0w0L3N7u9NcqfynQHzvc=;
+ b=0FeggtkwFlZ3YeF4VFR+lFGW3Mes4xlMu92gziv23HCBRNxkqiAC7IIWXmWcHT1+IG
+ AuHP8kRQkWDP2NWWWZ9fiPDQBdveRSzZq2X57ShtUH3neM2OELM5uTmkAs5VzwfTTfKD
+ 26+TX4v7TfetB7TwL+G1EIHx92jLnpa/NwIjcQe7KjLOKkCDmiIpUec2blb+Iy2UV0hv
+ kZVx9Noo6UNHv7hluembZaJv9m082JYmKDHfR04W/y4ty5NNMqHDCESC6fhNJWpBx3C5
+ jW3OpdN4Lm2eGKJMD/4jYrr9vhBKIUgt9VQxbglVLjN9vHDCYutw6l/e6i0JxXd0Dlp6
+ Bw6Q==
+X-Gm-Message-State: AB4q+uFLqvYVwyuZipRuw01kdVQIdZxptJyz+66dx2hPhbA4ZB9htxwV
+ tyBiyFl9fJV8BNtxe+ScbuVIf0ySRU1m6v9wTZ8teAh35k0BFHtxUV/O8vSrH/Oa
+X-Gm-Gg: AZFdTZe4Gdd3dOJUUUIjXPlyHG44FXVlUMjlYxSWBfDZLYgcb7DN2BYKdPd6pRCeb/6
+ uLB8tV1v49GTOylvJtj1fI4GhzOhr+CuWZ3g/i9gkognzcV6dbgjXDMSRpKLpK+lCc8MH97HuMQ
+ SCMb6F1PD1dOu+8UtvkTu6RViNcPhW2loNCRGJl/qw2nWNoToRykPDhmD6jZkH6CmT68hluKpHx
+ 7ALpWUPVuB9W7e3D9BxoCHuAztJ5evgfYPn8rmP2Df+PghWx4CwzKdgANLaG7pldsTHUrlYhvWV
+ NY5WC1H+88w4o4bU3XL6cI1S6VeEPt06aOQrzV7f474UM7EVklY5Dh50f/bv26TAffQjpmYZanN
+ QB7d3Gdme6hx+ly7vfVNFYbVPokQceTkhMLq1ejkOIMClh97QaiIXqcf2U5DL6M/qOKIf237nv1
+ EIThTgyfCCNzkviWhDloeT7/F7dK0jd2ZELvZNuGXRAWWm1HKF26OBz7C7XCUzIPw4jodVQWyZo
+ vTv020OTZLtXdNZyRyHkjx7t9ZM6G5+HLtWNpucQ1l8vuPtPTWeqEAsVpK2Zf/7YVQ0Kq5Ddsce
+ I7aW2Bek+UK1CiZ5ypc84Y4wkN5G3Xpo84R4Igv8vFkpZnC5LkMDV0pJZdOjRuODF6m6
+X-Received: by 2002:a05:6a00:301c:b0:8e3:fef9:e18d with SMTP id
+ d2e1a72fcca58-8f274d8a189mr287454b3a.39.1797900901169; 
+ Mon, 21 Dec 2026 16:55:01 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.03
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:57:05 -0800 (PST)
+ Mon, 21 Dec 2026 16:55:00 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Zephyr Li <fritchleybohrer@gmail.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Subject: [PULL 75/91] target/riscv: Reject shadow-stack accesses in Bare mode
-Date: Tue, 22 Dec 2026 10:51:06 +1000
-Message-ID: <20261222005122.284896-76-alistair.francis@wdc.com>
+Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Alistair Francis <alistair.francis@wdc.com>
+Subject: [PULL 29/91] target/riscv/kvm: aia mode is an uint32_t
+Date: Tue, 22 Dec 2026 10:50:20 +1000
+Message-ID: <20261222005122.284896-30-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
- envelope-from=alistair23@gmail.com; helo=mail-pj1-x1031.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x436.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -101,72 +100,60 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zephyr Li <fritchleybohrer@gmail.com>
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 
-Zicfiss requires shadow-stack memory accesses to raise a store/AMO
-access fault when the effective privilege is below M and satp.MODE
-(or vsatp.MODE when virtualized) is Bare.
+In Linux' struct kvm_aia the field mode is defined as u32.
+Calling kvm_device_access() only copies these 32bits to the first four
+bytes indicated by the address passed.
 
-get_physical_address() currently returns an identity mapping with full
-permissions for Bare before applying any shadow-stack checks. A
-shadow-stack instruction can therefore access ordinary memory instead
-of taking the required exception.
+Trying to read the mode into uint64_t default_aia_mode will only initialize
+the leading four bytes and leave the rest of the variable as a random value
+from the stack.
 
-Reject shadow-stack accesses in the first-stage Bare path using
-TRANSLATE_PMP_FAIL, so the existing exception handling reports an
-access fault. SSPOPCHK's existing unwind metadata promotes its load
-fault to the required store/AMO fault.
+* Change the definition of aia_mode and default_aia_mode to match the
+  variable type in the kernel.
+* Adjust the signature of kvm_aia_mode_str().
 
-Apply the same restriction to the MMU-disabled identity-mapping path,
-while preserving the M-mode fast path.
-
-Restrict the check to the first stage so a valid VS-stage shadow-stack
-mapping can still be used with G-stage Bare, subject to the usual
-PMP/PMA checks.
-
-Fixes: 669b4867495c ("target/riscv: mmu changes for zicfiss shadow stack protection")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4432
-Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Message-ID: <20261118063027.33313-1-fritchleybohrer@gmail.com>
+Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Message-ID: <20261116135102.32508-1-heinrich.schuchardt@canonical.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/cpu_helper.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ target/riscv/kvm/kvm-cpu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index 33d6b41ceb25..cc10fc5a2acd 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -1131,6 +1131,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
+index 786a78012e60..697248141cf7 100644
+--- a/target/riscv/kvm/kvm-cpu.c
++++ b/target/riscv/kvm/kvm-cpu.c
+@@ -2080,9 +2080,9 @@ void kvm_riscv_set_irq(RISCVCPU *cpu, int irq, int level)
      }
+ }
  
-     if (mode == PRV_M || !riscv_cpu_cfg(env)->mmu) {
-+        if (mode != PRV_M && first_stage && is_sstack_idx) {
-+            return TRANSLATE_PMP_FAIL;
-+        }
-         *physical = addr;
-         *ret_prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC;
-         return TRANSLATE_SUCCESS;
-@@ -1181,6 +1184,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
-     case VM_1_10_SV57:
-       levels = 5; ptidxbits = 9; ptesize = 8; break;
-     case VM_1_10_MBARE:
-+        if (first_stage && is_sstack_idx) {
-+            return TRANSLATE_PMP_FAIL;
-+        }
-         *physical = addr;
-         *ret_prot = PAGE_READ | PAGE_WRITE | PAGE_EXEC;
-         return TRANSLATE_SUCCESS;
+-static int aia_mode;
++static uint32_t aia_mode;
+ 
+-static const char *kvm_aia_mode_str(uint64_t mode)
++static const char *kvm_aia_mode_str(uint32_t mode)
+ {
+     switch (mode) {
+     case KVM_DEV_RISCV_AIA_MODE_EMUL:
+@@ -2138,7 +2138,7 @@ void kvm_riscv_aia_create(const RISCVAIASocket *sockets,
+                           uint64_t guest_num)
+ {
+     int ret, i;
+-    uint64_t default_aia_mode;
++    uint32_t default_aia_mode;
+     uint64_t max_hart_per_socket = 0;
+     uint64_t socket, base_hart, hart_count, socket_imsic_base, imsic_addr;
+     uint64_t socket_bits, hart_bits, guest_bits;
 -- 
 2.56.1
 
