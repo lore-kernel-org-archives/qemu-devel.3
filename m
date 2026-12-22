@@ -1,86 +1,89 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3165D606A336
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E7B606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0c1siw3Z
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fr4b/m5p
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfo9K-0004ip-26; Mon, 21 Dec 2026 19:54:42 -0500
+	id 1xfo9W-0004mN-0B; Mon, 21 Dec 2026 19:54:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8Z-0004dv-JI
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:59 -0500
-Received: from mail-pg1-x52c.google.com ([2607:f8b0:4864:20::52c])
+ id 1xfo99-0004hM-1M
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:31 -0500
+Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8S-0007AJ-Ey
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:52 -0500
-Received: by mail-pg1-x52c.google.com with SMTP id
- 41be03b00d2f7-ce3cb325425so110286a12.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:53:48 -0800 (PST)
+ id 1xfo97-0000wC-3V
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:30 -0500
+Received: by mail-pf1-x435.google.com with SMTP id
+ d2e1a72fcca58-8dfd7870927so173056b3a.1
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900827; x=1798505627; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900868; x=1798505668; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Omgi3D1dWsUIyWkFVI76was4ZUXcHL1+blzD2E7+Ygg=;
- b=0c1siw3Z4WGhObqSEjQLusiVaEGOb+vnfOkGkXn4FiO/m/v5zlhHmwgOCgwScGTEhG
- gSsbScI52D0U+wfJ8duzEIsmZXdCoa5ciYfqhcsXt3lGa/F8eliDWdTBqcHoKFwVLIg8
- Ht2zxI4d83yynsH11v2HfQLb8jTr65Lof75NJwZmNO8fVd3rTDuWsFJCgyrIfml7pGxM
- GpG3/Shu+OZaY/OLRON40we2SRl9L9XK3vN4lsjhvGk6B6vTvvYgqOxkirUxeoIjX8fU
- jPcx9X7bi+BRGLUxvW6NhrzuN+10Ycb96gi2tvTB2BqYAgDUq1ijCCs1efm8vgdw75/S
- eS3Q==
+ bh=clkaXfuHdQDu8F/jpY1qxOl8erBBxFzTU3oVu+kGR80=;
+ b=Fr4b/m5pA4v6DFiZK4RsJvZLxTZsT7sOoNbuVeZo3BdJ5B0YKX0ieZZryI5wa8sZ9F
+ xy7FKEC6tJK5zfHQVxvBhhqfFyrnWOfTa+j4k+9qKS2eKH1BPfqKp1SO0mR1ugPQeVgr
+ bYXST1zXjoxW2IftGP7ZEVg5SAanzv8TFW5N5k8EO3f+cVBQqcNMNegwXHVv1kgjuMId
+ Bk50zTiBOdBMe731KjEgC8rZngy7ZZ9m/M+db69esYBkYvksld9DKp0/JitTeVdMUbWz
+ iQPUvP7DK7dhEO1HOu7369tu53u1oT2ni+E+H7+ZUF3HwnO/gfG1gwFkQ+NnDWztI43U
+ XQSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900827; x=1798505627;
+ d=1e100.net; s=20260707; t=1797900868; x=1798505668;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Omgi3D1dWsUIyWkFVI76was4ZUXcHL1+blzD2E7+Ygg=;
- b=j/3gdLDkazx0aeVHjq+FNSeaPNnEKu7HC9SqJbbybWEfYrtMW0svuDA5LWNRviepN9
- y4KCY6pCfyyR5c1ZWzfhiVzr5LN0/E2YOt+qB0karRWGEkP3UtN2PI++Qflo83DMJGFH
- hzG98siQiUlJB77BsLamioGxoSOC53M/kfdWLIrwRJzsZ+OwXlnVqL+HNMOo2c1JBxPf
- BKNdPXrftd7iIJbh4TCpXHmH0co5hOLoAn5uQpakOciumEbV1kuUK4nUIkzHMcNGrEm/
- 6C/uGKMwyT3Fm4WBeJM+rovJWlt86UzlHmLNwkj7jP0JQwj3Yr0Kge5U+ySSAnvDGO7U
- wz6w==
-X-Gm-Message-State: AB4q+uEmHH8rgP6PJhCIuE9xAyrCRTx/5jwCjq79ou7VsU1Chjk/vKPG
- zeFfALeHv1w9QbYMpmNzUMkbZUpzIEQcQLFv/Acu4ouiYS5R0NxdHh4UILDF7i39
-X-Gm-Gg: AZFdTZf400ztg5PUPgsL7k4X9ihRv8cAvDmuHxEanuxyP3AYde+Oh6pxVaSa3bl9eaf
- 3mXvYM28mU60dWRp/7Zyh07Lbf3V16HUwwOTZxxJUNE8iXXGGvVqOuPIIXj8wiMcRjKYJeaF6DF
- OvS4WapFEkkTwiqeCZda2KumVdv4bCmzVLyXAw5uaryxlMKxj6JPc3rbMERznqyPcneHdZUe23D
- gBQPIuYlFpDhyUSNRTBq8+naOJeFPcczwnWD0Kh/2RmrNBCxkjwupzOI3YjNYARfzbBKKtXUQWL
- c7GjLLnFyuQLbTCl5anuDcmpEtVntMA1grRixNcj60aBMBip0sUQ57+oMXx8XpfpAG20xRbjWk6
- vBvkT1AEDsLbGIBGKZYFEIhPHHPVwjnpFiNd4vowaCaI2QlHGgSgLtkpbukbtnDduM/ZobU0VzS
- yAPYYsqGgO3yW0n1o40S/Q7W7gZgdXpK2PS1pkqDcOJy+c1IQyYjw4lL1V/4KewTbbCIq1AAe2h
- GZNVyVrRyX86MO+1N1lAG9d4eL54MYjE4e1cj6BD5ptyVORCAaMB/i0rJ6WJjxi32BqrSx3aC7Q
- SCN/IkmYY/EEPnmzah6jHLdI3MCi71mrX1Cbgay0uiR0CFol1yscdfmRjHKK5ArYRmXh
-X-Received: by 2002:a17:90b:35c3:b0:3bb:6e70:cd4c with SMTP id
- 98e67ed59e1d1-3bbbb7dc1f9mr448184a91.59.1797900826687; 
- Mon, 21 Dec 2026 16:53:46 -0800 (PST)
+ bh=clkaXfuHdQDu8F/jpY1qxOl8erBBxFzTU3oVu+kGR80=;
+ b=D5oV4pCI3501buj3xz1DG15FdEnkvuKb7caARvi1bVTy8WVxXJtHWQwUtnVvrA6/Pb
+ RatYusnLCatrISmBFP8PgXgBRv7ECI/8JBaXf5751nEcbWIR11kXFFG/pQDMTgnlbcw4
+ EUjIAEVtjFXigwZ4BircLI/oytYkF0YXLHawMWvUVrhNXY70BjkOkAQnP5XKQenXNDD9
+ d/zryNVaI6GLUVRRvf9W+Xo0gBQaRy4eUYiWbh0TdwDiBY6ikKEgcJDAZtZvPZStNyoU
+ 7Y3pfUOkJVzyrI7joVA8yjIBfkR7TxNs8pk0vpU5vMrp0NNcSr4PY3I37vPSEok3k6u0
+ F2hw==
+X-Gm-Message-State: AB4q+uEskI1mh35BXN0L/FosrWRqThU9nF30U3GXPnUPM/vj9y2CaotX
+ mhyo7zE6XXiXeR9/oAYPi4RZKZmEn9h1ggcSB3WJmY7opjGSFSsKTssok83gir/Q
+X-Gm-Gg: AZFdTZdHeu8NK6b0fTdWZVq3zdR6QjQwoznDMfT9mnH2ZMoSukD9Mc1eEeo3IHZWFv2
+ /aj6RYhdaXRqmOLtVs0URO433fgoHM+eDAlPp7zU3I89c4iGSinFmzm7RhB344H/KpQTqkS+xxN
+ lB99TOKD9rsDGzwvTUtYhsiN0Kgjx/besL3oPpdFXQ6q+FXEvuiEAdv2jh7aMZNfeJzqvUkBST7
+ ePDvfJd0V68kTiDo/UTxMS72unjLeFZgVY+6iMudu8y2w5bGPbv4fhDo5Euo02MteeiwCqE0h4i
+ LzfXXkfEiuSljqs1T1b7HqlfApfcNujlBpNqc25oBmu0I6PnNT/IWv1kk9T4sqWu2OW+kUUxlmq
+ 34Oa1e69l3pFZP2LpQfM7mSpSG5+f5dmhd1zHserpsTck6VOn3flEavD4pyv76MEVKucuYm+nlW
+ Gra6opUCPNEETaUGYF4M3jlDft5Dd/RAmswLNh1PLvFXC/jTWdHCR0H42zpklYmjqx84IkEoKoJ
+ loGUcPOk+RRbMOrFKHCBZfG0RWongHOniLL9rO/9+rrFqx81goUSJeO19cnPRgfkY20lxlm93+6
+ aYM7PN2Ab/HYp+zCxk760kG2/pUa+3e75FW+aVZYcl8UPoIDF6YCovkih9MmbU+AHYRX
+X-Received: by 2002:a05:6a00:94d6:b0:8b1:3137:d78b with SMTP id
+ d2e1a72fcca58-8f274e22ff8mr341606b3a.48.1797900867585; 
+ Mon, 21 Dec 2026 16:54:27 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.53.43
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:53:46 -0800 (PST)
+ Mon, 21 Dec 2026 16:54:26 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Jay Chang <jay.chang@sifive.com>, Frank Chang <frank.chang@sifive.com>,
- Jim Shu <jim.shu@sifive.com>, Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 05/91] hw/dma/xilinx_axidma: Add 64-bit MMIO access support
-Date: Tue, 22 Dec 2026 10:49:56 +1000
-Message-ID: <20261222005122.284896-6-alistair.francis@wdc.com>
+Cc: Xuemei Liu <liu.xuemei1@zte.com.cn>,
+ Wang Yechao <wang.yechao255@zte.com.cn>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Nutty Liu <nutty.liu@hotmail.com>,
+ Alistair Francis <alistair.francis@wdc.com>
+Subject: [PULL 18/91] target/riscv/kvm: create kvm_riscv_aia_access_reg
+Date: Tue, 22 Dec 2026 10:50:09 +1000
+Message-ID: <20261222005122.284896-19-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52c;
- envelope-from=alistair23@gmail.com; helo=mail-pg1-x52c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::435;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x435.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -108,267 +111,66 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jay Chang <jay.chang@sifive.com>
+From: Xuemei Liu <liu.xuemei1@zte.com.cn>
 
-Implement 32-bit and 64-bit descriptor register accesses through dedicated MMIO helpers.
+Create common function kvm_riscv_aia_access_reg to access APLIC
+and IMSIC regs
 
-Signed-off-by: Jay Chang <jay.chang@sifive.com>
-Reviewed-by: Frank Chang <frank.chang@sifive.com>
-Reviewed-by: Jim Shu <jim.shu@sifive.com>
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261015033733.35116-3-jay.chang@sifive.com>
+Signed-off-by: Xuemei Liu <liu.xuemei1@zte.com.cn>
+Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+Message-ID: <20261026024048.630015-2-wang.yechao255@zte.com.cn>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- hw/dma/xilinx_axidma.c | 199 +++++++++++++++++++++++++++++------------
- 1 file changed, 143 insertions(+), 56 deletions(-)
+ target/riscv/kvm/kvm_riscv.h | 1 +
+ target/riscv/kvm/kvm-cpu.c   | 7 ++++++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/hw/dma/xilinx_axidma.c b/hw/dma/xilinx_axidma.c
-index 45fd2e45c1e8..282f92867d97 100644
---- a/hw/dma/xilinx_axidma.c
-+++ b/hw/dma/xilinx_axidma.c
-@@ -56,7 +56,9 @@ DECLARE_INSTANCE_CHECKER(XilinxAXIDMAStreamSink, XILINX_AXI_DMA_CONTROL_STREAM,
- #define R_DMACR             (0x00 / 4)
- #define R_DMASR             (0x04 / 4)
- #define R_CURDESC           (0x08 / 4)
-+#define R_CURDESC_MSB       (0x0C / 4)
- #define R_TAILDESC          (0x10 / 4)
-+#define R_TAILDESC_MSB      (0x14 / 4)
- #define R_MAX               (0x30 / 4)
+diff --git a/target/riscv/kvm/kvm_riscv.h b/target/riscv/kvm/kvm_riscv.h
+index 87e1a9fd0d6f..08981ca2a463 100644
+--- a/target/riscv/kvm/kvm_riscv.h
++++ b/target/riscv/kvm/kvm_riscv.h
+@@ -31,6 +31,7 @@ void kvm_riscv_reset_vcpu(RISCVCPU *cpu);
+  * @level: %0 to clear the interrupt, non-zero to set it.
+  */
+ void kvm_riscv_set_irq(RISCVCPU *cpu, int irq, int level);
++void kvm_riscv_aia_access_reg(int group, uint64_t addr, void *val, bool write);
+ void kvm_riscv_aia_create(const RISCVAIASocket *sockets,
+                           uint32_t socket_count, uint64_t group_shift,
+                           uint64_t aia_irq_num, uint64_t aia_msi_num,
+diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
+index a17c618bd532..5de996e7b152 100644
+--- a/target/riscv/kvm/kvm-cpu.c
++++ b/target/riscv/kvm/kvm-cpu.c
+@@ -60,6 +60,7 @@ void riscv_kvm_aplic_request(void *opaque, int irq, int level)
  
- #define CONTROL_PAYLOAD_WORDS 5
-@@ -477,12 +479,40 @@ xilinx_axidma_data_stream_push(StreamSink *obj, unsigned char *buf, size_t len,
-     return ret;
+ static bool cap_has_mp_state;
+ static bool mp_state_reset;
++static int aia_fd = -1;
+ 
+ #define KVM_RISCV_REG_ID_U32(type, idx) (KVM_REG_RISCV | KVM_REG_SIZE_U32 | \
+                                          type | idx)
+@@ -2071,6 +2072,11 @@ void kvm_arch_accel_class_init(ObjectClass *oc)
+                                     "auto");
  }
  
--static uint64_t axidma_read(void *opaque, hwaddr addr,
--                            unsigned size)
-+static uint32_t axidma_readl(XilinxAXIDMA *d, struct Stream *s,
-+                             hwaddr addr, int sid)
++void kvm_riscv_aia_access_reg(int group, uint64_t addr, void *val, bool write)
 +{
-+    switch (addr) {
-+    case R_DMACR:
-+        /* Simulate one cycle reset delay.  */
-+        s->regs[R_DMACR] &= ~DMACR_RESET;
-+        return s->regs[R_DMACR];
-+    case R_DMASR:
-+        s->regs[R_DMASR] &= 0xffff;
-+        s->regs[R_DMASR] |= (s->complete_cnt & 0xff) << 16;
-+        s->regs[R_DMASR] |= (ptimer_get_count(s->ptimer) & 0xff) << 24;
-+        return s->regs[R_DMASR];
-+    default:
-+        D(qemu_log("%s ch=%d addr=" HWADDR_FMT_plx " v=%x\n",
-+                   __func__, sid, addr * 4, s->regs[addr]));
-+        return s->regs[addr];
-+    }
++    kvm_device_access(aia_fd, group, addr, val, write, &error_abort);
 +}
 +
-+static uint64_t axidma_readq(XilinxAXIDMA *d, struct Stream *s,
-+                             hwaddr addr, int sid)
-+{
-+    /* Combine two consecutive 32-bit slots into a 64-bit value.  */
-+    if (addr + 1 < R_MAX) {
-+        return s->regs[addr] | ((uint64_t)s->regs[addr + 1] << 32);
-+    }
-+    return s->regs[addr];
-+}
-+
-+static uint64_t axidma_read(void *opaque, hwaddr addr, unsigned size)
+ void kvm_riscv_aia_create(const RISCVAIASocket *sockets,
+                           uint32_t socket_count, uint64_t group_shift,
+                           uint64_t aia_irq_num, uint64_t aia_msi_num,
+@@ -2078,7 +2084,6 @@ void kvm_riscv_aia_create(const RISCVAIASocket *sockets,
+                           uint64_t guest_num)
  {
-     XilinxAXIDMA *d = opaque;
-     struct Stream *s;
--    uint32_t r = 0;
-     int sid;
- 
-     sid = streamid_from_addr(addr);
-@@ -490,26 +520,102 @@ static uint64_t axidma_read(void *opaque, hwaddr addr,
- 
-     addr = addr % 0x30;
-     addr >>= 2;
-+
-+    switch (size) {
-+    case 8:
-+        return axidma_readq(d, s, addr, sid);
-+    case 4:
-+    default:
-+        return axidma_readl(d, s, addr, sid);
-+    }
-+}
-+
-+static void axidma_kick(XilinxAXIDMA *d, struct Stream *s, int sid)
-+{
-+    s->regs[R_DMASR] &= ~DMASR_IDLE;
-+    if (!sid) {
-+        stream_process_mem2s(s, d->tx_data_dev, d->tx_control_dev);
-+    }
-+}
-+
-+static void axidma_writel(XilinxAXIDMA *d, struct Stream *s, hwaddr addr,
-+                          uint32_t value, int sid)
-+{
-     switch (addr) {
--        case R_DMACR:
--            /* Simulate one cycles reset delay.  */
--            s->regs[addr] &= ~DMACR_RESET;
--            r = s->regs[addr];
--            break;
--        case R_DMASR:
--            s->regs[addr] &= 0xffff;
--            s->regs[addr] |= (s->complete_cnt & 0xff) << 16;
--            s->regs[addr] |= (ptimer_get_count(s->ptimer) & 0xff) << 24;
--            r = s->regs[addr];
--            break;
--        default:
--            r = s->regs[addr];
--            D(qemu_log("%s ch=%d addr=" HWADDR_FMT_plx " v=%x\n",
--                           __func__, sid, addr * 4, r));
--            break;
-+    case R_DMACR:
-+        /* Tailptr mode is always on.  */
-+        value |= DMACR_TAILPTR_MODE;
-+        /* Remember our previous reset state.  */
-+        value |= (s->regs[R_DMACR] & DMACR_RESET);
-+        s->regs[R_DMACR] = value;
-+
-+        if (value & DMACR_RESET) {
-+            stream_reset(s);
-+        }
-+
-+        if ((value & 1) && !stream_resetting(s)) {
-+            /* Start processing.  */
-+            s->regs[R_DMASR] &= ~(DMASR_HALTED | DMASR_IDLE);
-+        }
-+        stream_reload_complete_cnt(s);
-+        break;
-+
-+    case R_DMASR:
-+        /* Mask away write to clear irq lines.  */
-+        value &= ~(value & DMASR_IRQ_MASK);
-+        s->regs[R_DMASR] = value;
-+        break;
-+
-+    case R_CURDESC:
-+        s->regs[R_CURDESC] = value;
-+        break;
-+
-+    case R_CURDESC_MSB:
-+        s->regs[R_CURDESC_MSB] = value;
-+        break;
-+
-+    case R_TAILDESC:
-+        s->regs[R_TAILDESC] = value;
-+        axidma_kick(d, s, sid);
-+        break;
-+
-+    case R_TAILDESC_MSB:
-+        s->regs[R_TAILDESC_MSB] = value;
-+        axidma_kick(d, s, sid);
-+        break;
-+
-+    default:
-+        D(qemu_log("%s: ch=%d addr=" HWADDR_FMT_plx " v=%x\n",
-+                   __func__, sid, addr * 4, value));
-+        s->regs[addr] = value;
-+        break;
-     }
--    return r;
-+}
- 
-+static void axidma_writeq(XilinxAXIDMA *d, struct Stream *s, hwaddr addr,
-+                          uint64_t value, int sid)
-+{
-+    switch (addr) {
-+    case R_CURDESC:
-+        s->regs[R_CURDESC] = (uint32_t)value;
-+        s->regs[R_CURDESC_MSB] = (uint32_t)(value >> 32);
-+        break;
-+
-+    case R_TAILDESC:
-+        s->regs[R_TAILDESC] = (uint32_t)value;
-+        s->regs[R_TAILDESC_MSB] = (uint32_t)(value >> 32);
-+        axidma_kick(d, s, sid);
-+        break;
-+
-+    default:
-+        D(qemu_log("%s: ch=%d addr=" HWADDR_FMT_plx " v=%x\n",
-+                   __func__, sid, addr * 4, (unsigned)value));
-+        s->regs[addr] = (uint32_t)value;
-+        if (addr + 1 < R_MAX) {
-+            s->regs[addr + 1] = (uint32_t)(value >> 32);
-+        }
-+        break;
-+    }
- }
- 
- static void axidma_write(void *opaque, hwaddr addr,
-@@ -524,44 +630,17 @@ static void axidma_write(void *opaque, hwaddr addr,
- 
-     addr = addr % 0x30;
-     addr >>= 2;
--    switch (addr) {
--        case R_DMACR:
--            /* Tailptr mode is always on.  */
--            value |= DMACR_TAILPTR_MODE;
--            /* Remember our previous reset state.  */
--            value |= (s->regs[addr] & DMACR_RESET);
--            s->regs[addr] = value;
--
--            if (value & DMACR_RESET) {
--                stream_reset(s);
--            }
--
--            if ((value & 1) && !stream_resetting(s)) {
--                /* Start processing.  */
--                s->regs[R_DMASR] &= ~(DMASR_HALTED | DMASR_IDLE);
--            }
--            stream_reload_complete_cnt(s);
--            break;
--
--        case R_DMASR:
--            /* Mask away write to clear irq lines.  */
--            value &= ~(value & DMASR_IRQ_MASK);
--            s->regs[addr] = value;
--            break;
- 
--        case R_TAILDESC:
--            s->regs[addr] = value;
--            s->regs[R_DMASR] &= ~DMASR_IDLE; /* Not idle.  */
--            if (!sid) {
--                stream_process_mem2s(s, d->tx_data_dev, d->tx_control_dev);
--            }
--            break;
--        default:
--            D(qemu_log("%s: ch=%d addr=" HWADDR_FMT_plx " v=%x\n",
--                  __func__, sid, addr * 4, (unsigned)value));
--            s->regs[addr] = value;
--            break;
-+    switch (size) {
-+    case 8:
-+        axidma_writeq(d, s, addr, value, sid);
-+        break;
-+    case 4:
-+    default:
-+        axidma_writel(d, s, addr, (uint32_t)value, sid);
-+        break;
-     }
-+
-     if (sid == 1 && d->notify) {
-         StreamCanPushNotifyFn notifytmp = d->notify;
-         d->notify = NULL;
-@@ -574,6 +653,14 @@ static const MemoryRegionOps axidma_ops = {
-     .read = axidma_read,
-     .write = axidma_write,
-     .endianness = DEVICE_NATIVE_ENDIAN,
-+    .valid = {
-+        .min_access_size = 4,
-+        .max_access_size = 8
-+    },
-+    .impl = {
-+        .min_access_size = 4,
-+        .max_access_size = 8
-+    }
- };
- 
- static void xilinx_axidma_realize(DeviceState *dev, Error **errp)
+     int ret, i;
+-    int aia_fd = -1;
+     uint64_t default_aia_mode;
+     uint64_t max_hart_per_socket = 0;
+     uint64_t socket, base_hart, hart_count, socket_imsic_base, imsic_addr;
 -- 
 2.56.1
 
