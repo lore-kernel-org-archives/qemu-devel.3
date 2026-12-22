@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB0C606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:57:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D44606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mypm4jyB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gmjvj1My
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBF-00023X-1e; Mon, 21 Dec 2026 19:56:41 -0500
+	id 1xfoB1-0000oy-H9; Mon, 21 Dec 2026 19:56:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAh-0007C8-0O
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:07 -0500
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+ id 1xfoAr-00084v-At
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:17 -0500
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAe-0003oN-FB
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:06 -0500
-Received: by mail-pg1-x52b.google.com with SMTP id
- 41be03b00d2f7-cc4be0e5351so102075a12.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:04 -0800 (PST)
+ id 1xfoAo-0005B8-MY
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:16 -0500
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8f22cb83019so153546b3a.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900963; x=1798505763; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900973; x=1798505773; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QXg3t+2V4WTgg6V+xEDqj9j5HnRZMVZ4r+5nRru3cxI=;
- b=mypm4jyB7CWPvgc77F9LIoFmZT/UZAx5aiJiRaORSa5OAv1GueihRVTIjZ6cyv/QxJ
- vU4DaCoCJmaXBlnWKY8KyicfAzQn5TArrQuI3CmQCeVIaOnH0uSEUlpILvsaCIVw7WLj
- iAZC9TTatpwlxTWJp91TCMIpJOPJ/lvD4FPjsn7cWsbup7/vZhlESydVfgwbEK48njkx
- 9uG1iQvIKnaQuZ9j9CBXXliNshbpNaBGuYZIQ2moU9fS0ObbboARae4zgW8xrmAhqk4A
- ADc6Q9fHvtmfjulFlBRe7AqkNoLY+OIjQwU7VkG5R4GT0EN8LC345t6p5tdWM0zFSbB1
- kTWw==
+ bh=9//P7+CbjovCxQyDhZ8xSu3Wi7Ivhn2be2WoSztGmOc=;
+ b=gmjvj1MyThcnJA9DmfNIpUrBGYgihEa0y5aCes3Irqiz0nq0QeP/V6kN3FTawW0ROV
+ /35TsBPKeyMtYu52jUwKCsOrr8+TvVa6QCAXxv8AOdu2oMWXFiL8rsFk4lo+ASvgvQ1/
+ ri7zpu8mnbtlz7ULWjn1kpw3sG63RrPc3Et/WyVizAgkFfVrATTK2QxK+6UOHEFavvRY
+ 7dYqSJSVbh+Yp8aglIwcJOJBf7FQBRv8aZgJfsFsRi1T0PZsZIKiAoDU/V1+6fyXS0eF
+ Fys072NOV8BcebzyvRGjIzsvHY07czzN92V3RIFYYgiKxMktMPZWj5riDnQzUV0hwOXx
+ 1zRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900963; x=1798505763;
+ d=1e100.net; s=20260707; t=1797900973; x=1798505773;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QXg3t+2V4WTgg6V+xEDqj9j5HnRZMVZ4r+5nRru3cxI=;
- b=I20sNtgTpWAIEPhqY4mLBxbADqg+XcGcdKuc3Wc2LRKBKkxPLqBO0+wwrCZ8cKQjht
- y8ViROu/MYR2uG3zWs09ki402wLtaPVU1sYT/y404tIP1rzYWkSfGAH8s+ZvwkFNPWiW
- 6vXSOAIFIuL41AVSUvtFfAVKWiml//h+TnfW9lZ+GLhhdow0CyGv1JG6yVwfLcg5hofB
- QHC5jdfyj+Vshuzbspapn2crlN8kk3Y2JzDgOA8nmZO51KLswXgXhbUlKQASV0FAmpmC
- RAMGZ/uisgtD2niIl/K7efJ6Xyq9iTl0tjgA/R0pqPnl+svKXuy79xKf8iTnBqXQpVoI
- JSxg==
-X-Gm-Message-State: AB4q+uGO1ht/tl6oWQW+aLX5f4L887ltMq8fz7T0GDtUzaW48zyYu3Z0
- hlATtIFlsu0VT9lNNhzulAPmMEipcYoDEavmfO4By/v0Rj4QX9UFTSHAjpC4+jvQ
-X-Gm-Gg: AZFdTZe60SM9NMMpybPVCH5kFFsmLmmEbQc4UMnj4hzl56+/Gx0RUXVR1fiZ4RmMmUY
- iqapRQg9bnaPojAMEJJzl6FDoTzHemWNfXyHr3/35UUZffPYkH6Yjg2PQmctIhOf5TxtQrn47cr
- aj8qU+OZNcOE8uNFgm/6CRDu97ZrwuHoGeCfCrbWJx8YnuSxlqieew+XuXCONzhpQs9RqDnz91p
- 6puon4hPImyEbsKAinGDJ2pB6c6/2zqygF/1DRp9v6zAYmdF56etGPL3in6dj4HnDl3tDY/KTWO
- GFTGyDJtGSW4W4/HlPL4pj3bgfXQQmiFbzMyKGz0zKTdan25chd4WqluRJPVjkzeY2Y4F4+lPmS
- ZaCURsTxtuHX6dscl4ljazbiJBP6dAaY7Xz+hAAh0M3NHLfRAADmVAcYA3toBC6l4Q9tTgnYo29
- ASETjdPAMGyNZ76u3Pj+RGr/9pCfv9czM1rghFC6X21+EfTYePt+wPMfaAxblRuDrj7ucjWag1Z
- dIWDhjlAUXZgZfnbpRjs3kKV1nWa2WPZGG8+aMiQ+X/kFWOqOV4/6aLXZiHY1ZffWyPYOpn97oX
- yxAKlfXt3wPnkTCxZkwlSYw1zXxkc6RmSzf0sDIcF8puJ45qmk1B4kzVOix2djfIkwcadJkh9zq
- JurLn4mrkEi24dw==
-X-Received: by 2002:a17:90b:530c:b0:3bb:98cc:b823 with SMTP id
- 98e67ed59e1d1-3bbbb5bf94bmr382716a91.38.1797900962829; 
- Mon, 21 Dec 2026 16:56:02 -0800 (PST)
+ bh=9//P7+CbjovCxQyDhZ8xSu3Wi7Ivhn2be2WoSztGmOc=;
+ b=SeKWLpSiVtOBEeyAl8xgycxA2R+QD+c1AtEq7X4101AL1N4CkxMAaLcDqplAOGt2ih
+ u8Mv8f9M39syszWemckyslr3/4mCoSQwwwKxXrqOcORD77ju0p+2udNvRB1Qp8Y+uEMU
+ oPQdAHcYd5HFFyjaJpNO9KeOmejgqMhrOYln/BFBVQf6a5vPVwMx2sb5VdQupcLoM2JH
+ Td0mIOlbX3XWrMfozqeoOUdmKxvbDExAfc7PjnoPBqMG9LzijKeDSGFKbKuYCVp/YXMv
+ JGzBiqGww/IQWe/OgU814tLBYJXRVhoXWh+Cg4k3C0DxjAYxFvUSirqG7wB955foaiPR
+ kY/Q==
+X-Gm-Message-State: AB4q+uHio2ZRhUsb9ZWUiYzdz7JFlsL1ruAYr+D7krRw4c+Nd1wjavYP
+ SN0EgbZw/0tLY4pdUrU9i/N2sV5FgfLAN8syrnEJLMyXNRZdCyOoLbfUD/zT8DYP
+X-Gm-Gg: AZFdTZeTSgz8WokVHXAiZd/tOH6fbvdfIpdwevoQuQKgPtqGM3X40Pe/BVbfUCWsu6s
+ qkdSHhgKcgJhiDf6yzEt/pjm5aCJXT/ZguhvRo6chDI4Cb5AX41WXHSxFSQp98b2lCwf/vv0LPM
+ jzW0sGZ+Ej09gspCLqsi5QSISjPODXI6EhyPnjP6tGX4jNvyfO0W9MMlytVcy264THalWk1pP5K
+ 5NQrfrCDjx01nYdWPvvF1ZPZN2iZKc0hY3Du23wcG23rJj2znwThLJlC6rqRHaTo5uY7wqyTojG
+ 3YtsGmiDhta+3qlIjSSDo3hBIU5nzUHRPp3VjYmWdd/z+9XOT28rOg3tjpOiAiHqsdgSwQzlddN
+ exZ43d/Dx+g5AXq6MhPkIHU8Pc/yvPNKPDFXjt3HTZ16tnODdiGfxNBvPKSKK3Mr6qJSmxocHis
+ QaBVx/sb9G9H+RzIXsPMUmz3kAuE9OZYDj7kJovJhWeMa5hSDHpHXR8gpZHooXC0E2hxIE6vIPs
+ vPJdO1lHWU0Qh3VuGfRCaetC1kS+rEJorvTUmijWUoEEWR9+ZUZ4bmPFnIhThhHnTARVmo8xsL5
+ AulT27qqestC6AasS46ZFCnTC4ZEBKgkVDq08XtHXJNFn7SQpTtrmUOtmg2uttCBgcyt
+X-Received: by 2002:a05:6a00:448a:b0:8e1:40a4:f0f2 with SMTP id
+ d2e1a72fcca58-8f274d70a08mr257829b3a.22.1797900973371; 
+ Mon, 21 Dec 2026 16:56:13 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.00
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:56:02 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:12 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
 Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 52/91] target/riscv: sanitize mnstatus.MNPP field
-Date: Tue, 22 Dec 2026 10:50:43 +1000
-Message-ID: <20261222005122.284896-53-alistair.francis@wdc.com>
+Subject: [PULL 56/91] target/riscv/tcg/pmp.c: remove no-op in
+ mseccfg_csr_write()
+Date: Tue, 22 Dec 2026 10:50:47 +1000
+Message-ID: <20261222005122.284896-57-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
- envelope-from=alistair23@gmail.com; helo=mail-pg1-x52b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::429;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x429.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -101,158 +101,53 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-We need to handle mnstatus.MNPP the same way we already do with
-mstatus.MPP - do not allow the reserved value 10b to be written.
+This is a no-op:
 
-Fixes: 5db557f82bff ("target/riscv: Add Smrnmi CSRs")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4826
+  val |= (val & MSECCFG_MLPE);
+
+Doing an IOR with 'val' and a bit from 'val' and storing it in 'val'
+does nothing. 'val' is unchanged.
+
+If we analyze the commit that introduced it we might have a hint on what
+was the original intent of this line (a bit clear ... maybe).  We're
+going to rework mseccfg_csr_write() in the next patch though, so instead
+of trying to figure it out we'll just remove it.
+
+Fixes: 4923f672e3d7 ("target/riscv: Introduce elp state and enabling controls for zicfilp")
 Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261125132015.229955-10-daniel.barboza@oss.qualcomm.com>
+Message-ID: <20261125132015.229955-14-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/csr.c                        | 11 +++
- tests/tcg/riscv64/system/meson.build          |  5 ++
- tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S | 75 +++++++++++++++++++
- 3 files changed, 91 insertions(+)
- create mode 100644 tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S
+ target/riscv/tcg/pmp.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index 83eb44a5909f..ab278a97bc6a 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -2024,6 +2024,10 @@ static target_ulong legalize_xatp(CPURISCVState *env, target_ulong old_xatp,
-     return old_xatp;
+diff --git a/target/riscv/tcg/pmp.c b/target/riscv/tcg/pmp.c
+index 021ec978b5db..17ec81f02816 100644
+--- a/target/riscv/tcg/pmp.c
++++ b/target/riscv/tcg/pmp.c
+@@ -720,11 +720,6 @@ void mseccfg_csr_write(CPURISCVState *env, uint64_t val)
+         val &= ~(mask);
+     }
+ 
+-    /* M-mode forward cfi to be enabled if cfi extension is implemented */
+-    if (env_archcpu(env)->cfg.ext_zicfilp) {
+-        val |= (val & MSECCFG_MLPE);
+-    }
+-
+     env->mseccfg = val;
  }
  
-+/*
-+ * This function is also used to legalize mnstatus.MNPP since both
-+ * fields are located in 0x1800 and uses the same encoding.
-+ */
- static target_ulong legalize_mpp(CPURISCVState *env, target_ulong old_mpp,
-                                  target_ulong val)
- {
-@@ -5891,6 +5895,13 @@ static RISCVException write_mnstatus(CPURISCVState *env, int csrno,
- {
-     target_ulong mask = (MNSTATUS_NMIE | MNSTATUS_MNPP);
- 
-+    /*
-+     * MNPP uses the same encoding as mstatus.MPP, ergo we need to
-+     * 'legalize' it the same way.  Since they map to the same bit
-+     * field (0x1800) we'll just the same helper.
-+     */
-+    val = legalize_mpp(env, get_field(env->mnstatus, MNSTATUS_MNPP), val);
-+
-     if (riscv_has_ext(env, RVH)) {
-         /* Flush tlb on mnstatus fields that affect VM. */
-         if ((val ^ env->mnstatus) & MNSTATUS_MNPV) {
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index be9d892a95d5..9cd62c27e983 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -156,6 +156,11 @@ tests += {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-   },
-+
-+  'test-mstatus-mnstatus-mpp.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max,smpmpmt=false,smdbltrp=true,ssdbltrp=true,smrnmi=true', qemu_args],
-+  },
- }
- 
- if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S b/tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S
-new file mode 100644
-index 000000000000..b3a734ccf3f9
---- /dev/null
-+++ b/tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S
-@@ -0,0 +1,75 @@
-+/*
-+ * Test if mstatus.MPP and mnstatus.MNPP will write reserved values.
-+ * See Gitlab 4826 for more info.
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#define CSR_MNSTATUS 0x744
-+
-+.option norvc
-+	.text
-+	.global _start
-+
-+_start:
-+	lla	t0, trap
-+	csrw	mtvec, t0
-+
-+	/* Set mstatus.MPP [12:11] and mnstatus.MNPP to 11b  */
-+	li	t0, 0b11
-+	slli	t0, t0, 11
-+	csrs	mstatus, t0
-+	csrs	CSR_MNSTATUS, t0
-+
-+	/* Set mstatus.MPP to reserved value 10b by clearing bit 11. */
-+	li	t1, 1
-+	slli	t1, t1, 11
-+	csrs	mstatus, t1
-+
-+	/* mstatus.MPP must be equal to 11b (ignoring the last write).  */
-+	csrr	s0, mstatus
-+	srli	s0, s0, 11
-+	li	t2, 3
-+	and	s0, s0, t2
-+	bne	s0, t2, _fail
-+
-+	/* Set mnstatus.MNPP to reserved value 10b by clearing bit 11. */
-+	csrs	CSR_MNSTATUS, t1
-+
-+	/* mnstatus.MNPP must be equal to 11b (ignoring the last write).  */
-+	csrr	s0, CSR_MNSTATUS
-+	srli	s0, s0, 11
-+	and	s0, s0, t2
-+	bne	s0, t2, _fail
-+
-+	li	a0, 0
-+	j	_exit
-+
-+_fail:
-+	li	a0, 1
-+	j	_exit
-+
-+trap:
-+	# Any trap is a fail code 1
-+	li	a0, 1
-+
-+# Exit code in a0
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
-+
-+	# Semihosting call sequence
-+.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+	.balign	16
-+semiargs:
-+	.space	16
 -- 
 2.56.1
 
