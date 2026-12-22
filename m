@@ -1,94 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5AD606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA1B606A333
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MLl5v9WZ
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=YjOQuBty
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAX-00069X-Au; Mon, 21 Dec 2026 19:55:57 -0500
+	id 1xfobS-000582-A7; Mon, 21 Dec 2026 20:23:46 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9l-00056p-MV
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:12 -0500
-Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
+ (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
+ id 1xfob5-0004zr-2u
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:24 -0500
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9j-0004B4-ON
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:09 -0500
-Received: by mail-pf1-x42e.google.com with SMTP id
- d2e1a72fcca58-8e9cec84da4so189697b3a.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:07 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
+ id 1xfob3-0006vx-1m
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:22 -0500
+Received: by mail-pj1-x1034.google.com with SMTP id
+ 98e67ed59e1d1-3bba839b6caso28572a91.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:23:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900906; x=1798505706; darn=nongnu.org;
+ d=tenstorrent.com; s=google; t=1797902600; x=1798507400; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8dXDjj9+OLfxtQdh0eTNjUtJs/RbhRAc1lPMdpINK9Q=;
- b=MLl5v9WZT/TOCSUBxi0CEW9lZPSBF2FP83yS1wWP8D4cSgxrIdFUH6hnwHDcMJwOPH
- dVbsOFBjkItmdfGgD9DqUhKwnFyrMJUxj0fBAfpdaclVEw6Ztd4fxgyamhWlfLoApnKy
- mfk5FtSPbTakI/58YIBHPwF3dpRGcyPLwXQcxEd4NX++j4OX8XvJfIevLXcL7kCyWYGq
- /lCvDBqBPzMn9XELlIB9A73t6rr/faabqywme35DrNRp1GqYFngXoHe0GBtf3xnsBAOU
- TcgK/i/iDvhm3WETb2DEtEI6PduB70slERUceMONkfc4YHTET64cS3quF7MmbwAP/4eD
- BeVw==
+ bh=3cJ7bXhwV2rU+EZyitBlgro7LBm/AP3H8Vodi8Y5Y8E=;
+ b=YjOQuBtyfzfrHUPE8nwZP/YGPIiJqZ4m8y9L2Y9bAR6jvDlzLZXxYcBx+k0r/3MkrC
+ DuCb1MMuf7w2a/fpfVskaFbKjCouQ+tXs+GUi/86mXcdjluItQkTh+XPfIAgZL2xYC0I
+ NL/xb7hLZtxMtpL8NkEl9eXDuFd4a+yOkPIrvQQSODIkDyuJes8rUM0m2TFpaJPFq1Sn
+ cFcJSF7mNZZjHoSwEaCMRVxbFY39NxqPFA4DNSW1smXD1kB7BD3TV8U28Cvh57ZmCN6k
+ VKf8iA9CvV+x+8Ts5pbyLKyrxPHTXlCbui8tj7BWcMG9zNz1cJXwBDG6pqg8/TEOkpM2
+ RuUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900906; x=1798505706;
+ d=1e100.net; s=20260707; t=1797902600; x=1798507400;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8dXDjj9+OLfxtQdh0eTNjUtJs/RbhRAc1lPMdpINK9Q=;
- b=QCbfXDBbyYfyWhYSGfdaKo1dmIhy6A+ifLN2FIUJNByUIfWdAKIgm9y4iFJ1GYUcU2
- 5TZqSWYtez/HrBC2ZvpjM9ds3B6SrvloHElSrnafp6OJvs/A0BpOZYxr/+3wRkKxyggE
- 4sISGErzPc2GIqhMCOb/F+ZxxShoIUhlvV+HsLe/C3P5T9ZC35EwuleI8nVRGmbqYAWo
- 3Ce9ddzW3sJjsGcKxEZrrxXoPtyfCcc5KWKvNWbsmEQ5L3D6HIHYyb030wWjOcacORR/
- I8gEskgv+2pbwUm4twJb+nl84ijn95oyjGvthzAelRvlfNi3fMDmg/XYMD1YMw2mtGla
- Dedw==
-X-Gm-Message-State: AB4q+uGfDXPSziFsFR9KztZCk8vdIpdPJtDHQPyrkjLvtfLC+er4SQto
- L2pEV2bxlFNB83IrHlsiNNjFX+xTqMKGxQF1HyyoRuhyPiQxBz3Tn2rcAyOzBjzY
-X-Gm-Gg: AZFdTZfzvl5zE0Ape9GLdAzGydfOcz5JpuC/3pQJfNPkV5YBasCL19bx8YU7CKsctuF
- 3MDHBuHgHpekNINl3tJgJprjRZJDCp3xxKsc4vPD8v/G835WpD32hV/tw4Tcn6JjXDxTkCUJiFp
- b209oacOaeoxnuilBLe29lt9DQY5AzD5vqz6rMlKrLIQ/lTWiiZ/TNTqjl2uH8AOdBfiol22Kht
- gzufgMzeWnZNQsq6m7yvApveYQqJRE0L9tcEWgSLUjBEO3BAdCnQNRTVGZxBehseFgmi7Va9c7x
- S5ocELgS6F06yKVfAjgDkA/CHSBeD6Edy5JaGRDSiLS3oI1JXX0nU74ipGKxNjaWrFC8yJqDoZa
- DflQQp67LaPg2Q5vfKI2UkaaJ5BKfRSlmLtiHcU94CF5lWoVRKzUZqroIpLgMCSkW7GPO1q9AXq
- AsPeMCnD/58V195Fy0uhooimU1ixD7ikwxD5/JVrb2JU/uQPCftAx2VfNvwOxFqyLoKtb/Nacv7
- udjqoscsZNvKop/CZPHtRBeguXdzhM5XfxY7y0BzWe0mWKuI0NtN+S+mcQGO/4M8ZnWIKJEtMr7
- RbB055KWHA8NC7XsO58zvA2qo6DQv6lmX/TgVPlYLrBGMR2Ayzi1jKN97D7r6E7O3rrL
-X-Received: by 2002:a05:6a00:3ccb:b0:8c7:eda4:ba4f with SMTP id
- d2e1a72fcca58-8f274c08948mr368405b3a.2.1797900906310; 
- Mon, 21 Dec 2026 16:55:06 -0800 (PST)
-Received: from toolbx.alistair23.me ([159.196.41.205])
+ bh=3cJ7bXhwV2rU+EZyitBlgro7LBm/AP3H8Vodi8Y5Y8E=;
+ b=Jdw46vmiL55XVUsEcu2SbgP2HvtE6yCUz50XIAf9zS1dWXv47ErzuLZalqR5yRdLcB
+ 5yJzXl2cGZGi60hZxNsNit6xx4Pfc0kwdOY+gSewcng1BaK7cgJsIbmK2pGdslHFHvoH
+ ID6KBFn7WkBpoZiFMV+5MsXCCb6pUWwe0J4QzAuJq9MEaHG/vzZnxoYz95eaPPTDx1Ye
+ a8GVWornmVmk3TGH1tI/PsaI8RKe+pPkljF02ltjJyRie54dkY2xIaHWU4+NaQnRhPjt
+ BkUKCD+Wz4SGkmdhgsiyw6/AcAR0TC4cWTTzTnVj1nA/uorZTc4cJv9qAAIFN7O7xrWX
+ DWhA==
+X-Gm-Message-State: AB4q+uFIrhgzmAdxfGK6HiWiTpqdEYd0a6iilraB2CqHFPZpOFvOBioh
+ SVdUNmP7nVYV0sDDvC2Lx828TsfY7Cbhu2eEAFOcZkj8M9ubh+7Mitbpnoo0Yc91pIzkeKAC7mB
+ 6JLeppDQ=
+X-Gm-Gg: AZFdTZcbvWsUbvNi/obPdncT24t77O1kd3A7zRdT6xR16ahxtWmVM/dTyMZFSULv0iz
+ HCxFjA6EGtO5vXy+SKnGnVjgVUbNqOYQQtSQNxDNkM14HDeMC75rQ8S4+5GVzv528ZQLv/MCJMB
+ kaKATqStH+DUpo3Au4Rpu1gXL1Hb8IwQVsacX+1plCm/+eKKwhlo4uZiGjhIf6GnO4FmvQVMQwj
+ H9CODhfEpOm/09oecl26RuA5APzDGpD1cy8QYjZa8CjX9Mzijy3R6sUyG/aV4aUtDRJ9CEbhHeX
+ o+1UFavkQuKS1op7Usp+sbwxiiALsWhvj/l0m5A5aNvkZJtlkpOd/rNQNUloI52ShwLSund8gJf
+ 3+jBfcrXQQ31/uVaHG176Zg0R5i3ee/suq/hYU3kDt1KHO9nkuF5gjwMkzB4dNokeXi/qpxGpLl
+ P4myB22zKvu37MmRzWWKmnmmSL+4uG3bs4aEXulfWtSS9ufcjkL9M6cZtfpxfol/MidtbpkU2kU
+ jbmEgpY5gTh5TLcA+9Pn/oB8Bv7fTCGhMXWlIHfcLgtIKXi/+amHWwEFrBiVSswQ4yyfwU/vyOX
+ KV3cHKHn9a/Bql8rHnW4hxxrdAWRdT20pyDCzx/NeGC46ZE8b81uhk5IAwlHYaZ4BBr4hghvU8p
+ 1wx35VKobctqIBFk0bqLItfrYk6Du0zsH
+X-Received: by 2002:a17:90b:4a01:b0:3b9:7f98:ba06 with SMTP id
+ 98e67ed59e1d1-3bbbb47ccccmr770620a91.3.1797902599701; 
+ Mon, 21 Dec 2026 17:23:19 -0800 (PST)
+Received: from tt-p14-portias.tail89d63.ts.net ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.04
+ 98e67ed59e1d1-3b98db32f32sm9301746a91.2.2026.12.21.17.23.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:55:05 -0800 (PST)
-From: alistair23@gmail.com
-X-Google-Original-From: alistair.francis@wdc.com
+ Mon, 21 Dec 2026 17:23:19 -0800 (PST)
+From: Portia Stephens <portias@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
-Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+Cc: Portia Stephens <portias@oss.tenstorrent.com>,
+ Hanna Reitz <hreitz@redhat.com>, LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+ qemu-riscv@nongnu.org, Alistair Francis <alistair@alistair23.me>,
+ Weiwei Li <liwei1518@gmail.com>,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>, Joel Stanley <joel@jms.id.au>,
+ Michael Ellerman <mpe@kernel.org>, qemu-block@nongnu.org,
+ Kevin Wolf <kwolf@redhat.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Nicholas Piggin <npiggin@gmail.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 31/91] hw/riscv: make UART FDT helper consider baud rate
-Date: Tue, 22 Dec 2026 10:50:22 +1000
-Message-ID: <20261222005122.284896-32-alistair.francis@wdc.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
-References: <20261222005122.284896-1-alistair.francis@wdc.com>
+Subject: [PATCH 1/9] hw/ssi/dwc_ssi: Add support for varying frame width
+Date: Tue, 22 Dec 2026 11:22:53 +1000
+Message-ID: <20261222012301.201324-2-portias@oss.tenstorrent.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222012301.201324-1-portias@oss.tenstorrent.com>
+References: <20261222012301.201324-1-portias@oss.tenstorrent.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42e;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x42e.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
+ envelope-from=portias@tenstorrent.com; helo=mail-pj1-x1034.google.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-devel@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -100,127 +109,68 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+The dwc_ssi supports varying data frame size by setting the ctrlr0.dfs
+field. It supports frames that are 4 bits through 32 bits. The frame size,
+in bits, is the DFS field + 1, so DFS==3 is a 4-bit transfer and DFS==15
+is a 16-bit transfer.
 
-riscv_create_fdt_uart() is defaulting to a 3.6864 Mhz clock, which Linux
-will interpret as a 230400 base baud serial.
+ssi_transfer takes a 32-bit value but the transfer functions called by
+ssi_transfer all drop the upper 24 bits and only perform a single byte
+transfer. In order to support frame widths greater than 8, ssi_transfer
+must be called for each byte to be transferred. The number of bytes
+transferred is the frame width rounded up to the next byte.
 
-We need more flexibility to set a different baud rate for UART devices.
-Add an optional 'base_baud' parameter that allows callers to set a baud
-rate for the related device.  We're keeping the existing default in case
-the caller does not care to provide a base baud.
-
-Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>`
-Message-ID: <20261112121553.485439-3-daniel.barboza@oss.qualcomm.com>
-Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
 ---
- include/hw/riscv/fdt-common.h  |  1 +
- hw/riscv/fdt-common.c          | 19 +++++++++++++++++--
- hw/riscv/server_platform_ref.c |  1 +
- hw/riscv/virt.c                |  4 ++--
- 4 files changed, 21 insertions(+), 4 deletions(-)
+ hw/ssi/dwc_ssi.c | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/include/hw/riscv/fdt-common.h b/include/hw/riscv/fdt-common.h
-index 29bb49bc3954..32f0417ed9f6 100644
---- a/include/hw/riscv/fdt-common.h
-+++ b/include/hw/riscv/fdt-common.h
-@@ -134,6 +134,7 @@ char *riscv_fdt_get_aplic_nodename(hwaddr addr);
- char *riscv_fdt_get_uart_nodename(hwaddr addr);
- void riscv_create_fdt_uart(void *fdt, const MemMapEntry *uart_mem,
-                            int uart_irq, int aia_type,
-+                           int base_baud,
-                            uint32_t irq_phandle);
- void riscv_create_fdt_rtc(void *fdt, const MemMapEntry *rtc_mem,
-                           int rtc_irq, int aia_type,
-diff --git a/hw/riscv/fdt-common.c b/hw/riscv/fdt-common.c
-index 0c2d159941b4..54ea334719f9 100644
---- a/hw/riscv/fdt-common.c
-+++ b/hw/riscv/fdt-common.c
-@@ -21,7 +21,11 @@
- #include "hw/pci/pcie_host.h"
- #include "hw/riscv/aia.h"
- 
--#define UART_STD_CLOCK_FREQ 3686400 /* 3.6864 MHz */
-+ /*
-+  * This 3.6864 MHz default clock results in a base
-+  * baud of 230400 symbols/second.
-+  */
-+#define UART_STD_CLOCK_FREQ 3686400
- 
- void *riscv_create_board_device_tree(const char *model, const char *compatible,
-                                      int *fdt_size)
-@@ -816,11 +820,14 @@ char *riscv_fdt_get_uart_nodename(hwaddr addr)
-     return g_strdup_printf("/soc/serial@%"HWADDR_PRIx, addr);
- }
- 
-+/* If base_baud = 0 this function assumes a base baud of 230400.  */
- void riscv_create_fdt_uart(void *fdt, const MemMapEntry *uart_mem,
-                            int uart_irq, int aia_type,
-+                           int base_baud,
-                            uint32_t irq_phandle)
+diff --git a/hw/ssi/dwc_ssi.c b/hw/ssi/dwc_ssi.c
+index b5cc6d614c..a84266c10c 100644
+--- a/hw/ssi/dwc_ssi.c
++++ b/hw/ssi/dwc_ssi.c
+@@ -424,25 +424,20 @@ static uint32_t dwc_ssi_send_frame(DwcSsiState *s,
+                                    uint32_t tx)
  {
-     g_autofree char *name = riscv_fdt_get_uart_nodename(uart_mem->base);
-+    uint64_t clock_freq = UART_STD_CLOCK_FREQ;
+     uint32_t mask = dwc_ssi_frame_masked(s);
+-    uint32_t rx;
++    uint32_t dfs = FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, DFS);
++    uint32_t frame_bytes = DIV_ROUND_UP(dfs + 1, 8);
  
-     qemu_fdt_add_subnode(fdt, name);
-     qemu_fdt_setprop_string(fdt, name, "compatible", "ns16550a");
-@@ -828,7 +835,15 @@ void riscv_create_fdt_uart(void *fdt, const MemMapEntry *uart_mem,
-                                  2, uart_mem->base,
-                                  2, uart_mem->size);
+-    tx &= mask;
++    uint32_t rx = 0;
  
--    qemu_fdt_setprop_cell(fdt, name, "clock-frequency", UART_STD_CLOCK_FREQ);
-+    if (base_baud != 0) {
-+        /*
-+         * The base baud formula is base_baud = clock_freq / 16,
-+         * ergo clock_freq = base_baud * 16.
-+         */
-+        clock_freq = base_baud * 16;
-+    }
-+
-+    qemu_fdt_setprop_cell(fdt, name, "clock-frequency", clock_freq);
-     qemu_fdt_setprop_cell(fdt, name, "interrupt-parent", irq_phandle);
+-    /*
+-     * For frame widths greater than 8 bits, 8-bit device models such as
+-     * m25p80 consume only the lower 8 bits; the upper bits are ignored.
+-     */
+-    if (mask > 0xff) {
+-        qemu_log_mask(LOG_UNIMP,
+-                      "%s: frames wider than 8 bits are passed to the "
+-                      "bus as-is; 8-bit peripherals drop the high bits\n",
+-                      DEVICE(s)->canonical_path);
+-    }
++    tx &= mask;
  
-     if (aia_type == AIA_TYPE_NONE) {
-diff --git a/hw/riscv/server_platform_ref.c b/hw/riscv/server_platform_ref.c
-index fb770cf6fbb7..5cb55a43a855 100644
---- a/hw/riscv/server_platform_ref.c
-+++ b/hw/riscv/server_platform_ref.c
-@@ -320,6 +320,7 @@ static void finalize_fdt(RISCVServerRefMachineState *s)
- 
-     riscv_create_fdt_uart(ms->fdt, &rvserver_ref_memmap[RVSERVER_UART0],
-                           RVSERVER_UART0_IRQ, AIA_TYPE_APLIC_IMSIC,
-+                          0,
-                           irq_mmio_phandle);
-     name = riscv_fdt_get_uart_nodename(rvserver_ref_memmap[RVSERVER_UART0].base);
-     qemu_fdt_setprop_string(ms->fdt, "/chosen", "stdout-path", name);
-diff --git a/hw/riscv/virt.c b/hw/riscv/virt.c
-index f61f77bcfa55..d769730376e4 100644
---- a/hw/riscv/virt.c
-+++ b/hw/riscv/virt.c
-@@ -390,11 +390,11 @@ static void create_fdt_uarts(RISCVVirtState *s, uint32_t irq_mmio_phandle)
- 
-     if (s->uart1_present) {
-         riscv_create_fdt_uart(ms->fdt, &s->memmap[VIRT_UART1],
--                              UART1_IRQ, s->aia_type, irq_mmio_phandle);
-+                              UART1_IRQ, 0, s->aia_type, irq_mmio_phandle);
+     if (FIELD_EX32(s->regs[R_CTRLR0], CTRLR0, SRL)) {
+         rx = tx;
+     } else {
+-        rx = ssi_transfer(s->spi, tx);
++        for (int i = frame_bytes - 1; i >= 0; i--) {
++            rx = (rx << 8) |
++                 (ssi_transfer(s->spi, (tx >> (i * 8)) & 0xff) & 0xff);
++        }
      }
  
-     riscv_create_fdt_uart(ms->fdt, &s->memmap[VIRT_UART0], UART0_IRQ,
--                          s->aia_type, irq_mmio_phandle);
-+                          s->aia_type, 0, irq_mmio_phandle);
- 
-     name = riscv_fdt_get_uart_nodename(s->memmap[VIRT_UART0].base);
-     qemu_fdt_setprop_string(ms->fdt, "/chosen", "stdout-path", name);
+     return rx & mask;
 -- 
-2.56.1
+2.43.0
 
 
