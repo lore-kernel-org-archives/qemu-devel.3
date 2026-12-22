@@ -1,88 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F4B606A687
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886EB606A6A4
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NOihAMPx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBI6fSao
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAp-0007sS-J9; Mon, 21 Dec 2026 19:56:15 -0500
+	id 1xfoBJ-0002fT-K2; Mon, 21 Dec 2026 19:56:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9y-0005QX-Vr
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:26 -0500
-Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+ id 1xfoBH-0002ON-Br
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:43 -0500
+Received: from mail-pf1-x430.google.com ([2607:f8b0:4864:20::430])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9x-00060x-2g
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:22 -0500
-Received: by mail-pf1-x42a.google.com with SMTP id
- d2e1a72fcca58-8e23e2f6fb2so121777b3a.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:20 -0800 (PST)
+ id 1xfoBF-0008IB-6k
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:43 -0500
+Received: by mail-pf1-x430.google.com with SMTP id
+ d2e1a72fcca58-8f2468a852dso132662b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900920; x=1798505720; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901000; x=1798505800; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Q0n9Df1WNkSYW26RXWx7AyYV2TIe0gd1Nw10H4ePuG0=;
- b=NOihAMPxEpxEaWb30B47bOPyCm7ZC2B106u8N0Bi1tLZULdQFsLMab6+1JO7gs/dwM
- /LWC9mNRn7nzZ4McJOk2os4HcWQHrcHOiunyHROMN7Iajx+/PElPzPzN5V4KmuJs8RR2
- CWvogekU6FcbSCKFw/7+uMv07sSGKJT9ziw2sXbpHGzjE+JQTZH6fgxCEh6qqrvh+kd0
- 6Pd3nMyrRdOJuPoPKPZRJ7z61YCrVxYfxLWxnKSc9rGSZQcBoTjaEPxNkpCHviRPA+Tz
- NT7ggMbn7DbhXgMzv7KMXhrMUKaYFiCtEs8eaSIlIZLRXUQyvWJ3NVey9v0wdTz0PJOh
- BH7Q==
+ bh=nK5dZmCPHkSsRS6ntjI8BoyySmEQqV62480kTYiHDso=;
+ b=WBI6fSaoLUEc/U4i2o1gBWhX9fEMldcRqUPrurmKZqAzRRoM6evI8DcuMZjiJWrx/z
+ lxvsOvDQuw45B+XHaYKkHqIxT3q2CBxBysg+W7hbFgggHVEA/Q7OVtpxjNA02aTGNiir
+ X7c0lmuh4DsUIpCrV7LFboSKOyVry6KPYbtiOcW0ClKkP77GNpcvYSbFgO5beqREYxsD
+ bKf5/dCXT2LGGQqAztIErf/Twe6Oefw1yz2oRCTyMPSXXgjyvOZR71GztwVnepPIsJ68
+ yOixas8gP0GNcqAAALj8XyOg+djia31nvfJZuINwlY0hrwop56wT3gro9+DDIV80eaXS
+ MFFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900920; x=1798505720;
+ d=1e100.net; s=20260707; t=1797901000; x=1798505800;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Q0n9Df1WNkSYW26RXWx7AyYV2TIe0gd1Nw10H4ePuG0=;
- b=xFFyRhO0k2VJuLtAxE3DthDEgLwK9xjOmh3jgb89Hjr6BszWupYkwfQxrGPwAZmCjs
- sOn3a15NSpPLNcL0xqqTFxtFjB9/j+h56R17YHy8pHeFnO65kODelH//gBaPkgdz1hUN
- gGqSQap7cD/ZREb3B0pC6/COilswk+94vuLXGeIjDRTfLuJrBwyENPV444T9UwqcDeZd
- MGAPk8wDTmF2JIGHG/5Z5qPOq6vKzhiLyZ8UhkVCzanEHon9Rhb4nK7jSBiS9DEktkwB
- YKH8uQ+pN8uf0FMVYs+2XdeoJmaynG+hMx5SRm0YytU9Ew8y/glMSVZ2SkSUutRP/UzV
- dgSQ==
-X-Gm-Message-State: AB4q+uFX1BVsU8H1UJPGhjZKBd3KGGbDEKkPyuwqzqHBJU8tBRl5bC5k
- YddnUgUrpBWm8jdoSi7aMBwrW7q9X2ergyHbTucy+PcRIu96aZflF3EL409CWgs4
-X-Gm-Gg: AZFdTZfl8KbzDkJEiuIj3XCW3OdqxwfnjpkorLYE9pTvaZDA9HMj6b4P1ENP02O5Xgs
- yrA5RTdL212sOfxn9Vh8+K4H5F5OT1Lhqz5vlIl60HCrCyBDFks1kZqPjSeYf4AEMGM7jf9LKjD
- JjoWkJnM0tD/+gauc+gw8JDdKf8Gpmlz5GiUp7CZxGf1La+w2fs/l6x6+Vo0tIonyYiexxffinr
- O68avzY2V6/lfBvzH0YnQe2BoEW8zZffdnvpuAjaHhFm7g30xLWGPGNlF9L9f1qOLLNGPUVZX9s
- AbKUH1MxrTo+47nTJzytafv9AQbtIbRDvRll4tdYHMT9AeoVU+T0rYE3YYys92LbAPVYihqcKZ9
- aohKND7jIY8KSvCDJrzErGyolbUSK3gDnSbbh+qmRhIzpZjRwxTgUkTfQnm6LmddiZRu6tY7SF0
- m3JGmL4177F764GSJ2mm1Q9YZeov3MKJjtpvTdcNRBevZlqrVy8iQYK4YLh4MFFsKloxb+k3USD
- Dx0BzSF97rP0QvOu8pt1LkpeZKplCqSLPdnqJwxSoNFlEB/ACWaazB3xeU/Amh9SvFSbawP5sk9
- Z6kK4ZfSXDVzeYuibjjdgbe8KaNuV/Eo/VxALeGLMYuhoZAHYl5kE3dcUEkysBBgfBy0
-X-Received: by 2002:a05:6a00:2d04:b0:8e1:8b:5138 with SMTP id
- d2e1a72fcca58-8f274c64eb4mr299219b3a.13.1797900919752; 
- Mon, 21 Dec 2026 16:55:19 -0800 (PST)
+ bh=nK5dZmCPHkSsRS6ntjI8BoyySmEQqV62480kTYiHDso=;
+ b=n10+Oc4xA+lGvkWqgqGxEu4+rWWnrit+QmAHJl45aRNVpFgP3f+NABy7OZxeXlf71c
+ nekzH92u4CvoFb4zwYsGa3TojTBhdT3JrroJjtErdN1UFO5vYf+dIRiOZxOJhd6MHLLM
+ LSLgLclY9/il7bMgDrNV6yWmUjyPV5gwiF13orVbO3lVTM64ECsM5k+0SV8hbcmpFl5l
+ KADffF3BxSCoVFG8mnVuUJE6gf4F04QbpXXdZAVM1QDuHj4FnSlNKp83OFnZie3Fr6sa
+ 9DNd5/OO5waqfHzIkYN35AoyyL39yzds21p2NeNnGiH1ZjX86QsIEC/oAMVQH/0A9L+l
+ DW8A==
+X-Gm-Message-State: AB4q+uGEREVa2iqiRd0vxCE+4A5VzcP4qfF5uE2qmgFofmLN+wMd2D1S
+ xzLYAbe5ZilCxQrZyUrL0X3naYEadxTj3vLRzoSrAvBS1C7NQFgPseFTgWeUFbKg
+X-Gm-Gg: AZFdTZcgWK+O4hApB3vufkXsmuxbhZNlvgL2vzOO8OCeUyMu6iTkU4lLHG96V4f1Zyj
+ PrIi597j4IDwcZfowrAzyM+Zs7iDXorPMfKd9FsI8F2bsDWvlJZ+ZGoqLNfhkHxLvkuHlYU7QSp
+ xhLlOmiag4HMwSzNYADRp+9x3vue2hSj9CPIwBK7mMDd41XzJsYvxqdQ4TGWlgTgEMWBUg24Dzh
+ bZGrPZ/NaE2QncI6yyTfYl+IgE/i4vj6L7lvSgpLOlnmnASpHAJoAqcPB/R459VaHn73sVuaS+5
+ 8SY73v5oCkcGRvqYdEEHWalZMyI+A5Vr99S/NIfnIHqCKsuUsSzHzla0oS3mz24MTmhKpngIaeE
+ M1uXg0ghEPBghBbjUHGjvaXVaxN0S4360m6H1dWA0iAYrGmNXArFbXVE/IlPUTfz72fNdJ68r1w
+ fer+0YakzkDKIfWfxt3pBpRrgsjtwGZF5Hoc7UyasSX7bFTiWFrnZnvNskAV/sWhxl0RKpe2S/t
+ CfMHiffQjorJkV00qGhc/Ys0MwOeJZY/47V3pD28b56pxN16PetVMRkh3OhaP8tsmhPaoV7BsJC
+ 0uh7T1IJv6ZW/Uxn93gexclvSToG4IGEq8zDFCiG4EMRbwm/mMKb37mwz+ZmfA6WE+W4
+X-Received: by 2002:a05:6a00:4517:b0:8f2:272d:aa71 with SMTP id
+ d2e1a72fcca58-8f274e08084mr312977b3a.38.1797900999668; 
+ Mon, 21 Dec 2026 16:56:39 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.17
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:55:19 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:39 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: "Christian S. Lima" <christianslima@proton.me>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+Cc: Portia Stephens <portias@oss.tenstorrent.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 36/91] target/riscv: change mstatus bits for read-only if S or
- U unsupported
-Date: Tue, 22 Dec 2026 10:50:27 +1000
-Message-ID: <20261222005122.284896-37-alistair.francis@wdc.com>
+Subject: [PULL 66/91] docs/atlantis: Update Atlantis documentation to include
+ the RCPU
+Date: Tue, 22 Dec 2026 10:50:57 +1000
+Message-ID: <20261222005122.284896-67-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x42a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::430;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x430.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -110,94 +109,123 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Christian S. Lima" <christianslima@proton.me>
+From: Portia Stephens <portias@oss.tenstorrent.com>
 
-The risc v privileged architecture says that mstatus.SXL, UXL, TSR,
-TVM and MPRV should be read-only when S-mode or U-mode are not
-present.
+This updates the Atlantis documentation to include new machine
+properties for running the RCPU.
 
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4456
-Signed-off-by: Christian S. Lima <christianslima@proton.me>
-Suggested-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261113214854.40425-2-christianslima@proton.me>
+Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
+Message-ID: <20261201015436.3443-9-portias@oss.tenstorrent.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/cpu.c     | 12 ++++++++++--
- target/riscv/tcg/csr.c | 17 ++++++++++++-----
- 2 files changed, 22 insertions(+), 7 deletions(-)
+ docs/system/gdb.rst               |  2 +
+ docs/system/riscv/tt_atlantis.rst | 65 ++++++++++++++++++++++++++++++-
+ 2 files changed, 65 insertions(+), 2 deletions(-)
 
-diff --git a/target/riscv/cpu.c b/target/riscv/cpu.c
-index 84e8589b77bb..44348ed2e700 100644
---- a/target/riscv/cpu.c
-+++ b/target/riscv/cpu.c
-@@ -1011,8 +1011,16 @@ static void riscv_cpu_reset_hold(Object *obj, ResetType type)
-          * The reset status of SXL/UXL is undefined, but mstatus is WARL
-          * and we must ensure that the value after init is valid for read.
-          */
--        env->mstatus = set_field(env->mstatus, MSTATUS64_SXL, env->misa_mxl);
--        env->mstatus = set_field(env->mstatus, MSTATUS64_UXL, env->misa_mxl);
-+        if (riscv_has_ext(env, RVS)) {
-+            env->mstatus = set_field(env->mstatus,
-+                                     MSTATUS64_SXL, env->misa_mxl);
-+        }
-+
-+        if (riscv_has_ext(env, RVU)) {
-+            env->mstatus = set_field(env->mstatus,
-+                                     MSTATUS64_UXL, env->misa_mxl);
-+        }
-+
-         if (riscv_has_ext(env, RVH)) {
-             env->vsstatus = set_field(env->vsstatus,
-                                       MSTATUS64_SXL, env->misa_mxl);
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index e73455d021db..fb31be181716 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -2081,18 +2081,24 @@ static RISCVException write_mstatus(CPURISCVState *env, int csrno,
-         tlb_flush(env_cpu(env));
-     }
-     mask = MSTATUS_SIE | MSTATUS_SPIE | MSTATUS_MIE | MSTATUS_MPIE |
--        MSTATUS_SPP | MSTATUS_MPRV | MSTATUS_SUM |
--        MSTATUS_MPP | MSTATUS_MXR | MSTATUS_TVM | MSTATUS_TSR |
--        MSTATUS_TW;
-+        MSTATUS_SPP | MSTATUS_SUM | MSTATUS_MPP | MSTATUS_MXR | MSTATUS_TW;
+diff --git a/docs/system/gdb.rst b/docs/system/gdb.rst
+index b6d8f8e77dac..3777630337ef 100644
+--- a/docs/system/gdb.rst
++++ b/docs/system/gdb.rst
+@@ -79,6 +79,8 @@ debug some interaction between kernel and user-space you are better
+ off running your guest program with gdb either in the guest or using
+ a gdbserver exposed via a port to the outside world.
  
-     if (riscv_has_ext(env, RVF)) {
-         mask |= MSTATUS_FS;
-     }
- 
-+    if (riscv_has_ext(env, RVS) || riscv_has_ext(env, RVU)) {
-+        mask |= MSTATUS_MPRV;
-+    }
++.. _GDB multicore:
 +
-     if (riscv_cpu_cfg(env)->ext_zve32x) {
-         mask |= MSTATUS_VS;
-     }
+ Debugging multicore machines
+ ============================
  
-+    if (riscv_has_ext(env, RVS)) {
-+        mask |= MSTATUS_TSR | MSTATUS_TVM;
-+    }
-+
-     if (riscv_env_smode_dbltrp_enabled(env, env->virt_enabled)) {
-         mask |= MSTATUS_SDT;
-         if ((val & MSTATUS_SDT) != 0) {
-@@ -2111,12 +2117,13 @@ static RISCVException write_mstatus(CPURISCVState *env, int csrno,
-         if (riscv_has_ext(env, RVH)) {
-             mask |= MSTATUS_MPV | MSTATUS_GVA;
-         }
--        if ((val & MSTATUS64_SXL) != 0) {
-+
-+        if (riscv_has_ext(env, RVS) && (val & MSTATUS64_SXL) != 0) {
-             mask |= MSTATUS64_SXL;
-             val = riscv_write_uxl(env, val, MSTATUS64_SXL);
-         }
+diff --git a/docs/system/riscv/tt_atlantis.rst b/docs/system/riscv/tt_atlantis.rst
+index d94d064f4f62..5a74cc4303eb 100644
+--- a/docs/system/riscv/tt_atlantis.rst
++++ b/docs/system/riscv/tt_atlantis.rst
+@@ -12,10 +12,54 @@ tt-atlantis QEMU model features
+ -------------------------------
  
--        if ((val & MSTATUS64_UXL) != 0) {
-+        if (riscv_has_ext(env, RVU) && (val & MSTATUS64_UXL) != 0) {
-             mask |= MSTATUS64_UXL;
-             val = riscv_write_uxl(env, val, MSTATUS64_UXL);
-         }
+ * 8-core Ascalon-X CPU Cluster
++* RV32 Real-time CPU (RCPU)
+ * RISC-V compliant Advanced Interrupt Architecture
+ * DW8250 compatible UART x5
+ * 4 PRCMs (Clock and Reset Controllers)
+ 
++Boot options
++------------
++
++* ``x-rcpu`` enables the RCPU model to run alongside the Ascalon cluster and is
++  disabled by default. When the RCPU is enabled, ``UART0``, the RCPU's console,
++  will be mapped to the second -serial on the command line. TCG requires that
++  all cores are included in the smp count. When the RCPU is enabled, the smp
++  count is the number of Ascalon harts + 1. Since the default smp count is 8,
++  when ``x-rcpu=on`` only 7 Ascalon cores are enabled. The user must specify
++  ``-smp cpu=9`` in order to have 8 Ascalon cores.
++
++* ``-smp cpus=`` The smp cpu field is the total number of harts in the system.
++  By default, the smp count is the number of Ascalon harts. If the RCPU is
++  enabled, via the ``x-rcpu`` option, the smp count is the number of Ascalon harts
++  + 1. At least 1 Ascalon core must be enabled, so if the RCPU is enabled the
++  minimum smp count is 2.
++
++* ``-device loader`` The RCPU bootrom is loaded through the generic device
++  loader. The firmware needs to be loaded into the RCPU memory view so the
++  cpu-num must be specified. The RCPU is always the last cpu in a zero index
++  list, so the ``cpu-num`` is ``-smp cpus`` - 1. In the normal case, when the
++  RCPU is enabled with 8 Ascalon cores, ``cpu-num`` is 8.
++
++* ``-serial`` The Ascalon console is always on serial interface 0, if the RCPU
++  is enabled, the RCPU console will be on serial interface 1.
++
++To run with only one Ascalon hart and no RCPU:
++
++.. code-block:: bash
++
++  -M tt-atlantis -smp cpus=1
++
++
++To run with RCPU enabled, the Ascalon console to stdio and the RCPU console to
++a file, rcpu-console.log:
++
++.. code-block:: bash
++
++  -M tt-atlantis,x-rcpu=on -smp cpus=9 -device loader,file=hilt-rom.elf,cpu-num=8
++  -serial mon:stdio -serial file:rcpu-console.log
++
++
++
+ Known limitations
+ -----------------
+ 
+@@ -25,8 +69,9 @@ real platform. Notably:
+ * There is no PCI host bridge, so virtio-pci devices cannot be
+   attached. Boots that need block storage must use ``-initrd`` with
+   an initramfs.
+-* The Atlantis platform has 5 UARTs but only ``UART1`` is currently exposed
+-  on the command line serial interface. ``UART1`` is the Ascalon console.
++* The Atlantis platform has 5 UARTs but only ``UART1`` and, optionally,
++  ``UART0`` are currently exposed on the command line serial interface.
++  ``UART1`` is the Ascalon console and ``UART0`` is the RCPU console.
+ 
+ Supported software
+ ------------------
+@@ -39,3 +84,19 @@ and Linux with default configurations.
+ The development board hardware will require some implementation
+ specific setup in firmware which is being developed and may
+ become a requirement or option for the tt-atlantis machine.
++
++The RCPU will run `HILT <https://github.com/tenstorrent-riscv-software/hilt>`_,
++the Tenstorrent SMC bootloader.
++
++Debugging
++----------
++
++Ascalon and RCPU are on separate CPUClusters which allows gdb to put Ascalon
++and RCPU on separate inferiors. This prevents issues with switching between
++RV32 (RCPU) and RV64 (Ascalon) targets.
++
++By default, gdb will connect to inferior 1, the Ascalon cluster and the RCPU
++will be on inferior 2.
++
++gdb does not handle multiple inferiors by default, see :ref:`gdb multicore`
++for how to connect to inferior 2.
 -- 
 2.56.1
 
