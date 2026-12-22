@@ -1,91 +1,86 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971A6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E09EA606A333
 	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ksn4p+Xe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jh+IVdUG
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoAV-0005v5-DX; Mon, 21 Dec 2026 19:55:55 -0500
+	id 1xfo98-0004h2-UY; Mon, 21 Dec 2026 19:54:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9b-0004oF-Ao
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:00 -0500
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+ id 1xfo8N-0004cn-Qt
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:44 -0500
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo9Z-0002la-C5
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:59 -0500
-Received: by mail-pj1-x102b.google.com with SMTP id
- 98e67ed59e1d1-3bb73409ab1so129976a91.3
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:57 -0800 (PST)
+ id 1xfo8L-0006d5-Rc
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:53:43 -0500
+Received: by mail-pf1-x436.google.com with SMTP id
+ d2e1a72fcca58-8f23caebb97so174848b3a.3
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:53:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900896; x=1798505696; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900820; x=1798505620; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XmWrfBlbYI5h68uo85tFTzCL470cXYEFKXcnzghIt9o=;
- b=Ksn4p+Xen4WqOGx3gf08hm2Zs96Cff531nBrQAWEktpl78YRvSWNhDNGz3qsfqjLcL
- 2pTMGhAoxPoYMhg4kWVJgnnBM32LZRiz69aZboHzrKQH6DL1UIxY/LGDuuZjUGYwi6Z5
- HTFlvaQaJMoXOM7SaXmtntkA6LlS2uv0S0zGc6cJ5B068AKB5qiv29j/HDH5l3jzwv3r
- POLekkYa9G8WDAt50hiBYbdEwYxTY8SP8QBWm00KoIWRBASaIl4HZPwo+wkLomtW5BTq
- 02pO6m18F/OrHy4KKuSn165CtuetdhEKiYZZibENlo0HWRGJHbHlAGQPDI6Ne6OCNhjw
- cTGw==
+ bh=S9FMBd4rPaWzffS0aajYju01YtOuWH87xQ3EXx9Gw7Q=;
+ b=jh+IVdUGmUeeYEvJy3h89jgX7JdOhq95JcMVmEUom9pY9Ay7xkH2Xba8SuqWQiVyxn
+ 1hWEJI2fHDISVfRZThjbDZQ6ZxMR7PZEwSNiG5h1SpZKZOc97zOL5NJg0JqjvvfcOYje
+ 21T+bpRxUiJqpNR805uJ8ngXSWLiEnmW62O0Fg5tL1XJvwQRY/0l7WSz3sTxUanoKD98
+ 6MJ6djuR9qbOv+uX/fdkeKwOCFICqEwk6yY0TgZqnaEQ+6WS7p3ETAfWOwqU2gtkA2ZD
+ b+86aAvX50C/ztvW6Lui1Eney/BZ3slBQcfHyAYVTKM5twy4QmC0+QRW9IDMnv3Cpanf
+ fHDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900896; x=1798505696;
+ d=1e100.net; s=20260707; t=1797900820; x=1798505620;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=XmWrfBlbYI5h68uo85tFTzCL470cXYEFKXcnzghIt9o=;
- b=bojKwrdnU3NGoMqAF+5j0a4hf8v/lg8w7dhMIrUJpX6lSiXVmxU/wIlaoUecf5lYPm
- Qz40ME6lSYfso/IRu8SQ6jTUTyqkYmxblMao6fthBpbdc1M20Uqq/jo/UJ7VXAr8oXy9
- sId0zoM/vIaT/WT8+8fZdGzyuiye8pMgmg5dzh4R1Orzifak6+87pGtFCg0tFj23VW5c
- GjFD9qrFfxzDihE8e1JLWdTM/QuK35pd8CO3/KQ190PkRV7uqzzJ8LEbwm7332NMTv1S
- OvHp+XWfflyVtsRildq1sQpZylbWfq/SCSyonr4HQaFVLZo7SZp1OfC/m0Jx3ZUUyemZ
- 3cYg==
-X-Gm-Message-State: AB4q+uFTlHrU2T02YE2VLoJQQ/GZiP384xAmLOJbZXJzY0IAeuuLG+GZ
- 1Ew2fLWzaZe1e4uT2+0xIvtf9dV6noFCWtT0EZ7d1LeBmLyIvlj1OG1z0xpYljvL
-X-Gm-Gg: AZFdTZeRjID3elfn3itF+MVMrdGuMsq6jHAdEpwNCG7BOV4OSFSyCMCkfZmUKPBqlRY
- zJw9EeKKKXKPzi0qFak8aRg18H7JDvGUId0VYnluBgwL+qAQ2OaVZUGQCyuGdeNkb2kRz+3fKVZ
- htkXIeN0HRezy381KvUtZsCkaL8ZuzU0RQilUadlxYX9c47wL4R/6AmnEud1UYF4V55V9au4p2c
- LcKBwNqcSt5R090w8o7XhJhzqrdAgHORM1MIJa3jvP6HCPPNDsQ/WjU6QxfsOs5+qZUAwQObgr2
- rGUOyx47/SnxHQ9MyE+kg9ViR3gvHw4AnqhF7whWP9aliaIFgXdYDFTGGKUjs3UlwcX4rJsp57G
- 8xqiW7fdvV5F1bRG915Qqm8pbXIJro32lU239Gb4d/rb7WzApsuJgIAiT5URENbm+bwz1Lg5V6S
- 7vz+qStKQ4oVuo41NpkTJ6U2zvx/7sXYMgxgkHreQCASe1x2uBzq1HdU4dmLIAo5VtiEDz8KtK5
- OKSAZRZwuahJu6QQB1v6aOWVpxbQ1LKPokjx98UxVdVRXAybNN4qvLTaOV200k6llDdrqNLMDpv
- YEZwQKwcH1u0AdU2aH4M4BurwyTsXnvc6LwAiOM1O5jCXf4rPENBqwcpWl9PF8klsoavvCD2bV7
- UuCqFhRsPxmgrZw==
-X-Received: by 2002:a17:90b:442c:b0:3bb:96e5:4cc5 with SMTP id
- 98e67ed59e1d1-3bbbb7d8c67mr421698a91.45.1797900895867; 
- Mon, 21 Dec 2026 16:54:55 -0800 (PST)
+ bh=S9FMBd4rPaWzffS0aajYju01YtOuWH87xQ3EXx9Gw7Q=;
+ b=lSow029rgVlQO3NbggNHMXYhkkkn3p0XxP4GSA1DHbqbrFS9Q9Mpylmm+22eYNJl0Q
+ 9UONVxbuk4ijor5vNt22eVdk4afD+/OxtEsnZxyH3tUwmwOGX9Ef7h1214f2hvJ/5ix3
+ 7s++x/vR8g6Z4B7m26AvnTr0t5IR2Z+DNgWo4eb1WG3I+5CxxQfHCJJff2qCW8wCjR/G
+ 0iQ8apZjlgtl/Ufv1SC1WjY4iIHXhvCyo6Xlx7V3Ey+uY0GtM9/HZ6sndZd6ykJcp0r6
+ 6VDNPt/xcqX6whOq8ikGpOELBQo14FC3vLSldZOvpAjOsDY+QDWbJ7fvpBzuNKmAy3R9
+ kykg==
+X-Gm-Message-State: AB4q+uG76jXoBT13ShpzHctjShhnT4x8O9yCz5P3KvrJyPHoBdX+RnUP
+ gUycBXU8zwfsFB1u6ITwLnANTktLIPa600idjbL8gXoV3ex4yV3O7UyU2YcdCt48
+X-Gm-Gg: AZFdTZeNlek+CR8ZTDOvyUUPoZlOsghBi3wO8BZ0olpdnhB98Nbt8NAJCPkwUWa2xpf
+ APwIten8wtS647ghy2PFlmgkADg2I1CxVbqAAECsGHa6QicQYErg6T0fDIKc+xRpuSitFIxAidh
+ 2iKK50sjGurbCZSEgekyu3WWCc7Ln9cQ9ZERHWyFftB0yUVJliOUMAlzF821gvOpMak7CQ3zy7E
+ VZFh7Adf1Xg0a+tHY+8bS3FHTpXpf57k2EicvwWMnOtBLPdEP0r+O9NFjLv+4JAPU3yGDg3hh4D
+ /C2BJ90dKnNgTIOYODGDWYp5mL47Gw8bJP22s8E+QKz1RUzV/sRnbLA07L2j3DBBZbnrocod90v
+ H/eYBdvduxJxmdZJMMWbL9A4DqriUaunmXEUTBWJ1AhEx/vjMriof5bLMDn+uAyGjdEzleMby26
+ TH+dDDfx1N5A0rNIinzdNNmBGE+94cTvUm3RrGdmbu+UgCJNldVkZrs9yfafrW8DGqHtY/kC1br
+ iUnf22TeymGx2Gcdphh1Pluf57OjDFF7f6hgtSamkoBENiupmiST22t7PFYJ9bPMzIZwLd1Yn4n
+ tGeuW5UWt4kbmonYQAgyhckFkRlS6KWStG4A+3whKMhHDiH3TFfK3CSaOTlJ5n/VjrFH
+X-Received: by 2002:a05:6a00:148f:b0:8f2:417d:7598 with SMTP id
+ d2e1a72fcca58-8f274c0ec1cmr344666b3a.5.1797900820446; 
+ Mon, 21 Dec 2026 16:53:40 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.54.52
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.53.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:54:55 -0800 (PST)
+ Mon, 21 Dec 2026 16:53:39 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Rishab Pradeep <rishab@rispop.dev>,
- Tarun Patanjali <tarun.patanjali@utexas.edu>,
- Chris Elwood <christopher.elwood2024@gmail.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Subject: [PULL 27/91] target/riscv: Apply pointer masking to SSPUSH/SSPOPCHK
- addresses
-Date: Tue, 22 Dec 2026 10:50:18 +1000
-Message-ID: <20261222005122.284896-28-alistair.francis@wdc.com>
+Cc: Zephyr Li <fritchleybohrer@gmail.com>,
+ Alistair Francis <alistair.francis@wdc.com>
+Subject: [PULL 03/91] target/riscv/kvm: Handle SBI console backend failures
+Date: Tue, 22 Dec 2026 10:49:54 +1000
+Message-ID: <20261222005122.284896-4-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=alistair23@gmail.com; helo=mail-pj1-x102b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x436.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -113,80 +108,154 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Rishab Pradeep <rishab@rispop.dev>
+From: Zephyr Li <fritchleybohrer@gmail.com>
 
-SSPUSH and SSPOPCHK form their effective address from ssp rather than
-a GPR, so they bypass get_address() and the pointer-masking ignore
-transformation is never applied. With pointer masking enabled, a
-tagged ssp raises a store/AMO page fault, while SSAMOSWAP through the
-same tagged pointer succeeds.
+The serial backend is optional, for example when QEMU is started with
+-serial none. The legacy SBI console and DBCN handlers nevertheless
+dereference serial_hd(0)->fe without checking whether the chardev or
+its frontend exists, causing QEMU to crash on a guest console call.
+DBCN also terminates QEMU when an existing backend reports an I/O error.
 
-The Privileged Architecture Specification, Section 17.1.2.6 ("Memory
-Accesses Subject to Pointer Masking"), applies the ignore
-transformation to the effective address of explicit memory accesses.
-SSPUSH and SSPOPCHK perform explicit store and load accesses at ssp,
-so that address must be masked.
+Resolve the frontend once per SBI exit and check it before use. Discard
+legacy output and return -1 for legacy input when no console is available.
+Explicitly return zero from legacy console putchar as required by SBI.
 
-Apply gen_pm_adjust_addr() to the ssp-derived address. ssp itself is
-still written back unmasked, and the SSPOPCHK comparison of the loaded
-value against rs1 is unchanged.
+For DBCN, return SBI_ERR_DENIED with a zero value when the frontend is
+missing, before allocating a buffer or accessing guest memory. Convert
+backend I/O errors to SBI_ERR_FAILED instead of exiting QEMU, and do not
+copy a failed read into guest memory. Treat an incomplete single-byte
+write as a failure too, since that call must write the specified byte.
 
-Fixes: 4d501a7a7fb4 ("target/riscv: Update address modify functions to take into account pointer masking")
-Resolves: https://gitlab.com/qemu-project/qemu/-/issues/4758
-Co-developed-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
-Signed-off-by: Tarun Patanjali <tarun.patanjali@utexas.edu>
-Co-developed-by: Chris Elwood <christopher.elwood2024@gmail.com>
-Signed-off-by: Chris Elwood <christopher.elwood2024@gmail.com>
-Signed-off-by: Rishab Pradeep <rishab@rispop.dev>
+Preserve successful zero-length reads and writes, partial bulk transfers,
+and the unsupported-function response.
+
+Fixes: 4eb471258bd0 ("target/riscv: Handle KVM_EXIT_RISCV_SBI exit")
+Fixes: a6b53378f537 ("target/riscv/kvm: implement SBI debug console (DBCN) calls")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4430
+Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Message-ID: <20261108064641.179764-3-rishab@rispop.dev>
+Message-ID: <20261109074608.34915-1-fritchleybohrer@gmail.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ target/riscv/kvm/kvm-cpu.c | 53 ++++++++++++++++++++++++++------------
+ 1 file changed, 36 insertions(+), 17 deletions(-)
 
-diff --git a/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc b/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
-index d47a9f9c7d22..c2dddcc8bb20 100644
---- a/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
-+++ b/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
-@@ -29,6 +29,7 @@ static bool trans_sspopchk(DisasContext *ctx, arg_sspopchk *a)
-     }
+diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
+index 32f18a1589fe..b3291bb2ae0f 100644
+--- a/target/riscv/kvm/kvm-cpu.c
++++ b/target/riscv/kvm/kvm-cpu.c
+@@ -1686,7 +1686,8 @@ bool kvm_arch_stop_on_emulation_error(CPUState *cs)
+     return true;
+ }
  
-     TCGv addr = tcg_temp_new();
-+    TCGv maddr = tcg_temp_new();
-     TCGLabel *skip = gen_new_label();
-     uint32_t tmp = (get_xl(ctx) == MXL_RV64) ? 8 : 4;
-     TCGv data = tcg_temp_new();
-@@ -36,8 +37,9 @@ static bool trans_sspopchk(DisasContext *ctx, arg_sspopchk *a)
-     TCGv_i64 wide_addr = tcg_temp_new_i64();
-     tcg_gen_ld_i64(wide_addr, tcg_env, offsetof(CPURISCVState, ssp));
-     tcg_gen_trunc_i64_tl(addr, wide_addr);
-+    gen_pm_adjust_addr(ctx, maddr, addr);
-     decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
--    tcg_gen_qemu_ld_tl(data, addr, SS_MMU_INDEX(ctx),
-+    tcg_gen_qemu_ld_tl(data, maddr, SS_MMU_INDEX(ctx),
-                        mxl_memop(ctx) | MO_ALIGN);
-     TCGv rs1 = get_gpr(ctx, a->rs1, EXT_NONE);
-     tcg_gen_brcond_tl(TCG_COND_EQ, data, rs1, skip);
-@@ -60,6 +62,7 @@ static bool trans_sspush(DisasContext *ctx, arg_sspush *a)
-     }
+-static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
++static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run,
++                                      CharFrontend *fe)
+ {
+     const MemTxAttrs attrs = MEMTXATTRS_UNSPECIFIED;
+     g_autofree uint8_t *buf = NULL;
+@@ -1707,6 +1708,12 @@ static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
+             break;
+         }
  
-     TCGv addr = tcg_temp_new();
-+    TCGv maddr = tcg_temp_new();
-     int tmp = (get_xl(ctx) == MXL_RV64) ? -8 : -4;
-     TCGv data = get_gpr(ctx, a->rs2, EXT_NONE);
-     TCGv_i64 wide_addr = tcg_temp_new_i64();
-@@ -67,7 +70,8 @@ static bool trans_sspush(DisasContext *ctx, arg_sspush *a)
-     tcg_gen_ld_i64(wide_addr, tcg_env, offsetof(CPURISCVState, ssp));
-     tcg_gen_trunc_i64_tl(addr, wide_addr);
-     tcg_gen_addi_tl(addr, addr, tmp);
--    tcg_gen_qemu_st_tl(data, addr, SS_MMU_INDEX(ctx),
-+    gen_pm_adjust_addr(ctx, maddr, addr);
-+    tcg_gen_qemu_st_tl(data, maddr, SS_MMU_INDEX(ctx),
-                        mxl_memop(ctx) | MO_ALIGN);
-     tcg_gen_ext_tl_i64(wide_addr, addr);
-     tcg_gen_st_i64(wide_addr, tcg_env, offsetof(CPURISCVState, ssp));
++        if (!fe) {
++            run->riscv_sbi.ret[0] = SBI_ERR_DENIED;
++            run->riscv_sbi.ret[1] = 0;
++            break;
++        }
++
+         addr = run->riscv_sbi.args[1];
+ 
+         /*
+@@ -1720,22 +1727,22 @@ static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
+         buf = g_malloc0(num_bytes);
+ 
+         if (run->riscv_sbi.function_id == SBI_EXT_DBCN_CONSOLE_READ) {
+-            ret = qemu_chr_fe_read_all(serial_hd(0)->fe, buf, num_bytes);
++            ret = qemu_chr_fe_read_all(fe, buf, num_bytes);
+             if (ret < 0) {
+-                error_report("SBI_EXT_DBCN_CONSOLE_READ: error when "
+-                             "reading chardev");
+-                exit(1);
++                run->riscv_sbi.ret[0] = SBI_ERR_FAILED;
++                run->riscv_sbi.ret[1] = 0;
++                break;
+             }
+ 
+             address_space_write(cs->as, addr, attrs, buf, ret);
+         } else {
+             address_space_read(cs->as, addr, attrs, buf, num_bytes);
+ 
+-            ret = qemu_chr_fe_write_all(serial_hd(0)->fe, buf, num_bytes);
++            ret = qemu_chr_fe_write_all(fe, buf, num_bytes);
+             if (ret < 0) {
+-                error_report("SBI_EXT_DBCN_CONSOLE_WRITE: error when "
+-                             "writing chardev");
+-                exit(1);
++                run->riscv_sbi.ret[0] = SBI_ERR_FAILED;
++                run->riscv_sbi.ret[1] = 0;
++                break;
+             }
+         }
+ 
+@@ -1743,13 +1750,19 @@ static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
+         run->riscv_sbi.ret[1] = ret;
+         break;
+     case SBI_EXT_DBCN_CONSOLE_WRITE_BYTE:
++        if (!fe) {
++            run->riscv_sbi.ret[0] = SBI_ERR_DENIED;
++            run->riscv_sbi.ret[1] = 0;
++            break;
++        }
++
+         ch = run->riscv_sbi.args[0];
+-        ret = qemu_chr_fe_write_all(serial_hd(0)->fe, &ch, sizeof(ch));
++        ret = qemu_chr_fe_write_all(fe, &ch, sizeof(ch));
+ 
+-        if (ret < 0) {
+-            error_report("SBI_EXT_DBCN_CONSOLE_WRITE_BYTE: error when "
+-                         "writing chardev");
+-            exit(1);
++        if (ret != sizeof(ch)) {
++            run->riscv_sbi.ret[0] = SBI_ERR_FAILED;
++            run->riscv_sbi.ret[1] = 0;
++            break;
+         }
+ 
+         run->riscv_sbi.ret[0] = SBI_SUCCESS;
+@@ -1762,15 +1775,21 @@ static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
+ 
+ static int kvm_riscv_handle_sbi(CPUState *cs, struct kvm_run *run)
+ {
++    Chardev *chr = serial_hd(0);
++    CharFrontend *fe = chr ? chr->fe : NULL;
+     int ret = 0;
+     unsigned char ch;
++
+     switch (run->riscv_sbi.extension_id) {
+     case SBI_EXT_0_1_CONSOLE_PUTCHAR:
+         ch = run->riscv_sbi.args[0];
+-        qemu_chr_fe_write(serial_hd(0)->fe, &ch, sizeof(ch));
++        if (fe) {
++            qemu_chr_fe_write(fe, &ch, sizeof(ch));
++        }
++        run->riscv_sbi.ret[0] = 0;
+         break;
+     case SBI_EXT_0_1_CONSOLE_GETCHAR:
+-        ret = qemu_chr_fe_read_all(serial_hd(0)->fe, &ch, sizeof(ch));
++        ret = fe ? qemu_chr_fe_read_all(fe, &ch, sizeof(ch)) : 0;
+         if (ret == sizeof(ch)) {
+             run->riscv_sbi.ret[0] = ch;
+         } else {
+@@ -1779,7 +1798,7 @@ static int kvm_riscv_handle_sbi(CPUState *cs, struct kvm_run *run)
+         ret = 0;
+         break;
+     case SBI_EXT_DBCN:
+-        kvm_riscv_handle_sbi_dbcn(cs, run);
++        kvm_riscv_handle_sbi_dbcn(cs, run, fe);
+         break;
+     default:
+         qemu_log_mask(LOG_UNIMP,
 -- 
 2.56.1
 
