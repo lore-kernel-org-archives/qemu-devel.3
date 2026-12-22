@@ -1,72 +1,71 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9F4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1623A606A336
 	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=SGvJn0NV
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=Xt3RoEk4
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfobZ-0005E3-54; Mon, 21 Dec 2026 20:23:53 -0500
+	id 1xfob0-0004w5-9e; Mon, 21 Dec 2026 20:23:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
- id 1xfobS-00058N-82
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:46 -0500
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+ id 1xfoay-0004uu-BX
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:16 -0500
+Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <portias@tenstorrent.com>)
- id 1xfobP-0000Jl-43
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:45 -0500
-Received: by mail-pf1-x42c.google.com with SMTP id
- d2e1a72fcca58-89d3a4c9fe6so34722b3a.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:23:42 -0800 (PST)
+ id 1xfoaw-0006JQ-Gq
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 20:23:16 -0500
+Received: by mail-pl1-x62a.google.com with SMTP id
+ d9443c01a7336-2f75588e101so261485ad.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 17:23:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797902621; x=1798507421; darn=nongnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=TIb2GTcwRVj+/huMmXhDtKAzX6Acp7sJK+Ccr9/lSRQ=;
- b=SGvJn0NVePFPKRW+lvGORgYe/t0mH0WhK9LLAobQvgLSw8PlVuQA2DjnN6nppmS2dR
- BVr3hMOlFBXMK3KaOHGfLJAm2bjhNEP2MGRpfQHW2wC6KLmsQAZRKA/jDSGYczaPiuyj
- VHFmDs8HrYqalRu6o1dXHw3PrdQZYawzuUdvskoc0gqft67TMQ6QEJzLkpw5P/5FiMgx
- TxsPIdgV2zUZ5Kr43i6uYQ/AU7p0qt4c/vMBvx2MvRa54tJmin5/uaG+XQaXeDEhJ26M
- mH4+m47jtBxgX0klHPnQAoT6WMjhhmjbA6fH+WfPlIahG1PqnRoiWFDWjIXgpz+F0Pwo
- ZYZQ==
+ d=tenstorrent.com; s=google; t=1797902592; x=1798507392; darn=nongnu.org;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=wGaq5yOykgnEkfanjf0dPUb5oXiYpc5nqrLoxRUXOys=;
+ b=Xt3RoEk4/L7/xneESZoO3WXM3/1M9RbsP07PcRu85eVGindZRDZZG7alsu0qwCnQbx
+ m7v8DWHdnLzKS1vIH8oNWlQpPqUHzggJlDBqUrre6A9azEw8LTey2Gsw8voLgcZiCc95
+ JoXpH02yNLvNVdoC9evfmAKK7GYM4fMpuCSc6nKdmWCqWTZP0oXykEfyJSKkXuYUk8wv
+ ecNpxHm04TcoZ6hZq7E9fo5+3iJheFp6CfhoswbbQ9MtfGpvgtHcFxXHOz3L9YhC3PMW
+ +FmRAaCzksCFtc8yz5VxQeWoylSjfnK77x9TrbNYwAbDmk9R7uEdXiJ0PuphkfPwvWpH
+ PbpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797902621; x=1798507421;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=TIb2GTcwRVj+/huMmXhDtKAzX6Acp7sJK+Ccr9/lSRQ=;
- b=NeIFGtkf9ptDYxn8xbmGsToqTrtn3LFKwSw7mDeAm2uZVJtub0gUIbT+UubPfbQsAf
- cqnJspkhDaA8i/tNZdociaEbEUmSI5yrxVUI4o8OSPbGslbgaN0uwD7gg4H8ZLPUUsCw
- UsJXdobO1h/JKGDfZxgwbbZjpBA++xnO2Zztj4jRvnc0qwCScM3k39AauLfadNs3K+U4
- YIX7n/nu7mRskUVBeD+w7XcU9FQccQPlIZD4kQ89owlELLePijkEcAX7wQgYUK56jkIx
- +zuOVe7126y1Gr1nIiDn3uNYsB4E2fevfGlI+C65UT/WUiIgB1U5L3yVzivaJ2ib+7eW
- E2Eg==
-X-Gm-Message-State: AB4q+uEBlq+lnblny8GzAumEtUyUdC/GBUYT4NzQ2hsg5y/KKuFwyBgq
- q48QwrSGsfve3yT1zZMjYn8Gygy3FB6l7zSj8dqCCmO9fYC7UgWL/sXm7Nr2W6tmwzy4XhBqFTh
- UuPFLtKU=
-X-Gm-Gg: AZFdTZfGS5eJILchuRca/VplAPYKMj1RelXzegUxGTO8AxMtmbQ7jjdEeaPkhbFR45d
- 1C7+mo4mrCBKWvjF6DVmvtsyYq+irqAKscb4rMWj2pQfiP1/cykIatGjUdKeuR2B1gHvQD6Aska
- Z/snxJSuyUmTKWLkKXNNGFyf4NTt1uA3uyfaD+OJ3jAa0b7VV9W93or1zC0rwkHWLfW6DbbvRms
- yoiRpO64f54FFo++RXIOKo3VnfZMUQWNdyEFzzIYu2DAK1oI5mFkw328hLI0t0rRUwZDzPzes5+
- uoThd3U8Pq0HCtRYDO71az8CwNiHMenuaIw8oJpjammwEYD+hAVkm+IqbW0JARAGPOYI1mWTRPS
- +h8ZqD2U1NsKQpndBxdis6DS1Ll3uSLy4nxHL1BHd0xMMK9cZaq7U2daBNs8Xq7uH8pq016PJWB
- OOqEHYAF1r7lYkR7mxTfYepl/qJ7xhLe8RiCQjg0u1f7VFBkjIOWRUBhSitwuREQgYXYb9Fwal6
- pePEEHHAzoaUdCnTlcztZ0hMIVJC339EoCk+eRXCj1ULLu1vKe9ZHpUebcF3H5UxcMbePSFD6t4
- KzsoHOJbfu4NlQ3SfRAwjmVvDZetA3nB7b0OHxWaYdeOvlopDHAhEHD87BKHrLBV8zMFreWwK9t
- 49zoWSZKq2qg=
-X-Received: by 2002:a17:90b:4b0d:b0:3bb:885b:cdde with SMTP id
- 98e67ed59e1d1-3bbbb459400mr897179a91.4.1797902621427; 
- Mon, 21 Dec 2026 17:23:41 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797902592; x=1798507392;
+ h=content-transfer-encoding:mime-version:content-type:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=wGaq5yOykgnEkfanjf0dPUb5oXiYpc5nqrLoxRUXOys=;
+ b=mK7PhDu7Pbk7Z8kSJ8bMobzWJQLIz48bfwQ8ynI0UQVHxJ1MpQLcjRJzqxYunVar/l
+ YjVui0TCc/ycpxwiNrjogVySBQfF7idDW8E5kFN2SX9ngu1Qlz09CQ0hm0my4A+mrEdf
+ MTj0bcWiRN7A+mMHqbpdMyfzQFsAQJOhl5B80HdAAjRJXHxrbg+MNzphn1UOEUr9Ee3g
+ 6NU2dC7dlPuKGpMjWNRaif8BnnRAW+JhZXRDs0uXYvxMlCNSrh3onCAPPb+fdKSPb7sG
+ DhfjBe7gewrhm13Hd39B25v63gxvpZR9Fw3BsNP1pSLH+yVOBsiME0ZTJUxWVuLqua/V
+ fxtQ==
+X-Gm-Message-State: AB4q+uEgA1UF6naVAvU1esvfUFkPwJk3+r45+janJNEcdcQkKF3FgQk/
+ VLBcCZYYpJBBCi/+EYyq2yiXsRZRX5MFBrEPgmafRuB52pCg9CiaXxDhYluH0FV3CYkP24dkHRb
+ JiaLB2/M=
+X-Gm-Gg: AZFdTZdEoq6GUQAYBHLy8PqUDSA3ElN1nuLEAdvPGWpX3XEji6TZcfcLF1V83V6SJfl
+ yC7/PVMjpjzVSlciPPEV3n2J2AncpYEoiTzxopFbntfUpRPfnnhOxYlhJgIAY4/IBJGlkP7K4rS
+ SUtc04AMjSz9FzVs8vjafg4HrjzJ0zHTsCfq8U5OsfRDFrLSy32PHp31QevAJd0WtNRLqw75N4+
+ ZEpY7KPqokmCN4qJZh/qM53Qs7047cTLy/WYML6GZDRoXpFPp+bqTz35l0IrafMAdezcqQ92/eR
+ kcqQsmzyLNFUoMW6zsMkq5lI3FbFGTxNK8AWibJEItHxg+EU7sGnO/v0IkCv5EvTf9iBSkkY62u
+ 4U2FXU79x14kejZOK1W1FGh5X10EVg3O/k+u18XVsVGRipFBBUZ2yBEtWZchhpfFRpm7NgohcmF
+ bKCCRy+uaeIReC+ztA9HGdSNunSklpSJp2285MkKtvfNRm5gvKzjAym0SBecne5N0r+1qWza+tr
+ UnT/fWo++LEK9TPAmPPzeUDTN4YvXMHq/EYR7sk/6MUnGe+G4JSQRJ9Ox/gaxB25EatyuAFjTVG
+ /13nnGWBUHFz7pl+zvJF0FW5c9Y3S7gqj+yhHSgqKEtkiYj+GmZyIlny6+/ZlPMM+PTlRbOgW68
+ OsF4BlYOTjZA=
+X-Received: by 2002:a17:90b:4ad0:b0:3b9:6402:1e5e with SMTP id
+ 98e67ed59e1d1-3bbbb7dc6b1mr827329a91.4.1797902592404; 
+ Mon, 21 Dec 2026 17:23:12 -0800 (PST)
 Received: from tt-p14-portias.tail89d63.ts.net ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98db32f32sm9301746a91.2.2026.12.21.17.23.34
+ 98e67ed59e1d1-3b98db32f32sm9301746a91.2.2026.12.21.17.23.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 17:23:41 -0800 (PST)
+ Mon, 21 Dec 2026 17:23:12 -0800 (PST)
 From: Portia Stephens <portias@oss.tenstorrent.com>
 To: qemu-devel@nongnu.org
 Cc: Portia Stephens <portias@oss.tenstorrent.com>,
@@ -81,17 +80,16 @@ Cc: Portia Stephens <portias@oss.tenstorrent.com>,
  Paolo Bonzini <pbonzini@redhat.com>, Nicholas Piggin <npiggin@gmail.com>,
  Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PATCH 4/9] hw/block/m25p80: Add Macronix MX25L12833F flash
-Date: Tue, 22 Dec 2026 11:22:56 +1000
-Message-ID: <20261222012301.201324-5-portias@oss.tenstorrent.com>
+Subject: [PATCH 0/9] Add QSPI NOR boot to Atlantis machine
+Date: Tue, 22 Dec 2026 11:22:52 +1000
+Message-ID: <20261222012301.201324-1-portias@oss.tenstorrent.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222012301.201324-1-portias@oss.tenstorrent.com>
-References: <20261222012301.201324-1-portias@oss.tenstorrent.com>
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42c;
- envelope-from=portias@tenstorrent.com; helo=mail-pf1-x42c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62a;
+ envelope-from=portias@tenstorrent.com; helo=mail-pl1-x62a.google.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
@@ -109,38 +107,69 @@ List-Help: <mailto:qemu-devel-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-devel>,
  <mailto:qemu-devel-request@nongnu.org?subject=subscribe>
 Sender: qemu-devel-bounces+qemu-devel=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MX25L12833F and MX25L12805D use the same JEDEC ID (0xc22018) but
-have different part names. Both are 16MiB devices, but the MX25L12833F
-also accepts 4K sector erases and 32K block erases [1].
+The Atlantis SoC supports booting firmware from SD, NOR flash, or Ymodem
+over UART. The Atlantis machine has two CPU clusters, the RCPU and 8
+Ascalon harts. The RCPU loads the firmware from the boot media into
+DDR or SRAM and starts the process to release the Ascalon cluster from
+reset. These changes add the modeling required for the RCPU to load the
+firmware from NOR flash. It does not cover releasing the Ascalon cluster
+from reset. The Ascalon cluster will continue to execute firmware provided
+from the -kernel and -bios options.
 
-Add the MX25L12833F which is used on the Atlantis evaluation board.
+This adds features to the DesignWare SSI QSPI controller that are required
+to match the Atlantis hardware.
 
-[1] https://www.macronix.com/Lists/Datasheet/Attachments/9273/MX25L12833F,%203V,%20128Mb,%20v1.1.pdf
+The DesignWare SSI QSPI controller is added to the Atlantis model and
+a flash backed mtd drive is added. The mtd drive can be used to provide
+firmware images for the RCPU bootrom to load but the Ascalon cores will
+not execute this firmware yet.
 
-Signed-off-by: Portia Stephens <portias@oss.tenstorrent.com>
----
- hw/block/m25p80.c | 1 +
- 1 file changed, 1 insertion(+)
+The boot media that the bootrom loads images from is determined from
+the boot mode MMR in the PRCM. An Atlantis machine property is added to
+allow setting the boot mode. NOR and UART are supported in the model,
+the SD controller is not modeled yet. The default value of the boot mode
+register changes from SD to NOR but it is not being used yet so there
+should be no impact on users.
 
-diff --git a/hw/block/m25p80.c b/hw/block/m25p80.c
-index 962c5b35e7..e147bd23e7 100644
---- a/hw/block/m25p80.c
-+++ b/hw/block/m25p80.c
-@@ -237,6 +237,7 @@ static const FlashPartInfo known_devices[] = {
-     { INFO("mx25l3205d",  0xc22016,      0,  64 << 10,  64, 0) },
-     { INFO("mx25l6405d",  0xc22017,      0,  64 << 10, 128, 0) },
-     { INFO("mx25l12805d", 0xc22018,      0,  64 << 10, 256, 0) },
-+    { INFO("mx25l12833f", 0xc22018,      0,  64 << 10, 256, ER_4K | ER_32K) },
-     { INFO("mx25l12855e", 0xc22618,      0,  64 << 10, 256, 0) },
-     { INFO6("mx25l25635e", 0xc22019,     0xc22019,  64 << 10, 512,
-             ER_4K | ER_32K), .sfdp_read = m25p80_sfdp_mx25l25635e },
+These changes do not update the QEMU device tree generation to include
+the NOR flash. Once firmware is loaded from the boot media, instead of
+via -kernel and -bios options, the device tree will be provided in the
+NOR/SD/UART images.
+
+The test updates only check that the bootrom image detects the correct boot
+mode. It does not provide an image with firmware to back the flash. This
+is not available in the firmware release yet. It will be added once it is.
+
+Portia Stephens (9):
+  hw/ssi/dwc_ssi: Add support for varying frame width
+  hw/ssi/dwc_ssi: Add support for inst and addr commands in Standard SPI
+  hw/ssi/dwc_ssi: Accept default register values for SSIC_EN and SER
+  hw/block/m25p80: Add Macronix MX25L12833F flash
+  hw/riscv/atlantis: Add the QSPI controller and NOR flash
+  hw/misc/atlantis_prcm: Add boot mode property
+  hw/riscv/atlantis: Add boot mode machine property
+  docs/atlantis: Update documentation to include flash boot
+  tests/functional/riscv64: Check Atlantis boot mode
+
+ docs/system/riscv/tt_atlantis.rst            | 15 ++++
+ hw/block/m25p80.c                            |  1 +
+ hw/misc/tt_atlantis_prcm.c                   | 23 +++--
+ hw/riscv/Kconfig                             |  2 +
+ hw/riscv/tt_atlantis.c                       | 93 ++++++++++++++++++++
+ hw/ssi/dwc_ssi.c                             | 86 ++++++++++++++----
+ include/hw/misc/tt_atlantis_prcm.h           |  3 +
+ include/hw/riscv/tt_atlantis.h               |  3 +
+ include/hw/ssi/dwc_ssi.h                     |  2 +
+ tests/functional/riscv64/test_tt_atlantis.py |  2 +-
+ 10 files changed, 209 insertions(+), 21 deletions(-)
+
 -- 
 2.43.0
 
