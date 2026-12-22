@@ -1,86 +1,88 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4202606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5175606A336
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chiiEpZh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oLmsnmK1
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfo9E-0004i2-C1; Mon, 21 Dec 2026 19:54:36 -0500
+	id 1xfoAf-0006xo-83; Mon, 21 Dec 2026 19:56:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8i-0004eQ-U3
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:13 -0500
-Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
+ id 1xfo9t-0005Oe-WA
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:22 -0500
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfo8f-0008Ls-T1
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:54:04 -0500
-Received: by mail-pf1-x42f.google.com with SMTP id
- d2e1a72fcca58-8f156ce1844so153025b3a.1
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:54:01 -0800 (PST)
+ id 1xfo9s-0005DY-8H
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:17 -0500
+Received: by mail-pl1-x629.google.com with SMTP id
+ d9443c01a7336-2f72cbf9d45so2265355ad.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900839; x=1798505639; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900914; x=1798505714; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=LR+AXmU66j2qhMUauley4/xKHubI6wuGIH7UQtG12fs=;
- b=chiiEpZheLKSwxj4R47FfA1qju40ePYwKlFSBMY18rAjXL5ZXEbJmvcsqj2lIqqGwn
- sQgbyvytixvC2UBSBxTeWfFVHUdG+1uePXl+Ve2k+vEBWDgtkfjZDjZUKsibBMETm/bN
- G8y8QZjJ9okEfi+8aRkWMrpTEnuJaTd9GGWKDLi+yxmgH0nqX8xOzN/tLrKwXmQKb7Qv
- zePzRJm4NslVcP9aiE/23rbBqjJ8h4HybrX3vUtuHz4I5cw8OPBDxDiAJ/UJIqXzoOcT
- iObw3gufWZvw8DguPLDyUrTVLCF5C0OCUo31xYiqVNemyWUkmY0rVw8514RDc9Fe10u6
- /aBA==
+ bh=w2qmhVEGnBPFM8oTrMLcZOnuX1nSKIXBpqP/Kqh+yKo=;
+ b=oLmsnmK1EVRTMvYya19bmlLBfZ52VUNBn8asKl3nqnCvJYfLlpr3vXkO8MGV1kxJdF
+ P+MkLiW0p58C37tKR6yQpy66OnsuJZtLs/nAbC1dWuIMWN7ELg0I7QQVoeynjaukTc3y
+ EYS/PbEal+Y21N5lLV0l4JVJmy/cOk2IKi69zof8EcVeAHRNxG24ffpAm9OiDxLREJXX
+ hav4ComxiiOb4X8LJ9IT8womPcHyWwEvQjZkvDxpScttu+phaoJHs5sjeLPEdZUtwu1F
+ gz+AE2j2PGs7bZAlrdpfYkbAPmcjGdMu0vGliL7w8bk6dH0UgEj+w+k+yoh9Qqf8zacd
+ vW7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900839; x=1798505639;
+ d=1e100.net; s=20260707; t=1797900914; x=1798505714;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=LR+AXmU66j2qhMUauley4/xKHubI6wuGIH7UQtG12fs=;
- b=xtC7tw+F4HpfMkI6XnyGCT5/SzodOgaqgQwbSsa7AAL7v3whUo8PuNcFYNpD6HHc6y
- +nvmMVOFn6nqV+Xyww0PxS/hXoqp+z42ATkWxvY8my9Y3OEz83Iz+j8vX0gwST5at9rP
- WFRkccHSpemJXz+JjPwCCIeMndyfmt7L25mJoLzOzyFiLQ2Bfc/Ik70H32q87FLAAyLs
- uAp0CEvGhWG0+tcBb+ZfiOGv0x4cYcAbfSa4TJZLPcH7xbqwzmCEwRcVkmiz1k3A0Y9r
- epq9YzrrSCI1bj4PSeEik5hDXov6YJZmob6qJZbW8KU8yjQFUoiXR6uaCXTnPMp1KQqI
- 0qUQ==
-X-Gm-Message-State: AB4q+uF9ghlaUZstNSdCQ10D4CP5eA2vtUK71VUg0Gfz4zgFEWpYfFVy
- jBr/SXXOr3F6dKXLjwwqgHMeRZVbFu5aMEixK46SQxToy6RYiVPKPEjiaHI9Ltkr
-X-Gm-Gg: AZFdTZfVqY5TwHTM1IFsTfQDsg/9ZR2EzcYtg7TA7P8s4m3rxpZnmBk4ewUKgE+BvcD
- PE4uUXGfihGOfTGfn0V+ZtLmdtqj03yvkghk0PLVhdxphHjSD2UEvmZHJz/MZUoqpMycZffpMjD
- datgpfnfPINuZRSJC3Tky20Tddy9sDRmFkeWwtU/P5TBceQgqDx+KExoaRS6+CLxm9M3pSDKw1r
- 1EIrViahuTxxeigXTTX6OOOOU5n/++N5/fmkLBwM0GgfubWT5YImH9YrOFSNBwhBQLY4XOoK0wb
- RAfDQZhA0sfYB1/bvxVMZoiq9iO5ffFvs/2NPwxPLfo3Pdc+DJqxSZG2mq1HOArARR5FYwKHRCL
- 09dTF/kLV+TVnI8nSyFGK2NaRcs+AlYatuHYESEYsrsfCIEtrbiitNWQNsl69xc3nlX+MLz2Yw1
- MEMjHiw014n4zFjSLYZ/OqaWTV4EyW1ZcCNusgcWvQATab5o5uk53qtACvdGkyW76Y015sg0GWB
- cyzzt/cP4+heOOM+KNapKAA5MCHqnZuDC7IbjDuW4WTXeBn644fWpH/ADsPiSrx7zrj3+VqF/cD
- 1kLZ3opfenRQ6zX6/LgbfWhUY3ftNyRsobVGDXJCqXhj9SMFQFEh0dbQvK22ZN+oBlk0
-X-Received: by 2002:a05:6a00:2e09:b0:8e2:1452:25f5 with SMTP id
- d2e1a72fcca58-8f274d9e0c0mr303498b3a.11.1797900839467; 
- Mon, 21 Dec 2026 16:53:59 -0800 (PST)
+ bh=w2qmhVEGnBPFM8oTrMLcZOnuX1nSKIXBpqP/Kqh+yKo=;
+ b=dtLwaDXcTXwPMtLnc5tfD1Sv867YVOp28R8B+H8WbZocDeYRbpqJtVNPyiZ2dCCtqo
+ FU7EBAHie+ooPyjqPo71s9XS0SlMaSTl8hZgGTs/UOf6u1M9ktUlAkBKt58St2BE6ZJj
+ bSrJhFrs4SOdbiEqXuGcpA5zyQOINYAj2I1s6bbC/yohiVULcVw2nhtLgJaL1jmb+UfM
+ RGf2m2Yu5Ph6kz3zRjeCajaPZgE/TdCDDRLqqEw0a88arAqfrOTCI3BU4fLq2kfRBPJ1
+ xGjol/itTo3VqDrz7ZWZKMMiZaq8bxHjXrVLf1C1zC2BE6DrSHdzV1mRC7tURuglux1Z
+ QDxA==
+X-Gm-Message-State: AB4q+uGUM/LSU1TW7nLDahhWMomqalts4042ySQch4p4EPW049v9RMYo
+ ok/z3hFiM2Kv6UJHZn50+eaLJVtephbYk4WOEqsbdHoVTASh9wZpOhigOusURpGD
+X-Gm-Gg: AZFdTZdx7Hx+itfCVHGmhFbJ919qVnav7aMj6gPpAGm1dEQax1VQyJ5KTENdr9VbVP3
+ G0LjZ79v2X25XzkX55QlD//4DaIP2Ui1Upy8Zu5sUEASGEAwCRD0ki8X0oZbDK++FyQw7MYMhY/
+ AYDftpi0CJl/q4uncCKc1M2eFrpUwmGeSfPxqO8vhX3u3G6PTQlJi9syXxTPzlVPyM+54aYdTy+
+ /aN57zPS0V4jdtkokP+8yoJnXRCdJZ9AxG5bRwLa74SlM/Z7cxSzGXpYzkHNeDXKgWvshdTw+4b
+ WQC6EdIbdufV2SQLinAcq6kZz8hPEoGJjWsasPosi+qcLbVK6YES79aTL32HRMDpIiOwgeg6wQY
+ XThCLQdT9pel6KzhgGnrp6ZTq/5ILm1F6ETF2VuEFBNYM2fF1ilUSU2jEdFOlkWfF1kSFOjDUWN
+ 3CX3jfcBje4b/T6bUpd6yNdhvHEgqXL4RWizzRLZbUG4sHDRBpSH20bXRxia4XORIRnQc8vifKu
+ BS1wcxwv5EadWrQ59LT3wTFeYNy045kOdofT8WCcV/5vAq5KwSU0Prm67JWLB2LEbA0Nbt9iysa
+ LvpmJzrP930250Lh3s8BnvkjsZ7tghEnZKxPUjHXWvTCTTA0iL5XKNnryAJJEWQpfiNR
+X-Received: by 2002:a17:90b:2f4b:b0:3bb:a7c5:97eb with SMTP id
+ 98e67ed59e1d1-3bbbb488ed1mr370163a91.11.1797900914267; 
+ Mon, 21 Dec 2026 16:55:14 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.53.56
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:53:58 -0800 (PST)
+ Mon, 21 Dec 2026 16:55:13 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Jay Chang <jay.chang@sifive.com>, Frank Chang <frank.chang@sifive.com>,
- Jim Shu <jim.shu@sifive.com>, Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 09/91] hw/net/xilinx_axienet: Fix packet double-buffering issue
-Date: Tue, 22 Dec 2026 10:50:00 +1000
-Message-ID: <20261222005122.284896-10-alistair.francis@wdc.com>
+Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+ Chao Liu <chao.liu@processmission.com>,
+ Alistair Francis <alistair.francis@wdc.com>
+Subject: [PULL 34/91] MAINTAINERS: add contact for the RISC-V server-ref
+ machine
+Date: Tue, 22 Dec 2026 10:50:25 +1000
+Message-ID: <20261222005122.284896-35-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42f;
- envelope-from=alistair23@gmail.com; helo=mail-pf1-x42f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
+ envelope-from=alistair23@gmail.com; helo=mail-pl1-x629.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -108,83 +110,38 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jay Chang <jay.chang@sifive.com>
+From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-In the Xilinx AXI Ethernet device model, U-Boot network commands
-(ping, dhcp, tftp) all fail due to a packet duplication bug.
+Make it clearer that this is a board that is actively maintained.
 
-The original implementation had a packet duplication issue where the same
-packet could exist in both the internal buffer and the incoming queue:
-
-Problem Flow:
-1. eth_rx() receives a packet from the network layer.
-2. Packet is processed and stored in s->rxmem buffer.
-3. axienet_eth_rx_notify() is called to push data to DMA.
-4. If DMA cannot accept data immediately, the rxpos is 0 and wth_rx
-will return 0
-5. Because eth_rx callback returns 0, the network layer queues this
-packet again in the incoming queue.
-6. Now the same packet exists in TWO places:
-   - Already copied in s->rxmem buffer
-   - Queued in the incoming packet queue
-7. This causes duplicate packets to be delivered to the guest
-8. Network protocols fail due to receiving identical packets twice
-
-Root Cause:
-eth_rx() did not check if the DMA stream could accept data before
-copying the packet into the internal buffer. This caused unnecessary
-buffering and potential double-processing.
-
-Fix:
-1. Check stream_can_push() at the beginning of eth_rx()
-   - If DMA cannot accept data, set need_flush and return 0 immediately
-   - This prevents packet buffering when DMA is not ready
-   - The packet will be redelivered by QEMU's network layer
-
-2. Move need_flush check outside the while loop in axienet_eth_rx_notify()
-   - Ensures flush happens even when rxsize == 0
-   - Handles edge cases where the buffer is already empty but flush is needed
-
-Signed-off-by: Jay Chang <jay.chang@sifive.com>
-Reviewed-by: Frank Chang <frank.chang@sifive.com>
-Reviewed-by: Jim Shu <jim.shu@sifive.com>
-Acked-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261015033733.35116-7-jay.chang@sifive.com>
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261112121553.485439-6-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- hw/net/xilinx_axienet.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ MAINTAINERS | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/hw/net/xilinx_axienet.c b/hw/net/xilinx_axienet.c
-index d35f4a847d6f..cb9aa47707a0 100644
---- a/hw/net/xilinx_axienet.c
-+++ b/hw/net/xilinx_axienet.c
-@@ -699,6 +699,12 @@ static void axienet_eth_rx_notify(void *opaque)
-             }
-         }
-     }
-+
-+    /* Check need_flush outside the loop for an empty RX buffer. */
-+    if (!s->rxsize && s->need_flush) {
-+        s->need_flush = false;
-+        qemu_flush_queued_packets(qemu_get_queue(s->nic));
-+    }
-     enet_update_irq(s);
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 1a9248e4ed43..26dc1555257f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1924,6 +1924,14 @@ F: include/hw/riscv/cv1800b.h
+ F: tests/functional/riscv64/test_milkv_duo.py
+ F: tests/qtest/milkv-duo-test.c
  
-@@ -722,6 +728,12 @@ static ssize_t eth_rx(NetClientState *nc, const uint8_t *buf, size_t size)
-         return 0;
-     }
- 
-+    /* Check if DMA can accept data before processing packet */
-+    if (!stream_can_push(s->tx_data_dev, axienet_eth_rx_notify, s)) {
-+        s->need_flush = true;
-+        return 0;
-+    }
++RISC-V Server Reference Platform (riscv-server-ref) machines
++M: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
++L: qemu-riscv@nongnu.org
++S: Maintained
++F: docs/system/riscv/riscv-server-ref.rst
++F: hw/riscv/server_platform_ref.c
++F: tests/functional/riscv64/test_server_ref.py
 +
-     unicast = ~buf[0] & 0x1;
-     broadcast = memcmp(buf, sa_bcast, 6) == 0;
-     multicast = !unicast && !broadcast;
+ RX Machines
+ -----------
+ rx-gdbsim
 -- 
 2.56.1
 
