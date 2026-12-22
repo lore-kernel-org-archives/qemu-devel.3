@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E872606A31A
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:57:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB0C606A31A
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ej9L7B/U
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mypm4jyB
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoCC-00058t-Ay; Mon, 21 Dec 2026 19:57:40 -0500
+	id 1xfoBF-00023X-1e; Mon, 21 Dec 2026 19:56:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoC9-0004w4-Sq
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:37 -0500
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
+ id 1xfoAh-0007C8-0O
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:07 -0500
+Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoC7-0007Ix-ML
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:37 -0500
-Received: by mail-pj1-x102c.google.com with SMTP id
- 98e67ed59e1d1-3bba3afdf60so125794a91.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:35 -0800 (PST)
+ id 1xfoAe-0003oN-FB
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:56:06 -0500
+Received: by mail-pg1-x52b.google.com with SMTP id
+ 41be03b00d2f7-cc4be0e5351so102075a12.0
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:56:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797901054; x=1798505854; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797900963; x=1798505763; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=stpDv0PTHeZg1JjMrocS1W9jBky90yq8+2ssilwzWKk=;
- b=ej9L7B/UoJUpT6u9LVGWJ7toszzoYiBTgSvx960KBOR+U9EElpkjYOV/cv529xWGsW
- YIDKISOXfLj6kEUsSNpWf5tTZ/TDBOYdG6EK3jouJ7aFNab7PYGmVQoIxRaYMu/GUXU3
- YBBtJZ/mkkAnq5C0XTsBlhoXFkVV9bjJgXL4zdKPt3zIQhVFXyrV3PjWh8jZfloHRmEP
- qXt10Cj6OXWcZr3fT7Fc/PzVOBQTL7Z+dEITYJFHnncjl7FWwusfVbiEnLgMcTiO1g1+
- +XUpTXasOocQ1Pp5lG/bH41P9LWzu/FDsu35tgRbt/6wX4+F5+HtSetWEwpHtIfJUOer
- 2ksg==
+ bh=QXg3t+2V4WTgg6V+xEDqj9j5HnRZMVZ4r+5nRru3cxI=;
+ b=mypm4jyB7CWPvgc77F9LIoFmZT/UZAx5aiJiRaORSa5OAv1GueihRVTIjZ6cyv/QxJ
+ vU4DaCoCJmaXBlnWKY8KyicfAzQn5TArrQuI3CmQCeVIaOnH0uSEUlpILvsaCIVw7WLj
+ iAZC9TTatpwlxTWJp91TCMIpJOPJ/lvD4FPjsn7cWsbup7/vZhlESydVfgwbEK48njkx
+ 9uG1iQvIKnaQuZ9j9CBXXliNshbpNaBGuYZIQ2moU9fS0ObbboARae4zgW8xrmAhqk4A
+ ADc6Q9fHvtmfjulFlBRe7AqkNoLY+OIjQwU7VkG5R4GT0EN8LC345t6p5tdWM0zFSbB1
+ kTWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797901054; x=1798505854;
+ d=1e100.net; s=20260707; t=1797900963; x=1798505763;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=stpDv0PTHeZg1JjMrocS1W9jBky90yq8+2ssilwzWKk=;
- b=XSfUPLQoLDEpgMQEwPgNYBsINADIZh2LVnIQFvFMTrFpd+dfyNBlceZrAaNNh/cRpz
- ZY3lGDhbe8VVSh57J0HxofNlvtnAouYA7jbFsaCLOscvC2oDrtrhZ3mZobKxxpD0In1J
- 8JoLrXRZu4pcxVFEHD4kJF+8uDy+P19uLjvDCCgoc0xG9f1RxkTUarwdC3JXpKK7DoBE
- s8DJtKpeFEXNQwip9bq0HFZPEVHzP+9aX2V0L3QgN6wYZ53+Of7CbAUbijECiL1ruUQL
- jfaIEJr1LCIcVEH5GYxLL9dd7EAUT63fvEWlV7YKEr0n8yaLB34fSvqHkW+CHU/4WBlu
- vwJQ==
-X-Gm-Message-State: AB4q+uEEwUuxCchtaaco9GL/bFgbI9qWNrUsgJWXBDUO/JbhwEzCH5P8
- Ab/s+ExlSeOrOSS01PNjOKnCZ2vQDVhJFIPv0As6Yl4EINNeDdKZ9IIFmr4q7qCS
-X-Gm-Gg: AZFdTZdsRtO5ahiaR53q3tOqBYt7eDwxMRcA1ft6uEw+5EjeAcfwQ9d/fSL9AosZFSo
- ngLbj8/PquUW1lxc5Np2hKfrbRmjYBQ3h3Uf5JMrCJdhkmTFn0OfvtJn+yZRenI6F6Vk+vqVpHz
- XY1UNA7McpQ/Mf6nbS7njsmkRKLlWy6GQG7u9BbI1ZLMy2ASUGzGOy05a0Yhs+Xnd+CpYyoVOg6
- KCaKUHzIeOOTs7s82qs/CzBCB3eSAW3aSviTfaYc6k9Y0Yj8nFxRBXmo4ojFe0bwBKDgjqVrfFi
- KZnvqTzbk2zOSDUYxAqSqSZz9/UhHS/xwKkYP1xeejNNAv0JFpJqlmKtH743gH2g9moyhy4FR2o
- C5Mq0q3H+548w11qoQlwffgrx8DO3URCIEUNUWznxwca/5nYATA9fjuPr//AvruPDEMmpAcjoLL
- aauNZRaq7oiVwq/QKIF6UPjKN2Z+SvZ2LRs9I5QwZwByO/8Qtp7I3MeBgGStn5Wy2oEuGQ91H7t
- Uif5/grdhHi6v5eIE8cDK1WXUbBFcBLwNQ8Sxuh4WMKrEWM4OY9xA2hOb5JliyHnb3vcW5iYM2H
- haw9IwLIleRbV7iCrZU2yaDNcnolJPeSrnHamI/GjaU5xG3GJJ9ep8akm0uIl/EVqkTCdA==
-X-Received: by 2002:a17:90b:4b85:b0:3b4:ab19:ae09 with SMTP id
- 98e67ed59e1d1-3bbbb7bcb26mr398843a91.52.1797901053823; 
- Mon, 21 Dec 2026 16:57:33 -0800 (PST)
+ bh=QXg3t+2V4WTgg6V+xEDqj9j5HnRZMVZ4r+5nRru3cxI=;
+ b=I20sNtgTpWAIEPhqY4mLBxbADqg+XcGcdKuc3Wc2LRKBKkxPLqBO0+wwrCZ8cKQjht
+ y8ViROu/MYR2uG3zWs09ki402wLtaPVU1sYT/y404tIP1rzYWkSfGAH8s+ZvwkFNPWiW
+ 6vXSOAIFIuL41AVSUvtFfAVKWiml//h+TnfW9lZ+GLhhdow0CyGv1JG6yVwfLcg5hofB
+ QHC5jdfyj+Vshuzbspapn2crlN8kk3Y2JzDgOA8nmZO51KLswXgXhbUlKQASV0FAmpmC
+ RAMGZ/uisgtD2niIl/K7efJ6Xyq9iTl0tjgA/R0pqPnl+svKXuy79xKf8iTnBqXQpVoI
+ JSxg==
+X-Gm-Message-State: AB4q+uGO1ht/tl6oWQW+aLX5f4L887ltMq8fz7T0GDtUzaW48zyYu3Z0
+ hlATtIFlsu0VT9lNNhzulAPmMEipcYoDEavmfO4By/v0Rj4QX9UFTSHAjpC4+jvQ
+X-Gm-Gg: AZFdTZe60SM9NMMpybPVCH5kFFsmLmmEbQc4UMnj4hzl56+/Gx0RUXVR1fiZ4RmMmUY
+ iqapRQg9bnaPojAMEJJzl6FDoTzHemWNfXyHr3/35UUZffPYkH6Yjg2PQmctIhOf5TxtQrn47cr
+ aj8qU+OZNcOE8uNFgm/6CRDu97ZrwuHoGeCfCrbWJx8YnuSxlqieew+XuXCONzhpQs9RqDnz91p
+ 6puon4hPImyEbsKAinGDJ2pB6c6/2zqygF/1DRp9v6zAYmdF56etGPL3in6dj4HnDl3tDY/KTWO
+ GFTGyDJtGSW4W4/HlPL4pj3bgfXQQmiFbzMyKGz0zKTdan25chd4WqluRJPVjkzeY2Y4F4+lPmS
+ ZaCURsTxtuHX6dscl4ljazbiJBP6dAaY7Xz+hAAh0M3NHLfRAADmVAcYA3toBC6l4Q9tTgnYo29
+ ASETjdPAMGyNZ76u3Pj+RGr/9pCfv9czM1rghFC6X21+EfTYePt+wPMfaAxblRuDrj7ucjWag1Z
+ dIWDhjlAUXZgZfnbpRjs3kKV1nWa2WPZGG8+aMiQ+X/kFWOqOV4/6aLXZiHY1ZffWyPYOpn97oX
+ yxAKlfXt3wPnkTCxZkwlSYw1zXxkc6RmSzf0sDIcF8puJ45qmk1B4kzVOix2djfIkwcadJkh9zq
+ JurLn4mrkEi24dw==
+X-Received: by 2002:a17:90b:530c:b0:3bb:98cc:b823 with SMTP id
+ 98e67ed59e1d1-3bbbb5bf94bmr382716a91.38.1797900962829; 
+ Mon, 21 Dec 2026 16:56:02 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.31
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.56.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:57:33 -0800 (PST)
+ Mon, 21 Dec 2026 16:56:02 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
 Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
  Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 85/91] target/riscv/tcg: do not change hstatus/htinval/htinst
- in VS-mode traps
-Date: Tue, 22 Dec 2026 10:51:16 +1000
-Message-ID: <20261222005122.284896-86-alistair.francis@wdc.com>
+Subject: [PULL 52/91] target/riscv: sanitize mnstatus.MNPP field
+Date: Tue, 22 Dec 2026 10:50:43 +1000
+Message-ID: <20261222005122.284896-53-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=alistair23@gmail.com; helo=mail-pj1-x102c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52b;
+ envelope-from=alistair23@gmail.com; helo=mail-pg1-x52b.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -111,213 +111,139 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 
-We can't change hstatus, htinval and htinst in VS-mode traps.  Gate all
-these changes using (!vsmode_exc).  There's also no need to clear
-write_gva in the vsmode_exc code path.
+We need to handle mnstatus.MNPP the same way we already do with
+mstatus.MPP - do not allow the reserved value 10b to be written.
 
-The attached testcase for this issue [1] was a little too much this
-time.  Lots of macros, two trap entries in different modes and so on.  I
-decided to cave and used AI to reduce it.
-
-[1] https://gitlab.com/qemu-project/qemu/-/work_items/4951
-
-AI-used-for: tests
-Fixes: 3067553993ae ("target/riscv: Set htval and mtval2 on execptions")
-Fixes: 8e2aa21b0a0d ("target/riscv: Update [m|h]tinst CSR in riscv_cpu_do_interrupt()")
-Fixes: 86d0c457396b ("target/riscv: Fixup setting GVA")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4951
+Fixes: 5db557f82bff ("target/riscv: Add Smrnmi CSRs")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4826
 Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261216003935.8783-10-daniel.barboza@oss.qualcomm.com>
+Message-ID: <20261125132015.229955-10-daniel.barboza@oss.qualcomm.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/cpu_helper.c            |  12 ++-
- tests/tcg/riscv64/system/meson.build     |   5 +
- tests/tcg/riscv64/test-hs-csrs-vs-trap.S | 129 +++++++++++++++++++++++
- 3 files changed, 142 insertions(+), 4 deletions(-)
- create mode 100644 tests/tcg/riscv64/test-hs-csrs-vs-trap.S
+ target/riscv/tcg/csr.c                        | 11 +++
+ tests/tcg/riscv64/system/meson.build          |  5 ++
+ tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S | 75 +++++++++++++++++++
+ 3 files changed, 91 insertions(+)
+ create mode 100644 tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S
 
-diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
-index 1a250d0f7145..525880bea31e 100644
---- a/target/riscv/tcg/cpu_helper.c
-+++ b/target/riscv/tcg/cpu_helper.c
-@@ -2368,7 +2368,6 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-                               cause == IRQ_VS_EXT)) {
-                     cause = cause - 1;
-                 }
--                write_gva = false;
-             } else if (env->virt_enabled) {
-                 /* Trap into HS mode, from virt */
-                 riscv_cpu_swap_hypervisor_regs(env);
-@@ -2384,7 +2383,6 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-                 env->hstatus = set_field(env->hstatus, HSTATUS_SPV, false);
-                 htval = get_guest_phys_fault_addr(env, async, cause);
-             }
--            env->hstatus = set_field(env->hstatus, HSTATUS_GVA, write_gva);
-         }
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 83eb44a5909f..ab278a97bc6a 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -2024,6 +2024,10 @@ static target_ulong legalize_xatp(CPURISCVState *env, target_ulong old_xatp,
+     return old_xatp;
+ }
  
-         s = env->mstatus;
-@@ -2399,10 +2397,16 @@ void riscv_cpu_do_interrupt(CPUState *cs)
-         env->scause = cause | ((target_ulong)async << (sxlen - 1));
-         env->sepc = env->pc;
-         env->stval = tval;
--        env->htval = htval;
--        env->htinst = tinst;
-         env->pc = (env->stvec >> 2 << 2) +
-                   ((async && (env->stvec & 3) == 1) ? cause * 4 : 0);
-+
-+        /* A trap into VS-mode can't touch hstatus, htval and htinst.  */
-+        if (!vsmode_exc) {
-+            env->htval = htval;
-+            env->htinst = tinst;
-+            env->hstatus = set_field(env->hstatus, HSTATUS_GVA, write_gva);
-+        }
-+
-         riscv_cpu_set_mode(env, PRV_S, virt);
++/*
++ * This function is also used to legalize mnstatus.MNPP since both
++ * fields are located in 0x1800 and uses the same encoding.
++ */
+ static target_ulong legalize_mpp(CPURISCVState *env, target_ulong old_mpp,
+                                  target_ulong val)
+ {
+@@ -5891,6 +5895,13 @@ static RISCVException write_mnstatus(CPURISCVState *env, int csrno,
+ {
+     target_ulong mask = (MNSTATUS_NMIE | MNSTATUS_MNPP);
  
-         src = env->sepc;
++    /*
++     * MNPP uses the same encoding as mstatus.MPP, ergo we need to
++     * 'legalize' it the same way.  Since they map to the same bit
++     * field (0x1800) we'll just the same helper.
++     */
++    val = legalize_mpp(env, get_field(env->mnstatus, MNSTATUS_MNPP), val);
++
+     if (riscv_has_ext(env, RVH)) {
+         /* Flush tlb on mnstatus fields that affect VM. */
+         if ((val ^ env->mnstatus) & MNSTATUS_MNPV) {
 diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index c3b9d8a86829..0ebd7d6fd3a8 100644
+index be9d892a95d5..9cd62c27e983 100644
 --- a/tests/tcg/riscv64/system/meson.build
 +++ b/tests/tcg/riscv64/system/meson.build
-@@ -211,6 +211,11 @@ tests += {
+@@ -156,6 +156,11 @@ tests += {
      'cflags': cflags,
      'qemu_args': ['-cpu', 'max', qemu_args],
    },
 +
-+  'test-hs-csrs-vs-trap.S': {
++  'test-mstatus-mnstatus-mpp.S': {
 +    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max', qemu_args],
++    'qemu_args': ['-cpu', 'max,smpmpmt=false,smdbltrp=true,ssdbltrp=true,smrnmi=true', qemu_args],
 +  },
  }
  
  if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-hs-csrs-vs-trap.S b/tests/tcg/riscv64/test-hs-csrs-vs-trap.S
+diff --git a/tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S b/tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S
 new file mode 100644
-index 000000000000..2632d49f0bba
+index 000000000000..b3a734ccf3f9
 --- /dev/null
-+++ b/tests/tcg/riscv64/test-hs-csrs-vs-trap.S
-@@ -0,0 +1,129 @@
++++ b/tests/tcg/riscv64/test-mstatus-mnstatus-mpp.S
+@@ -0,0 +1,75 @@
 +/*
-+ * Test that a trap taken into VS-mode does not modify hstatus.GVA, htval
-+ * or htinst. These are HS-level state, written only by traps taken into
-+ * HS-mode.
-+ *
-+ * A breakpoint is delegated to VS-mode via medeleg and hedeleg. The
-+ * ecall from VS-mode (never delegated) brings us back to M-mode, where
-+ * the three registers are checked against the values set up before.
-+ *
-+ * AI reduced from the reproducer attached to
-+ * https://gitlab.com/qemu-project/qemu/-/work_items/4951.
++ * Test if mstatus.MPP and mnstatus.MNPP will write reserved values.
++ * See Gitlab 4826 for more info.
 + *
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + * SPDX-License-Identifier: GPL-2.0-or-later
-+ *
 + */
 +
-+#define MSTATUS_MPP_S   (1 << 11)
-+#define MSTATUS_MPV     (1 << 39)
-+#define HSTATUS_GVA     (1 << 6)
-+#define CAUSE_BREAKPOINT 3
-+#define CAUSE_VS_ECALL  10
++#define CSR_MNSTATUS 0x744
 +
-+#define HTVAL_VAL       0x45670
-+#define HTINST_VAL      0x3000
-+
-+#define CSR_HEDELEG     0x602
-+#define CSR_VSTVEC      0x205
-+
-+	.option	norvc
++.option norvc
 +	.text
-+	.global	_start
++	.global _start
 +
 +_start:
-+	/* Allow lower privilege modes to access all memory. */
-+	li	t0, -1
-+	csrw	pmpaddr0, t0
-+	li	t0, 0x1f	/* NAPOT, RWX */
-+	csrw	pmpcfg0, t0
-+
-+	lla	t0, m_trap
++	lla	t0, trap
 +	csrw	mtvec, t0
-+	lla	t0, vs_trap
-+	csrw	CSR_VSTVEC, t0
 +
-+	/* Delegate breakpoints M -> HS (medeleg) and HS -> VS (hedeleg). */
-+	li	t0, 1 << CAUSE_BREAKPOINT
-+	csrw	medeleg, t0
-+	csrw	CSR_HEDELEG, t0
-+
-+	/* Set up the state that must survive a trap into VS-mode. */
-+	li	t0, HTVAL_VAL
-+	csrw	htval, t0
-+	li	t0, HTINST_VAL
-+	csrw	htinst, t0
-+	li	t0, HSTATUS_GVA
-+	csrs	hstatus, t0
-+
-+	/*
-+	 * Save what htval/htinst read back, in case an implementation
-+	 * does not hold the values as written.
-+	 */
-+	csrr	s1, htval
-+	csrr	s2, htinst
-+
-+	/* Sanity check: the setup itself must have worked. */
-+	csrr	t0, hstatus
-+	andi	t0, t0, HSTATUS_GVA
-+	li	a0, 1
-+	beqz	t0, _exit
-+
-+	/* mret into VS-mode (MPP=S, MPV=1) at vs_code. */
-+	li	t0, MSTATUS_MPP_S | MSTATUS_MPV
++	/* Set mstatus.MPP [12:11] and mnstatus.MNPP to 11b  */
++	li	t0, 0b11
++	slli	t0, t0, 11
 +	csrs	mstatus, t0
-+	lla	t0, vs_code
-+	csrw	mepc, t0
-+	mret
++	csrs	CSR_MNSTATUS, t0
 +
-+vs_code:
-+	ebreak
-+	/* Not reached: the breakpoint is taken into VS-mode. */
-+	li	a0, 2
-+	j	_exit
++	/* Set mstatus.MPP to reserved value 10b by clearing bit 11. */
++	li	t1, 1
++	slli	t1, t1, 11
++	csrs	mstatus, t1
 +
-+vs_trap:
-+	/* Trap taken into VS-mode. Go back to M-mode. */
-+	ecall
-+	j	.
++	/* mstatus.MPP must be equal to 11b (ignoring the last write).  */
++	csrr	s0, mstatus
++	srli	s0, s0, 11
++	li	t2, 3
++	and	s0, s0, t2
++	bne	s0, t2, _fail
 +
-+m_trap:
-+	csrr	t0, mcause
-+	li	t1, CAUSE_VS_ECALL
-+	li	a0, 3		/* not the ecall from vs_trap */
-+	bne	t0, t1, _exit
++	/* Set mnstatus.MNPP to reserved value 10b by clearing bit 11. */
++	csrs	CSR_MNSTATUS, t1
 +
-+	csrr	t0, hstatus
-+	andi	t0, t0, HSTATUS_GVA
-+	li	a0, 4		/* hstatus.GVA was cleared */
-+	beqz	t0, _exit
-+
-+	csrr	t0, htval
-+	li	a0, 5		/* htval was overwritten */
-+	bne	t0, s1, _exit
-+
-+	csrr	t0, htinst
-+	li	a0, 6		/* htinst was overwritten */
-+	bne	t0, s2, _exit
++	/* mnstatus.MNPP must be equal to 11b (ignoring the last write).  */
++	csrr	s0, CSR_MNSTATUS
++	srli	s0, s0, 11
++	and	s0, s0, t2
++	bne	s0, t2, _fail
 +
 +	li	a0, 0
++	j	_exit
 +
-+/* Exit code in a0. */
++_fail:
++	li	a0, 1
++	j	_exit
++
++trap:
++	# Any trap is a fail code 1
++	li	a0, 1
++
++# Exit code in a0
 +_exit:
 +	lla	a1, semiargs
-+	li	t0, 0x20026	/* ADP_Stopped_ApplicationExit */
++	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
 +	sd	t0, 0(a1)
 +	sd	a0, 8(a1)
-+	li	a0, 0x20	/* TARGET_SYS_EXIT_EXTENDED */
++	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
 +
-+	/* Semihosting call sequence. */
-+	.balign	16
++	# Semihosting call sequence
++.balign	16
 +	slli	zero, zero, 0x1f
 +	ebreak
 +	srai	zero, zero, 0x7
