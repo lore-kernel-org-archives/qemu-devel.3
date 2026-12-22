@@ -1,87 +1,87 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA320606A697
-	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A50606A337
+	for <qemu-devel@archiver.kernel.org>; Tue, 22 Dec 2026 00:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mLqEb2Op
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvsmPmr7
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-devel-bounces@nongnu.org>)
-	id 1xfoBC-0001lv-H2; Mon, 21 Dec 2026 19:56:38 -0500
+	id 1xfoCJ-0005pt-IO; Mon, 21 Dec 2026 19:57:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAZ-0006Mg-3K
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:59 -0500
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+ id 1xfoCH-0005cL-30
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:45 -0500
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <alistair23@gmail.com>)
- id 1xfoAW-0002x0-PP
- for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:55:58 -0500
-Received: by mail-pl1-x62f.google.com with SMTP id
- d9443c01a7336-2f72cbf9d45so2267685ad.0
- for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:55:56 -0800 (PST)
+ id 1xfoCF-0008Kp-6P
+ for qemu-devel@nongnu.org; Mon, 21 Dec 2026 19:57:44 -0500
+Received: by mail-pf1-x431.google.com with SMTP id
+ d2e1a72fcca58-8e1a4dbdabfso182210b3a.2
+ for <qemu-devel@nongnu.org>; Mon, 21 Dec 2026 16:57:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797900955; x=1798505755; darn=nongnu.org;
+ d=gmail.com; s=20260707; t=1797901062; x=1798505862; darn=nongnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=25SBGiW2kzcOn32BDp2cIRPebS9FHTngsxOrw5trp/8=;
- b=mLqEb2OpQqlI2PEleoQgzzC9Qd9uksGN+7HAGbV/xECKZl7sEFO+cU7O/j3DMi+IaM
- GeV/dI/+x8K9L0CM6xAPdRvTn16vmgKVzlPZVM62GZQLk3JHMAvYgM4TfF9xYV3NyLTd
- 1uT/p7clfA6pkU5chLeoYNWh6jzM3xIML+wDAhNjWWaU0lbchB1PMcjPDoeTbhPc6LZ9
- TKLPzvJhXMGr9ONqSKhUwbayRcJl5P5p9gRaOivBAvu4XR0+rn0iRfakGgo12m6rXwwv
- AzAjaUGeX/XdDrBTWVODdm3qTvIL5bHMvnvRY6b4sAetWC0dBAAweO8DfYEtLjwJoDrK
- zJnQ==
+ bh=MALh7Cltybk4ECraLjybSU4qIUpbuvt/S9GkBz3iikI=;
+ b=tvsmPmr7rA4fJN2BvRT6ZI2AmMIP7DoqWyLwUYnfWk3qvm9gpspqlwW6ODAcf3AIha
+ YzYMWBJNWPHeuflE9mrS/8ydmfqH7AQqZYQsYVkvNZMPPNutRIQqjbx4l0wduxkPU3hI
+ mmFfZdE+I4GTW8Hf2hHiDvsbm4GxCsedFaTXXBQSr3an7Aob5/lf30jOTW7FJEv2HTCm
+ VDnQoRLxfHjsg+O+MNDgoHE7aOe+/qqMGwANdeIZ+5ZC9NCBr4H12l3birdFhc1Z6nd9
+ zCCW1T/EV7+8I/iZB1D3rdcw2/IPibKqWQbPxt12EUe1enMr+U1yr/QGxyPEto2CztiT
+ yvXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797900955; x=1798505755;
+ d=1e100.net; s=20260707; t=1797901062; x=1798505862;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=25SBGiW2kzcOn32BDp2cIRPebS9FHTngsxOrw5trp/8=;
- b=NZ/K0a1sGywX5+sVHenANj5G5PP6VMb3JivLiEGiyLxhJWseNvN0boaouQHgLq4CHK
- 0+DHZhuqA3D7qSs9BJPswYihCK79XeFMlszDscNcPxWh7krzcn6FJaojlp7C0h7uVXJ+
- csHvHUQzHxG6lM7WiYvBR7HZYuJqfaJmTWsI9DrrhRjQ+c3sIlwtKQXLjdPN5yUewuOA
- +/+qIfE4h7QUOnHtoFgswSRbuurxNfz/CJy+CBG/uVA/fA/3J0DJ3NyrG8KRQ+G/iamV
- HGGh08MVo+jsBfyptlf9jkkqq73PkkSSH0c00G+wcMyeWPkgpUhRa9utS5zs/+QaFdxU
- 4HZA==
-X-Gm-Message-State: AB4q+uHwGpkUr4GmejwVte8oHf0EyP+Us2iSGObgNg/PFIbRkJu07S0+
- W5GWzX13SR896fPK0nocVV32Y/+H2t127afCB1CimmWgyHBoJYu3L3fBpZpbYZoB
-X-Gm-Gg: AZFdTZeJxC3+e09elFLmyCBVTncz19pmpMZdeMJQpt19QMWlp11ovaWmU4mgc2rJ31w
- zXeEJ8PTNQH2kqqefUd7VI9c2G0anmi9F1QtnA+icVB6bfjz5gqNUbIsQWZZ7P2t9JaEItnHSCU
- qex4iHqURlXMWH8BQK3zZGeIpB9/+iwRxsLXbnTqKs+WkEUaPu0bXXMSkk6B6EtND2Psk4cWTJG
- FKboGciHcJAX5qSKs+PuzvIu8c8QuUZvSyVoLu/UTwHxatWVJQM+56jOJMFrFDclg3NSuEOy25Z
- Liu/HpiJUcI3P97j/oloMZZADirL3jWJsjOecQ+M5nnkY0TnXDYYxqfljOWWxRNfce1lS2O57sz
- I1k3Z3lCWkLWOg9AAtli44WIQjS2wjgGq4Bcz2tw0d+jo1tpl+WXhnrCGJssQDsTszGk4z6QcKr
- 18gox/MKnLaTQvAkA62GeZiDsBDK9b1HTlQRTYuVlHGCxfL1SFOtGtiM5aFoSTvBeXLxM0pt17u
- Nn7B7YHdXTunwkapkG63+UnbPpaG51uncSRtLapK6sFEt1/39tCaQxgc78Ddd3qRipXIlVf/ZsK
- pCHHZWQwaCEJ1FUZU53UlMK6CHtv22tZBE9E4ZhEvIIxAKd9eB1HGSxLDouSvZDryyat
-X-Received: by 2002:a17:90b:5101:b0:3ac:ffb8:1809 with SMTP id
- 98e67ed59e1d1-3bbbb7d3e49mr334595a91.39.1797900955060; 
- Mon, 21 Dec 2026 16:55:55 -0800 (PST)
+ bh=MALh7Cltybk4ECraLjybSU4qIUpbuvt/S9GkBz3iikI=;
+ b=APD4leNP1VthzefkQGSMi9kyngaPGunqTf55a9C7CuGUk5Qu3PqYCvZFqqJibORfWi
+ vY+Kot60QHqooJSErhoDi4Bm0/UO11uB161juJvL78UjWN0/m1AjUFebplaZlNnAsuzj
+ yzd+mnKeJ1Nr3ifo3LQ1lzdMRSbYHkEtwGexeurEIhMAPBVDXRTmRIzYm/dFvNBJeStB
+ xtX3hcPTFxfdGDDk4XK2KlxT60dUw1Ivj8bNnTFkC3RARix+DD7kQDqriOB4FhqAScnR
+ Vgi6G3+zhyMmYDbhr0m4gWQLNmnb7hfNteVrxAYsUe89kQpH5Z9MuYLtATxwSSLZh60M
+ 0yGA==
+X-Gm-Message-State: AB4q+uEwd7KwALd1bzyTwHsu9fkLvXP0OWcpRgv13Lhm2oc3gXYJoJsr
+ wAmNAcYlETyYRjfHz1Bdh3iSJfZdZWN7lkgvyCTvcuVZpLQ12rU1uyElKRtQeNqa
+X-Gm-Gg: AZFdTZcoM4eGCXQWi3XU3gECNnN0ClywOsUPmtH4L/gwgEQz+6wH2tdqeGCYLwEgCAO
+ +8fciTqFHoyxTYYSI8xPlSn+dj4+wDQ0G9irgsdgwZuHpu4FqeZOZs+wOLA9fg3MHm6IoOEAxeQ
+ zo/p0DNJHevU1mOo1j5SzK8vSeDboF1sdOwMMO1IWuxlN0c21T8jAXbEPOSzQCqfW11bEgE5+0X
+ k3BwMn/USqCo7bfLeJs8wd5Q7lkpRa+ru+OR7p8ezHNSooQs/v09n1dTZPA+1Lu+P9lk2I815vC
+ mYC/9qlNJdrCOU+klJROzboHqDh8MbRTGbvWW4G1Abvun5DuMf3FD0F5ZBlwaQizNXD1RdAGua9
+ Xac2EqX7BCBHKVZP3cPPCTDBVFrDebvaIQVMsbwnl9SdsrrzCHa81p9oyBdKRFEGISbUezeavD+
+ gryzOVOVhSwH4aGWiAA9Vbm7owvyXGUnSzumeiKLphbcEzJJLWm6yiHDlz7ucdLLZ/0pEy80Z8v
+ TBB/gzobv7dEEmqorn3LYMeFF1/ajWpvSfM6pHPAcl7lS1vu4LbFklk6NQuUqbziBs16tLST54t
+ tVjhPR/XIMF+AGUjTShXae4GllNcw53fvLeBIQNVrAkro/ftU75pWrd6mBnZgv+r48/1
+X-Received: by 2002:a17:90b:35c3:b0:3b9:53f5:da24 with SMTP id
+ 98e67ed59e1d1-3bbbb7d8dabmr455534a91.45.1797901061783; 
+ Mon, 21 Dec 2026 16:57:41 -0800 (PST)
 Received: from toolbx.alistair23.me ([159.196.41.205])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.55.52
+ d2e1a72fcca58-8f2462533ccsm6735806b3a.28.2026.12.21.16.57.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 16:55:54 -0800 (PST)
+ Mon, 21 Dec 2026 16:57:41 -0800 (PST)
 From: alistair23@gmail.com
 X-Google-Original-From: alistair.francis@wdc.com
 To: qemu-devel@nongnu.org
-Cc: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
- Alistair Francis <alistair.francis@wdc.com>
-Subject: [PULL 49/91] target/riscv: allow hvip.VSTIP writes when
- (m|h)envcfg.STCE is set
-Date: Tue, 22 Dec 2026 10:50:40 +1000
-Message-ID: <20261222005122.284896-50-alistair.francis@wdc.com>
+Cc: Alistair Francis <alistair.francis@wdc.com>, qemu-stable@nongnu.org,
+ Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Subject: [PULL 88/91] target/riscv: Generate access fault if sc comparison
+ fails
+Date: Tue, 22 Dec 2026 10:51:19 +1000
+Message-ID: <20261222005122.284896-89-alistair.francis@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222005122.284896-1-alistair.francis@wdc.com>
 References: <20261222005122.284896-1-alistair.francis@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
- envelope-from=alistair23@gmail.com; helo=mail-pl1-x62f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
+ envelope-from=alistair23@gmail.com; helo=mail-pf1-x431.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -109,136 +109,56 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+From: Alistair Francis <alistair.francis@wdc.com>
 
-Priv spec says in the hvip section: "Bits VSEIP, VSTIP, and VSSIP of
-hvip are writable.".  There's no reservation about hvip.VSTIP being
-writable, i.e. this should be the case at all times.
+This is the second attempt at fixing this. The previous commit tried to
+generate access faults, but didn't correctly handle TLB_MMIO. As pretty
+much the entire empty address space is system memory we didn't generate
+a fault if trying to access that, when we should be.
 
-The issue lies in rmw_mip64().  The function, used by multiple CSRs, is
-filtering out VSTIP based on the STCE bits being set.
+This second attempt fixes that by using probe_access_flags() and
+checking the return flags.
 
-Make an exception for hvip.VSTIP.
-
-Fixes: 3cb2edae7401 ("target/riscv: Fix VSTIP bit in sstc extension.")
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4593
-Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Message-ID: <20261125132015.229955-7-daniel.barboza@oss.qualcomm.com>
+Cc: qemu-stable@nongnu.org
+Fixes: d107b748072c ("target/riscv: Generate access fault if sc comparison fails")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4100
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261216052759.902340-2-alistair.francis@wdc.com>
 Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- target/riscv/tcg/csr.c               |  8 +++-
- tests/tcg/riscv64/system/meson.build |  5 +++
- tests/tcg/riscv64/test-hvip-vstip.S  | 65 ++++++++++++++++++++++++++++
- 3 files changed, 76 insertions(+), 2 deletions(-)
- create mode 100644 tests/tcg/riscv64/test-hvip-vstip.S
+ target/riscv/tcg/op_helper.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
-index 6989393bac90..a715f48e0132 100644
---- a/target/riscv/tcg/csr.c
-+++ b/target/riscv/tcg/csr.c
-@@ -4041,8 +4041,12 @@ static RISCVException rmw_mip64(CPURISCVState *env, int csrno,
-         /* STIP is not writable when menvcfg.STCE is enabled. */
-         mask = mask & ~MIP_STIP;
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index db4cea326a0c..e9c0207e46d4 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -295,13 +295,23 @@ void HELPER(sc_probe_write)(CPURISCVState *env, target_ulong addr,
+ {
+     uintptr_t ra = GETPC();
+     int mmu_idx = riscv_env_mmu_index(env, false);
++    void *phost;
++    int ret;
  
--        /* VSTIP is not writable when both [mh]envcfg.STCE are enabled. */
--        if (get_field(env->henvcfg, HENVCFG_STCE)) {
-+        /*
-+         * VSTIP is not writable when both [mh]envcfg.STCE are enabled.
-+         * Note: VSTIP is writable via CSR_HVIP at all times.
-+         */
-+        if (csrno != CSR_HVIP
-+            && get_field(env->henvcfg, HENVCFG_STCE)) {
-             mask = mask & ~MIP_VSTIP;
-         }
+     if (addr & (size - 1)) {
+         env->badaddr = addr;
+         riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ADDR_MIS, ra);
      }
-diff --git a/tests/tcg/riscv64/system/meson.build b/tests/tcg/riscv64/system/meson.build
-index 9684628014e3..87a26389ee17 100644
---- a/tests/tcg/riscv64/system/meson.build
-+++ b/tests/tcg/riscv64/system/meson.build
-@@ -141,6 +141,11 @@ tests += {
-     'cflags': cflags,
-     'qemu_args': ['-cpu', 'max', qemu_args],
-   },
-+
-+  'test-hvip-vstip.S': {
-+    'cflags': cflags,
-+    'qemu_args': ['-cpu', 'max', qemu_args],
-+  },
+ 
+-    probe_write(env, addr, size, mmu_idx, ra);
++    ret = probe_access_flags(env, addr, size, MMU_DATA_STORE,
++                             mmu_idx, false, &phost, ra);
++    if (ret & TLB_MMIO) {
++        env->badaddr = addr;
++        riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
++    } else if (ret != TLB_INVALID_MASK) {
++        /* Success: readable */
++        return;
++    }
  }
  
- if 'qemu-system-riscv64' in emulators
-diff --git a/tests/tcg/riscv64/test-hvip-vstip.S b/tests/tcg/riscv64/test-hvip-vstip.S
-new file mode 100644
-index 000000000000..f89e3e32b548
---- /dev/null
-+++ b/tests/tcg/riscv64/test-hvip-vstip.S
-@@ -0,0 +1,65 @@
-+/*
-+ * Test if hvip.VSTIP is writable with menvcfg.STCE and
-+ * henvcfg.STCE set.  See Gitlab 4593 for more info.
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+.option norvc
-+	.text
-+	.global _start
-+
-+_start:
-+	lla	t0, trap
-+	csrw	mtvec, t0
-+
-+	/* Enable menvcfg.STCE and henvcfg.STCE (bit 63).  */
-+	li	t0, 1
-+	slli	t0, t0, 63
-+	csrs	menvcfg, t0
-+	csrs	henvcfg, t0
-+
-+	/*
-+	 * write hvip.VSTIP, read hvip again and verify that
-+	 * VSTIP was indeed written.
-+	 */
-+	csrr	t0, hvip
-+	li	t1, 1
-+	slli	t1, t1, 6 # bit 6: VSTIP
-+	or	t0, t0, t1
-+	csrw	hvip, t0
-+
-+	csrr	t1, hvip
-+	bne	t0, t1, _fail
-+
-+	li	a0, 0
-+	j	_exit
-+
-+_fail:
-+	li	a0, 1
-+	j	_exit
-+
-+trap:
-+	# Any trap is a fail code 1
-+	li	a0, 1
-+
-+# Exit code in a0
-+_exit:
-+	lla	a1, semiargs
-+	li	t0, 0x20026	# ADP_Stopped_ApplicationExit
-+	sd	t0, 0(a1)
-+	sd	a0, 8(a1)
-+	li	a0, 0x20	# TARGET_SYS_EXIT_EXTENDED
-+
-+	# Semihosting call sequence
-+	.balign	16
-+	slli	zero, zero, 0x1f
-+	ebreak
-+	srai	zero, zero, 0x7
-+	j	.
-+
-+	.data
-+	.balign	16
-+semiargs:
-+	.space	16
+ #ifndef CONFIG_USER_ONLY
 -- 
 2.56.1
 
